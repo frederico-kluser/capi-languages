@@ -1,0 +1,23 @@
+# Runtime dependencies of the real voice-engine worker (ROADMAP T3.3).
+#
+# NOT installed by the offline suite and NOT needed to import voice_engine: the
+# pipeline talks to the five protocols of voice_engine/adapters.py and the suite
+# substitutes fakes.  Install this file only to run the worker against LiveKit
+# Cloud:
+#
+#   .venv\Scripts\python.exe -m pip install -r services/voice-engine/requirements.txt
+#   .venv\Scripts\python.exe -m pip install -e packages/llm_router
+#   .venv\Scripts\python.exe -m pip install -e services/voice-engine
+#
+# Pipecat provides the local VAD (Silero), Smart Turn v3.2 and the turn analyzers.
+pipecat-ai>=0.0.80
+# LiveKit Agents runs the worker as a Cloud Agent; livekit-api is only needed for
+# server-side administration (dispatch/token) and is pinned for parity with the
+# backend, which mints tokens without the SDK.
+livekit-agents>=1.0
+livekit-api>=1.0
+# Deepgram Flux streaming STT over WebSocket.
+websockets>=12
+# Backend /internal client and Cartesia SSE client.
+httpx>=0.27
+PyYAML>=6.0

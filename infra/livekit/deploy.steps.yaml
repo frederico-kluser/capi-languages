@@ -1,0 +1,122 @@
+# Exact commands a human must run to test T3.3 with a real LiveKit room.
+#
+# Why these cannot run in the automated suite: there is no LiveKit, Deepgram or
+# Cartesia credential on the development machine, and a paid provider must never
+# be called from a test (AGENT_BRIEF). The offline suite proves the pipeline with
+# fakes; this file is the runbook that closes the remaining gap.
+#
+# Prerequisites on the human side:
+#   - a LiveKit Cloud project (free tier is enough) with the São Paulo edge;
+#   - a Deepgram key, a Cartesia key and an OpenRouter key in the repository .env;
+#   - the browser on http://localhost (a secure context is required for the mic).
+
+version: 1
+task: T3.3
+
+steps:
+  - id: backend-env
+    shell: powershell
+    note: "Backend: the three LIVEKIT_* variables are what POST /api/ext/sessions needs."
+    run: |
+      $env:LIVEKIT_URL = "wss://<project>.livekit.cloud"
+      $env:LIVEKIT_API_KEY = "<api key>"
+      $env:LIVEKIT_API_SECRET = "<api secret>"
+      $env:LIVEKIT_AGENT_NAME = "ep-voice-engine"
+      $env:EP_SERVICE_TOKEN = "<shared with the worker>"
+
+  - id: backend
+    shell: powershell
+    note: "Runs the FastAPI app with the extension mounted (upstream entrypoint)."
+    run: |
+      .venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --reload --port 8000
+
+  - id: check-internal
+    shell: powershell
+    note: "The worker calls this before joining a room; 200 with the token, 401 without."
+    run: |
+      curl.exe -s -o NUL -w "%{http_code}`n" http://127.0.0.1:8000/internal/health
+      curl.exe -s -H "X-Service-Token: $env:EP_SERVICE_TOKEN" http://127.0.0.1:8000/internal/health
+
+  - id: worker-deps
+    shell: powershell
+    note: "One-off: Pipecat, LiveKit Agents and the local router package."
+    run: |
+      .venv\Scripts\python.exe -m pip install -r services/voice-engine/requirements.txt
+      .venv\Scripts\python.exe -m pip install -e packages/llm_router
+      .venv\Scripts\python.exe -m pip install -e services/voice-engine
+
+  - id: worker-dev
+    shell: powershell
+    note: >
+      Development mode: the worker registers with LiveKit Cloud with the same
+      agent name the backend dispatches to. It stays connected and waits for jobs.
+    run: |
+      $env:EP_BACKEND_INTERNAL_URL = "http://127.0.0.1:8000"
+      $env:EP_PROVIDERS_CONFIG = "$(Resolve-Path config/providers.yaml)"
+      .venv\Scripts\python.exe -m voice_engine.app dev
+
+  - id: create-session
+    shell: powershell
+    note: >
+      Needs a user access token from the app (Authorization: Bearer ...). The
+      answer carries livekit_url and token; `dispatched: true` proves the agent
+      job was queued.
+    run: |
+      $body = '{"kind":"roleplay","engine":"cascade","persona":"sceptical_director","scenario":"prag_refuse_01"}'
+      curl.exe -s -X POST http://127.0.0.1:8000/api/ext/sessions `
+        -H "Authorization: Bearer <access token>" -H "Content-Type: application/json" -d $body
+
+  - id: browser
+    shell: powershell
+    note: >
+      Open the app, choose persona/scenario/engine in <SessionPanel>, press
+      "Iniciar", allow the microphone. The worker logs one line per turn with
+      stt/eot/llm_ttft/tts_ttfb/total (the numbers §R4.1 needs), measured from
+      the worker's own clock plus the backend spans.
+    run: |
+      npm --prefix frontend run dev   # http://localhost:3000
+
+  - id: close-session
+    shell: powershell
+    note: "Proves session.ended: the insights worker of T3.5 consumes this event."
+    run: |
+      curl.exe -s -X POST http://127.0.0.1:8000/api/ext/sessions/<session_id>/end `
+        -H "Authorization: Bearer <access token>"
+      curl.exe -s http://127.0.0.1:8000/api/ext/usage -H "Authorization: Bearer <access token>"
+
+  - id: deploy-cloud
+    shell: bash
+    note: >
+      Production: the agent is built from infra/livekit/Dockerfile and deployed to
+      us-east. The LK CLI reads Dockerfile in the current directory, so build from
+      a directory that contains it (or pass --dockerfile). Region cannot be changed
+      after creation (§R1).
+    run: |
+      lk cloud auth
+      lk agent create --region us-east --name ep-voice-engine
+      lk agent deploy
+
+acceptance:
+  - id: latency
+    measure: "p50 < 800 ms from São Paulo with voice_fast"
+    where: "worker log lines + GET /api/ext/usage (T2.3 spans), recorded in §R4.1"
+    status: pending-real-room
+  - id: vad-gate
+    measure: "no audio reaches Deepgram before local speech is confirmed"
+    where: "Deepgram usage dashboard: audio seconds ≈ speech seconds, never idle minutes"
+    status: pending-real-room
+  - id: hesitation
+    measure: "a 2 s pause does not end the turn"
+    where: "manual script: speak, pause 2 s, continue; the transcript stays in one turn"
+    status: pending-real-room
+  - id: barge-in
+    measure: "interrupting stops the tutor within ~1 chunk"
+    where: "manual script + `barge-in: N chunks dropped` in the worker log"
+    status: pending-real-room
+  - id: session-ended
+    measure: "one ep:session.ended per session"
+    where: "Redis stream `ep:session.ended` / the insights worker of T3.5"
+
+rollback:
+  - "lk agent delete --name ep-voice-engine"
+  - "POST /api/ext/sessions/{id}/end still closes rows created before the agent existed"
