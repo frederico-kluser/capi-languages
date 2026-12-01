@@ -21,9 +21,16 @@ target-version = ["py314"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 addopts = "--cov=app --cov-report=term-missing --cov-fail-under=70"
 filterwarnings = [
     "ignore:Please use `import python_multipart` instead.:PendingDeprecationWarning:slowapi",
     "ignore:'cgi' is deprecated and slated for removal in Python 3.13:DeprecationWarning:slowapi",
+]
+pythonpath = [".", ".."]
+markers = [
+    "live: hits a real paid provider; requires the matching API key and a budget",
+    "needs_postgres: requires a PostgreSQL 16 instance with pgvector",
+    "needs_redis: requires a Redis 7 instance",
 ]
