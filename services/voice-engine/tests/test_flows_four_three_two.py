@@ -131,6 +131,7 @@ def test_the_full_protocol_runs_four_three_two_with_feedback_between_rounds() ->
     assert first.result.metrics.words == 40
     assert flow.phase is Phase.CORRECTIONS
     assert flow.tutor_can_speak is True
+    assert flow.timer() is None, "the timer exists only while a delivery is open"
 
     corrections = (
         Correction("I think the scope is clear", "Which subject does 'I think' need?", "pro_drop"),

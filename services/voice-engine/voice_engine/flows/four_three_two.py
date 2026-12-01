@@ -650,6 +650,8 @@ class FourThreeTwoFlow:
     # -- timing --------------------------------------------------------------
     def timer(self, now: float | None = None) -> TimerState | None:
         """The visible timer of the current round (``None`` outside speaking)."""
+        if not self.speaking:
+            return None
         spec = self.round_spec
         if spec is None or self._round_started_at is None:
             return None
