@@ -150,7 +150,11 @@ jobs:
           python -m pip install -r backend/requirements-ext.txt -r backend/requirements-ext-dev.txt
       - name: Apply the full migration chain (upstream head then ep 0064)
         working-directory: backend
-        run: python -m alembic upgrade head
+        run: |
+          # alembic.ini points at the container path /app/alembic; in the runner the
+          # scripts live next to the ini.
+          sed -i 's#^script_location = /app/alembic#script_location = alembic#' alembic.ini
+          python -m alembic upgrade head
       - name: PostgreSQL-only tests
         working-directory: backend
         run: python -m pytest tests_ext -o addopts="" -q -m needs_postgres --strict-markers
