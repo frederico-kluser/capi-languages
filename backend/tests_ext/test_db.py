@@ -394,6 +394,7 @@ def extract_reference(source: str) -> str | None:
 
 def normalise_type(raw: str) -> str:
     text_value = " ".join(raw.lower().split())
+    text_value = re.sub(r"^(?:public|pg_catalog)\.", "", text_value)
     text_value = text_value.replace(" (", "(").replace("( ", "(").replace(" )", ")")
     if text_value.startswith("character varying"):
         return "text"
@@ -468,7 +469,9 @@ class IndexSpec:
 def _parse_constraint(item: str, table: str) -> tuple[str, Any] | None:
     """Classify one table-constraint item; ``None`` when it is a column definition."""
     body = item.strip()
-    constraint_match = re.match(r"CONSTRAINT\s+\S+\s+(?P<body>.+)$", body, re.IGNORECASE | re.DOTALL)
+    constraint_match = re.match(
+        r"CONSTRAINT\s+\S+\s+(?P<body>.+)$", body, re.IGNORECASE | re.DOTALL
+    )
     if constraint_match:
         body = constraint_match.group("body").strip()
     upper = body.upper()
@@ -558,7 +561,9 @@ def _parse_column(item: str, table: str) -> tuple[str, ColumnSpec]:
     if match is None:  # pragma: no cover - malformed DDL
         raise AssertionError(f"unparsable column of {table}: {item!r}")
     name = match.group("name")
-    rest = match.group("rest").strip()
+    # ``pg_dump`` qualifies types that live outside ``pg_catalog`` (the pgvector
+    # ``vector`` type arrives as ``public.vector(1536)``); the canonical block does not.
+    rest = re.sub(r"^(?:public|pg_catalog)\.", "", match.group("rest").strip())
     type_match = _TYPE_RE.match(rest)
     if type_match is None:  # pragma: no cover - unknown type
         raise AssertionError(f"unparsable type of {table}.{name}: {rest!r}")
@@ -593,7 +598,11 @@ def parse_indexes(statements: Iterable[str]) -> dict[str, IndexSpec]:
             name=match.group("name"),
             table=match.group("table").split(".")[-1],
             method=(match.group("method") or "btree").lower(),
-            columns=" ".join(match.group("columns").split()).lower(),
+            columns=re.sub(
+                r"(?:public|pg_catalog)\.",
+                "",
+                " ".join(match.group("columns").split()).lower(),
+            ),
         )
     return indexes
 
@@ -649,9 +658,9 @@ def assert_frozen_in_order(canonical: Sequence[str], frozen: Sequence[str]) -> N
     for statement in canonical:
         needle = normalise_sql(statement)
         window = list(frozen[position:])
-        assert needle in window, (
-            f"canonical statement is not frozen in the migration: {statement[:80]}"
-        )
+        assert (
+            needle in window
+        ), f"canonical statement is not frozen in the migration: {statement[:80]}"
         position += window.index(needle) + 1
 
 
@@ -696,7 +705,9 @@ def test_frozen_ddl_parses_to_the_canonical_schema() -> None:
     canonical_indexes = parse_indexes(canonical)
     frozen_indexes = parse_indexes(frozen)
     assert set(canonical_indexes) == CANONICAL_INDEXES
-    assert canonical_indexes == frozen_indexes, "the frozen indexes diverged from the canonical block"
+    assert (
+        canonical_indexes == frozen_indexes
+    ), "the frozen indexes diverged from the canonical block"
     assert frozen_indexes["error_nodes_embedding_hnsw"].method == "hnsw"
     assert frozen_indexes["error_nodes_embedding_hnsw"].columns == "embedding vector_cosine_ops"
     assert frozen_indexes["error_nodes_fts"].method == "gin"
@@ -836,9 +847,9 @@ def test_orm_matches_the_canonical_columns_except_pinned_type_deviations() -> No
         expected_columns = {
             name: spec for name, spec in canonical_table.columns.items() if name != "fts"
         }
-        assert set(orm_table.columns) == set(expected_columns), (
-            f"{table_name}: ORM columns diverged from the canonical block"
-        )
+        assert set(orm_table.columns) == set(
+            expected_columns
+        ), f"{table_name}: ORM columns diverged from the canonical block"
         assert orm_table.primary_key == canonical_table.primary_key
         assert orm_table.uniques == canonical_table.uniques
         assert orm_table.foreign_keys == canonical_table.foreign_keys
@@ -1093,9 +1104,7 @@ async def test_activities_round_trip_and_complete(session: AsyncSession) -> None
     assert activity.id is not None
     pending = await repo.list_activities(session, 1, status="pending", due_on=due)
     assert [row.id for row in pending] == [activity.id]
-    done = await repo.complete_activity(
-        session, activity.id, result_json={"score": 0.75}
-    )
+    done = await repo.complete_activity(session, activity.id, result_json={"score": 0.75})
     assert done is not None and done.status == "done"
     assert done.result_json == {"score": 0.75}
     assert await repo.list_activities(session, 1, status="pending") == []
@@ -1274,9 +1283,7 @@ async def test_provider_usage_read_helpers(session: AsyncSession) -> None:
         session, since=now - timedelta(hours=3), until=now, provider="openrouter"
     )
     assert [row.unit for row in rows] == ["tokens_in", "tokens_out"]
-    totals = await repo.provider_usage_totals(
-        session, since=now - timedelta(hours=3), until=now
-    )
+    totals = await repo.provider_usage_totals(session, since=now - timedelta(hours=3), until=now)
     assert totals["tokens_in"] == pytest.approx(1500.0)
     assert totals["cost_usd"] == pytest.approx(0.0003)
 
@@ -1345,9 +1352,7 @@ async def test_search_ranks_by_fused_vector_and_text(session: AsyncSession) -> N
 
 async def test_search_respects_k(session: AsyncSession) -> None:
     await seed_nodes(session, user_id=1)
-    top_one = await find_similar_error_nodes(
-        session, 1, "vowel", k=1, embedding=[1.0, 0.0, 0.0]
-    )
+    top_one = await find_similar_error_nodes(session, 1, "vowel", k=1, embedding=[1.0, 0.0, 0.0])
     assert len(top_one) == 1
     assert top_one[0].vector_rank == 1
     with pytest.raises(ValueError):
@@ -1397,9 +1402,7 @@ async def test_search_accepts_an_async_embedder(session: AsyncSession) -> None:
         calls.append(query)
         return [0.0, 0.0, 1.0]
 
-    matches = await find_similar_error_nodes(
-        session, 1, "epenthetic vowel", k=1, embedder=embedder
-    )
+    matches = await find_similar_error_nodes(session, 1, "epenthetic vowel", k=1, embedder=embedder)
     assert calls == ["epenthetic vowel"]
     assert matches[0].node.id == nodes["epenthesis"].id
 
@@ -1575,33 +1578,46 @@ async def pg_engine(postgres_url: str) -> AsyncIterator[AsyncEngine]:
 
 
 async def create_user(connection: AsyncConnection) -> int:
-    """Insert one upstream user, filling whatever NOT NULL column the table requires."""
-    rows = list(
-        (
-            await connection.execute(
-                text(
-                    """
-                    SELECT column_name, data_type, column_default, is_nullable
-                      FROM information_schema.columns
-                     WHERE table_schema = current_schema() AND table_name = 'users'
-                     ORDER BY ordinal_position
-                    """
-                )
-            )
-        ).all()
-    )
+    """Insert one upstream user, filling whatever NOT NULL column the table requires.
+
+    ``information_schema`` cannot be filtered by ``current_schema()`` here: the CI
+    service logs in as the ``ep`` role and the migration creates a schema named
+    ``ep``, so ``search_path`` ("$user", public) resolves ``current_schema()`` to
+    ``ep`` and every upstream column would be invisible.  ``pg_attribute`` walks
+    ``'users'::regclass`` instead, which uses the same resolution as the INSERT.
+    """
+    rows = list((await connection.execute(text("""
+                    SELECT a.attname,
+                           format_type(a.atttypid, a.atttypmod) AS data_type,
+                           pg_get_expr(d.adbin, d.adrelid) AS column_default,
+                           a.attnotnull
+                      FROM pg_attribute a
+                      LEFT JOIN pg_attrdef d
+                        ON d.adrelid = a.attrelid AND d.adnum = a.attnum
+                     WHERE a.attrelid = 'users'::regclass
+                       AND a.attnum > 0
+                       AND NOT a.attisdropped
+                     ORDER BY a.attnum
+                    """))).all())
     values: dict[str, Any] = {}
-    for name, data_type, default, nullable in rows:
-        if name == "id" or nullable == "YES" or default is not None:
-            continue
+
+    # ``DateTime`` without time zone uses naive datetimes; asyncpg refuses an aware
+    # value for a naive column (and the reverse), so the probe follows the column type.
+    def probe_value(data_type: str) -> Any:
         if data_type in {"integer", "bigint", "smallint", "numeric"}:
-            values[name] = 1
-        elif data_type == "boolean":
-            values[name] = False
-        elif data_type in {"timestamp with time zone", "timestamp without time zone"}:
-            values[name] = utcnow()
-        else:
-            values[name] = "test"
+            return 1
+        if data_type == "boolean":
+            return False
+        if data_type == "timestamp with time zone":
+            return utcnow()
+        if data_type == "timestamp without time zone":
+            return utcnow().replace(tzinfo=None)
+        return "test"
+
+    for name, data_type, default, not_null in rows:
+        if name == "id" or not not_null or default is not None:
+            continue
+        values[name] = probe_value(data_type)
     values.update(
         {
             "username": f"t22-{uuid.uuid4().hex[:12]}",
@@ -1609,8 +1625,21 @@ async def create_user(connection: AsyncConnection) -> int:
             "hashed_password": "not-a-real-hash",
             "native_language": "pt",
             "target_language": "en-GB",
+            # `users.role` is NOT NULL in the upstream schema (default is enforced by
+            # the ORM, not by the database), so a raw INSERT has to state it.
+            "role": "student",
         }
     )
+    # Some upstream columns are NOT NULL yet carry a `NULL::<type>` default, so they
+    # are skipped above while the INSERT still needs a real value for them.
+    for name, data_type, default, not_null in rows:
+        if not not_null or name in values or default is None:
+            continue
+        if not re.fullmatch(r"NULL(?:::[\w. \"\\[\\]]+)?", default.strip(), re.IGNORECASE):
+            continue
+        values[name] = probe_value(data_type)
+    if "is_active" in {row[0] for row in rows}:
+        values["is_active"] = True
     columns = ", ".join(values)
     placeholders = ", ".join(f":{name}" for name in values)
     user_id = await connection.scalar(
@@ -1692,7 +1721,9 @@ async def test_migration_upgrade_and_downgrade(postgres_url: str) -> None:
 
             await connection.run_sync(downgrade_migration)
             assert await connection.scalar(text("SELECT to_regnamespace('ep') IS NULL"))
-            assert await connection.scalar(text("SELECT to_regproc('ep.ep_reject_mutation') IS NULL"))
+            assert await connection.scalar(
+                text("SELECT to_regproc('ep.ep_reject_mutation') IS NULL")
+            )
             assert await connection.scalar(text("SELECT to_regclass('ep.error_nodes') IS NULL"))
 
             await connection.run_sync(apply_migration)
@@ -1702,7 +1733,9 @@ async def test_migration_upgrade_and_downgrade(postgres_url: str) -> None:
 
 
 @pytest.mark.needs_postgres
-async def test_append_only_triggers_block_update_and_delete(pg_engine: AsyncEngine, pg_user: int) -> None:
+async def test_append_only_triggers_block_update_and_delete(
+    pg_engine: AsyncEngine, pg_user: int
+) -> None:
     async with pg_engine.begin() as connection:
         card_id = uuid.uuid4()
         word_id = uuid.uuid4()
@@ -1840,7 +1873,9 @@ async def test_hybrid_search_uses_pgvector_and_iterative_scan(
 
 
 @pytest.mark.needs_postgres
-async def test_pg_dump_matches_the_canonical_block(pg_engine: AsyncEngine, postgres_url: str) -> None:
+async def test_pg_dump_matches_the_canonical_block(
+    pg_engine: AsyncEngine, postgres_url: str
+) -> None:
     binary = shutil.which("pg_dump")
     if binary is None:
         pytest.skip("pg_dump is not installed on this machine")
@@ -1882,10 +1917,12 @@ async def test_pg_dump_matches_the_canonical_block(pg_engine: AsyncEngine, postg
         assert actual.primary_key == expected.primary_key
         assert actual.uniques == expected.uniques
         assert actual.foreign_keys == expected.foreign_keys
-        assert check_signatures(actual.checks) == check_signatures(expected.checks), (
-            f"{table_name}: CHECK constraints diverged"
-        )
-    assert normalised.indexes == canonical_indexes, "index drift between pg_dump and the canonical block"
+        assert check_signatures(actual.checks) == check_signatures(
+            expected.checks
+        ), f"{table_name}: CHECK constraints diverged"
+    assert (
+        normalised.indexes == canonical_indexes
+    ), "index drift between pg_dump and the canonical block"
     assert normalised.user_foreign_keys == set(USER_TABLES)
     assert "CREATE FUNCTION" in dump
     assert dump.count("CREATE TRIGGER") == 3
@@ -2009,6 +2046,7 @@ def normalise_pg_dump(dump: str) -> DumpSchema:
 def _qualify_target(target: str) -> str | None:
     """Normalise a dump reference: ``None`` for the external ``users.id`` key."""
     table, _, column = target.rpartition(".")
+    table = re.sub(r"^(?:public|pg_catalog)\.", "", table)
     if table == "users":
         return None
     if "." not in table:
@@ -2091,9 +2129,7 @@ def test_pg_dump_normaliser_reads_a_realistic_fragment() -> None:
     voice = schema.tables["voice_sessions"]
     assert voice.columns == canonical["voice_sessions"].columns
     assert voice.primary_key == ("id",)
-    assert check_signatures(voice.checks) == check_signatures(
-        canonical["voice_sessions"].checks
-    )
+    assert check_signatures(voice.checks) == check_signatures(canonical["voice_sessions"].checks)
     assert schema.user_foreign_keys == {"voice_sessions"}
 
     cards = schema.tables["spoken_cards"]
