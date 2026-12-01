@@ -15,6 +15,8 @@ ignore = ["E501", "ANN401", "S101", "S603", "S607"]
 "backend/tests_ext/**/*" = ["S", "ANN"]
 "scripts/*.py" = ["ANN", "S", "T201"]
 "services/capt-local/*" = ["S"]
+# FastAPI's dependency injection is expressed in argument defaults by design.
+"backend/app/ext/api/*.py" = ["B008"]
 
 [lint.isort]
 # `app` lives in backend/, `llm_router` in packages/: declare them as first-party so
