@@ -51,7 +51,7 @@ jobs:
           python -m pip install -r backend/requirements-ext.txt -r backend/requirements-ext-dev.txt
       - name: Prepare the report directory
         run: mkdir -p "$EVAL_REPORT_DIR"
-      - name: Plan (dry run: cases, prompt hashes, prefix stability, provider calls)
+      - name: "Plan (dry run: cases, prompt hashes, prefix stability, provider calls)"
         run: python eval/eval_prompts.py --dry-run | tee "$EVAL_REPORT_DIR/prompt_evals_plan.txt"
       - name: Offline fixtures (no provider call, deterministic gate)
         run: |
