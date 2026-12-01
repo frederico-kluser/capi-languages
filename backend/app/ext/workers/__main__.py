@@ -1,0 +1,64 @@
+"""``python -m app.ext.workers --groups ...`` — long-running event consumers.
+
+The registry maps an event-consumer group to its handler.  Every worker task
+appends one entry; the entrypoint itself never changes (ROADMAP §6.3 seam).
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import logging
+from collections.abc import Callable
+from typing import Any
+
+from app.ext.events.bus import EventBus, get_bus
+
+logger = logging.getLogger("app.ext.workers")
+
+#: group -> (events consumed, handler import path)
+GROUPS: dict[str, tuple[tuple[str, ...], str]] = {
+    # "verbatim": (("utterance.recorded",), "app.ext.verbatim.worker:handle"),
+}
+
+
+def _resolve(path: str) -> Callable[..., Any]:
+    module_name, _, attribute = path.partition(":")
+    module = __import__(module_name, fromlist=[attribute])
+    return getattr(module, attribute)
+
+
+async def run_groups(groups: list[str], bus: EventBus, stop: asyncio.Event) -> None:
+    tasks = []
+    for group in groups:
+        if group not in GROUPS:
+            raise SystemExit(f"unknown worker group {group!r}; known: {sorted(GROUPS)}")
+        events, handler_path = GROUPS[group]
+        handler = _resolve(handler_path)
+        tasks.append(asyncio.create_task(bus.run(events, group, handler, stop=stop)))
+    try:
+        await asyncio.gather(*tasks)
+    finally:
+        for task in tasks:
+            task.cancel()
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--groups", default="", help="comma-separated worker groups")
+    args = parser.parse_args(argv)
+    groups = [group.strip() for group in args.groups.split(",") if group.strip()]
+    if not groups:
+        parser.error("--groups is required (e.g. --groups verbatim,capt)")
+    logging.basicConfig(level=logging.INFO)
+    bus = get_bus()
+    stop = asyncio.Event()
+    try:
+        asyncio.run(run_groups(groups, bus, stop))
+    except KeyboardInterrupt:
+        logger.info("workers stopped")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

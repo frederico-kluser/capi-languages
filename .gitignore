@@ -56,3 +56,13 @@ dist/
 .coverage.*
 coverage.xml
 htmlcov/
+
+# english-project extension
+/.work/
+/sandbox/
+/.venv/
+/eval/reports/*.json
+!/eval/reports/.gitkeep
+/content/lexicon/*.raw
+*.wav
+*.mp3

@@ -1,0 +1,74 @@
+# english-project override (ROADMAP §3.2, §3.3).
+#
+# Adds the pieces the fork needs on top of the upstream compose file:
+# PostgreSQL 16 with pgvector, MinIO for audio, the event workers and the
+# voice-engine agent worker.  Every service is opt-in through a compose profile
+# so the upstream stack keeps working unchanged.
+#
+#   docker compose up -d                     # upstream services only
+#   docker compose --profile ext up -d       # + postgres(pgvector), minio, workers
+#   docker compose --profile voice up -d     # + voice-engine (needs LIVEKIT_*)
+services:
+  postgres:
+    # T2.2 swaps the image for the pgvector build; the extension never needs a
+    # different major version (ADR-007).
+    image: pgvector/pgvector:pg16
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-freelingo}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:RELEASE.2026-11-01T00-00-00Z
+    command: server /data --console-address ":9001"
+    profiles: ["ext"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - ${DATA_PATH:-/opt/docker/freelingo}/minio:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  workers:
+    build:
+      context: ./backend
+    command: python -m app.ext.workers --groups verbatim,capt,insights,tts,words
+    profiles: ["ext"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  voice-engine:
+    build:
+      context: ./services/voice-engine
+    profiles: ["voice"]
+    env_file:
+      - .env
+    depends_on:
+      workers:
+        condition: service_started
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    profiles: ["ext"]
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - backend

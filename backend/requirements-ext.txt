@@ -1,0 +1,10 @@
+# Dependencies of the english-project extension (ROADMAP §3.9).
+# Pinned by the orchestrator only; feature tasks must not edit this file.
+redis>=5.0
+boto3>=1.34
+pgvector>=0.3
+fsrs>=5.0
+PyYAML>=6.0
+numpy>=1.26
+jsonschema>=4.21
+python-multipart>=0.0.9
