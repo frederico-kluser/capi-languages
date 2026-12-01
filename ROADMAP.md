@@ -759,7 +759,10 @@ srs:
   new_cards_per_day: 10
   optimizer_min_reviews: 512
   optimizer_reoptimize_growth: 0.20
-reinjection: {targets_per_session: [3, 5], mastered_threshold: 0.85, include_words: false, words_per_session: 2}
+# rationale: T4.5 acrescentou `enabled` (kill switch; bloco ausente também desliga) e `detector_profile`
+#            (uma chamada por turno no perfil barato: ~US$ 0,008 por sessão de 20 turnos com `voice_fast`
+#            contra ~US$ 0,25 com `diagnostic_frontier`). Sem as chaves o código usa `true`/`voice_fast`.
+reinjection: {targets_per_session: [3, 5], mastered_threshold: 0.85, include_words: false, words_per_session: 2, detector_profile: voice_fast, enabled: true}
 insights: {version: 1, dedup_similarity: 0.88, max_patterns: 3, max_collocations: 3, cards: [3, 6], activities: [2, 4]}
 search:
   vector_weight: 0.7
@@ -886,8 +889,8 @@ events:
 | `GET /sessions/{id}/stream` | SSE com `verbatim_ready`, `capt_ready` e `insights_ready` | T4.2 |
 | `GET /sessions/{id}/insights` | Relatório da sessão | T4.4 |
 | `PATCH /cards/{id}` | Aceitar, editar ou descartar um card | T4.4 |
-| `GET /reviews/due` | Fila de revisão FSRS | T3.2 |
-| `POST /reviews/{card_id}` | Resposta falada (multipart) → nota | T4.3, T6.2 |
+| `GET /reviews/due` | Fila de revisão oral: pista situacional, contadores e orçamento de novas | T4.3 |
+| `POST /reviews/{card_id}` | Resposta falada (multipart) → nota; `override_rating` apenda a correção | T4.3, T6.2 |
 | `POST /takes` | Novo *take* → CAPT síncrono (< 2 s p50) | T6.1 |
 | `GET /plan/today` | Plano do dia | T7.1 |
 | `POST /activities/{id}/complete` | Conclui uma atividade | T7.1 |
@@ -901,6 +904,7 @@ events:
 | `POST /word-game/sessions` | Inicia uma partida (`endless`, `time_attack_60`, `time_attack_120`) | T4.6 |
 | `GET /word-game/next` | Próxima palavra: URL do áudio (voz sorteada) + opções embaralhadas das 2 etapas, sem gabarito | T4.6 |
 | `POST /word-game/answers` | Resposta de uma etapa (opção, tempo de reação, repetições) → feedback; no fim da palavra, nota FSRS | T4.6 |
+| `POST /word-game/ambiguous` | Reporta opção ambígua: o distrator sai da pool após 2 reportes | T4.6 |
 | `POST /word-game/sessions/{id}/end` | Fecha a partida e atualiza os recordes | T4.6 |
 | `GET /words/ranking` | Ranking por domínio, faixas e recordes | T4.6 |
 | `POST /word-game/pronounce` | (Upgrade) fala da palavra → CAPT roteirizado | T6.5 |
@@ -1338,11 +1342,11 @@ Esforço: **P** ≤ 1 dia · **M** 2–3 dias · **G** 4–5 dias. Status: ⬜ a
 | T3.5 | Sintetizador de insights v1 (texto) | 3 | T2.1, T2.2, T1.2 | backend + pedagogo | G | ✅ |
 | T3.6 | Banco de palavras + enriquecimento + distratores | 3 | T2.1, T2.2 | backend + pedagogo | M | ✅ |
 | T4.1 | Modo B full-duplex (gpt-realtime-2.1) | 4 | T3.3 | voz | M | ✅ |
-| T4.2 | Bifurcação + verbatim + métricas de fluência | 4 | T3.3, T2.2 | voz | G | ⬜ |
-| T4.3 | Fila de revisão oral v1 | 4 | T3.2, T3.4 | frontend | M | ⬜ |
-| T4.4 | Relatório da sessão + tela "Hoje" v1 | 4 | T3.5, T3.4, T3.6 | frontend | M | ⬜ |
-| T4.5 | Reinjeção espontânea | 4 | T3.1, T3.2, T3.5, T3.6 | backend | M | ⬜ |
-| T4.6 | Minigame de palavras (escuta → tradução, tempo, ranking) | 4 | T3.6, T3.4, T3.2 | frontend + backend | G | ⬜ |
+| T4.2 | Bifurcação + verbatim + métricas de fluência | 4 | T3.3, T2.2 | voz | G | ✅ |
+| T4.3 | Fila de revisão oral v1 | 4 | T3.2, T3.4 | frontend | M | ✅ |
+| T4.4 | Relatório da sessão + tela "Hoje" v1 | 4 | T3.5, T3.4, T3.6 | frontend | M | ✅ |
+| T4.5 | Reinjeção espontânea | 4 | T3.1, T3.2, T3.5, T3.6 | backend | M | ✅ |
+| T4.6 | Minigame de palavras (escuta → tradução, tempo, ranking) | 4 | T3.6, T3.4, T3.2 | frontend + backend | G | ✅ |
 | T5.1 | CAPT Azure (worker) | 5 | T4.2 | fonetica | G | ⬜ |
 | T5.2 | Speechace v9 (flag `ultra`) | 5 | T4.2 | fonetica | M | ⬜ |
 | T5.3 | Modo 4/3/2 em Pipecat Flows | 5 | T3.3, T4.2, T0.4 | voz + pedagogo | G | ⬜ |
@@ -3094,6 +3098,10 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 | ADR-021 | A busca híbrida do grafo de erros usa fusão RRF com pesos em `flags.yaml` (`search.vector_weight` 0,7 · `fts_weight` 0,3 · `rrf_k` 60) e `hnsw.iterative_scan = relaxed_order` nas consultas filtradas | **aceito** (T2.2, 01/12/2026) | Pesos no código seriam um contrato escondido; o bloco canônico permite calibrar sem deploy. `iterative_scan` exige pgvector ≥ 0.8 e é ignorado silenciosamente em versões antigas. |
 | ADR-022 | O trigger append-only dos logs aceita uma escotilha explícita `SET LOCAL ep.append_only_maintenance = 'on'` que permite DELETE (nunca UPDATE), para a purga de conta da T9.2 | **aceito** (T2.2, 01/12/2026) | Sem a escotilha, apagar um usuário no upstream falha por FK + trigger. A escotilha é por transação, não global, e não permite reescrever histórico. |
 | ADR-023 | Os payloads de evento declaram o **mínimo** obrigatório; campos adicionais são permitidos e não versionam o evento | **aceito** (01/12/2026) | `session.ended` passou a levar também `ended_at`, `reason`, `persona`, `scenario`, `engine`, `profile` e `prefix_sha256` (T3.1/T3.3) sem quebrar nenhum consumidor: os handlers leem chaves, não posições. Mudar o mínimo continua exigindo §R3 + edição do bloco de `events.yaml`. |
+| ADR-024 | O Modo B roda na ponte WebSocket **server-side** e a telemetria dele usa um canal *out-of-band* (`conversation: "none"`, uma resposta de cada vez) que nunca entra no histórico; a transcrição do Realtime é só de exibição e a evidência continua a ser o verbatim da T4.2 | **aceito** (T4.1, 01/12/2026) | A chave fica no worker (ADR-009) e o diagnóstico não pode contaminar o diálogo; a atribuição de uma resposta *out-of-band* exige uma chamada em voo por vez. Sem chave ou com perfil que não liga `realtime`, a sessão cai para a cascata com motivo; falha de *handshake* com chave encerra a sessão em vez de degradar em silêncio. `response.audio.*` e `response.output_audio.*` são ambas aceitas porque a API renomeou os eventos. |
+| ADR-025 | Só cards ligados a um `error_nodes` viram alvos escondidos; o detector pós-turno usa `voice_fast`, marca a evidência do diálogo como `low_confidence` e passa a usar o verbatim quando ele existir, com no máximo uma revisão `spontaneous_live` por alvo por sessão | **aceito** (T4.5, 01/12/2026) | O bloco `[HIDDEN_TARGETS]` renderiza a coordenada `(taxonomy, pattern_key)` do nó; um card sem nó apontaria para o erro errado. Uma chamada por turno no `diagnostic_frontier` custaria ~US$ 0,25 por sessão de 20 turnos contra ~US$ 0,008 com `voice_fast`. O texto do diálogo não preserva disfluências, por isso o veredito não pode valer o mesmo que o do verbatim. Repetir o alvo na mesma conversa não gera revisões novas. |
+| ADR-026 | A fila de revisão lê o orçamento de novas de `flags.yaml['srs'].new_cards_per_day`; o ajuste manual grava uma segunda linha append-only em `spoken_review_logs` com `is_override`, sem áudio e sem chamar o modelo | **aceito** (T4.3, 01/12/2026) | O limite já é canônico na §3.6 e o código não pode repeti-lo. O override preserva a revisão original e a sugestão da rubrica, e o `done_today` conta cards distintos para um override não contar duas vezes. A rota filtra cards `proposed` até a T3.2 corrigir `REVIEWABLE_STATUSES`. |
+| ADR-027 | A ponte SSE entre processos será um grupo de worker que consome `utterance.verbatim_ready`, `utterance.capt_ready` e `insights.ready` e os reemite no barramento local do backend; até lá o `GET /sessions/{id}/stream` só vê eventos do próprio processo | **proposto** (T4.2, 01/12/2026) | `EventBus.subscribe` é in-process e o worker `verbatim` roda noutro contentor: sem a ponte a tela de sessão não recebe eventos em produção. A alternativa (backend e workers no mesmo processo) perde isolamento e escala. A decisão de deployment fica para a T9.1. |
 <!-- END:R3 -->
 
 ## R4. Medições e avaliações
@@ -3103,6 +3111,10 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 
 | Data | Modo/perfil | p50 (ms) | p95 (ms) | Cache hit | Custo R$/h | Medido de |
 | :-- | :-- | :-: | :-: | :-: | :-: | :-- |
+| 01/12/2026 | Modo A · cascata (elite) | a medir | a medir | a medir | a medir | a medir (SP) |
+| 01/12/2026 | Modo B · realtime (elite) | a medir | a medir | n/a | não medido: `cost_usd_per_1m_audio` fora do ledger | a medir (SP) |
+
+**Medições de suporte (01/12/2026):** a bifurcação do áudio da T4.2 custa **0,43 ms de `push` + 0,54 ms com o `cut`** por turno de 5 s (250 frames; pior frame 28,6 µs), e 1 000 frames custam 1,78 ms — bem abaixo do orçamento de 20 ms, com o upload fora do caminho do diálogo. A alternância A↔B é decidida pelo `engine` do contexto, sem recarregar a página, e cai para a cascata **com motivo** quando falta `OPENAI_API_KEY` ou o perfil de orçamento não liga `realtime` (§2.5); falha de *handshake* com a chave presente encerra a sessão em vez de degradar em silêncio. O Modo B mede `realtime_connect`, `first_audio_delta` e `total`, mas o campo `measured_from` fica vazio (`MEASURED_FROM_TODO`) até uma execução real de São Paulo — por isso as linhas de p50/p95 continuam **a medir**.
 <!-- END:R4.1 -->
 
 <!-- BEGIN:R4.2 -->
@@ -3145,6 +3157,8 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 - **Latência** = percentil *nearest-rank* por etapa (`stt`, `eot`, `llm_ttft`, `tts_ttfb`, `network`) e total por modo; metas da §9.
 
 **Como rodar:** `python eval/common.py --check` valida o manifesto; `python eval/eval_verbatim.py --dry-run`, `python eval/eval_capt.py --dry-run`, `python eval/eval_latency.py --dry-run` imprimem o plano sem tocar em provedor nenhum. `--live` exige a chave do provedor e só passa a existir nas T4.2 (verbatim) e T5.1 (CAPT).
+
+**Resultado do verbatim (T4.2, 01/12/2026):** a preservação e o F1 de *fillers* **não foram medidos** — não há gravações (H1) nem `ASSEMBLYAI_API_KEY`. O avaliador está completo: `--self-check` (a anotação contra si mesma) devolve **preservação 1,0 (7 verificáveis, 8 acústicas não verificáveis)** e **F1 nulo**, e o *gate* sai `SKIP` — os `expected_verbatim` do manifesto são texto roteirizado, sem `um/uh`, e o F1 só existe depois de anotar os *fillers* das falas livres da H1. O *gap* de normalização exige o baseline do STT do diálogo (`--dialogue-root`, um `<id>.dialogue.txt` por amostra); sem ele o relatório grava `null`, nunca um número inventado. O *gate* (preservação ≥ 0,90 e F1 ≥ 0,70) só falha com código 1 quando houver pelo menos 5 anotações verificáveis **e** fillers anotados; caso contrário sai `SKIP` com código 0.
 <!-- END:R4.3 -->
 
 <!-- BEGIN:R4.4 -->
@@ -3158,6 +3172,8 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 | :-- | :-- | :-- | :-: |
 | 01/12/2026 | tutor_core · tutor_tail · realtime_variant | Revisão guiada pela suíte: `attempt`/`clues_given` explícitos na cauda, regra de segunda tentativa, proibição de vocabulário de pronúncia sem `[ACOUSTIC_EVIDENCE]`, exceção do bloco ENDING ao teto de 3 frases, troca de situação após 3 turnos a evitar o alvo; variante Realtime com as mesmas regras em 7 linhas. | 100% offline (116/116) e 8/8 controlos; live pendente. |
 | 01/12/2026 | synthesizer | Input explicitado como JSON (session, learner_profile, utterances, error_nodes, taxonomy, activity_map, fluency_metrics, limits); citações só de turnos do aluno; escala de `severity`; `pattern_key` estável; atividades presas ao mapa canônico; `suggested_words` só com sinal lexical. | recall 0,83 · precisão 0,83 no conjunto anotado. |
+| 01/12/2026 | A.4 · `review_semantic.txt` (avaliador semântico da revisão oral) | Reescrito: input explicitado como JSON (`card.prompt_cue_pt`, `card.target_sentence`, `answer.verbatim`, `answer.speech_onset_ms`, `answer.fillers`); paráfrase natural conta quando preserva a estrutura/colocação; `deviations` ≤ 6 com `type` do enum do schema, `quote` literal e `expected` mínima; `suggested_rating_without_capt` é só dica; `reason_pt` factual; proibição explícita de julgar pronúncia/acento/fluência/áudio. | Sem eval de prompts nesta tarefa; validação pelo schema, pela rubrica e por 201 testes offline. |
+| 01/12/2026 | A.10 · `reinjection_detector.txt` (novo; detector de uso espontâneo) | Prompt próprio do detector pós-turno: input fixo (`learner_turn`, `tutor_turn`, `targets`, `transcript_source`); `tutor_turn` nunca é evidência; `evidence_quote` literal (≤ 40 palavras); `fluent` só sem auto-reparo/hesitação; pontuação ignorada quando a fonte é o diálogo; uma resposta por alvo e só o JSON. | Sem eval de prompts; 60 testes offline com `FakeRouter`; recall e precisão do detector não medidos. |
 <!-- END:R4.5 -->
 
 <!-- BEGIN:R4.6 -->
@@ -3166,6 +3182,15 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 
 <!-- BEGIN:R4.7 -->
 **R4.7 · Minigame de palavras: qualidade dos distratores, calibração do tempo e (upgrade) pronúncia** *(T4.6, T6.5)*
+
+**Medições determinísticas (01/12/2026, sem dados de aluno):**
+
+- **Posição da resposta certa:** 1 000 sorteios com semente derivada de `(sessão, palavra, etapa, tentativa)` → contagem `[269, 245, 232, 254]` e χ² = 2,904 (df = 3; crítico 16,27 a p = 0,001) numa execução; a execução registada na tarefa deu `[242, 271, 230, 257]` e χ² = 3,816. O `session_id` varia por execução, por isso a contagem varia; a hipótese de uniformidade fica aceita nas duas.
+- **Custo do seletor:** banco de 800 palavras com estado FSRS e 50 aparições → média **2,397 ms**, p95 2,942 ms, máximo 3,771 ms por item em 200 sorteios (a execução da tarefa: 1,840/1,982/2,242 ms), contra orçamento de 100 ms.
+- **Fronteiras da rubrica:** margem de 1 ms entre `easy` e `good` (`listen_rt ≤ 1,5 s`) e entre `good` e `hard` (`listen_rt > 4,0 s`, `translate_rt > 5,0 s`); `replays ≥ 2` domina `easy` porque `hard` vem antes na precedência. Os valores vêm do YAML e podem ser recalibrados sem tocar em código.
+- **Áudio:** 4 vozes/sotaques e 8 clipes por palavra (4 × 1,0/0,75), voz sorteada por aparição; uma segunda chamada não gera áudio novo (0 chamadas ao provedor) — o custo marginal é o enriquecimento da T3.6 mais uma síntese.
+
+**A medir com dados reais (primeira semana de uso):** tempos médios por etapa e faixa (`ep.word_game_answers.rt_ms` × faixa de `words.fsrs_state_json->>'stability'`), taxa de acerto por etapa e faixa, distratores reportados (`reported_ambiguous` por `kind`/`step`) e calibração da rubrica (se > 40% dos acertos caírem em `hard` por tempo, os limiares do YAML estão apertados para este aluno). Todas as colunas já existem na §3.5; nenhum número foi inventado.
 <!-- END:R4.7 -->
 
 ## R5. Registro de execução
@@ -3183,6 +3208,12 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 | T2.3 | — | 01/12/2026 | `record_usage`, spans por turno (p50/p95 por modo), teto mensal com alerta em 80% e bloqueio dos opcionais em 100% (lite continua), `GET /api/ext/usage` e `scripts/usage_report.py`; 39 testes. | `provider_usage` sem `user_id`: o recorte por usuário junta `session_id`; `POST /internal/usage` é da linha T3.3. |
 | T3.2 | — | 01/12/2026 | `srs/` (scheduler, cards, queue, service, migration) sobre py-fsrs 6.3.4; logs append-only em UTC; fuzz determinístico; Good×5 = 10 min → 2 d → 11 d → 46 d → 163 d; 116 testes. | SM-2 desativado nos cards `ep` (ADR-016); rotas de revisão ficam na T4.3; trigger append-only entra na migração `ep_*`. |
 | T3.4 | — | 01/12/2026 | `tts/` com cache por `sha256(texto, voz, velocidade, modelo)`, MinIO + URLs assinadas, MP3/WAV, 12 clipes por card (alvo + 3 registros × 3 velocidades), ≥4 vozes HVPT, fallback de provedor e custo na telemetria; 23 testes. | Sem ids de voz nem preço de `tts_hvpt` no config (vozes descobertas via `GET /voices`); `EP_TTS_STORE` a promover para `ExtSettings`. |
+| T4.1 | #6 | 01/12/2026 | Ponte Realtime **server-side** (`mode_b_realtime.py`): perfil `realtime` do `providers.yaml` (`semantic_vad`/`eagerness: auto`, sem `conversation` na sessão), chave só no worker, prompt A.1b + cauda A.2, transcrição só de exibição, diagnóstico *out-of-band* (`conversation: "none"`), fork da T4.2 por turno drenado antes de `session.ended`; seleção A↔B pelo `engine` do contexto com degradação para a cascata; 23 testes no serviço + 1 no backend. | p50 < 500 ms **não medido** (sem chave): `realtime_connect`/`first_audio_delta`/`total` gravados com `measured_from` vazio → §R4.1 "a medir". Custo do Modo B fora do ledger (`estimate_cost_usd` não preça `cost_usd_per_1m_audio`). Taxa de 16 kHz, grafia dos eventos (`response.audio.*` × `response.output_audio.*`) e `output_modalities` a confirmar na 1.ª execução real. Aviso "Modo B chega na T4.1" no frontend ficou desatualizado. |
+| T4.2 | #6 | 01/12/2026 | Bifurcação em `pipelines/fork.py` (`push`/`cut` síncronos, WAV PCM16 16 kHz mono em `utterances/{user}/{session}/{utt}.wav`), `POST /internal/utterances` idempotente que emite `utterance.recorded` após o commit, worker `app/ext/verbatim/` (AssemblyAI `disfluencies: true`/`format_text: false`, update condicional a `transcript_verbatim IS NULL`, métricas de fluência, `utterance.verbatim_ready`, custo `audio_seconds`), SSE `GET /sessions/{id}/stream` (3 eventos, heartbeat, 404 de posse) e `eval/eval_verbatim.py` completo; 37 + 16 testes. | Sem gravações H1 nem chave AssemblyAI: preservação/F1 **não medidos** (§R4.3) — o `--self-check` prova só o juiz. SSE só no processo que publica (barramento in-process; ponte Redis pendente → ADR-027). Limiares de métrica 1 000/300 ms ainda em constantes de módulo. |
+| T4.3 | #6 | 01/12/2026 | Fila de revisão oral v1: `grading/semantic.py` (A.4 via `structured()`, schema `review_result` validado localmente, tabela `fallback_without_capt` lida do YAML, nota FSRS 1–4 e razão em PT), `api/reviews.py` (`GET /reviews/due` só com a pista e contadores; `POST /reviews/{card_id}` multipart → take em `takes/`, verbatim, reveal com alvo/registos/áudio 0,75x–1,0x; override com `is_override`), `frontend/src/features/review/` com *speech onset* e atalhos; 201 testes backend + 29 vitest. | Sem Playwright (dependência não aprovada). Transcrição vem da rota STT existente (`POST /api/stt`); sem verbatim a rota responde 503 e não grava. Cards `proposed` são filtrados na rota; correção de raiz (`srs/queue.py`) pendente da T3.2. Sem CAPT na v1. `PATCH /cards/{id}` é da T4.4. |
+| T4.4 | #6 | 01/12/2026 | Relatório da sessão (citações literais + player assinado, colocações em 3 registos, nota pragmática, 4 métricas de fluência, `suggested_words` só após "Adicionar ao banco") e tela "Hoje" v1 (fila, atividades com o "porquê", barra 25/25/25/25 e tolerância lidas do payload, sequência); `PATCH /cards/{id}` (`proposed→active`, editar sem agendar, `→archived`, 409/404/422) e `GET /sessions/{id}/insights`; 43 testes backend + 24 vitest. | `GET /sessions/{id}/insights` mora em `api/reviews.py`, não em `api/sessions.py`. "Hoje" consome `plan/today` (T7.1) e a fila da T4.3; sem plano mostra "ainda não disponível". Páginas de rota/navegação são costura do orquestrador. `PATCH /cards/{id}` não publica evento. |
+| T4.5 | #6 | 01/12/2026 | `app/ext/reinjection/`: seleção de 3–5 alvos vencidos/fracos por `error_nodes` (1 por nó, respeitando `mastered_threshold`), injeção só na cauda com `prefix_sha256` inalterado e prefixo = `tutor_core.txt`, detector pós-turno de uma chamada com schema de `enum` fechado e quote literal (`spontaneous_live` 4/3), E2E em que o alvo usado avança e o não usado continua vencido, modo palavra opcional na faixa "consolidando" com preset `words`; 60 testes. | Alvos escondidos só de cards ligados a `error_nodes`. **Não verificado**: eval do tutor criando a situação (a T2.4 não tem caso de reinjeção). O detector roda em `POST /turns` sobre o diálogo (`low_confidence`); o gancho em `utterance.verbatim_ready` fica para o worker. Uma revisão por alvo por sessão. `word_review_logs` sem sessão de origem durável; a revisão de palavra não publica `review.logged`. |
+| T4.6 | #6 | 01/12/2026 | Minigame ponta a ponta (`words/{selection,audio,game,rating,ranking}.py`, rotas `/word-game/{sessions,next,answers,sessions/{id}/end,ambiguous}` + `/words/ranking`, `frontend/src/features/words/`): fila erros→vencidas→novas→livre com `min_gap` 3 e amostra de 5%, gabarito só no servidor, posição da resposta uniforme (χ² abaixo do crítico), rubrica do YAML → FSRS preset `words`, áudio HVPT em 4 vozes cache-aware, seletor ~2,4 ms/item; 89 testes backend + 30 vitest. | `words_audio` entra em `workers/__main__.py` (costura). `/words/ranking` vive em `api/word_game.py`. "Opção ambígua" marca `validated=false` (nada é apagado). `/next` re-assina o áudio a cada rodada (cache hit). Sem E2E com JWT real (a dependência da T3.3 responde 501) e Playwright fica para a T9.1. Pronúncia desligada (T6.5). Prioridade estrita na fila. |
 <!-- END:R5 -->
 
 ## R6. Operação
@@ -3386,11 +3417,21 @@ OUTPUT RULES
 
 <!-- canonical: content/prompts/review_semantic.txt -->
 ```text
-Compare the learner's spoken answer (verbatim transcript) with the card's target sentence and situational cue.
-Return review_result JSON: { target_structure_present: bool, meaning_ok: bool, deviations: [{type, quote, expected}],
-suggested_rating_without_capt: 1-4, reason_pt: string }.
-Accept natural paraphrases that keep the target structure or collocation. Penalize literal Portuguese constructions,
-missing subjects or objects, and wrong prepositions. Do NOT judge pronunciation.
+You grade one spoken review answer for a B2 Brazilian learner of English. The input is a JSON object:
+card.prompt_cue_pt (the situational cue in Portuguese), card.target_sentence, answer.verbatim (the literal
+transcript, disfluencies kept), answer.speech_onset_ms (cue -> first speech) and answer.fillers.
+Decide whether the answer delivers the situation AND keeps the target structure or collocation.
+- target_structure_present: true only when the target structure/collocation is there; a natural paraphrase
+  counts when it keeps it.
+- meaning_ok: true when the answer would work in that situation for a native listener.
+- deviations: at most 6, each {type, quote, expected}. type is one of missing_subject, missing_object,
+  wrong_preposition, literal_translation, tense_aspect, missing_collocation, register, other. quote must be
+  copied from answer.verbatim; expected is the smallest correction. Never invent a deviation.
+- suggested_rating_without_capt: 1-4 as a hint only (1 again, 2 hard, 3 good, 4 easy); the scheduler decides.
+- reason_pt: one short factual sentence in Portuguese naming what was right or wrong. No praise, no score.
+Do NOT judge pronunciation, accent, fluency or audio quality: there is no acoustic evidence in this task.
+Penalize literal Portuguese constructions, missing subjects or objects and wrong prepositions; accept natural
+paraphrases that keep the target structure. Return only the JSON object that satisfies review_result.
 ```
 
 ### A.5 Planejador de atividades (escolhe dentro do orçamento calculado em código)
@@ -3470,6 +3511,41 @@ STEP "translate" (the learner picks the correct Brazilian Portuguese translation
 
 Return JSON with candidates per step, each with "kind" and "similarity" (0-1). For each proposed final set of 3
 distractors, add "exactly_one_correct": true or false, with a one-line reason. Never output a set that fails validation.
+```
+
+### A.10 Detector de uso espontâneo (T4.5)
+
+<!-- canonical: content/prompts/reinjection_detector.txt -->
+```text
+You are a strict examiner of ONE learner turn of an English conversation with a tutor.
+
+INPUT — a single JSON object with these keys (nothing else is provided):
+(a) "learner_turn": the learner's words for this turn. This is the ONLY evidence you may quote.
+(b) "tutor_turn": the tutor's previous line (may be empty). It sets the situation; it is never
+    evidence that the learner produced anything.
+(c) "targets": the structures the tutor is steering the learner into. Each has "target_id",
+    "text" (the structure or word) and "pattern" (taxonomy/pattern_key).
+(d) "transcript_source": "verbatim" (disfluencies preserved) or "dialogue" (speech-to-text used
+    by the conversation; punctuation and casing are unreliable).
+
+TASK
+For every target, decide whether the learner produced it correctly in THIS turn.
+
+RULES
+1. produced: true only when "learner_turn" contains the target structure, or a clear equivalent
+   that serves the same communicative function with the same grammar and lexis. Talking about the
+   topic is NOT production. A mention inside a quote of someone else is not production.
+2. fluent: true only when the structure is produced without a self-repair, restart, filler
+   ("um", "uh", "like" as a filler) or a pause marker before or inside it. fluent is false when
+   produced is false.
+3. evidence_quote: copied verbatim from "learner_turn", the smallest slice that contains the
+   structure (at most 40 words). A quote that is not literally in "learner_turn" invalidates the
+   result. No quote, no result.
+4. With transcript_source "dialogue", ignore punctuation, casing and missing commas: judge the
+   words. Never infer a word that is not written.
+5. Answer once per target, in the order of "targets". Never invent a target_id and never add a
+   target that is not in the list.
+6. Return only the JSON object: no prose, no markdown fences, no comments.
 ```
 
 ---
