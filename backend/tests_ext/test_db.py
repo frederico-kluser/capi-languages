@@ -1609,6 +1609,9 @@ async def create_user(connection: AsyncConnection) -> int:
             "hashed_password": "not-a-real-hash",
             "native_language": "pt",
             "target_language": "en-GB",
+            # `users.role` is NOT NULL in the upstream schema (default is enforced by
+            # the ORM, not by the database), so a raw INSERT has to state it.
+            "role": "student",
         }
     )
     columns = ", ".join(values)
