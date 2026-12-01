@@ -14,6 +14,7 @@ from alembic import command
 from app.core.analytics import AnalyticsMiddleware
 from app.core.config import settings
 from app.core.limiter import limiter
+from app.ext.api import mount_ext
 
 logging.basicConfig(
     level=settings.LOG_LEVEL.upper(),
@@ -186,6 +187,9 @@ app.include_router(phrasebook.router)
 app.include_router(languages.router)
 app.include_router(health_router.router)
 app.include_router(vocabulary.router)
+
+# english-project extension (ROADMAP §3.2): one registration point, nothing else.
+mount_ext(app)
 
 if settings.STRIPE_ENABLED:
     import stripe as _stripe

@@ -1,0 +1,21 @@
+# GERADO DE ROADMAP.md — não edite; edite o ROADMAP e rode scripts/roadmap_sync.py --write
+# GERADO DE ROADMAP.md §3.6 — chaves da taxonomia PB→EN (§4.2) e mapa para atividades (§4.3)
+taxonomy:
+  pb_epenthesis:     {detect: acoustic,         activities: [shadowing, minimal_pairs]}
+  pb_palatalization: {detect: acoustic,         activities: [shadowing, minimal_pairs]}
+  vowel_collapse:    {detect: acoustic,         activities: [minimal_pairs]}
+  stress_timing:     {detect: acoustic_prosody, activities: [shadowing]}
+  pro_drop_syntax:   {detect: text,             activities: [self_repair_drill]}
+  passive_overlap:   {detect: text,             activities: [self_repair_drill]}
+  collocation_gap:   {detect: text,             activities: [chunk_drill, register_rewrite]}
+  pragmatic_hedging: {detect: text_context,     activities: [pragmatics_roleplay, register_rewrite]}
+activities:
+  minimal_pairs:       {strand: study}
+  shadowing:           {strand: study}
+  self_repair_drill:   {strand: study}
+  chunk_drill:         {strand: study}
+  register_rewrite:    {strand: study}
+  pragmatics_roleplay: {strand: output}
+  four_three_two:      {strand: fluency}
+  mining:              {strand: input}
+  word_game:           {strand: study}

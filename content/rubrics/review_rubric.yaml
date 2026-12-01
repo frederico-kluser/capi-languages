@@ -1,0 +1,18 @@
+# GERADO DE ROADMAP.md — não edite; edite o ROADMAP e rode scripts/roadmap_sync.py --write
+# GERADO DE ROADMAP.md §3.6 — Rubrica CAPT → FSRS (K2 §3.2). Avaliação na ordem de "precedence"; sem match → default.
+precedence: [again, hard, easy, good]
+default: hard
+again: {any_of: {target_structure_present: false, accuracy_lt: 65, prosody_lt: 60, speech_onset_gt_s: 6.0}}
+hard:  {any_of: {accuracy_between: [65, 79], long_midclause_pause: true, fillers_gte: 2, speech_onset_between_s: [3.5, 6.0]}}
+easy:  {any_of: [{all_of: {accuracy_gte: 90, prosody_gte: 85, fillers_eq: 0, anomalous_pauses: false, speech_onset_lt_s: 1.5}},
+                 {spontaneous_live_correct: true}]}
+good:  {all_of: {target_structure_present: true, accuracy_gte: 80, prosody_gte: 75, critical_pb_interference: false,
+                 speech_onset_between_s: [1.5, 3.5]}}
+fallback_without_capt:
+  again: {any_of: {target_structure_present: false, meaning_ok: false, speech_onset_gt_s: 6.0}}
+  hard:  {any_of: {fillers_gte: 2, speech_onset_between_s: [3.5, 6.0]}}
+  easy:  {all_of: {target_structure_present: true, meaning_ok: true, fillers_eq: 0, speech_onset_lt_s: 1.5}}
+  good:  {all_of: {target_structure_present: true, meaning_ok: true}}
+on_again_or_hard: {open_studio: true, guide_speeds: [0.75, 1.0], target_score: 80, max_reps_per_passage: 8}
+fsrs_on_good: {use_default_interval: true, release_for_reinjection: true}
+fsrs_on_easy: {boost_stability: true, lower_error_node_priority: true}

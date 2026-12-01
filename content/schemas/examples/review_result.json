@@ -1,0 +1,13 @@
+{
+  "target_structure_present": true,
+  "meaning_ok": true,
+  "deviations": [
+    {
+      "type": "missing_collocation",
+      "quote": "deliver the first milestone until Friday",
+      "expected": "deliver the first milestone by Friday"
+    }
+  ],
+  "suggested_rating_without_capt": 3,
+  "reason_pt": "A estrutura-alvo apareceu e o sentido se manteve; a preposição de prazo está errada."
+}

@@ -1,0 +1,10 @@
+# GERADO DE ROADMAP.md — não edite; edite o ROADMAP e rode scripts/roadmap_sync.py --write
+# GERADO DE ROADMAP.md §3.6 — nota FSRS (preset words) por aparição no minigame (§4.5). Tempos em segundos.
+precedence: [again, hard, easy, good]
+default: good
+again: {any_of: {listen_correct: false, translate_correct: false}}
+hard:  {any_of: {replays_gte: 2, listen_rt_gt: 4.0, translate_rt_gt: 5.0}}
+easy:  {all_of: {replays_eq: 0, listen_rt_lte: 1.5, translate_rt_lte: 2.0}}
+good:  {all_of: {listen_correct: true, translate_correct: true}}
+rt_clock: {listen: from_audio_end, translate: from_options_shown, min_ms: 0}
+pronunciation_step: {affects_rating: false}    # só muda via §R3 após validação (T6.5, ADR-012)

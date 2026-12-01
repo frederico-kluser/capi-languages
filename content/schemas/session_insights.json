@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-project.dev/schemas/session_insights.json",
+  "title": "SessionInsights",
+  "description": "Output of the insights synthesizer (ROADMAP §4.1, prompt A.3). Every claim cites an utterance_id; pronunciation findings require acoustic evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session_id",
+    "summary_pt",
+    "strengths",
+    "error_patterns",
+    "collocations_missed",
+    "pragmatic_note",
+    "pronunciation_findings",
+    "fluency_metrics",
+    "cards",
+    "activities",
+    "suggested_words",
+    "next_session_focus"
+  ],
+  "properties": {
+    "session_id": { "type": "string", "format": "uuid" },
+    "summary_pt": { "type": "string", "minLength": 1, "maxLength": 600 },
+    "strengths": {
+      "type": "array",
+      "maxItems": 2,
+      "items": { "$ref": "#/$defs/evidenceStatement" }
+    },
+    "error_patterns": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/errorPattern" }
+    },
+    "collocations_missed": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/collocation" }
+    },
+    "pragmatic_note": {
+      "anyOf": [{ "$ref": "#/$defs/pragmaticNote" }, { "type": "null" }]
+    },
+    "pronunciation_findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/pronunciationFinding" }
+    },
+    "fluency_metrics": { "$ref": "#/$defs/fluencyMetrics" },
+    "cards": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 6,
+      "items": { "$ref": "#/$defs/card" }
+    },
+    "activities": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/activity" }
+    },
+    "suggested_words": {
+      "type": "array",
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/suggestedWord" }
+    },
+    "next_session_focus": {
+      "type": "array",
+      "maxItems": 5,
+      "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+    }
+  },
+  "allOf": [
+    {
+      "description": "A card must reference an existing error pattern index.",
+      "if": { "properties": { "cards": { "minItems": 1 } } },
+      "then": { "properties": { "error_patterns": { "minItems": 1 } } }
+    }
+  ],
+  "$defs": {
+    "utteranceRef": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "description": "utterance_id of an existing ep.utterances row"
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/utteranceRef" }
+    },
+    "evidenceStatement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "evidence"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "evidence": { "$ref": "#/$defs/evidence" }
+      }
+    },
+    "taxonomy": {
+      "type": "string",
+      "enum": [
+        "pb_epenthesis",
+        "pb_palatalization",
+        "vowel_collapse",
+        "stress_timing",
+        "pro_drop_syntax",
+        "passive_overlap",
+        "collocation_gap",
+        "pragmatic_hedging"
+      ]
+    },
+    "acousticTaxonomy": {
+      "type": "string",
+      "enum": ["pb_epenthesis", "pb_palatalization", "vowel_collapse", "stress_timing"]
+    },
+    "errorPattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taxonomy",
+        "pattern_key",
+        "evidence",
+        "correction",
+        "explanation_pt",
+        "severity",
+        "is_recurring",
+        "matched_error_node_id"
+      ],
+      "properties": {
+        "taxonomy": { "$ref": "#/$defs/taxonomy" },
+        "pattern_key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$" },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["utterance_id", "quote"],
+            "properties": {
+              "utterance_id": { "$ref": "#/$defs/utteranceRef" },
+              "quote": { "type": "string", "minLength": 1, "maxLength": 400 }
+            }
+          }
+        },
+        "correction": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "explanation_pt": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "severity": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "is_recurring": { "type": "boolean" },
+        "matched_error_node_id": {
+          "anyOf": [{ "type": "string", "format": "uuid" }, { "type": "null" }]
+        }
+      }
+    },
+    "registers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["casual", "native", "formal"],
+      "properties": {
+        "casual": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "native": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "formal": { "type": "string", "minLength": 1, "maxLength": 300 }
+      }
+    },
+    "collocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["user_said", "better", "evidence"],
+      "properties": {
+        "user_said": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "better": { "$ref": "#/$defs/registers" },
+        "evidence": { "$ref": "#/$defs/evidence" }
+      }
+    },
+    "pragmaticNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["situation", "issue", "suggestion", "evidence"],
+      "properties": {
+        "situation": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "issue": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "suggestion": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "evidence": { "$ref": "#/$defs/evidence" }
+      }
+    },
+    "pronunciationFinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "word",
+        "expected_ipa",
+        "heard_ipa",
+        "taxonomy",
+        "source",
+        "score",
+        "utterance_id"
+      ],
+      "properties": {
+        "word": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "expected_ipa": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "heard_ipa": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "taxonomy": { "$ref": "#/$defs/acousticTaxonomy" },
+        "source": { "type": "string", "enum": ["azure", "speechace", "local"] },
+        "score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "utterance_id": { "$ref": "#/$defs/utteranceRef" }
+      }
+    },
+    "fluencyMetrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wpm", "fillers_per_100w", "mean_length_run", "long_pauses"],
+      "properties": {
+        "wpm": { "type": "number", "minimum": 0, "maximum": 400 },
+        "fillers_per_100w": { "type": "number", "minimum": 0, "maximum": 100 },
+        "mean_length_run": { "type": "number", "minimum": 0, "maximum": 200 },
+        "long_pauses": { "type": "integer", "minimum": 0, "maximum": 500 }
+      }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "error_pattern_ref",
+        "prompt_cue_pt",
+        "target_sentence",
+        "registers",
+        "target_ipa",
+        "pb_trap_tip_pt",
+        "tags"
+      ],
+      "properties": {
+        "error_pattern_ref": {
+          "anyOf": [
+            { "type": "integer", "minimum": 0, "maximum": 2 },
+            { "type": "null" }
+          ]
+        },
+        "prompt_cue_pt": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "target_sentence": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "registers": { "$ref": "#/$defs/registers" },
+        "target_ipa": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "pb_trap_tip_pt": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "tags": {
+          "type": "array",
+          "maxItems": 8,
+          "items": { "type": "string", "minLength": 1, "maxLength": 32 }
+        }
+      }
+    },
+    "activityType": {
+      "type": "string",
+      "enum": [
+        "minimal_pairs",
+        "shadowing",
+        "self_repair_drill",
+        "chunk_drill",
+        "register_rewrite",
+        "pragmatics_roleplay",
+        "four_three_two",
+        "mining",
+        "word_game"
+      ]
+    },
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "title",
+        "why_pt",
+        "error_pattern_ref",
+        "payload",
+        "estimated_minutes"
+      ],
+      "properties": {
+        "type": { "$ref": "#/$defs/activityType" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "why_pt": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "error_pattern_ref": {
+          "anyOf": [
+            { "type": "integer", "minimum": 0, "maximum": 2 },
+            { "type": "null" }
+          ]
+        },
+        "payload": { "type": "object" },
+        "estimated_minutes": { "type": "integer", "minimum": 1, "maximum": 60 }
+      }
+    },
+    "suggestedWord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["term", "reason_pt", "evidence"],
+      "properties": {
+        "term": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "reason_pt": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "evidence": { "$ref": "#/$defs/evidence" }
+      }
+    }
+  }
+}

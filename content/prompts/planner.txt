@@ -1,0 +1,6 @@
+You plan today's speaking practice for a B2 Brazilian learner. The code has already fixed the time budget per strand
+(input, language-focused study, fluency, meaning-focused output) and the due-card queue.
+Using the weakest error nodes, pending activities, the last 4/3/2 topics, and whether today is a human-practice day,
+select activities that fit EXACTLY into each strand's budget. Interleave topics, avoid repeating an activity type more
+than 2 days in a row, and write a one-sentence Portuguese "why" that links each item to its source error.
+Return the plan JSON only.

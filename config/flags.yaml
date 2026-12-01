@@ -1,0 +1,35 @@
+# GERADO DE ROADMAP.md — não edite; edite o ROADMAP e rode scripts/roadmap_sync.py --write
+# GERADO DE ROADMAP.md §3.6 — não edite; edite o ROADMAP e rode scripts/roadmap_sync.py --write
+active_profile: elite             # lite | elite | ultra (§2.5)
+monthly_cap_usd: 100              # elite 20 h ≈ US$ 82 (K2 §2.5); alerta em 80%, bloqueio dos opcionais em 100%
+alert_threshold: 0.8
+profiles:
+  lite:  {voice_profile: voice_fast,   realtime: false, capt_primary: true, azure_tier: F0, capt_cefr: false, capt_local: false}
+  elite: {voice_profile: voice_nuance, realtime: true,  capt_primary: true, azure_tier: S0, capt_cefr: false, capt_local: false}
+  ultra: {voice_profile: voice_nuance, realtime: true,  capt_primary: true, azure_tier: S0, capt_cefr: true,  capt_local: false}
+srs:
+  desired_retention: 0.90
+  learning_steps: ["1m", "10m"]
+  relearning_steps: ["10m"]
+  enable_fuzzing: true
+  new_cards_per_day: 10
+  optimizer_min_reviews: 512
+  optimizer_reoptimize_growth: 0.20
+reinjection: {targets_per_session: [3, 5], mastered_threshold: 0.85, include_words: false, words_per_session: 2}
+insights: {version: 1, dedup_similarity: 0.88, max_patterns: 3, max_collocations: 3, cards: [3, 6], activities: [2, 4]}
+audit: {session_audit_timeout_s: 90}
+daily_plan: {minutes: 60, strands: {input: 0.25, study: 0.25, fluency: 0.25, output: 0.25}, tolerance_pp: 5}
+shadowing: {passage_seconds: [60, 90], max_reps: 8, min_reps: 5, session_minutes: [10, 15]}
+word_game:
+  options_per_step: 4
+  new_words_per_day: 15
+  requeue_after_error: [3, 5]        # a palavra errada volta depois de 3–5 outras
+  min_gap: 3                         # nunca repete a mesma palavra a menos de 3 itens
+  mastered_check_rate: 0.05          # amostra de dominadas na prática livre
+  time_attack_s: [60, 120]
+  hvpt_min_voices: 4
+  slow_replay_speed: 0.75
+  tiers_stability_days: {learning: 3, mastered: 21}   # < 3 aprendendo · 3–21 consolidando · ≥ 21 dominada
+  distractors: {pool_size: 8, listen_max_ipa_edit: 2, prefer_user_bank: true, exclude_homophones: true, drop_after_ambiguous_reports: 2}
+  pronunciation: {enabled: false, affects_rating: false, min_word_precision_to_affect: 0.80}   # upgrade T6.5
+audio_retention_days: 90

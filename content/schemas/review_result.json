@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-project.dev/schemas/review_result.json",
+  "title": "ReviewResult",
+  "description": "Semantic comparison of a spoken answer with the card target (prompt A.4, T4.3). Never judges pronunciation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "target_structure_present",
+    "meaning_ok",
+    "deviations",
+    "suggested_rating_without_capt",
+    "reason_pt"
+  ],
+  "properties": {
+    "target_structure_present": { "type": "boolean" },
+    "meaning_ok": { "type": "boolean" },
+    "deviations": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "quote", "expected"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "missing_subject",
+              "missing_object",
+              "wrong_preposition",
+              "literal_translation",
+              "tense_aspect",
+              "missing_collocation",
+              "register",
+              "other"
+            ]
+          },
+          "quote": { "type": "string", "minLength": 1, "maxLength": 300 },
+          "expected": { "type": "string", "minLength": 1, "maxLength": 300 }
+        }
+      }
+    },
+    "suggested_rating_without_capt": { "type": "integer", "minimum": 1, "maximum": 4 },
+    "reason_pt": { "type": "string", "minLength": 1, "maxLength": 400 }
+  }
+}

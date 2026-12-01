@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-project.dev/schemas/spoken_card.json",
+  "title": "SpokenCard",
+  "description": "A spoken FSRS card served by the API (T3.5 creates, T4.4 reviews, T7.3 exports). Mirrors ep.spoken_cards.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "prompt_cue",
+    "target_sentence",
+    "registers",
+    "tags",
+    "status",
+    "source"
+  ],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "error_node_id": { "anyOf": [{ "type": "string", "format": "uuid" }, { "type": "null" }] },
+    "source": { "type": "string", "enum": ["insight", "mining", "manual", "human_session"] },
+    "prompt_cue": { "type": "string", "minLength": 1, "maxLength": 400 },
+    "target_sentence": { "type": "string", "minLength": 1, "maxLength": 400 },
+    "registers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["casual", "native", "formal"],
+      "properties": {
+        "casual": { "anyOf": [{ "type": "string", "maxLength": 400 }, { "type": "null" }] },
+        "native": { "anyOf": [{ "type": "string", "maxLength": 400 }, { "type": "null" }] },
+        "formal": { "anyOf": [{ "type": "string", "maxLength": 400 }, { "type": "null" }] }
+      }
+    },
+    "target_ipa": { "anyOf": [{ "type": "string", "maxLength": 400 }, { "type": "null" }] },
+    "reference_audio_url": { "anyOf": [{ "type": "string", "maxLength": 2048 }, { "type": "null" }] },
+    "pb_trap_tip": { "anyOf": [{ "type": "string", "maxLength": 400 }, { "type": "null" }] },
+    "tags": {
+      "type": "array",
+      "maxItems": 12,
+      "items": { "type": "string", "minLength": 1, "maxLength": 32 }
+    },
+    "status": { "type": "string", "enum": ["proposed", "active", "suspended", "archived"] },
+    "due_at": { "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
+    "desired_retention": { "type": "number", "minimum": 0.5, "maximum": 0.99 },
+    "stability_days": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+    "tier": {
+      "anyOf": [
+        { "type": "string", "enum": ["new", "learning", "consolidating", "mastered"] },
+        { "type": "null" }
+      ]
+    }
+  }
+}

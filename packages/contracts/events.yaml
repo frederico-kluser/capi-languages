@@ -1,0 +1,29 @@
+# GERADO DE ROADMAP.md — não edite; edite o ROADMAP e rode scripts/roadmap_sync.py --write
+# GERADO DE ROADMAP.md §3.7 — barramento de eventos (ADR-004)
+transport: redis_streams          # reaproveitar o mecanismo do upstream se §R2 indicar um equivalente
+prefix: "ep:"
+retry: {max_attempts: 3, backoff_s: [2, 10, 60], dead_letter: "ep:dlq"}
+events:
+  utterance.recorded:       {producer: backend /internal/utterances, consumers: [verbatim], key: utterance_id,
+                             payload: [utterance_id, session_id, speaker, audio_s3_uri]}
+  utterance.verbatim_ready: {producer: verbatim, consumers: [capt, reinjection, sse, audit_tracker], key: utterance_id,
+                             payload: [utterance_id, session_id]}
+  utterance.capt_ready:     {producer: capt, consumers: [sse, tail_push, audit_tracker], key: "utterance_id:engine",
+                             payload: [utterance_id, session_id, engine]}
+  session.ended:            {producer: backend, consumers: [insights_v1, audit_tracker], key: session_id,
+                             payload: [session_id, kind]}
+  session.audit_complete:   {producer: audit_tracker, consumers: [insights_v2], key: session_id,
+                             payload: [session_id, status]}
+  insights.ready:           {producer: insights, consumers: [sse, planner], key: "session_id:version",
+                             payload: [session_id, version]}
+  card.created:             {producer: [insights, mining, human], consumers: [tts, anki_export], key: card_id,
+                             payload: [card_id]}
+  review.logged:            {producer: srs, consumers: [cefr, reinjection], key: log_id, payload: [log_id, card_id, mode]}
+  word.created:             {producer: backend /api/ext/words, consumers: [word_enrichment], key: word_id, payload: [word_id]}
+  word.enriched:            {producer: word_enrichment, consumers: [words_audio, word_distractors], key: word_id,
+                             payload: [word_id]}
+  word.ready:               {producer: [words_audio, word_distractors], consumers: [sse], key: word_id, payload: [word_id]}
+  daily.tick:               {producer: "scheduler 05:00 America/Sao_Paulo", consumers: [planner, episode], key: date,
+                             payload: [date]}
+  weekly.tick:              {producer: "scheduler seg 04:00", consumers: [cefr_snapshot, fsrs_optimizer], key: week_start,
+                             payload: [week_start]}

@@ -1,0 +1,101 @@
+THIRD_PARTY_NOTICES
+===================
+
+english-project is a fork of FreeLingo (https://github.com/artcc/freelingo),
+licensed under the GNU Affero General Public License v3.0 (see LICENSE).
+
+This file records every external project whose code, model or data set we
+reuse, as required by ROADMAP §2.2 and §3.2. It is append-only: add one block per
+donor, never rewrite existing ones. "Concept only" entries are listed for
+transparency; no code is copied from them.
+
+--------------------------------------------------------------------------------
+[1] FreeLingo — base repository (fork parent)
+Project:  https://github.com/artcc/freelingo
+License:  AGPL-3.0
+Used as:  the whole upstream application (backend FastAPI, frontend Next.js,
+          curriculum, placement, voice conversation, flashcards, games).
+Notes:    All of our code lives in backend/app/ext, frontend/src/features,
+          packages/ and services/ (ROADMAP §3.1). Upstream files are touched only
+          at the documented seams (§R2).
+
+--------------------------------------------------------------------------------
+[2] SpeaKoach — CAPT reference and Take Studio
+Project:  https://github.com/wzsyyh/SpeaKoach
+License:  MIT
+Used as:  conceptual base for the Take Studio UX and the local CAPT pipeline
+          (faster-whisper + wav2vec2 IPA + CTC + GOP); the three registers
+          (casual/native/formal) come from here (ROADMAP §2.2, T0.3, T6.1).
+Notes:    Attribution added when the first transplanted module lands (T6.1).
+
+--------------------------------------------------------------------------------
+[3] OpenLingo — agentic memory tools
+Project:  https://github.com/pretzelai/openlingo
+License:  MIT
+Used as:  the shape of the readMemory/addMemory/rewriteAllMemory/createUnit/
+          readArticle tool calls adapted to typed Python tool calls (T3.1).
+Notes:    Attribution added when the tools land (T3.1).
+
+--------------------------------------------------------------------------------
+[4] EchoWise — confidence trend
+Project:  https://github.com/hujiulin/EchoWise
+License:  MIT
+Used as:  the "Confidence Trend" visual idea (5-sentence moving average) and
+          discreet post-turn feedback (T8.2).
+Notes:    Attribution added when the panel lands (T8.2).
+
+--------------------------------------------------------------------------------
+[5] local-ai-english-tutor — CONCEPT ONLY, NO CODE
+Project:  https://github.com/mauroturner/local-ai-english-tutor
+License:  none declared  →  no code may be copied.
+Used as:  product ideas only: verbatim transcript, one critical error per turn,
+          filler counter, drills that do not count on the scoreboard, Anki export
+          (ROADMAP §2.2, T4.2, T6.4).
+
+--------------------------------------------------------------------------------
+[6] Sotto — CONCEPT ONLY, NO CODE
+Project:  https://github.com/affromero/Sotto
+License:  PolyForm Noncommercial  →  no code may be copied.
+Used as:  product ideas only: mastery gates and the daily audio episode built
+          from the learner's own notes (ROADMAP §2.2, T7.2, T7.4).
+
+--------------------------------------------------------------------------------
+[7] OpenPronounce — optional local CAPT fallback
+Project:  https://github.com/Halleck45/OpenPronounce
+License:  AGPL-3.0 (MIT in versions <= 0.4)
+Used as:  an optional local CAPT service behind the `capt_local` flag, kept as a
+          separate process (T6.4). Not linked into the main application.
+
+--------------------------------------------------------------------------------
+[8] CMUdict — pronunciation lexicon
+Source:   Carnegie Mellon University Pronouncing Dictionary
+License:  BSD-2-Clause (as distributed with NLTK/pocketsphinx)
+Used as:  IPA-ish pronunciations, phoneme neighbours and homophone detection for
+          the vocabulary game (T3.6, §4.5).
+
+--------------------------------------------------------------------------------
+[9] wordfreq — frequency data
+Project:  https://github.com/rspeer/wordfreq
+License:  Apache-2.0 (data derived from multiple corpora; see the project)
+Used as:  frequency band of a word, to prioritise new vocabulary (T3.6).
+
+--------------------------------------------------------------------------------
+[10] py-fsrs — FSRS-6 scheduler
+Project:  https://github.com/open-spaced-repetition/py-fsrs
+License:  MIT
+Used as:  the spaced-repetition engine behind both presets (`spoken`, `words`)
+          (T3.2, T8.1, ADR-011).
+
+--------------------------------------------------------------------------------
+[11] Pipecat and LiveKit Agents — voice pipeline
+Projects: https://github.com/pipecat-ai/pipecat  (BSD-2-Clause)
+          https://github.com/livekit/agents      (Apache-2.0)
+Used as:  the real-time voice pipeline and WebRTC transport of services/voice-engine
+          (T3.3, T4.1, T5.3).
+
+--------------------------------------------------------------------------------
+[12] asbplayer + AnkiConnect — mining and mobile review bridge
+Projects: https://github.com/killergerbah/asbplayer (MIT)
+          https://github.com/FooSoft/anki-connect (AGPL-3.0)
+Used as:  external tools integrated over their APIs only (T7.3). No code is
+          copied into this repository.
