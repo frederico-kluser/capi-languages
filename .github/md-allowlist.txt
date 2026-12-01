@@ -1,0 +1,64 @@
+# community-health files required by the OpenSSF/OSS governance gates, which
+# Markdown allowlist for scripts/roadmap_sync.py --check (ROADMAP §3.8).
+# replace the upstream ones in this fork. Add a path here only with an ADR in
+# ROADMAP §R3; never add project documentation — it belongs in ROADMAP.md.
+# ROADMAP.md is the single source of truth. The entries below are either
+# upstream FreeLingo documents kept untouched (ROADMAP §0.1, §3.2) or the
+.github/PULL_REQUEST_TEMPLATE.md
+.opencode/agents/access-reviewer.md
+.opencode/agents/conversation-reviewer.md
+.opencode/agents/language-isolation-reviewer.md
+.opencode/agents/practice-reviewer.md
+.opencode/agents/study-plan-reviewer.md
+.opencode/skills/pre-push/SKILL.md
+.opencode/skills/run-tests/SKILL.md
+AGENTS.md
+blender/README.md
+CHANGELOG.md
+CLAUDE.md
+CODE_OF_CONDUCT.md
+COMMERCIAL_LICENSE.md
+CONTRIBUTING.md
+CONTRIBUTOR_LICENSE_AGREEMENT.md
+DEVELOPMENT.md
+README.md
+ROADMAP.md
+SECURITY.md
+specs/add-target-language.instructions.md
+specs/add-ui-native-language.instructions.md
+specs/admin-analytics.instructions.md
+specs/api-endpoints.instructions.md
+specs/architecture-backend.instructions.md
+specs/architecture-frontend.instructions.md
+specs/architecture.instructions.md
+specs/changelog.instructions.md
+specs/database-models.instructions.md
+specs/dependency-updates.instructions.md
+specs/docker.instructions.md
+specs/feedback.instructions.md
+specs/games.instructions.md
+specs/grammar-practice.instructions.md
+specs/learning-resources.instructions.md
+specs/listening.instructions.md
+specs/llm-error-handling.instructions.md
+specs/memories.instructions.md
+specs/multi-language.instructions.md
+specs/platform.instructions.md
+specs/prompts.instructions.md
+specs/public-site.instructions.md
+specs/rate-limiting.instructions.md
+specs/reading.instructions.md
+specs/readme.instructions.md
+specs/reviews.instructions.md
+specs/seo.instructions.md
+specs/services.instructions.md
+specs/situations.instructions.md
+specs/speech-services.instructions.md
+specs/study-plan.instructions.md
+specs/subscriptions-freemium.instructions.md
+specs/target-language.instructions.md
+specs/testing.instructions.md
+specs/umami.instructions.md
+specs/version.md
+specs/voice-conversation.instructions.md
+specs/whats-new.instructions.md

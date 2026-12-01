@@ -1,0 +1,94 @@
+{
+  "session_id": "6f1e2b1a-1f5e-4a51-9a3f-6f0c2f3f9a10",
+  "summary_pt": "Reunião de negociação: você defendeu o prazo, mas omitiu o sujeito em duas frases e recusou o pedido de forma evasiva.",
+  "strengths": [
+    {
+      "text": "Você sustentou a posição quando o cliente insistiu em cortar o escopo.",
+      "evidence": ["utt_04"]
+    }
+  ],
+  "error_patterns": [
+    {
+      "taxonomy": "pro_drop_syntax",
+      "pattern_key": "missing_dummy_it",
+      "evidence": [
+        { "utterance_id": "utt_07", "quote": "is very important to align the timeline" }
+      ],
+      "correction": "It's very important to align the timeline.",
+      "explanation_pt": "Em inglês o sujeito expletivo 'it' não pode ser omitido, como acontece no português.",
+      "severity": 2,
+      "is_recurring": true,
+      "matched_error_node_id": null
+    }
+  ],
+  "collocations_missed": [
+    {
+      "user_said": "make a fast decision",
+      "better": {
+        "casual": "make a quick call",
+        "native": "make a quick decision",
+        "formal": "reach a decision promptly"
+      },
+      "evidence": ["utt_03"]
+    }
+  ],
+  "pragmatic_note": {
+    "situation": "O cliente pediu uma data mais curta e você respondeu que 'talvez dê'.",
+    "issue": "A recusa soou evasiva e sem alternativa concreta.",
+    "suggestion": "Ofereça uma troca de escopo com prazo explícito em vez de uma resposta vaga.",
+    "evidence": ["utt_11"]
+  },
+  "pronunciation_findings": [],
+  "fluency_metrics": {
+    "wpm": 118.4,
+    "fillers_per_100w": 4.2,
+    "mean_length_run": 7.8,
+    "long_pauses": 3
+  },
+  "cards": [
+    {
+      "error_pattern_ref": 0,
+      "prompt_cue_pt": "Explique ao cliente por que o alinhamento do cronograma é essencial, sem omitir o sujeito.",
+      "target_sentence": "It's essential that we align the timeline before we commit to a date.",
+      "registers": {
+        "casual": "It's really important we line up the timeline first.",
+        "native": "It's essential that we align the timeline before we commit to a date.",
+        "formal": "It is essential that the timeline be aligned before any date is committed."
+      },
+      "target_ipa": "ɪts ɪˈsɛnʃəl ðæt wi əˈlaɪn ðə ˈtaɪmˌlaɪn bɪˈfɔr wi kəˈmɪt tu ə deɪt",
+      "pb_trap_tip_pt": "Não comece a frase com 'is': o 'it' expletivo é obrigatório.",
+      "tags": ["work", "negotiation"]
+    }
+  ],
+  "activities": [
+    {
+      "type": "self_repair_drill",
+      "title": "Sujeito expletivo em 10 frases de reunião",
+      "why_pt": "Treina o padrão que aparece em duas frases suas nesta sessão.",
+      "error_pattern_ref": 0,
+      "payload": {
+        "sentences": [
+          "___ is important to review the scope.",
+          "___ seems that the client wants a shorter timeline."
+        ]
+      },
+      "estimated_minutes": 5
+    },
+    {
+      "type": "register_rewrite",
+      "title": "Recusar prazo em três registros",
+      "why_pt": "Sua recusa ficou vaga; reescrever em casual, native e formal fixa a alternativa concreta.",
+      "error_pattern_ref": null,
+      "payload": { "idea": "recusar o prazo de duas semanas" },
+      "estimated_minutes": 5
+    }
+  ],
+  "suggested_words": [
+    {
+      "term": "scope",
+      "reason_pt": "Você disse 'escopo' em português no meio da frase.",
+      "evidence": ["utt_09"]
+    }
+  ],
+  "next_session_focus": ["missing_dummy_it", "pragmatic_hedging"]
+}

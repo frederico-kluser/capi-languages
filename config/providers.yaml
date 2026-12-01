@@ -1,0 +1,78 @@
+# GERADO DE ROADMAP.md — não edite; edite o ROADMAP e rode scripts/roadmap_sync.py --write
+# GERADO DE ROADMAP.md §3.6 — não edite; edite o ROADMAP e rode scripts/roadmap_sync.py --write
+fx_brl_per_usd: 5.57          # referência 30/11/2026, sem IOF
+profiles:
+  voice_fast:
+    provider: openrouter
+    model: google/gemini-3.1-flash-lite          # tier Priority; TTFT P50 0,47 s
+    alt: [anthropic/claude-haiku-5.5]            # TTFT P50 0,72 s
+    params: {provider: {preferred_max_latency: {p90: 1.2}}, session_sticky: true}
+    cost_usd_per_1m: {in: 0.45, out: 2.70}
+  voice_nuance:
+    provider: openrouter
+    model: anthropic/claude-sonnet-4.6           # TTFT ~0,66 s; T0.1 compara com claude-sonnet-5.5
+    params: {provider: {preferred_max_latency: {p90: 1.2}}, session_sticky: true}
+    cost_usd_per_1m: {in: 3.00, out: 15.00, cache_read: 0.30}
+    flag: elite
+  voice_openai:
+    provider: openai
+    model: gpt-6.2-sol                           # Fast: US$ 4/20; explicit prompt caching
+    cost_usd_per_1m: {in: 2.00, out: 10.00, cache_read: 0.20}
+  diagnostic_frontier:
+    provider: openrouter
+    model: anthropic/claude-fable-5.2
+    alt: [openai/gpt-6.2-astra, anthropic/claude-opus-5.5]
+    params: {response_format: json_schema, provider: {require_parameters: true}}
+    cost_usd_per_1m: {in: 8.00, out: 40.00, cache_read: 0.40}
+  realtime:
+    provider: openai
+    model: gpt-realtime-2.1                      # ~440 ms; não disponível via OpenRouter
+    params: {turn_detection: {type: semantic_vad, eagerness: auto}}
+    cost_usd_per_1m_audio: {in: 32.00, out: 64.00}   # ~US$ 1,15/h in + US$ 4,61/h out
+    flag: elite
+  embeddings:
+    provider: openai
+    model: text-embedding-3-small                # 1536 dims = vector(1536); confirmar em §R1
+  stt_stream:
+    provider: deepgram
+    model: flux                                  # 99 ms p50 / 165 ms p95; 5,7% WER (Coval out/2026)
+    alt: [assemblyai/universal-3.6-pro, nari/qwen3-asr-fast, elevenlabs/scribe-v3-live]
+    cost_usd_per_min: 0.0077
+  stt_verbatim:
+    provider: assemblyai
+    model: assemblyai-stt-3.7
+    params: {disfluencies: true, format_text: false}
+    alt: [speechmatics/melia-1]
+    cost_usd_per_hour: 0.21
+  tts_reference:
+    provider: cartesia
+    model: sonic-3.6
+    params: {speeds: [0.75, 1.0, 1.15]}
+    alt: [elevenlabs/v4-turbo]
+    cost_usd_per_1m_chars: [37, 50]
+  tts_hvpt:
+    provider: elevenlabs
+    model: v4-turbo
+    params: {min_voices: 4, accents: [us, uk, au, in]}
+  capt_primary:
+    provider: azure-speech
+    region: brazilsouth
+    params: {granularity: phoneme, phoneme_alphabet: IPA, prosody: true, miscue: true, nbest_phonemes: 5}
+    cost_usd_per_hour: {base: 1.00, prosody: 0.30}
+    free_hours_per_month: 5
+  capt_cefr:
+    provider: speechace
+    model: v9
+    params: {include_fluency: 1, include_intonation: 1}
+    cost_usd_per_month: 125                      # Premium: 10.000 unidades de 15 s
+    flag: ultra
+  capt_local:
+    provider: local
+    model: speakoach-wav2vec2-ctc-gop
+    alt: [openpronounce]
+    flag: capt_local
+  lexicon:
+    provider: local
+    model: cmudict+wordfreq                      # IPA, vizinhos fonéticos e frequência; licenças em §R1
+    alt: [diagnostic_frontier]                   # reserva via LLM, sempre validada
+forbidden_models: [tts-1, tts-1-hd, gpt-4o-mini-tts, whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize]

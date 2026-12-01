@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-project.dev/schemas/activity.json",
+  "title": "Activity",
+  "description": "A training activity inside one of the Four Strands (ROADMAP §4.3).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "strand", "title", "why_pt", "payload", "estimated_minutes", "status"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "type": {
+      "type": "string",
+      "enum": [
+        "minimal_pairs",
+        "shadowing",
+        "self_repair_drill",
+        "chunk_drill",
+        "register_rewrite",
+        "pragmatics_roleplay",
+        "four_three_two",
+        "mining",
+        "word_game"
+      ]
+    },
+    "strand": { "type": "string", "enum": ["input", "study", "fluency", "output"] },
+    "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "why_pt": { "type": "string", "minLength": 1, "maxLength": 400 },
+    "payload": { "type": "object" },
+    "error_node_id": { "anyOf": [{ "type": "string", "format": "uuid" }, { "type": "null" }] },
+    "estimated_minutes": { "type": "integer", "minimum": 1, "maximum": 90 },
+    "status": { "type": "string", "enum": ["pending", "scheduled", "done", "skipped"] },
+    "due_on": { "anyOf": [{ "type": "string", "format": "date" }, { "type": "null" }] },
+    "result": { "anyOf": [{ "type": "object" }, { "type": "null" }] }
+  }
+}

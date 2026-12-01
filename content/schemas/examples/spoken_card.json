@@ -1,0 +1,21 @@
+{
+  "id": "2c7d4c1f-8e6a-4f0b-9d3e-1a2b3c4d5e6f",
+  "error_node_id": null,
+  "source": "insight",
+  "prompt_cue": "Recuse o prazo de duas semanas sem parecer evasivo.",
+  "target_sentence": "I can't commit to two weeks, but I can deliver the first milestone by Friday.",
+  "registers": {
+    "casual": "Two weeks won't work, but I can get the first milestone done by Friday.",
+    "native": "I can't commit to two weeks, but I can deliver the first milestone by Friday.",
+    "formal": "Two weeks is not feasible; however, the first milestone can be delivered by Friday."
+  },
+  "target_ipa": "aɪ kænt kəˈmɪt tu tu wiks",
+  "reference_audio_url": null,
+  "pb_trap_tip": "Evite 'I will see if I can': é evasivo; ofereça uma alternativa concreta.",
+  "tags": ["work", "negotiation"],
+  "status": "proposed",
+  "due_at": null,
+  "desired_retention": 0.9,
+  "stability_days": null,
+  "tier": "new"
+}

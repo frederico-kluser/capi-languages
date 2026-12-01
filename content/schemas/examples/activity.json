@@ -1,0 +1,15 @@
+{
+  "id": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+  "type": "minimal_pairs",
+  "strand": "study",
+  "title": "Pares mínimos /i–ɪ/ em contexto de trabalho",
+  "why_pt": "Seu /ɪ/ sai como /i/ em 'ship', 'live' e 'fill' — treino de percepção com quatro vozes.",
+  "payload": {
+    "pairs": [["ship", "sheep"], ["live", "leave"], ["fill", "feel"]]
+  },
+  "error_node_id": null,
+  "estimated_minutes": 8,
+  "status": "pending",
+  "due_on": null,
+  "result": null
+}

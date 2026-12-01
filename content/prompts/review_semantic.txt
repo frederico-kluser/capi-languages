@@ -1,0 +1,5 @@
+Compare the learner's spoken answer (verbatim transcript) with the card's target sentence and situational cue.
+Return review_result JSON: { target_structure_present: bool, meaning_ok: bool, deviations: [{type, quote, expected}],
+suggested_rating_without_capt: 1-4, reason_pt: string }.
+Accept natural paraphrases that keep the target structure or collocation. Penalize literal Portuguese constructions,
+missing subjects or objects, and wrong prepositions. Do NOT judge pronunciation.

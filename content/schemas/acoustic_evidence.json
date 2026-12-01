@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-project.dev/schemas/acoustic_evidence.json",
+  "title": "AcousticEvidence",
+  "description": "Normalised pronunciation evidence produced by a CAPT engine (T5.1, T5.2). The LLM only verbalises these fields — it never invents pronunciation findings (principle P3).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["engine", "utterance_id", "mode", "overall", "words", "deviations"],
+  "properties": {
+    "engine": { "type": "string", "enum": ["azure", "speechace", "local"] },
+    "utterance_id": { "type": "string", "format": "uuid" },
+    "mode": { "type": "string", "enum": ["scripted", "spontaneous"] },
+    "reference_text": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+    "audio_duration_ms": { "type": "integer", "minimum": 0 },
+    "overall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accuracy_score"],
+      "properties": {
+        "accuracy_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "fluency_score": { "anyOf": [{ "type": "number", "minimum": 0, "maximum": 100 }, { "type": "null" }] },
+        "completeness_score": { "anyOf": [{ "type": "number", "minimum": 0, "maximum": 100 }, { "type": "null" }] },
+        "prosody_score": { "anyOf": [{ "type": "number", "minimum": 0, "maximum": 100 }, { "type": "null" }] },
+        "pron_score": { "anyOf": [{ "type": "number", "minimum": 0, "maximum": 100 }, { "type": "null" }] },
+        "cefr_score": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+        "expected_score": { "anyOf": [{ "type": "number", "minimum": 0, "maximum": 100 }, { "type": "null" }] }
+      }
+    },
+    "prosody": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["unexpected_break", "missing_break", "monotone"],
+          "properties": {
+            "unexpected_break": { "type": "boolean" },
+            "missing_break": { "type": "boolean" },
+            "monotone": { "type": "boolean" },
+            "stress_score": { "anyOf": [{ "type": "number", "minimum": 0, "maximum": 100 }, { "type": "null" }] },
+            "pitch_range": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+            "all_pause_list": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["start_ms", "duration_ms"],
+                "properties": {
+                  "start_ms": { "type": "integer", "minimum": 0 },
+                  "duration_ms": { "type": "integer", "minimum": 0 }
+                }
+              }
+            }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "words": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/wordAssessment" }
+    },
+    "deviations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/deviation" }
+    }
+  },
+  "$defs": {
+    "phoneme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phoneme", "score", "expected"],
+      "properties": {
+        "phoneme": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "expected": { "type": "boolean" },
+        "heard": { "anyOf": [{ "type": "string", "maxLength": 40 }, { "type": "null" }] }
+      }
+    },
+    "wordAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["word", "accuracy_score", "error_type", "phonemes"],
+      "properties": {
+        "word": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "accuracy_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "error_type": {
+          "type": "string",
+          "enum": ["none", "mispronunciation", "omission", "insertion", "unexpected_break", "missing_break", "monotone"]
+        },
+        "offset_ms": { "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
+        "duration_ms": { "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
+        "phonemes": { "type": "array", "items": { "$ref": "#/$defs/phoneme" } }
+      }
+    },
+    "deviation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["taxonomy", "word", "expected_ipa", "heard_ipa", "score", "rule"],
+      "properties": {
+        "taxonomy": {
+          "type": "string",
+          "enum": ["pb_epenthesis", "pb_palatalization", "vowel_collapse", "stress_timing"]
+        },
+        "word": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "expected_ipa": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "heard_ipa": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "rule": { "type": "string", "minLength": 1, "maxLength": 120 }
+      }
+    }
+  }
+}
