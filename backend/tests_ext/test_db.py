@@ -1614,6 +1614,11 @@ async def create_user(connection: AsyncConnection) -> int:
             "role": "student",
         }
     )
+    # Some upstream boolean columns are NOT NULL yet carry a `NULL::boolean` default,
+    # which information_schema reports as "has a default" while the INSERT still fails.
+    for name, data_type, _default, _nullable in rows:
+        if data_type == "boolean" and name not in values:
+            values[name] = name in {"is_active"}
     columns = ", ".join(values)
     placeholders = ", ".join(f":{name}" for name in values)
     user_id = await connection.scalar(
