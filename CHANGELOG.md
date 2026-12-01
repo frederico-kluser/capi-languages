@@ -4,6 +4,31 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.0.0 (2026-12-01)
+
+
+### Features
+
+* add Games section and update to 1.9.35 ([064ac04](https://github.com/frederico-kluser/english-project/commit/064ac0455f02f1ed8e91fd42bbf9dddf6cc86b93))
+* **chat:** support basic Markdown and readable speech playback ([114030f](https://github.com/frederico-kluser/english-project/commit/114030fa16990a1b267c242b21c405916716bfa0))
+* complete wave 4 (voice, review, reinjection, report, words) ([#6](https://github.com/frederico-kluser/english-project/issues/6)) ([5da24a8](https://github.com/frederico-kluser/english-project/commit/5da24a8a226ba4e2f130fabb49d99e46d55ed60d))
+* **eval:** scaffold the golden set and its evaluators ([#3](https://github.com/frederico-kluser/english-project/issues/3)) ([662e6da](https://github.com/frederico-kluser/english-project/commit/662e6dad9b0947687e19ba78949c1e6b20817109))
+* insights, words, tutor, voice engine and prompt evals ([#4](https://github.com/frederico-kluser/english-project/issues/4)) ([073aee7](https://github.com/frederico-kluser/english-project/commit/073aee776e96c4fc13db27e5bf9840dd6b094cda))
+* verified content, typed contracts, router, telemetry, FSRS and TTS ([#2](https://github.com/frederico-kluser/english-project/issues/2)) ([0748a09](https://github.com/frederico-kluser/english-project/commit/0748a09d9f35c2602db5ad38133392ad856762c5))
+
+
+### Bug Fixes
+
+* make Listening and Reading generation resilient to slow models ([672c92f](https://github.com/frederico-kluser/english-project/commit/672c92f9573f06046bba5b8728207dbd527470d9))
+* recover failed assessment evaluations without losing answers ([1d49319](https://github.com/frederico-kluser/english-project/commit/1d493197c8bbac40c166f7e685204895f608789e))
+* respect registration availability in public signup UI ([b1525c7](https://github.com/frederico-kluser/english-project/commit/b1525c703450e652cd8cb2a692215175cf5428e7))
+* update vulnerable dependencies for v1.10.60 ([46298ea](https://github.com/frederico-kluser/english-project/commit/46298eaf7a68f9311968d8e499276b873653661f))
+
+
+### Documentation
+
+* **roadmap:** record wave 4 status, measurements and prompts ([#8](https://github.com/frederico-kluser/english-project/issues/8)) ([d4135ef](https://github.com/frederico-kluser/english-project/commit/d4135ef6fae8c154a6a658a78b3cb6770a3c24a9))
+
 ## [1.14.25] - 2026-11-28
 
 ### Changed
