@@ -17,6 +17,12 @@ srs:
   optimizer_reoptimize_growth: 0.20
 reinjection: {targets_per_session: [3, 5], mastered_threshold: 0.85, include_words: false, words_per_session: 2}
 insights: {version: 1, dedup_similarity: 0.88, max_patterns: 3, max_collocations: 3, cards: [3, 6], activities: [2, 4]}
+search:
+  vector_weight: 0.7
+  fts_weight: 0.3
+  rrf_k: 60
+  candidates: 50
+  hnsw_iterative_scan: relaxed_order   # pgvector >= 0.8
 audit: {session_audit_timeout_s: 90}
 daily_plan: {minutes: 60, strands: {input: 0.25, study: 0.25, fluency: 0.25, output: 0.25}, tolerance_pp: 5}
 shadowing: {passage_seconds: [60, 90], max_reps: 8, min_reps: 5, session_minutes: [10, 15]}

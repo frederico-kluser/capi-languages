@@ -19,6 +19,10 @@ logger = logging.getLogger("app.ext.workers")
 #: group -> (events consumed, handler import path)
 GROUPS: dict[str, tuple[tuple[str, ...], str]] = {
     # "verbatim": (("utterance.recorded",), "app.ext.verbatim.worker:handle"),
+    "insights": (("session.ended",), "app.ext.insights.worker:handle"),
+    # T3.6 — vocabulary bank: enrich on creation, then build the distractor pools.
+    "word_enrichment": (("word.created",), "app.ext.words.enrichment:handle_word_created"),
+    "word_distractors": (("word.enriched",), "app.ext.words.distractors:handle_word_enriched"),
 }
 
 

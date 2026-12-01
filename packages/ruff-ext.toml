@@ -13,6 +13,7 @@ ignore = ["E501", "ANN401", "S101", "S603", "S607"]
 [lint.per-file-ignores]
 "backend/tests_ext/*" = ["S", "ANN", "B011"]
 "backend/tests_ext/**/*" = ["S", "ANN"]
+"backend/tests_ext/test_sessions_api.py" = ["E402"]
 "scripts/*.py" = ["ANN", "S", "T201"]
 "services/capt-local/*" = ["S"]
 # FastAPI's dependency injection is expressed in argument defaults by design.
