@@ -1,0 +1,56 @@
+{
+  "content_schema": "content_pb_en",
+  "version": 1,
+  "target_locale": "en-US",
+  "explanation_locale": "pt-BR",
+  "ipa_convention": "General American, broad transcription; /ː/ marks length and /ˈ/ marks primary stress.",
+  "sources": ["K1 §2 Epêntese vocálica", "K1 §2 Sintaxe-pragmática"],
+  "notes_pt": "Pronunciation keys are only recorded with acoustic evidence; syntax keys come from the verbatim transcript.",
+  "taxonomy": {
+    "pb_epenthesis": {
+      "label_pt": "Epêntese vocálica [i]",
+      "detect": "acoustic",
+      "activities": ["shadowing", "minimal_pairs"],
+      "mechanism": "O PB só admite /l, n, r, s/ em coda; o falante quebra a sílaba ilícita com [i].",
+      "detect_how_pt": "Só acústica: o verbatim fica limpo e o desvio aparece na comparação ReferenceText vs. ouvido.",
+      "examples": [
+        {
+          "wrong": "We need to i-schedule the is-print.",
+          "right": "We need to schedule the sprint.",
+          "ipa": "/ˈskedʒuːl/ · /sprɪnt/",
+          "note_pt": "Não existe vogal entre /s/ e a consoante seguinte.",
+          "context": "standup"
+        },
+        {
+          "wrong": "I work-ed on the spec all week.",
+          "right": "I worked on the spec all week.",
+          "ipa": "/wɜːrkt/",
+          "note_pt": "Depois de /k/ surdo o -ed é só /t/.",
+          "context": "standup"
+        }
+      ],
+      "pattern_keys": ["epenthesis_initial_s_cluster", "epenthesis_ed_suffix"],
+      "tip_pt": "Nada de [i] antes do /s/ nem depois do -ed.",
+      "source": "K1 §2 Epêntese vocálica"
+    },
+    "pro_drop_syntax": {
+      "label_pt": "Pro-drop: sujeito e objeto nulos",
+      "detect": "text",
+      "activities": ["self_repair_drill"],
+      "mechanism": "O PB licencia sujeitos e objetos nulos; o inglês exige sujeito em toda oração.",
+      "detect_how_pt": "Texto (verbatim): o padrão aparece na transcrição literal do turno e dispensa CAPT.",
+      "examples": [
+        {
+          "wrong": "Is very important to align the scope first.",
+          "right": "It's very important to align the scope first.",
+          "ipa": "/ɪts/",
+          "note_pt": "Toda oração precisa de sujeito.",
+          "context": "meeting"
+        }
+      ],
+      "pattern_keys": ["missing_dummy_it", "null_object"],
+      "tip_pt": "Nenhuma oração inglesa começa no verbo.",
+      "source": "K1 §2 Sintaxe-pragmática"
+    }
+  }
+}

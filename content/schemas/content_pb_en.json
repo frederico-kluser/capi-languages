@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-project.dev/schemas/content_pb_en.json",
+  "title": "PB to EN taxonomy content",
+  "description": "Editorial content for the eight canonical PB to EN taxonomy keys (ROADMAP §4.2; evidence in K1 §2). Structural minima live here; the editorial minima (exactly the 8 canonical keys, at least 5 examples per key, detect and activities identical to content/taxonomy/keys.yaml) are enforced by scripts/lint_content.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "content_schema",
+    "version",
+    "target_locale",
+    "explanation_locale",
+    "ipa_convention",
+    "sources",
+    "notes_pt",
+    "taxonomy"
+  ],
+  "properties": {
+    "content_schema": { "const": "content_pb_en" },
+    "version": { "type": "integer", "minimum": 1 },
+    "target_locale": { "const": "en-US" },
+    "explanation_locale": { "const": "pt-BR" },
+    "ipa_convention": { "type": "string", "minLength": 20 },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/citation" }
+    },
+    "notes_pt": { "type": "string", "minLength": 40 },
+    "taxonomy": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": [
+          "pb_epenthesis",
+          "pb_palatalization",
+          "vowel_collapse",
+          "stress_timing",
+          "pro_drop_syntax",
+          "passive_overlap",
+          "collocation_gap",
+          "pragmatic_hedging"
+        ]
+      },
+      "additionalProperties": { "$ref": "#/$defs/key" }
+    }
+  },
+  "$defs": {
+    "citation": {
+      "type": "string",
+      "minLength": 7,
+      "pattern": "^(K1|K2) §[0-9]+(\\.[0-9]+)?( .*)?$",
+      "description": "Provenance: a Part III section (K1 or K2) that supports the statement."
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wrong", "right", "ipa", "note_pt", "context"],
+      "properties": {
+        "wrong": { "type": "string", "minLength": 3 },
+        "right": { "type": "string", "minLength": 3 },
+        "ipa": { "type": "string", "minLength": 2 },
+        "note_pt": { "type": "string", "minLength": 3 },
+        "context": {
+          "enum": [
+            "meeting",
+            "negotiation",
+            "interview",
+            "presentation",
+            "standup",
+            "demo",
+            "one_on_one",
+            "written_followup"
+          ]
+        }
+      }
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label_pt",
+        "detect",
+        "activities",
+        "mechanism",
+        "detect_how_pt",
+        "examples",
+        "pattern_keys",
+        "tip_pt",
+        "source"
+      ],
+      "properties": {
+        "label_pt": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "detect": { "enum": ["acoustic", "acoustic_prosody", "text", "text_context"] },
+        "activities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "minimal_pairs",
+              "shadowing",
+              "self_repair_drill",
+              "chunk_drill",
+              "register_rewrite",
+              "pragmatics_roleplay",
+              "four_three_two",
+              "mining",
+              "word_game"
+            ]
+          }
+        },
+        "mechanism": { "type": "string", "minLength": 40 },
+        "detect_how_pt": { "type": "string", "minLength": 30 },
+        "examples": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/example" }
+        },
+        "pattern_keys": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$" }
+        },
+        "tip_pt": { "type": "string", "minLength": 10, "maxLength": 240 },
+        "source": { "$ref": "#/$defs/citation" }
+      }
+    }
+  }
+}

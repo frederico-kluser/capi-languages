@@ -1,0 +1,104 @@
+# Protocolo de shadowing prosódico (ROADMAP §7 T0.4; evidência em K1 §1).
+#
+# Schema: content/schemas/content_protocol.json (ramo shadowing)
+# Verificação: .venv\Scripts\python.exe scripts\lint_content.py
+content_schema: content_protocol_shadowing
+version: 1
+id: shadowing
+title: "Shadowing prosódico — 60 a 90 segundos, 5 a 8 repetições, última tentativa gravada"
+activity: shadowing
+strand: study
+summary_pt: |
+  Vocalização simultânea de um trecho nativo de 60–90 segundos, já compreendido,
+  em sessões de 10–15 minutos, com no máximo 5–8 repetições por trecho e a última
+  tentativa gravada para comparar ritmo, acento e redução vocálica.
+student_profile_pt: |
+  Falante B2 com sintaxe estável e prosódia ainda silábica: pronuncia palavras
+  funcionais sem redução, desloca acento em cognatos e mantém proeminência
+  achatada. O alvo é inteligibilidade e ritmo, não apagar sotaque (K1 §1).
+sources:
+  - "K1 §1 Shadowing Prosódico e HVPT"
+  - "K1 §6 Protocolo Diário Executável"
+  - "K1 §1 Repetição Temporizada 4/3/2"
+passage:
+  seconds_min: 60
+  seconds_max: 90
+  comprehension_first: true
+  video_face_visible: true
+  rule_pt: |
+    Escolha um trecho autêntico (entrevista, podcast em vídeo, trecho de série) de
+    60 a 90 segundos, com legendas em inglês, e compreenda tudo antes de sombrear.
+    Compreender o texto antes é uma das quatro regras práticas de Hamada e Shiki;
+    sem isso o shadowing vira decoreba fonética de som sem sentido.
+  source: "K1 §1 Shadowing Prosódico e HVPT"
+repetitions:
+  min: 5
+  max: 8
+  rule_pt: |
+    No máximo 5–8 repetições do mesmo trecho por sessão. Passar disso cansa e
+    fossiliza: troque o áudio em vez de repetir a nona vez.
+  source: "K1 §1 Shadowing Prosódico e HVPT"
+session:
+  minutes_min: 10
+  minutes_max: 15
+  per_week_min: 3
+  per_week_max: 4
+  rule_pt: |
+    Sessões curtas de 10 a 15 minutos, 3 a 4 vezes por semana. Shadowing rende
+    mais em exposição curta e frequente do que em sessão longa de fim de semana.
+  source: "K1 §1 Shadowing Prosódico e HVPT"
+recording:
+  record_last_take: true
+  takes_kept: 1
+  compare_pt: |
+    Grave só a última tentativa e compare com o original em três pontos: (1) as
+    sílabas tônicas caem nos mesmos lugares? (2) as palavras funcionais reduzem
+    para schwa? (3) o contorno sobe e desce junto? Não avalie fonema isolado pelo
+    ouvido: shadowing tem evidência fraca para corrigir fonema isolado.
+  source: "K1 §1 Shadowing Prosódico e HVPT"
+steps:
+  - step: 1
+    minutes: 1
+    action_pt: "Escute o trecho uma vez sem texto, só para pegar o contorno geral."
+    source: "K1 §1 Shadowing Prosódico e HVPT"
+  - step: 2
+    minutes: 2
+    action_pt: "Leia o transcrito e resolva o que não entendeu; o trecho precisa estar 100% compreendido."
+    source: "K1 §1 Shadowing Prosódico e HVPT"
+  - step: 3
+    minutes: 2
+    action_pt: "Marque os grupos de pensamento e a sílaba tônica de cada palavra de conteúdo."
+    source: "K1 §1 Shadowing Prosódico e HVPT"
+  - step: 4
+    minutes: 6
+    action_pt: "Sombreie de 5 a 8 vezes: primeiro sussurrando, depois em voz baixa, depois em voz cheia, sempre junto com o áudio."
+    source: "K1 §1 Shadowing Prosódico e HVPT"
+  - step: 5
+    minutes: 1
+    action_pt: "Grave a última tentativa, sem pausar e sem reler o transcrito."
+    source: "K1 §1 Shadowing Prosódico e HVPT"
+  - step: 6
+    minutes: 3
+    action_pt: "Compare a gravação com o original nos três pontos do campo recording.compare_pt e anote um único ajuste para a próxima sessão."
+    source: "K1 §1 Shadowing Prosódico e HVPT"
+feedback:
+  focus:
+    - rhythm
+    - word_stress
+    - schwa_reduction
+    - linking
+  avoid:
+    - isolated_phoneme_guessing
+    - accent_erasure
+  rule_pt: |
+    O feedback do shadowing é sobre ritmo, acento de palavra, redução de vogal
+    átona e ligação entre palavras. Não transforme a sessão em diagnóstico de
+    fonema isolado nem em promessa de apagar sotaque: o alvo é inteligibilidade e
+    compreensibilidade.
+  source: "K1 §1 Shadowing Prosódico e HVPT"
+fade_out:
+  rule_pt: |
+    Depois de 5–8 repetições do mesmo trecho, troque o áudio. Se o trecho ficou
+    fácil demais, suba a dificuldade (fala mais rápida, mais ruído de fundo,
+    sotaque diferente) em vez de repetir o mesmo material.
+  source: "K1 §1 Shadowing Prosódico e HVPT"

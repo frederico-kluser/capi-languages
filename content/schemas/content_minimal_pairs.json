@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-project.dev/schemas/content_minimal_pairs.json",
+  "title": "Minimal-pair drill content (PB to EN)",
+  "description": "Minimal pairs for the HVPT perception drill and the production step (ROADMAP §4.3; evidence in K1 §1 and K1 §2). Editorial minimums (at least 40 pairs across the five contrast families) are enforced by scripts/lint_content.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "content_schema",
+    "version",
+    "id",
+    "title",
+    "summary_pt",
+    "target_locale",
+    "ipa_convention",
+    "sources",
+    "drill_design",
+    "categories"
+  ],
+  "properties": {
+    "content_schema": { "const": "content_minimal_pairs" },
+    "version": { "type": "integer", "minimum": 1 },
+    "id": { "const": "minimal_pairs_pb" },
+    "title": { "type": "string", "minLength": 10 },
+    "summary_pt": { "type": "string", "minLength": 60 },
+    "target_locale": { "const": "en-US" },
+    "ipa_convention": { "type": "string", "minLength": 20 },
+    "sources": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/citation" }
+    },
+    "drill_design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["modality", "voices_min", "feedback", "production_step", "source"],
+      "properties": {
+        "modality": { "type": "string", "minLength": 10 },
+        "voices_min": { "type": "integer", "minimum": 2, "maximum": 8 },
+        "feedback": { "type": "string", "minLength": 10 },
+        "production_step": { "type": "string", "minLength": 20 },
+        "source": { "$ref": "#/$defs/citation" }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "taxonomy", "rule_pt", "source", "pairs"],
+        "properties": {
+          "id": { "enum": ["i_ih", "e_ae", "u_uh", "coda_epenthesis", "palatalization"] },
+          "label": { "type": "string", "minLength": 3 },
+          "taxonomy": {
+            "enum": [
+              "pb_epenthesis",
+              "pb_palatalization",
+              "vowel_collapse",
+              "stress_timing",
+              "pro_drop_syntax",
+              "passive_overlap",
+              "collocation_gap",
+              "pragmatic_hedging"
+            ]
+          },
+          "rule_pt": { "type": "string", "minLength": 40 },
+          "source": { "$ref": "#/$defs/citation" },
+          "pairs": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/pair" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "citation": {
+      "type": "string",
+      "minLength": 7,
+      "pattern": "^(K1|K2) §[0-9]+(\\.[0-9]+)?( .*)?$",
+      "description": "Provenance: a Part III section (K1 or K2) that supports the item."
+    },
+    "word": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["word", "ipa", "gloss_pt"],
+      "properties": {
+        "word": { "type": "string", "minLength": 2 },
+        "ipa": { "type": "string", "minLength": 4 },
+        "gloss_pt": { "type": "string", "minLength": 2 }
+      }
+    },
+    "pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "a", "b", "trap_pt", "sentence", "source"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^mp_[a-z]+_[0-9]{2}$" },
+        "kind": { "enum": ["vowel_contrast", "trap_form"] },
+        "a": { "$ref": "#/$defs/word" },
+        "b": { "$ref": "#/$defs/word" },
+        "trap_pt": { "type": "string", "minLength": 20 },
+        "sentence": { "type": "string", "minLength": 10 },
+        "source": { "$ref": "#/$defs/citation" }
+      }
+    }
+  }
+}

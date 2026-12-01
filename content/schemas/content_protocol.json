@@ -1,0 +1,483 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-project.dev/schemas/content_protocol.json",
+  "title": "Pedagogical protocol content",
+  "description": "The three base protocols of ROADMAP §7 T0.4: the modified 4/3/2, shadowing and the 60-minute daily plan. One branch per document, discriminated by content_schema. Timings encoded as consts are the ROADMAP acceptance criteria; the lint additionally checks arithmetic and cross-file invariants.",
+  "oneOf": [
+    { "$ref": "#/$defs/fourThreeTwo" },
+    { "$ref": "#/$defs/shadowing" },
+    { "$ref": "#/$defs/dailyPlan" }
+  ],
+  "$defs": {
+    "citation": {
+      "type": "string",
+      "minLength": 7,
+      "pattern": "^(K1|K2) §[0-9]+(\\.[0-9]+)?( .*)?$",
+      "description": "Provenance: a Part III section (K1 or K2) that supports the decision."
+    },
+    "activity": {
+      "enum": [
+        "minimal_pairs",
+        "shadowing",
+        "self_repair_drill",
+        "chunk_drill",
+        "register_rewrite",
+        "pragmatics_roleplay",
+        "four_three_two",
+        "mining",
+        "word_game"
+      ]
+    },
+    "strand": { "enum": ["input", "study", "fluency", "output"] },
+    "day": { "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] },
+    "mode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label_pt", "rounds", "source"],
+      "properties": {
+        "label_pt": { "type": "string", "minLength": 5 },
+        "rounds": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/round" }
+        },
+        "source": { "$ref": "#/$defs/citation" }
+      }
+    },
+    "round": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["round", "minutes", "seconds", "listener_pt", "focus_pt", "source"],
+      "properties": {
+        "round": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "minutes": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "seconds": { "type": "integer", "minimum": 60, "maximum": 600 },
+        "listener_pt": { "type": "string", "minLength": 10 },
+        "focus_pt": { "type": "string", "minLength": 10 },
+        "source": { "$ref": "#/$defs/citation" }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step", "minutes", "action_pt", "source"],
+      "properties": {
+        "step": { "type": "integer", "minimum": 1 },
+        "minutes": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "action_pt": { "type": "string", "minLength": 20 },
+        "source": { "$ref": "#/$defs/citation" }
+      }
+    },
+    "fourThreeTwo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "content_schema",
+        "version",
+        "id",
+        "title",
+        "activity",
+        "strand",
+        "summary_pt",
+        "student_profile_pt",
+        "sources",
+        "constraints",
+        "modes",
+        "interleaving",
+        "pre_chunks",
+        "corrections",
+        "self_assessment",
+        "steps",
+        "stop_rules"
+      ],
+      "properties": {
+        "content_schema": { "const": "content_protocol_four_three_two" },
+        "version": { "type": "integer", "minimum": 1 },
+        "id": { "const": "four_three_two" },
+        "title": { "type": "string", "minLength": 10 },
+        "activity": { "const": "four_three_two" },
+        "strand": { "const": "fluency" },
+        "summary_pt": { "type": "string", "minLength": 60 },
+        "student_profile_pt": { "type": "string", "minLength": 60 },
+        "sources": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/citation" }
+        },
+        "constraints": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "rule_pt", "source"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$" },
+              "rule_pt": { "type": "string", "minLength": 20 },
+              "source": { "$ref": "#/$defs/citation" }
+            }
+          }
+        },
+        "modes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["full", "short"],
+          "properties": {
+            "full": { "$ref": "#/$defs/mode" },
+            "short": { "$ref": "#/$defs/mode" }
+          }
+        },
+        "interleaving": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "rule_pt", "source"],
+          "properties": {
+            "enabled": { "const": true },
+            "rule_pt": { "type": "string", "minLength": 40 },
+            "source": { "$ref": "#/$defs/citation" }
+          }
+        },
+        "pre_chunks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max", "rule_pt", "examples", "source"],
+          "properties": {
+            "min": { "const": 3 },
+            "max": { "const": 5 },
+            "rule_pt": { "type": "string", "minLength": 40 },
+            "examples": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 8,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 4 }
+            },
+            "source": { "$ref": "#/$defs/citation" }
+          }
+        },
+        "corrections": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["between_rounds", "min", "max", "kind", "rule_pt", "source"],
+          "properties": {
+            "between_rounds": { "const": [1, 2] },
+            "min": { "const": 2 },
+            "max": { "const": 3 },
+            "kind": { "const": "prompt" },
+            "rule_pt": { "type": "string", "minLength": 40 },
+            "source": { "$ref": "#/$defs/citation" }
+          }
+        },
+        "self_assessment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["instrument_pt", "scale_min", "scale_max", "when_pt", "criteria", "source"],
+          "properties": {
+            "instrument_pt": { "type": "string", "minLength": 20 },
+            "scale_min": { "const": 1 },
+            "scale_max": { "const": 4 },
+            "when_pt": { "type": "string", "minLength": 20 },
+            "criteria": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "label_pt", "anchor_low_pt", "anchor_high_pt", "source"],
+                "properties": {
+                  "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$" },
+                  "label_pt": { "type": "string", "minLength": 5 },
+                  "anchor_low_pt": { "type": "string", "minLength": 10 },
+                  "anchor_high_pt": { "type": "string", "minLength": 10 },
+                  "source": { "$ref": "#/$defs/citation" }
+                }
+              }
+            },
+            "source": { "$ref": "#/$defs/citation" }
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/step" }
+        },
+        "stop_rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["rule_pt", "source"],
+            "properties": {
+              "rule_pt": { "type": "string", "minLength": 20 },
+              "source": { "$ref": "#/$defs/citation" }
+            }
+          }
+        }
+      }
+    },
+    "shadowing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "content_schema",
+        "version",
+        "id",
+        "title",
+        "activity",
+        "strand",
+        "summary_pt",
+        "student_profile_pt",
+        "sources",
+        "passage",
+        "repetitions",
+        "session",
+        "recording",
+        "steps",
+        "feedback",
+        "fade_out"
+      ],
+      "properties": {
+        "content_schema": { "const": "content_protocol_shadowing" },
+        "version": { "type": "integer", "minimum": 1 },
+        "id": { "const": "shadowing" },
+        "title": { "type": "string", "minLength": 10 },
+        "activity": { "const": "shadowing" },
+        "strand": { "const": "study" },
+        "summary_pt": { "type": "string", "minLength": 60 },
+        "student_profile_pt": { "type": "string", "minLength": 60 },
+        "sources": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/citation" }
+        },
+        "passage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["seconds_min", "seconds_max", "comprehension_first", "video_face_visible", "rule_pt", "source"],
+          "properties": {
+            "seconds_min": { "const": 60 },
+            "seconds_max": { "const": 90 },
+            "comprehension_first": { "const": true },
+            "video_face_visible": { "const": true },
+            "rule_pt": { "type": "string", "minLength": 40 },
+            "source": { "$ref": "#/$defs/citation" }
+          }
+        },
+        "repetitions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max", "rule_pt", "source"],
+          "properties": {
+            "min": { "const": 5 },
+            "max": { "const": 8 },
+            "rule_pt": { "type": "string", "minLength": 30 },
+            "source": { "$ref": "#/$defs/citation" }
+          }
+        },
+        "session": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minutes_min", "minutes_max", "per_week_min", "per_week_max", "rule_pt", "source"],
+          "properties": {
+            "minutes_min": { "const": 10 },
+            "minutes_max": { "const": 15 },
+            "per_week_min": { "const": 3 },
+            "per_week_max": { "const": 4 },
+            "rule_pt": { "type": "string", "minLength": 30 },
+            "source": { "$ref": "#/$defs/citation" }
+          }
+        },
+        "recording": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["record_last_take", "takes_kept", "compare_pt", "source"],
+          "properties": {
+            "record_last_take": { "const": true },
+            "takes_kept": { "const": 1 },
+            "compare_pt": { "type": "string", "minLength": 40 },
+            "source": { "$ref": "#/$defs/citation" }
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/step" }
+        },
+        "feedback": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["focus", "avoid", "rule_pt", "source"],
+          "properties": {
+            "focus": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "rhythm",
+                  "word_stress",
+                  "schwa_reduction",
+                  "linking",
+                  "intonation",
+                  "connected_speech"
+                ]
+              }
+            },
+            "avoid": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": ["isolated_phoneme_guessing", "accent_erasure", "stress_guessing"]
+              }
+            },
+            "rule_pt": { "type": "string", "minLength": 40 },
+            "source": { "$ref": "#/$defs/citation" }
+          }
+        },
+        "fade_out": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rule_pt", "source"],
+          "properties": {
+            "rule_pt": { "type": "string", "minLength": 30 },
+            "source": { "$ref": "#/$defs/citation" }
+          }
+        }
+      }
+    },
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["activity", "minutes", "source"],
+      "properties": {
+        "activity": { "$ref": "#/$defs/activity" },
+        "minutes": { "type": "integer", "minimum": 1, "maximum": 60 },
+        "source": { "$ref": "#/$defs/citation" }
+      }
+    },
+    "dailyPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "content_schema",
+        "version",
+        "id",
+        "title",
+        "summary_pt",
+        "student_profile_pt",
+        "sources",
+        "total_minutes",
+        "blocks",
+        "weekly_pattern",
+        "human_friction",
+        "short_day"
+      ],
+      "properties": {
+        "content_schema": { "const": "content_protocol_daily_plan" },
+        "version": { "type": "integer", "minimum": 1 },
+        "id": { "const": "daily_plan" },
+        "title": { "type": "string", "minLength": 10 },
+        "summary_pt": { "type": "string", "minLength": 60 },
+        "student_profile_pt": { "type": "string", "minLength": 60 },
+        "sources": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/citation" }
+        },
+        "total_minutes": { "const": 60 },
+        "blocks": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "window",
+              "minutes",
+              "share",
+              "strand",
+              "slots",
+              "in_app_pt",
+              "offline_pt",
+              "rule_pt",
+              "source"
+            ],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$" },
+              "window": { "type": "string", "pattern": "^[0-9]{2}:[0-9]{2}–[0-9]{2}:[0-9]{2}$" },
+              "minutes": { "const": 15 },
+              "share": { "const": 0.25 },
+              "strand": { "$ref": "#/$defs/strand" },
+              "slots": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/slot" }
+              },
+              "alternates": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["activity", "minutes", "replaces_pt", "source"],
+                  "properties": {
+                    "activity": { "$ref": "#/$defs/activity" },
+                    "minutes": { "type": "integer", "minimum": 1, "maximum": 60 },
+                    "replaces_pt": { "type": "string", "minLength": 10 },
+                    "source": { "$ref": "#/$defs/citation" }
+                  }
+                }
+              },
+              "in_app_pt": { "type": "string", "minLength": 10 },
+              "offline_pt": { "type": "string", "minLength": 10 },
+              "rule_pt": { "type": "string", "minLength": 40 },
+              "source": { "$ref": "#/$defs/citation" }
+            }
+          }
+        },
+        "weekly_pattern": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["days", "focus_pt", "source"],
+            "properties": {
+              "days": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": { "$ref": "#/$defs/day" }
+              },
+              "focus_pt": { "type": "string", "minLength": 20 },
+              "source": { "$ref": "#/$defs/citation" }
+            }
+          }
+        },
+        "human_friction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rule_pt", "source"],
+          "properties": {
+            "rule_pt": { "type": "string", "minLength": 40 },
+            "source": { "$ref": "#/$defs/citation" }
+          }
+        },
+        "short_day": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rule_pt", "source"],
+          "properties": {
+            "rule_pt": { "type": "string", "minLength": 30 },
+            "source": { "$ref": "#/$defs/citation" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+# Protocolo 4/3/2 modificado (ROADMAP §7 T0.4; evidência em K1 §1 e K2 §3.3).
+#
+# Schema: content/schemas/content_protocol.json (ramo four_three_two)
+# Verificação: .venv\Scripts\python.exe scripts\lint_content.py
+#
+# Aluno: brasileiro B2 que usa inglês em reuniões, negociação e entrevistas.
+# Toda decisão operacional carrega `source` com a seção da Parte III que a sustenta.
+content_schema: content_protocol_four_three_two
+version: 1
+id: four_three_two
+title: "4/3/2 modificado — repetição temporizada com tópicos intercalados"
+activity: four_three_two
+strand: fluency
+summary_pt: |
+  Três entregas do mesmo tipo de tarefa sob pressão de tempo decrescente
+  (4 → 3 → 2 min), com recortes de tema diferentes em cada rodada, 3–5 blocos
+  formulativos preparados antes, no máximo 2–3 correções por prompt entre a
+  primeira e a segunda rodada e autoavaliação por rubrica no fim.
+student_profile_pt: |
+  Falante B2 que já sustenta a conversa, mas planeja demais antes de falar e
+  perde velocidade em reuniões não roteirizadas. O pilar de fluência usa 100% de
+  vocabulário e estruturas já dominados (K1 §1).
+sources:
+  - "K1 §1 Repetição Temporizada 4/3/2"
+  - "K1 §1 Feedback Corretivo Oral"
+  - "K1 §1 Blocos Formulaicos e FSRS-6"
+  - "K1 §6 Protocolo Diário Executável"
+  - "K2 §3.3 Reinjeção Espontânea"
+constraints:
+  - id: familiar_topic
+    rule_pt: "O tema é do domínio profissional do aluno e já conhecido: nada de conteúdo novo no pilar de fluência."
+    source: "K1 §1 Repetição Temporizada 4/3/2"
+  - id: known_vocabulary_only
+    rule_pt: "Só vocabulário e estruturas já dominados; o objetivo é velocidade e automaticidade, não aprender palavra nova."
+    source: "K1 §1 Repetição Temporizada 4/3/2"
+  - id: task_repeats_content_changes
+    rule_pt: "A tarefa se repete, o conteúdo não: cada rodada usa um recorte diferente (A → B → C) do mesmo domínio, para não decorar o monólogo."
+    source: "K1 §1 Repetição Temporizada 4/3/2"
+  - id: new_listener_each_delivery
+    rule_pt: "Troque o ouvinte (ou a persona) a cada entrega; repetir para a mesma plateia vira ensaio, não fala."
+    source: "K1 §1 Repetição Temporizada 4/3/2"
+  - id: no_text_while_speaking
+    rule_pt: "Fale sem texto: a pista é situacional, não um roteiro escrito para ler."
+    source: "K2 §3.2 Rubrica Objetiva"
+modes:
+  full:
+    label_pt: "Rodada completa 4/3/2"
+    rounds:
+      - round: 1
+        minutes: 4
+        seconds: 240
+        listener_pt: "Persona ou ouvinte A; ritmo livre, sem interrupção."
+        focus_pt: "Cobrir o recorte A antes de qualquer limite de tempo apertar."
+        source: "K1 §1 Repetição Temporizada 4/3/2"
+      - round: 2
+        minutes: 3
+        seconds: 180
+        listener_pt: "Persona ou ouvinte B; a primeira entrega já foi ouvida por outra pessoa."
+        focus_pt: "Recorte B: mais conteúdo no mesmo tempo, sem pausas de planejamento."
+        source: "K1 §1 Repetição Temporizada 4/3/2"
+      - round: 3
+        minutes: 2
+        seconds: 120
+        listener_pt: "Persona ou ouvinte C; esta rodada é gravada."
+        focus_pt: "Recorte C: o essencial em 2 minutos, com o mesmo padrão de acento e redução."
+        source: "K1 §1 Repetição Temporizada 4/3/2"
+    source: "K1 §1 Repetição Temporizada 4/3/2"
+  short:
+    label_pt: "Modo curto 3/2/1 (dia curto)"
+    rounds:
+      - round: 1
+        minutes: 3
+        seconds: 180
+        listener_pt: "Persona ou ouvinte A."
+        focus_pt: "Recorte A em 3 minutos."
+        source: "K1 §6 Protocolo Diário Executável"
+      - round: 2
+        minutes: 2
+        seconds: 120
+        listener_pt: "Persona ou ouvinte B."
+        focus_pt: "Recorte B em 2 minutos."
+        source: "K1 §6 Protocolo Diário Executável"
+      - round: 3
+        minutes: 1
+        seconds: 60
+        listener_pt: "Persona ou ouvinte C; rodada gravada."
+        focus_pt: "Recorte C em 1 minuto: só a mensagem e a recomendação."
+        source: "K1 §6 Protocolo Diário Executável"
+    source: "K1 §6 Protocolo Diário Executável"
+interleaving:
+  enabled: true
+  rule_pt: |
+    Três recortes declarados antes de começar (por exemplo: escopo, risco e
+    recomendação; ou custo, prazo e impacto). A rodada 2 não repete a 1 e a
+    rodada 3 não repete a 2. A repetição é da tarefa (explicar sob pressão), não
+    do texto: repetição mecânica do mesmo monólogo aumenta o tédio e melhora
+    pouco a complexidade sintática (K1 §1).
+  source: "K1 §1 Repetição Temporizada 4/3/2"
+pre_chunks:
+  min: 3
+  max: 5
+  rule_pt: |
+    Antes da rodada 1, escolha de 3 a 5 blocos formulativos do tema e diga cada um
+    em voz alta. Eles são o andaime da fala, não frases prontas para ler: a
+    rodada 3 precisa usá-los inteiros, sem consultar a lista.
+  examples:
+    - "what we're optimizing for"
+    - "the trade-off is"
+    - "my recommendation is"
+    - "the constraint we have is"
+    - "that buys us"
+    - "the risk I see is"
+    - "push back on"
+    - "at this stage"
+  source: "K1 §1 Blocos Formulaicos e FSRS-6"
+corrections:
+  between_rounds: [1, 2]
+  min: 2
+  max: 3
+  kind: prompt
+  rule_pt: |
+    Entre a rodada 1 e a rodada 2, no máximo 2 ou 3 correções — e sempre por
+    prompt de autorreparo ('Did you drop the subject there? Try that clause
+    again.'), nunca por recast silencioso. Mais que isso vira aula no meio da
+    tarefa e derruba a fluência que a rodada 3 deveria medir.
+  source: "K1 §1 Feedback Corretivo Oral"
+self_assessment:
+  instrument_pt: "Rubrica de 4 critérios, nota de 1 a 4 por critério, marcada logo depois da rodada 3."
+  scale_min: 1
+  scale_max: 4
+  when_pt: "Depois da rodada 3, antes de ouvir a gravação; ouça a gravação e re marque só se a nota mudar de faixa."
+  criteria:
+    - id: pauses_mid_clause
+      label_pt: "Pausas no meio da oração"
+      anchor_low_pt: "1 — paro no meio da oração para buscar palavra em quase toda frase."
+      anchor_high_pt: "4 — pauso só em fronteira de oração, e para respirar."
+      source: "K1 §1 Repetição Temporizada 4/3/2"
+    - id: speech_rate
+      label_pt: "Velocidade (palavras por minuto)"
+      anchor_low_pt: "1 — mais lento que a rodada anterior; o tempo curto me obriga a cortar conteúdo."
+      anchor_high_pt: "4 — mesma quantidade de conteúdo em menos tempo, sem acelerar a ponto de perder clareza."
+      source: "K1 §1 Repetição Temporizada 4/3/2"
+    - id: repair_fillers
+      label_pt: "Fillers e autorreparos"
+      anchor_low_pt: "1 — muitos 'um/uh' e recomeços para corrigir a própria frase."
+      anchor_high_pt: "4 — zero recomeço; quando erro, conserto na palavra seguinte."
+      source: "K1 §1 Repetição Temporizada 4/3/2"
+    - id: target_chunks
+      label_pt: "Os chunks-alvo saíram inteiros"
+      anchor_low_pt: "1 — usei 0 ou 1 dos blocos preparados."
+      anchor_high_pt: "4 — usei os 3–5 blocos inteiros, no lugar certo."
+      source: "K1 §1 Blocos Formulaicos e FSRS-6"
+  source: "K1 §1 Repetição Temporizada 4/3/2"
+steps:
+  - step: 1
+    minutes: 3
+    action_pt: "Escolha os 3 recortes do tema e de 3 a 5 chunks; diga os chunks em voz alta uma vez."
+    source: "K1 §1 Blocos Formulaicos e FSRS-6"
+  - step: 2
+    minutes: 4
+    action_pt: "Rodada 1: recorte A, 4 minutos, sem texto, para o ouvinte A."
+    source: "K1 §1 Repetição Temporizada 4/3/2"
+  - step: 3
+    minutes: 2
+    action_pt: "2–3 correções por prompt e autoavaliação rápida; anote só o padrão que se repetiu."
+    source: "K1 §1 Feedback Corretivo Oral"
+  - step: 4
+    minutes: 3
+    action_pt: "Rodada 2: recorte B, 3 minutos, para o ouvinte B, usando os mesmos chunks."
+    source: "K1 §1 Repetição Temporizada 4/3/2"
+  - step: 5
+    minutes: 2
+    action_pt: "Rodada 3: recorte C, 2 minutos, para o ouvinte C; grave esta rodada."
+    source: "K1 §1 Repetição Temporizada 4/3/2"
+  - step: 6
+    minutes: 1
+    action_pt: "Marque a rubrica de 1 a 4 e escolha 1 chunk para reinjeção na próxima conversa."
+    source: "K2 §3.3 Reinjeção Espontânea"
+stop_rules:
+  - rule_pt: "Se você travar antes de 90 segundos, rode o modo 3/2/1 com o mesmo tema em vez de insistir no 4/3/2."
+    source: "K1 §6 Protocolo Diário Executável"
+  - rule_pt: "Se as três rodadas saírem quase idênticas, troque os recortes: repetição mecânica não aumenta complexidade sintática."
+    source: "K1 §1 Repetição Temporizada 4/3/2"
+  - rule_pt: "Se a rodada 3 não usar nenhum chunk, o problema é de preparação, não de fluência: repita a etapa 1 antes de refazer."
+    source: "K1 §1 Blocos Formulaicos e FSRS-6"

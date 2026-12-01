@@ -1,0 +1,57 @@
+{
+  "content_schema": "content_pragmatics",
+  "version": 1,
+  "id": "pragmatics",
+  "title": "Pragmática corporativa para B2 a C1",
+  "summary_pt": "Seis atos de fala do inglês corporativo treinados contra personas de fricção, com critérios de sucesso observáveis.",
+  "target_locale": "en-US",
+  "sources": ["K1 §1 Pragmática Explícita", "K1 §2 Pragmática corporativa e hedging"],
+  "grading_rule": {
+    "rule_pt": "O cenário é aprovado quando todos os critérios observáveis aparecem na transcrição, sem elogio à fluência e sem diagnóstico de pronúncia.",
+    "source": "K1 §6 Engenharia de Prompt Anti-Bajulação"
+  },
+  "speech_acts": [
+    {
+      "id": "refuse_deadline",
+      "label_pt": "Recusar prazo",
+      "definition_pt": "Dizer não a uma data com clareza, consequência e alternativa datada.",
+      "source": "K1 §2 Pragmática corporativa e hedging"
+    },
+    {
+      "id": "take_hold_turn",
+      "label_pt": "Tomar e segurar o turno",
+      "definition_pt": "Entrar no turno, manter a palavra sob interrupção e devolver a vez.",
+      "source": "K1 §1 Pragmática Explícita"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "prag_refuse_01",
+      "speech_act": "refuse_deadline",
+      "title": "Cliente quer a entrega na sexta",
+      "situation_pt": "O cliente pede a entrega na sexta e o time precisa de duas semanas.",
+      "target_act_pt": "Recusar a data na primeira resposta e oferecer uma alternativa datada.",
+      "pb_trap_pt": "I'll see if I can parece recusa educada, mas o americano lê como talvez.",
+      "chunks": [
+        { "text": "I'm not going to be able to hit Friday.", "register": "native", "function_pt": "recusa" },
+        { "text": "Here's what I can do: a draft by Wednesday.", "register": "native", "function_pt": "alternativa" },
+        { "text": "Would Wednesday work for you?", "register": "casual", "function_pt": "fechamento" }
+      ],
+      "success_criteria": [
+        {
+          "id": "explicit_no",
+          "observable_pt": "Diz can't ou won't be able to antes de justificar.",
+          "pass_pt": "A recusa aparece nas duas primeiras frases."
+        },
+        {
+          "id": "dated_alternative",
+          "observable_pt": "Oferece data ou entregável alternativo concreto.",
+          "pass_pt": "A alternativa nomeia entregável e data."
+        }
+      ],
+      "persona": "busy_client",
+      "turns_max": 6,
+      "source": "K1 §2 Pragmática corporativa e hedging"
+    }
+  ]
+}

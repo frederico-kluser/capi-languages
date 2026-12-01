@@ -1,0 +1,427 @@
+# Conteúdo editorial da taxonomia PB→EN (ROADMAP §4.2; evidência em K1 §2).
+#
+# Schema: content/schemas/content_pb_en.json
+# Verificação: .venv\Scripts\python.exe scripts\lint_content.py
+#
+# Regras editoriais deste arquivo (verificadas pelo lint, não pelo schema):
+#   * exatamente as 8 chaves de content/taxonomy/keys.yaml;
+#   * `detect` e `activities` idênticos ao bloco canônico (§3.6);
+#   * >= 5 exemplos errado → certo por chave;
+#   * pronúncia sem evidência acústica não vira card (ROADMAP §4.1).
+content_schema: content_pb_en
+version: 1
+target_locale: en-US
+explanation_locale: pt-BR
+ipa_convention: "General American, transcrição larga: /ː/ alonga a vogal, /ˈ/ marca o acento primário, /ɜːr/ é a vogal r-colorida."
+sources:
+  - "K1 §2 Epêntese vocálica"
+  - "K1 §2 Palatalização de /t, d/"
+  - "K1 §2 Colapso do espaço vocálico"
+  - "K1 §2 Ritmo e prosódia"
+  - "K1 §2 Sintaxe-pragmática"
+  - "K1 §2 Pragmática corporativa e hedging"
+notes_pt: |
+  Cada chave declara como é detectada. Pronúncia (/i–ɪ/, epêntese, palatalização,
+  prosódia) só entra com evidência acústica do CAPT; sintaxe e colocação vêm do
+  verbatim; pragmática exige o turno e a situação, não só a frase. As dicas em
+  português são para o aluno e devem caber em uma linha de card.
+taxonomy:
+  pb_epenthesis:
+    label_pt: "Epêntese vocálica [i]"
+    detect: acoustic
+    activities: [shadowing, minimal_pairs]
+    mechanism: |
+      O PB só admite /l, n, r, s/ em coda e não aceita /s/ + consoante no ataque
+      (K1 §2). O falante quebra a sílaba ilícita com [i]: sky vira [isˈkaj], story
+      vira [i]story, tape vira [ˈtejpi] e o morfema -ed vira [id].
+    detect_how_pt: |
+      Só acústica: o verbatim fica limpo e o desvio aparece na comparação entre o
+      ReferenceText e o áudio realmente ouvido (Azure ou Speechace). Sem CAPT, o
+      padrão não é registrado (ROADMAP §4.1).
+    examples:
+      - wrong: "We need to i-schedule the is-print."
+        right: "We need to schedule the sprint."
+        ipa: "/ˈskedʒuːl/ · /sprɪnt/ — o /s/ cola direto no /k/ e no /p/"
+        note_pt: "Não existe vogal entre /s/ e a consoante seguinte."
+        context: standup
+      - wrong: "Let's i-scope the i-sprint first."
+        right: "Let's scope the sprint first."
+        ipa: "/skoʊp/ · /sprɪnt/ — dois ataques /sk/ e /spr/"
+        note_pt: "Comece pelo /s/ surdo, colado na consoante seguinte."
+        context: meeting
+      - wrong: "I work-ed on the is-spec all week."
+        right: "I worked on the spec all week."
+        ipa: "/wɜːrkt/ — não [ˈwɜːrkɪd]"
+        note_pt: "Depois de /k/ surdo o -ed é só /t/: uma sílaba, não duas."
+        context: standup
+      - wrong: "The i-story for the i-stakeholders changed."
+        right: "The story for the stakeholders changed."
+        ipa: "/ˈstɔːri/ · /ˈsteɪkhoʊldərz/"
+        note_pt: "Ataque /st/ sem [i] e coda /-z/ sem vogal de apoio."
+        context: presentation
+      - wrong: "We fix-ed the is-screen bug."
+        right: "We fixed the screen bug."
+        ipa: "/fɪkst/ · /skriːn/"
+        note_pt: "/-kst/ é um só bloco: não soletre 'fix-ED'."
+        context: standup
+      - wrong: "That was a i-straight i-speech."
+        right: "That was a straight speech."
+        ipa: "/streɪt/ · /spiːtʃ/"
+        note_pt: "Três consoantes seguidas são permitidas em inglês: /str/ e /sp/."
+        context: presentation
+    pattern_keys:
+      - epenthesis_initial_s_cluster
+      - epenthesis_ed_suffix
+      - epenthesis_final_coda
+    tip_pt: "Nada de [i] antes do /s/ nem depois do -ed: 'schedule' é /ˈskedʒuːl/ e 'worked' é /wɜːrkt/."
+    source: "K1 §2 Epêntese vocálica"
+
+  pb_palatalization:
+    label_pt: "Palatalização de /t, d/"
+    detect: acoustic
+    activities: [shadowing, minimal_pairs]
+    mechanism: |
+      No PB, /t, d/ antes de /i/ palatalizam para [tʃ, dʒ] — e o hábito atravessa
+      para o inglês, inclusive no fim de palavra (K1 §2). About vira abou[tʃi] e
+      two vira [tʃju]; a correlação com a palatalização do idioleto do falante é
+      r = 0,776.
+    detect_how_pt: |
+      Só acústica: o CAPT devolve [tʃ] ou [dʒ] no lugar de /t, d/. O verbatim não
+      mostra nada de errado. Sem nota acústica, não registrar.
+    examples:
+      - wrong: "Let's talk about-chi the deadline."
+        right: "Let's talk about the deadline."
+        ipa: "/əˈbaʊt/ — língua no alvéolo, sem chiado"
+        note_pt: "O /t/ final não ganha [ʃ] nem vogal depois."
+        context: meeting
+      - wrong: "We have tchu options."
+        right: "We have two options."
+        ipa: "/tuː/ — não [tʃu]"
+        note_pt: "/t/ + /uː/: a língua não encosta no palato."
+        context: meeting
+      - wrong: "The tcheam needs another day."
+        right: "The team needs another day."
+        ipa: "/tiːm/ — não [tʃim]"
+        note_pt: "Segure o /t/ alveolar antes do /iː/ longo."
+        context: standup
+      - wrong: "I dji-d the review myself."
+        right: "I did the review myself."
+        ipa: "/dɪd/ — não [dʒid]"
+        note_pt: "O /d/ e o /ɪ/ são curtos e secos."
+        context: one_on_one
+      - wrong: "The si-tchi office opens at nine."
+        right: "The city office opens at nine."
+        ipa: "/ˈsɪti/ — não [ˈsɪtʃi]"
+        note_pt: "Aqui o /t/ é uma batida rápida, sem fricção."
+        context: meeting
+      - wrong: "The importan-tchi thing is the date."
+        right: "The important thing is the date."
+        ipa: "/ɪmˈpɔːrtnt/ — o /t/ final é alveolar"
+        note_pt: "Termine no /t/, sem [ʃ] e sem [i]."
+        context: standup
+    pattern_keys:
+      - palatalization_t_before_i
+      - palatalization_d_before_i
+      - palatalization_final_t
+    tip_pt: "A língua toca o alvéolo e sai direto: nada de [tʃ] em 'about', 'team' ou 'city'."
+    source: "K1 §2 Palatalização de /t, d/"
+
+  vowel_collapse:
+    label_pt: "Colapso do espaço vocálico (tensa/frouxa)"
+    detect: acoustic
+    activities: [minimal_pairs]
+    mechanism: |
+      O PB tem 7 vogais orais tônicas contra 11 do inglês americano; os pares
+      tensa/frouxa fundem (K1 §2). O /ɪ/ de ship soa como /iː/ de sheep, o /æ/ de
+      bad cai em /ɛ/ de bed e o /ʊ/ de full vira /uː/ de fool.
+    detect_how_pt: |
+      Só acústica: o CAPT mede a distância entre a vogal esperada e a ouvida. Até
+      pós-graduandos brasileiros mostram distância reduzida em /i–ɪ/ (K1 §2); o
+      verbatim nunca revela o problema.
+    examples:
+      - wrong: "We ship (soa 'sheep') the build on Friday."
+        right: "We ship the build on Friday."
+        ipa: "/ʃɪp/ — frouxo e curto, não /ʃiːp/"
+        note_pt: "/ɪ/ é mais relaxado e mais curto que /iː/."
+        context: standup
+      - wrong: "Take a seat (soa 'sit')."
+        right: "Take a seat."
+        ipa: "/siːt/ — tenso e longo, não /sɪt/"
+        note_pt: "Alongue o /iː/; o /ɪ/ encurta a palavra."
+        context: meeting
+      - wrong: "That's a bad (soa 'bed') assumption."
+        right: "That's a bad assumption."
+        ipa: "/bæd/ — boca mais aberta que /bɛd/"
+        note_pt: "/æ/ abre o maxilar; /ɛ/ fica entre /e/ e /ɛ/ do PB."
+        context: meeting
+      - wrong: "We need the full (soa 'fool') picture."
+        right: "We need the full picture."
+        ipa: "/fʊl/ — não /fuːl/"
+        note_pt: "/ʊ/ é curto e centralizado, com lábios menos arredondados."
+        context: negotiation
+      - wrong: "The client said (soa 'sad') no."
+        right: "The client said no."
+        ipa: "/sɛd/ — não /sæd/"
+        note_pt: "said é /sɛd/: boca média, sem abrir o /æ/."
+        context: negotiation
+      - wrong: "Could (soa 'cooed') you send the deck?"
+        right: "Could you send the deck?"
+        ipa: "/kʊd/ — não /kuːd/"
+        note_pt: "could tem /ʊ/ curto; cooed tem /uː/ longo."
+        context: standup
+    pattern_keys:
+      - vowel_i_ih_merge
+      - vowel_e_ae_merge
+      - vowel_u_uh_merge
+    tip_pt: "Tensa é longa e espalhada; frouxa é curta e relaxada. ship ≠ sheep, bad ≠ bed, full ≠ fool."
+    source: "K1 §2 Colapso do espaço vocálico"
+
+  stress_timing:
+    label_pt: "Ritmo silábico e acento"
+    detect: acoustic_prosody
+    activities: [shadowing]
+    mechanism: |
+      O PB reduz menos as vogais átonas que o inglês e transfere ritmo mais
+      silábico, contornos entoacionais próprios e acento lexical deslocado em
+      cognatos (K1 §2). Palavras funcionais saem sem schwa e a proeminência fica
+      achatada.
+    detect_how_pt: |
+      Só acústica de prosódia (ProsodyScore, contorno de F0 e pausas). É o ponto
+      mais fraco do ASR: entonação e ritmo ficam em g ≈ 0,37 na meta-análise de
+      CAPT (K1 §1). Sem prosódia medida, não registrar.
+    examples:
+      - wrong: "We need an A-na-ly-sis of the numbers."
+        right: "We need a-NA-ly-sis of the numbers."
+        ipa: "/əˈnæləsɪs/ — acento em 'na'"
+        note_pt: "O acento cai na segunda sílaba e o resto reduz."
+        context: presentation
+      - wrong: "That's a ca-te-GO-ry issue."
+        right: "That's a CAT-a-go-ry issue."
+        ipa: "/ˈkætəɡɔːri/ — acento na primeira"
+        note_pt: "Categoria em português não manda no acento de category."
+        context: meeting
+      - wrong: "The DE-velop-ment slipped."
+        right: "The de-VEL-op-ment slipped."
+        ipa: "/dɪˈvɛləpmənt/"
+        note_pt: "Duas reduções: /dɪ/ e /ə/ final de -ment."
+        context: standup
+      - wrong: "I sent it TO the team FOR review."
+        right: "I sent it tə the team fər review."
+        ipa: "/tə/ · /fər/ — schwa, não vogal cheia"
+        note_pt: "Preposições átonas viram schwa; a proeminência vai para o conteúdo."
+        context: meeting
+      - wrong: "He's very in-te-RES-ted."
+        right: "He's very IN-tres-ted."
+        ipa: "/ˈɪntrəstɪd/ — três sílabas, acento na primeira"
+        note_pt: "Não pronuncie 'in-te-res-ted': o /ə/ do meio quase desaparece."
+        context: interview
+      - wrong: "That's a sig-ni-fi-CANT gap."
+        right: "That's a sig-NIF-i-cant gap."
+        ipa: "/sɪɡˈnɪfɪkənt/"
+        note_pt: "O acento é na terceira sílaba, não no fim."
+        context: presentation
+    pattern_keys:
+      - lexical_stress_shift
+      - missing_schwa_reduction
+      - even_syllable_timing
+    tip_pt: "Uma sílaba forte, o resto vira schwa. 'Analysis' é a-NA-ly-sis; 'development' é de-VEL-op-ment."
+    source: "K1 §2 Ritmo e prosódia"
+
+  pro_drop_syntax:
+    label_pt: "Pro-drop: sujeito, expletivo e objeto nulos"
+    detect: text
+    activities: [self_repair_drill]
+    mechanism: |
+      O PB licencia sujeitos e objetos nulos e dispensa o expletivo; o inglês
+      exige sujeito em toda oração e objeto explícito (K1 §2). O falante produz
+      'is very important to align' e 'I reviewed and sent'.
+    detect_how_pt: |
+      Texto (verbatim): o padrão aparece na transcrição literal do turno e dispensa
+      CAPT. A correção é por prompt de autorreparo, não por recast (K1 §1).
+    examples:
+      - wrong: "Is very important to align the scope first."
+        right: "It's very important to align the scope first."
+        ipa: "/ɪts/ — o expletivo 'it' é obrigatório"
+        note_pt: "Toda oração precisa de sujeito; o expletivo 'it' não tem tradução."
+        context: meeting
+      - wrong: "We need to decide, but is not clear yet."
+        right: "We need to decide, but it's not clear yet."
+        ipa: "/ɪts/ — não comece a oração no verbo"
+        note_pt: "O sujeito não é recuperável: repita 'it'."
+        context: standup
+      - wrong: "I reviewed the doc and sent."
+        right: "I reviewed the doc and sent it."
+        ipa: "/sɛnt ɪt/ — objeto explícito"
+        note_pt: "O verbo 'send' pede objeto: sent what?"
+        context: written_followup
+      - wrong: "Are two options on the table."
+        right: "There are two options on the table."
+        ipa: "/ðɛr ɑːr/ — expletivo 'there'"
+        note_pt: "Existência em inglês começa com 'there are'."
+        context: meeting
+      - wrong: "Seems the deploy failed."
+        right: "It seems the deploy failed."
+        ipa: "/ɪt siːmz/"
+        note_pt: "'Seems' sem sujeito é PB; em inglês é 'It seems'."
+        context: standup
+      - wrong: "The client asked for a discount and we gave."
+        right: "The client asked for a discount and we gave them one."
+        ipa: "/ðɛm wʌn/ — dê o objeto"
+        note_pt: "'gave' sozinho fica sem complemento: gave what, to whom?"
+        context: negotiation
+    pattern_keys:
+      - missing_dummy_it
+      - missing_expletive_there
+      - null_object
+    tip_pt: "Nenhuma oração inglesa começa no verbo: 'It is', 'There are', 'I sent it'."
+    source: "K1 §2 Sintaxe-pragmática"
+
+  passive_overlap:
+    label_pt: "Passiva com 'se' e sobreposição sintática"
+    detect: text
+    activities: [self_repair_drill]
+    mechanism: |
+      O PB emprega passiva sintética com 'se' (faz-se, alugam-se) e proíbe
+      preposition stranding; o falante transpõe isso para o inglês e produz
+      passivas sem sujeito ou com a preposição truncada (K1 §2).
+    detect_how_pt: |
+      Texto (verbatim): conta a estrutura da oração, não o som. Ocorre em até
+      37,6% dos intermediários na passiva (K1 §2). Corrigir com prompt de
+      autorreparo.
+    examples:
+      - wrong: "Was decided that we postpone the launch."
+        right: "We decided to postpone the launch."
+        ipa: "/wi dɪˈsaɪdɪd/ — sujeito agente explícito"
+        note_pt: "Se você não diz quem decidiu, a frase fica sem sujeito em inglês."
+        context: meeting
+      - wrong: "Is necessary to be made a review."
+        right: "A review needs to be done."
+        ipa: "/əˈrɛvjuː/ — sujeito antes da passiva"
+        note_pt: "Escolha o sujeito ('a review') e conjugate o verbo nele."
+        context: written_followup
+      - wrong: "The topic was talked in the meeting."
+        right: "The topic was talked about in the meeting."
+        ipa: "/tɔːkt əˈbaʊt/ — a preposição fica no fim"
+        note_pt: "Em inglês a preposição não some: talked about, looked at, paid for."
+        context: meeting
+      - wrong: "It was spoken about the budget."
+        right: "We talked about the budget."
+        ipa: "/wi tɔːkt/ — agente explícito"
+        note_pt: "A passiva com 'se' não vira 'it was spoken': dê o agente."
+        context: meeting
+      - wrong: "Are made many changes in the app."
+        right: "Many changes were made to the app."
+        ipa: "/ˈmɛni ˈtʃeɪndʒɪz/ — sujeito no começo"
+        note_pt: "O sujeito paciente abre a passiva: many changes were made."
+        context: written_followup
+      - wrong: "Here sells coffee."
+        right: "Coffee is sold here."
+        ipa: "/koʊfi ɪz soʊld/ — passiva com sujeito"
+        note_pt: "'Vende-se café' não vira 'sells coffee': use 'is sold'."
+        context: demo
+    pattern_keys:
+      - subjectless_passive
+      - missing_stranding
+      - se_passive_transfer
+    tip_pt: "A passiva inglesa precisa de sujeito e não perde a preposição: 'The topic was talked about'."
+    source: "K1 §2 Sintaxe-pragmática"
+
+  collocation_gap:
+    label_pt: "Colocação literal e pouco idiomática"
+    detect: text
+    activities: [chunk_drill, register_rewrite]
+    mechanism: |
+      O falante traduz a colocação do PB palavra por palavra em vez de acionar o
+      bloco formulado em inglês (K1 §1). 'Tomar uma decisão' vira take a decision,
+      'fazer uma reunião' vira do a meeting e 'ter uma dúvida' vira I have a doubt.
+    detect_how_pt: |
+      Texto (verbatim): comparação com o léxico de colocações, sem sinal acústico.
+      O sintetizador propõe até 3 colocações perdidas por sessão (ROADMAP §4.1).
+    examples:
+      - wrong: "We need to make a fast decision."
+        right: "We need to make a quick decision."
+        ipa: "/kwɪk/ — 'fast' é velocidade física, não decisão"
+        note_pt: "Decisão é 'quick', não 'fast'."
+        context: meeting
+      - wrong: "We have to take a decision by Friday."
+        right: "We have to make a decision by Friday."
+        ipa: "/meɪk/ — colocation: make a decision"
+        note_pt: "Em inglês a decisão se 'makes', não se 'takes'."
+        context: meeting
+      - wrong: "Let's do a meeting on Monday."
+        right: "Let's hold a meeting on Monday."
+        ipa: "/hoʊld/ — ou 'run a meeting'"
+        note_pt: "Reunião se 'holds' ou se 'runs'; 'do' não funciona."
+        context: standup
+      - wrong: "I have a doubt about the second point."
+        right: "I have a question about the second point."
+        ipa: "/ˈkwɛstʃən/ — não 'doubt'"
+        note_pt: "'Doubt' é descrença; dúvida no sentido de pergunta é 'question'."
+        context: meeting
+      - wrong: "Can you give a look at the numbers?"
+        right: "Can you take a look at the numbers?"
+        ipa: "/teɪk ə lʊk/"
+        note_pt: "'Dar uma olhada' é 'take a look', não 'give a look'."
+        context: written_followup
+      - wrong: "It depends of the client."
+        right: "It depends on the client."
+        ipa: "/dɪˈpɛndz ɑːn/"
+        note_pt: "A preposição muda com o verbo: depend on, rely on, focus on."
+        context: interview
+    pattern_keys:
+      - literal_collocation
+      - wrong_preposition_collocation
+      - missing_light_verb
+    tip_pt: "Aprenda a colocação inteira: make a decision, hold a meeting, take a look, depend on."
+    source: "K1 §1 Blocos Formulaicos e FSRS-6"
+
+  pragmatic_hedging:
+    label_pt: "Pragmática corporativa e hedging"
+    detect: text_context
+    activities: [pragmatics_roleplay, register_rewrite]
+    mechanism: |
+      O PB protege a 'face' com recusas indiretas, suavizadores e mitigação; o
+      falante transpõe isso para o inglês corporativo (K1 §2). 'I'll see if I can'
+      parece educado em português, mas o americano lê como 'talvez' e volta a
+      cobrar no dia seguinte.
+    detect_how_pt: |
+      Texto + contexto: a mesma frase é adequada ou evasiva conforme o ato de fala
+      e a relação entre os falantes. Exige o turno inteiro e a situação, não só a
+      transcrição (ROADMAP §4.1, pragmatic_note).
+    examples:
+      - wrong: "I'll see if I can."
+        right: "I can't hit Friday, but I can get you a working draft by Wednesday."
+        ipa: "/aɪ kænt/ — recusa explícita + alternativa datada"
+        note_pt: "'I'll see if I can' não é recusa: é 'talvez' para o americano."
+        context: negotiation
+      - wrong: "Maybe I think it's not possible."
+        right: "I don't think that's feasible on this timeline."
+        ipa: "/aɪ doʊnt θɪŋk/ — posição clara"
+        note_pt: "Empilhar 'maybe' e 'I think' apaga a posição."
+        context: meeting
+      - wrong: "It's a little bit complicated, no?"
+        right: "There are two blockers here. Let me walk you through them."
+        ipa: "/tuː ˈblɑːkərz/ — nomeie o problema"
+        note_pt: "Tag question não substitui a informação: diga qual é o bloqueio."
+        context: standup
+      - wrong: "I will try to verify and return."
+        right: "I'll check with finance and get back to you by 3 p.m."
+        ipa: "/baɪ θriː piː ɛm/ — compromisso datado"
+        note_pt: "'Try to return' não tem prazo; dê hora e responsável."
+        context: negotiation
+      - wrong: "Perhaps that could be maybe a problem."
+        right: "That's a risk. Here's the impact."
+        ipa: "/ðæts ə rɪsk/ — hedged calibrado"
+        note_pt: "Um hedge basta: 'that's a risk' já é prudente e soa firme."
+        context: presentation
+      - wrong: "Yes, no problem."
+        right: "I can't commit to Friday. I can commit to Tuesday."
+        ipa: "/aɪ kænt kəˈmɪt/ — limite explícito"
+        note_pt: "Aceitar para evitar atrito custa credibilidade: recuse e ofereça data."
+        context: negotiation
+    pattern_keys:
+      - evasive_refusal
+      - overhedged_claim
+      - literal_modal_transfer
+    tip_pt: "Recusa = 'I can't' + alternativa + data. Hedge calibrado é um só: 'my read is', 'I'd say', 'that's a risk'."
+    source: "K1 §2 Pragmática corporativa e hedging"
