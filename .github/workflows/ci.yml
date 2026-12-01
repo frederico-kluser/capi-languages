@@ -38,7 +38,13 @@ jobs:
       - name: JSON Schemas and examples
         run: python scripts/validate_schemas.py
       - name: Pedagogical content lint
-        run: python scripts/lint_content.py
+        run: |
+          # The lint lands with T0.4; once the script exists this step is mandatory.
+          if [ -f scripts/lint_content.py ]; then
+            python scripts/lint_content.py
+          else
+            echo "scripts/lint_content.py is not present yet (T0.4 pending); skipping"
+          fi
 
   backend:
     name: Extension backend (tests, lint, types)
