@@ -1,0 +1,43 @@
+# Golden set of the insights synthesizer (ROADMAP §7 T3.5, §3.9 eval layer).
+#
+# T1.2 owns `eval/` and its `eval/golden/manifest.yaml` (the audio golden set of
+# verbatim/CAPT). The synthesizer needs *session-level* annotations instead: whole
+# verbatim sessions with the PB→EN patterns a correct analysis must find. This
+# sibling manifest keeps that dataset separate so neither evaluator can break the
+# other's contract; T1.2 may later fold these sessions into its manifest and keep
+# the same fixture shape.
+#
+# What each fixture holds (eval/golden/synthesizer/sessions/*.json):
+#   session          session_id/kind/persona/scenario — exactly what the worker sees
+#   learner_profile  level, professional domain, goals, languages
+#   utterances       verbatim turns with utterance_id and speaker (learner|tutor|other)
+#   existing_error_nodes  optional: the graph the model is asked to deduplicate against
+#   fluency_metrics  measured metrics (T4.2); 0 when not measured
+#   model_output     a SessionInsights document. These are HAND-AUTHORED placeholders
+#                    for T1.2's recorded answers: the offline score measures the
+#                    harness, not the model. Use --live for quality measurement.
+#   gold             the annotated error patterns the synthesizer must find
+#
+# Annotations are limited to the text-detectable taxonomies of ROADMAP §4.2
+# (pro_drop_syntax, passive_overlap, collocation_gap, pragmatic_hedging): v1 has no
+# acoustic evidence, so pronunciation patterns are out of scope by design.
+version: 1
+schema: session_insights
+dataset: synthesizer
+description_pt: >
+  Duas sessões B2 do domínio profissional (negociação de escopo e planning de
+  standup) com os padrões PB→EN que o sintetizador v1 deve encontrar. Servem para
+  medir recall/precisão por taxonomia e para exercitar o validador de evidências.
+scoring_taxonomies:
+  - pro_drop_syntax
+  - passive_overlap
+  - collocation_gap
+  - pragmatic_hedging
+thresholds:
+  recall: 0.70
+  precision: 0.80
+sessions:
+  - id: negotiation_scope
+    fixture: eval/golden/synthesizer/sessions/negotiation_scope.json
+  - id: standup_planning
+    fixture: eval/golden/synthesizer/sessions/standup_planning.json
