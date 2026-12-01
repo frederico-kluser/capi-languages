@@ -86,7 +86,7 @@ export function decodeFlowMessage(topic: string, payload: Uint8Array): WireFlowM
   try {
     const text = new TextDecoder().decode(payload)
     const value = JSON.parse(text) as unknown
-    if (typeof value !== 'object' || value === null) return null
+    if (typeof value !== 'object' || value === null || Array.isArray(value)) return null
     const message = value as WireFlowMessage
     if (message.kind && message.kind !== 'four_three_two') return null
     return message
