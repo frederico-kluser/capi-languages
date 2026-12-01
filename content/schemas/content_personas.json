@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-project.dev/schemas/content_personas.json",
+  "title": "Friction personas",
+  "description": "Adversarial role-play personas and the global anti-sycophancy rules of ROADMAP §7 T0.4 (evidence in K1 §1, K1 §2 and K1 §6). Editorial minimums (at least 6 personas, the six required friction types present) are enforced by scripts/lint_content.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "content_schema",
+    "version",
+    "id",
+    "title",
+    "summary_pt",
+    "target_locale",
+    "sources",
+    "global_rules",
+    "personas"
+  ],
+  "properties": {
+    "content_schema": { "const": "content_personas" },
+    "version": { "type": "integer", "minimum": 1 },
+    "id": { "const": "personas" },
+    "title": { "type": "string", "minLength": 10 },
+    "summary_pt": { "type": "string", "minLength": 60 },
+    "target_locale": { "const": "en-US" },
+    "sources": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/citation" }
+    },
+    "global_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "rule_pt", "source"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$" },
+          "rule_pt": { "type": "string", "minLength": 20 },
+          "source": { "$ref": "#/$defs/citation" }
+        }
+      }
+    },
+    "personas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "role_pt",
+          "register",
+          "friction_traits",
+          "behavior_rules",
+          "opening_line",
+          "push_back_on",
+          "never",
+          "max_reply_sentences",
+          "target_acts",
+          "source"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$" },
+          "name": { "type": "string", "minLength": 3 },
+          "role_pt": { "type": "string", "minLength": 20 },
+          "register": { "enum": ["casual", "neutral", "formal"] },
+          "friction_traits": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 5 }
+          },
+          "behavior_rules": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 15 }
+          },
+          "opening_line": { "type": "string", "minLength": 10 },
+          "push_back_on": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 3 }
+          },
+          "never": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 5 }
+          },
+          "max_reply_sentences": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "target_acts": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "refuse_deadline",
+                "disagree_politely",
+                "negotiate_scope",
+                "give_negative_feedback",
+                "calibrated_hedging",
+                "take_hold_turn"
+              ]
+            }
+          },
+          "source": { "$ref": "#/$defs/citation" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "citation": {
+      "type": "string",
+      "minLength": 7,
+      "pattern": "^(K1|K2) §[0-9]+(\\.[0-9]+)?( .*)?$",
+      "description": "Provenance: a Part III section (K1 or K2) that supports the item."
+    }
+  }
+}

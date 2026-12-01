@@ -1,0 +1,323 @@
+[
+  {
+    "content_schema": "content_protocol_four_three_two",
+    "version": 1,
+    "id": "four_three_two",
+    "title": "4/3/2 modificado com tópicos intercalados",
+    "activity": "four_three_two",
+    "strand": "fluency",
+    "summary_pt": "Três entregas do mesmo tipo de tarefa em 4, 3 e 2 minutos, com recortes de tema diferentes e no máximo 2–3 correções por prompt entre a primeira e a segunda rodada.",
+    "student_profile_pt": "Falante B2 que planeja demais antes de falar e perde velocidade em reuniões não roteirizadas; usa apenas vocabulário já dominado.",
+    "sources": [
+      "K1 §1 Repetição Temporizada 4/3/2",
+      "K1 §1 Feedback Corretivo Oral",
+      "K1 §6 Protocolo Diário Executável"
+    ],
+    "constraints": [
+      {
+        "id": "known_vocabulary_only",
+        "rule_pt": "Só vocabulário e estruturas já dominados; o objetivo é velocidade, não conteúdo novo.",
+        "source": "K1 §1 Repetição Temporizada 4/3/2"
+      }
+    ],
+    "modes": {
+      "full": {
+        "label_pt": "Rodada completa 4/3/2",
+        "rounds": [
+          {
+            "round": 1,
+            "minutes": 4,
+            "seconds": 240,
+            "listener_pt": "Persona ou ouvinte A, sem interrupção.",
+            "focus_pt": "Cobrir o recorte A antes do limite apertar.",
+            "source": "K1 §1 Repetição Temporizada 4/3/2"
+          },
+          {
+            "round": 2,
+            "minutes": 3,
+            "seconds": 180,
+            "listener_pt": "Persona ou ouvinte B, com o recorte B.",
+            "focus_pt": "Mais conteúdo no mesmo tempo, sem pausa de planejamento.",
+            "source": "K1 §1 Repetição Temporizada 4/3/2"
+          },
+          {
+            "round": 3,
+            "minutes": 2,
+            "seconds": 120,
+            "listener_pt": "Persona ou ouvinte C; esta rodada é gravada.",
+            "focus_pt": "O essencial em 2 minutos, com o mesmo padrão prosódico.",
+            "source": "K1 §1 Repetição Temporizada 4/3/2"
+          }
+        ],
+        "source": "K1 §1 Repetição Temporizada 4/3/2"
+      },
+      "short": {
+        "label_pt": "Modo curto 3/2/1 (dia curto)",
+        "rounds": [
+          {
+            "round": 1,
+            "minutes": 3,
+            "seconds": 180,
+            "listener_pt": "Persona ou ouvinte A, recorte A.",
+            "focus_pt": "Recorte A em 3 minutos.",
+            "source": "K1 §6 Protocolo Diário Executável"
+          },
+          {
+            "round": 2,
+            "minutes": 2,
+            "seconds": 120,
+            "listener_pt": "Persona ou ouvinte B, recorte B.",
+            "focus_pt": "Recorte B em 2 minutos.",
+            "source": "K1 §6 Protocolo Diário Executável"
+          },
+          {
+            "round": 3,
+            "minutes": 1,
+            "seconds": 60,
+            "listener_pt": "Persona ou ouvinte C; rodada gravada.",
+            "focus_pt": "Só a mensagem e a recomendação em 1 minuto.",
+            "source": "K1 §6 Protocolo Diário Executável"
+          }
+        ],
+        "source": "K1 §6 Protocolo Diário Executável"
+      }
+    },
+    "interleaving": {
+      "enabled": true,
+      "rule_pt": "Três recortes declarados antes de começar; a rodada 2 não repete a 1 e a rodada 3 não repete a 2.",
+      "source": "K1 §1 Repetição Temporizada 4/3/2"
+    },
+    "pre_chunks": {
+      "min": 3,
+      "max": 5,
+      "rule_pt": "Escolha de 3 a 5 blocos formulativos do tema e diga cada um em voz alta antes da rodada 1.",
+      "examples": ["what we're optimizing for", "the trade-off is", "my recommendation is"],
+      "source": "K1 §1 Blocos Formulaicos e FSRS-6"
+    },
+    "corrections": {
+      "between_rounds": [1, 2],
+      "min": 2,
+      "max": 3,
+      "kind": "prompt",
+      "rule_pt": "No máximo 2 ou 3 correções entre a primeira e a segunda entrega, sempre por prompt de autorreparo.",
+      "source": "K1 §1 Feedback Corretivo Oral"
+    },
+    "self_assessment": {
+      "instrument_pt": "Rubrica de quatro critérios com nota de 1 a 4, marcada depois da rodada 3.",
+      "scale_min": 1,
+      "scale_max": 4,
+      "when_pt": "Depois da rodada 3, antes de ouvir a gravação, e revista se a nota mudar de faixa.",
+      "criteria": [
+        {
+          "id": "pauses_mid_clause",
+          "label_pt": "Pausas no meio da oração",
+          "anchor_low_pt": "1 — paro no meio da oração em quase toda frase.",
+          "anchor_high_pt": "4 — pauso só em fronteira de oração.",
+          "source": "K1 §1 Repetição Temporizada 4/3/2"
+        },
+        {
+          "id": "repair_fillers",
+          "label_pt": "Fillers e autorreparos",
+          "anchor_low_pt": "1 — muitos recomeços para corrigir a frase.",
+          "anchor_high_pt": "4 — erro corrigido na palavra seguinte.",
+          "source": "K1 §1 Repetição Temporizada 4/3/2"
+        },
+        {
+          "id": "target_chunks",
+          "label_pt": "Os chunks-alvo saíram inteiros",
+          "anchor_low_pt": "1 — usei 0 ou 1 dos blocos preparados.",
+          "anchor_high_pt": "4 — usei todos os blocos no lugar certo.",
+          "source": "K1 §1 Blocos Formulaicos e FSRS-6"
+        }
+      ],
+      "source": "K1 §1 Repetição Temporizada 4/3/2"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "minutes": 3,
+        "action_pt": "Escolher os três recortes do tema e de 3 a 5 chunks, dizendo-os em voz alta.",
+        "source": "K1 §1 Blocos Formulaicos e FSRS-6"
+      },
+      {
+        "step": 2,
+        "minutes": 4,
+        "action_pt": "Rodada 1 com o recorte A, sem texto, para o ouvinte A.",
+        "source": "K1 §1 Repetição Temporizada 4/3/2"
+      },
+      {
+        "step": 3,
+        "minutes": 2,
+        "action_pt": "Duas ou três correções por prompt e autoavaliação rápida do padrão repetido.",
+        "source": "K1 §1 Feedback Corretivo Oral"
+      }
+    ],
+    "stop_rules": [
+      {
+        "rule_pt": "Se travar antes de 90 segundos, rodar o modo 3/2/1 com o mesmo tema.",
+        "source": "K1 §6 Protocolo Diário Executável"
+      }
+    ]
+  },
+  {
+    "content_schema": "content_protocol_shadowing",
+    "version": 1,
+    "id": "shadowing",
+    "title": "Shadowing prosódico de 60 a 90 segundos",
+    "activity": "shadowing",
+    "strand": "study",
+    "summary_pt": "Vocalização simultânea de um trecho nativo de 60–90 segundos, em sessões de 10–15 minutos, com 5–8 repetições e a última tentativa gravada.",
+    "student_profile_pt": "Falante B2 com sintaxe estável e prosódia silábica: reduz pouco as vogais átonas e desloca o acento em cognatos.",
+    "sources": ["K1 §1 Shadowing Prosódico e HVPT", "K1 §6 Protocolo Diário Executável"],
+    "passage": {
+      "seconds_min": 60,
+      "seconds_max": 90,
+      "comprehension_first": true,
+      "video_face_visible": true,
+      "rule_pt": "Escolha um trecho autêntico de 60 a 90 segundos e compreenda tudo antes de sombrear.",
+      "source": "K1 §1 Shadowing Prosódico e HVPT"
+    },
+    "repetitions": {
+      "min": 5,
+      "max": 8,
+      "rule_pt": "No máximo 5–8 repetições do mesmo trecho por sessão; troque o áudio em vez de repetir a nona vez.",
+      "source": "K1 §1 Shadowing Prosódico e HVPT"
+    },
+    "session": {
+      "minutes_min": 10,
+      "minutes_max": 15,
+      "per_week_min": 3,
+      "per_week_max": 4,
+      "rule_pt": "Sessões curtas de 10 a 15 minutos, de 3 a 4 vezes por semana.",
+      "source": "K1 §1 Shadowing Prosódico e HVPT"
+    },
+    "recording": {
+      "record_last_take": true,
+      "takes_kept": 1,
+      "compare_pt": "Grave só a última tentativa e compare acento, redução de vogal átona e contorno com o original.",
+      "source": "K1 §1 Shadowing Prosódico e HVPT"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "minutes": 1,
+        "action_pt": "Escutar o trecho uma vez sem texto, só para pegar o contorno geral.",
+        "source": "K1 §1 Shadowing Prosódico e HVPT"
+      },
+      {
+        "step": 2,
+        "minutes": 2,
+        "action_pt": "Ler o transcrito e resolver o que não entendeu antes de sombrear.",
+        "source": "K1 §1 Shadowing Prosódico e HVPT"
+      },
+      {
+        "step": 3,
+        "minutes": 6,
+        "action_pt": "Sombrear de 5 a 8 vezes, do sussurro à voz cheia, sempre junto com o áudio.",
+        "source": "K1 §1 Shadowing Prosódico e HVPT"
+      }
+    ],
+    "feedback": {
+      "focus": ["rhythm", "word_stress", "schwa_reduction"],
+      "avoid": ["isolated_phoneme_guessing", "accent_erasure"],
+      "rule_pt": "O feedback é sobre ritmo, acento de palavra e redução, nunca sobre fonema isolado.",
+      "source": "K1 §1 Shadowing Prosódico e HVPT"
+    },
+    "fade_out": {
+      "rule_pt": "Depois de 5–8 repetições do mesmo trecho, troque o áudio em vez de insistir.",
+      "source": "K1 §1 Shadowing Prosódico e HVPT"
+    }
+  },
+  {
+    "content_schema": "content_protocol_daily_plan",
+    "version": 1,
+    "id": "daily_plan",
+    "title": "Plano diário de 60 minutos nos Quatro Pilares",
+    "summary_pt": "Quatro blocos de 15 minutos, um por pilar de Nation, para que nenhum pilar fique sem tempo e nenhum passe de 25% da rotina.",
+    "student_profile_pt": "Brasileiro B2 com 60 minutos por dia de prática deliberada e inglês de trabalho em reuniões, negociação e apresentação.",
+    "sources": ["K1 §1 Quatro Pilares", "K1 §6 Protocolo Diário Executável"],
+    "total_minutes": 60,
+    "blocks": [
+      {
+        "id": "input_mining",
+        "window": "00:00–15:00",
+        "minutes": 15,
+        "share": 0.25,
+        "strand": "input",
+        "slots": [
+          { "activity": "mining", "minutes": 15, "source": "K1 §6 Protocolo Diário Executável" }
+        ],
+        "in_app_pt": "asbplayer para mining e fila de revisão falada.",
+        "offline_pt": "asbplayer com legenda em inglês e Anki FSRS-6.",
+        "rule_pt": "Capture de 5 a 8 frases quase entendidas, dentro da faixa de 95–98% de palavras conhecidas.",
+        "source": "K1 §1 Quatro Pilares"
+      },
+      {
+        "id": "phonetics_prosody_vocab",
+        "window": "15:00–30:00",
+        "minutes": 15,
+        "share": 0.25,
+        "strand": "study",
+        "slots": [
+          { "activity": "shadowing", "minutes": 10, "source": "K1 §1 Shadowing Prosódico e HVPT" },
+          { "activity": "minimal_pairs", "minutes": 5, "source": "K1 §1 Shadowing Prosódico e HVPT" }
+        ],
+        "alternates": [
+          {
+            "activity": "word_game",
+            "minutes": 5,
+            "replaces_pt": "os 5 minutos de drill dirigido, em dia com palavras vencidas.",
+            "source": "K1 §1 Blocos Formulaicos e FSRS-6"
+          }
+        ],
+        "in_app_pt": "Shadowing e drill dirigido no app, com minigame opcional.",
+        "offline_pt": "Shadowing no asbplayer e ELSA ou BoldVoice no contraste.",
+        "rule_pt": "Dez minutos de shadowing e cinco de treino dirigido no contraste que o relatório apontou.",
+        "source": "K1 §6 Protocolo Diário Executável"
+      },
+      {
+        "id": "fluency",
+        "window": "30:00–45:00",
+        "minutes": 15,
+        "share": 0.25,
+        "strand": "fluency",
+        "slots": [
+          { "activity": "four_three_two", "minutes": 15, "source": "K1 §1 Repetição Temporizada 4/3/2" }
+        ],
+        "in_app_pt": "4/3/2 em Pipecat Flows com estúdio de takes.",
+        "offline_pt": "4/3/2 gravado no celular com três recortes de tema.",
+        "rule_pt": "Uma rodada do 4/3/2 sobre tema do domínio, com vocabulário 100% conhecido.",
+        "source": "K1 §1 Repetição Temporizada 4/3/2"
+      },
+      {
+        "id": "production_friction",
+        "window": "45:00–60:00",
+        "minutes": 15,
+        "share": 0.25,
+        "strand": "output",
+        "slots": [
+          { "activity": "pragmatics_roleplay", "minutes": 15, "source": "K1 §2 Pragmática corporativa e hedging" }
+        ],
+        "in_app_pt": "Role-play adversarial de 15 minutos com persona de fricção.",
+        "offline_pt": "Gemini Live ou ChatGPT Voice com o prompt anti-bajulação.",
+        "rule_pt": "Um ato de fala-alvo por sessão contra uma persona que empurra de volta.",
+        "source": "K1 §6 Protocolo Diário Executável"
+      }
+    ],
+    "weekly_pattern": [
+      {
+        "days": ["mon", "tue", "wed"],
+        "focus_pt": "Role-play adversarial com persona na IA, no bloco de produção.",
+        "source": "K1 §6 Protocolo Diário Executável"
+      }
+    ],
+    "human_friction": {
+      "rule_pt": "Dois dias úteis e o fim de semana com Episoden, Toastmasters ou italki; a IA é aquecimento.",
+      "source": "K1 §1 Pragmática Explícita"
+    },
+    "short_day": {
+      "rule_pt": "Em dia curto, reduza o bloco de fluência para 3/2/1 sem cortar um pilar inteiro.",
+      "source": "K1 §6 Protocolo Diário Executável"
+    }
+  }
+]

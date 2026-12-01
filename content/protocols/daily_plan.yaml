@@ -1,0 +1,126 @@
+# Plano diário de 60 minutos nos Quatro Pilares (ROADMAP §4.4; K1 §1 e K1 §6).
+#
+# Schema: content/schemas/content_protocol.json (ramo daily_plan)
+# Verificação: .venv\Scripts\python.exe scripts\lint_content.py
+content_schema: content_protocol_daily_plan
+version: 1
+id: daily_plan
+title: "Plano diário de 60 minutos — 25/25/25/25 nos Quatro Pilares"
+summary_pt: |
+  Quatro blocos de 15 minutos, um por pilar de Nation: input e mineração,
+  fonética/prosódia/vocabulário, fluência e produção com fricção. Nenhum pilar
+  fica sem tempo e nenhum passa de 25% da rotina (K1 §1).
+student_profile_pt: |
+  Brasileiro B2, 60 minutos por dia de prática deliberada, usando inglês no
+  trabalho. A meta de 15–20 h semanais soma escuta autêntica fora da rotina
+  (K1 §6); aqui está só o núcleo deliberado.
+sources:
+  - "K1 §1 Quatro Pilares"
+  - "K1 §6 Protocolo Diário Executável"
+  - "K1 §2 Pragmática corporativa e hedging"
+total_minutes: 60
+blocks:
+  - id: input_mining
+    window: "00:00–15:00"
+    minutes: 15
+    share: 0.25
+    strand: input
+    slots:
+      - activity: mining
+        minutes: 15
+        source: "K1 §6 Protocolo Diário Executável"
+    in_app_pt: "asbplayer → mining (frases quase entendidas) + fila de revisão falada (T4.3)."
+    offline_pt: "asbplayer com legenda em inglês + Anki FSRS-6 falando as frases em voz alta."
+    rule_pt: |
+      Assista a um trecho autêntico com legenda em inglês e capture de 5 a 8
+      frases que você quase entendeu sem traduzir. O material precisa ficar na
+      faixa de 95–98% de palavras conhecidas: abaixo de 95% a tarefa vira
+      decodificação, não compreensão.
+    source: "K1 §1 Quatro Pilares"
+  - id: phonetics_prosody_vocab
+    window: "15:00–30:00"
+    minutes: 15
+    share: 0.25
+    strand: study
+    slots:
+      - activity: shadowing
+        minutes: 10
+        source: "K1 §1 Shadowing Prosódico e HVPT"
+      - activity: minimal_pairs
+        minutes: 5
+        source: "K1 §1 Shadowing Prosódico e HVPT"
+    alternates:
+      - activity: word_game
+        minutes: 5
+        replaces_pt: "os 5 minutos de drill dirigido, nos dias com palavras vencidas ou novas"
+        source: "K1 §1 Blocos Formulaicos e FSRS-6"
+      - activity: self_repair_drill
+        minutes: 5
+        replaces_pt: "os 5 minutos de pares mínimos, quando o relatório aponta pro_drop_syntax ou passive_overlap"
+        source: "K1 §1 Feedback Corretivo Oral"
+      - activity: chunk_drill
+        minutes: 5
+        replaces_pt: "os 5 minutos de pares mínimos, quando o padrão recorrente é collocation_gap"
+        source: "K1 §1 Blocos Formulaicos e FSRS-6"
+      - activity: register_rewrite
+        minutes: 5
+        replaces_pt: "os 5 minutos de pares mínimos, quando o padrão recorrente é pragmatic_hedging ou collocation_gap"
+        source: "K1 §2 Pragmática corporativa e hedging"
+    in_app_pt: "Shadowing 10 min + drill dirigido 5 min ou minigame de palavras 5 min (T6.4, T4.6)."
+    offline_pt: "Shadowing no asbplayer + ELSA/BoldVoice nos contrastes PB→EN."
+    rule_pt: |
+      10 minutos de shadowing com trecho de 60–90 segundos e 5 minutos de treino
+      dirigido no contraste que o relatório da sessão apontou. O drill é escolhido
+      pelo erro, não pela preferência do dia.
+    source: "K1 §6 Protocolo Diário Executável"
+  - id: fluency
+    window: "30:00–45:00"
+    minutes: 15
+    share: 0.25
+    strand: fluency
+    slots:
+      - activity: four_three_two
+        minutes: 15
+        source: "K1 §1 Repetição Temporizada 4/3/2"
+    in_app_pt: "4/3/2 (ou 3/2/1 em dia curto) em Pipecat Flows com estúdio de takes (T5.3)."
+    offline_pt: "4/3/2 gravado no celular, três recortes de tema e 3–5 chunks anotados."
+    rule_pt: |
+      Uma rodada do protocolo 4/3/2 sobre assunto do próprio domínio, com
+      vocabulário 100% conhecido. Entre a primeira e a segunda entrega, no máximo
+      2–3 correções por prompt.
+    source: "K1 §1 Repetição Temporizada 4/3/2"
+  - id: production_friction
+    window: "45:00–60:00"
+    minutes: 15
+    share: 0.25
+    strand: output
+    slots:
+      - activity: pragmatics_roleplay
+        minutes: 15
+        source: "K1 §2 Pragmática corporativa e hedging"
+    in_app_pt: "Role-play adversarial de 15 min com persona de fricção (T3.1), sem elogio e com autorreparo."
+    offline_pt: "Gemini Live/ChatGPT Voice com o prompt anti-bajulação do Apêndice A.7 (H2)."
+    rule_pt: |
+      Um ato de fala-alvo por sessão (recusar prazo, discordar, negociar escopo,
+      dar feedback negativo, hedge calibrado, tomar o turno) contra uma persona que
+      empurra de volta. Três dias úteis na IA; nos outros, fricção humana.
+    source: "K1 §6 Protocolo Diário Executável"
+weekly_pattern:
+  - days: [mon, tue, wed]
+    focus_pt: "Role-play adversarial com persona na IA, 15 minutos no bloco de produção."
+    source: "K1 §6 Protocolo Diário Executável"
+  - days: [thu, fri]
+    focus_pt: "Substituir a IA por chamada no Episoden: pessoa real, sem roteiro e sem pausa para planejar."
+    source: "K1 §6 Protocolo Diário Executável"
+  - days: [sat, sun]
+    focus_pt: "Reunião no Toastmasters ou sessão semanal com tutor certificado no italki."
+    source: "K1 §1 Pragmática Explícita"
+human_friction:
+  rule_pt: |
+    Fricção humana real é o quarto pilar: dois dias úteis mais o fim de semana com
+    Episoden, Toastmasters ou italki. A IA é aquecimento, não substituto — o
+    imprevisível do interlocutor humano é justamente o que a IA não treina.
+  source: "K1 §1 Pragmática Explícita"
+short_day:
+  rule_pt: "Em dia curto, mantenha os quatro pilares e reduza o bloco de fluência para 3/2/1; não corte um pilar inteiro."
+  source: "K1 §6 Protocolo Diário Executável"

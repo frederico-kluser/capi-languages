@@ -1,0 +1,109 @@
+{
+  "content_schema": "content_minimal_pairs",
+  "version": 1,
+  "id": "minimal_pairs_pb",
+  "title": "Pares mínimos PB para EN",
+  "summary_pt": "Pares mínimos em cinco famílias de contraste: vogais tensa e frouxa, codas finais com epêntese e palatalização.",
+  "target_locale": "en-US",
+  "ipa_convention": "/…/ é a forma-alvo e [… ] é a produção típica do falante brasileiro.",
+  "sources": ["K1 §2 Colapso do espaço vocálico", "K1 §2 Epêntese vocálica"],
+  "drill_design": {
+    "modality": "HVPT: percepção ABX com pelo menos quatro vozes, depois produção",
+    "voices_min": 4,
+    "feedback": "imediato e factual, com IPA esperado e ouvido",
+    "production_step": "a nota de CAPT é indicativa e não altera o agendamento do FSRS",
+    "source": "K1 §1 Shadowing Prosódico e HVPT"
+  },
+  "categories": [
+    {
+      "id": "i_ih",
+      "label": "/i–ɪ/",
+      "taxonomy": "vowel_collapse",
+      "rule_pt": "O /iː/ é tenso e longo; o /ɪ/ é frouxo e curto, e o PB não distingue os dois.",
+      "source": "K1 §2 Colapso do espaço vocálico",
+      "pairs": [
+        {
+          "id": "mp_i_01",
+          "kind": "vowel_contrast",
+          "a": { "word": "ship", "ipa": "/ʃɪp/", "gloss_pt": "enviar" },
+          "b": { "word": "sheep", "ipa": "/ʃiːp/", "gloss_pt": "ovelha" },
+          "trap_pt": "O /ɪ/ frouxo de ship sai como o /iː/ longo de sheep.",
+          "sentence": "We ship the release on Friday.",
+          "source": "K1 §2 Colapso do espaço vocálico"
+        }
+      ]
+    },
+    {
+      "id": "e_ae",
+      "label": "/ɛ–æ/",
+      "taxonomy": "vowel_collapse",
+      "rule_pt": "O /æ/ abre mais o maxilar que o /ɛ/, e o PB não tem essa vogal.",
+      "source": "K1 §2 Colapso do espaço vocálico",
+      "pairs": [
+        {
+          "id": "mp_e_01",
+          "kind": "vowel_contrast",
+          "a": { "word": "bad", "ipa": "/bæd/", "gloss_pt": "ruim" },
+          "b": { "word": "bed", "ipa": "/bɛd/", "gloss_pt": "cama" },
+          "trap_pt": "Sem o /æ/, bad soa como bed.",
+          "sentence": "That's a bad assumption to build on.",
+          "source": "K1 §2 Colapso do espaço vocálico"
+        }
+      ]
+    },
+    {
+      "id": "u_uh",
+      "label": "/u–ʊ/",
+      "taxonomy": "vowel_collapse",
+      "rule_pt": "O /uː/ é longo e arredondado; o /ʊ/ é curto e centralizado.",
+      "source": "K1 §2 Colapso do espaço vocálico",
+      "pairs": [
+        {
+          "id": "mp_u_01",
+          "kind": "vowel_contrast",
+          "a": { "word": "full", "ipa": "/fʊl/", "gloss_pt": "cheio" },
+          "b": { "word": "fool", "ipa": "/fuːl/", "gloss_pt": "tolo" },
+          "trap_pt": "O /ʊ/ curto de full alonga e vira fool.",
+          "sentence": "We need the full picture.",
+          "source": "K1 §2 Colapso do espaço vocálico"
+        }
+      ]
+    },
+    {
+      "id": "coda_epenthesis",
+      "label": "Codas finais (epêntese de [i])",
+      "taxonomy": "pb_epenthesis",
+      "rule_pt": "A coda inglesa fecha sem vogal; o PB insere [i] e cria uma sílaba a mais.",
+      "source": "K1 §2 Epêntese vocálica",
+      "pairs": [
+        {
+          "id": "mp_coda_01",
+          "kind": "trap_form",
+          "a": { "word": "asked", "ipa": "/æskt/", "gloss_pt": "pediu" },
+          "b": { "word": "ask-ed", "ipa": "[ˈæskɪd]", "gloss_pt": "produção com [i]" },
+          "trap_pt": "A coda /-skt/ fecha sem vogal de apoio.",
+          "sentence": "I asked for a new deadline.",
+          "source": "K1 §2 Epêntese vocálica"
+        }
+      ]
+    },
+    {
+      "id": "palatalization",
+      "label": "/t, d/ + /i/ (palatalização)",
+      "taxonomy": "pb_palatalization",
+      "rule_pt": "Em inglês a língua toca o alvéolo e sai direto, sem chiado de [tʃ] ou [dʒ].",
+      "source": "K1 §2 Palatalização de /t, d/",
+      "pairs": [
+        {
+          "id": "mp_pal_01",
+          "kind": "trap_form",
+          "a": { "word": "about", "ipa": "/əˈbaʊt/", "gloss_pt": "sobre" },
+          "b": { "word": "abou-chi", "ipa": "[əˈbaʊtʃi]", "gloss_pt": "produção com [tʃ]" },
+          "trap_pt": "O /t/ final é alveolar e seco.",
+          "sentence": "Let's talk about the scope.",
+          "source": "K1 §2 Palatalização de /t, d/"
+        }
+      ]
+    }
+  ]
+}

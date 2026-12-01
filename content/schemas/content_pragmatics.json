@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-project.dev/schemas/content_pragmatics.json",
+  "title": "Corporate pragmatics scenarios",
+  "description": "Role-play scenarios for the six corporate speech acts of ROADMAP §7 T0.4 (evidence in K1 §1 and K1 §2). Editorial minimums (at least 20 scenarios, every speech act covered) are enforced by scripts/lint_content.py, which also checks that every persona exists in content/personas.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "content_schema",
+    "version",
+    "id",
+    "title",
+    "summary_pt",
+    "target_locale",
+    "sources",
+    "grading_rule",
+    "speech_acts",
+    "scenarios"
+  ],
+  "properties": {
+    "content_schema": { "const": "content_pragmatics" },
+    "version": { "type": "integer", "minimum": 1 },
+    "id": { "const": "pragmatics" },
+    "title": { "type": "string", "minLength": 10 },
+    "summary_pt": { "type": "string", "minLength": 60 },
+    "target_locale": { "const": "en-US" },
+    "sources": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/citation" }
+    },
+    "grading_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule_pt", "source"],
+      "properties": {
+        "rule_pt": { "type": "string", "minLength": 60 },
+        "source": { "$ref": "#/$defs/citation" }
+      }
+    },
+    "speech_acts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label_pt", "definition_pt", "source"],
+        "properties": {
+          "id": { "$ref": "#/$defs/speechAct" },
+          "label_pt": { "type": "string", "minLength": 3 },
+          "definition_pt": { "type": "string", "minLength": 20 },
+          "source": { "$ref": "#/$defs/citation" }
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "speech_act",
+          "title",
+          "situation_pt",
+          "target_act_pt",
+          "pb_trap_pt",
+          "chunks",
+          "success_criteria",
+          "persona",
+          "turns_max",
+          "source"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^prag_[a-z]+_[0-9]{2}$" },
+          "speech_act": { "$ref": "#/$defs/speechAct" },
+          "title": { "type": "string", "minLength": 10 },
+          "situation_pt": { "type": "string", "minLength": 30 },
+          "target_act_pt": { "type": "string", "minLength": 30 },
+          "pb_trap_pt": { "type": "string", "minLength": 30 },
+          "chunks": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["text", "register", "function_pt"],
+              "properties": {
+                "text": { "type": "string", "minLength": 5 },
+                "register": { "enum": ["casual", "native", "formal"] },
+                "function_pt": { "type": "string", "minLength": 4 }
+              }
+            }
+          },
+          "success_criteria": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "observable_pt", "pass_pt"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$" },
+                "observable_pt": { "type": "string", "minLength": 20 },
+                "pass_pt": { "type": "string", "minLength": 15 }
+              }
+            }
+          },
+          "persona": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$" },
+          "turns_max": { "type": "integer", "minimum": 3, "maximum": 10 },
+          "source": { "$ref": "#/$defs/citation" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "citation": {
+      "type": "string",
+      "minLength": 7,
+      "pattern": "^(K1|K2) §[0-9]+(\\.[0-9]+)?( .*)?$",
+      "description": "Provenance: a Part III section (K1 or K2) that supports the item."
+    },
+    "speechAct": {
+      "enum": [
+        "refuse_deadline",
+        "disagree_politely",
+        "negotiate_scope",
+        "give_negative_feedback",
+        "calibrated_hedging",
+        "take_hold_turn"
+      ]
+    }
+  }
+}

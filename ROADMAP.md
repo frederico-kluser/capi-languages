@@ -644,81 +644,100 @@ Os perfis abaixo são a fonte de `config/*.yaml` e `content/*`. Os IDs e preços
 <!-- canonical: config/providers.yaml -->
 ```yaml
 # GERADO DE ROADMAP.md §3.6 — não edite; edite o ROADMAP e rode scripts/roadmap_sync.py --write
-fx_brl_per_usd: 5.57          # referência 30/11/2026, sem IOF
+fx_brl_per_usd: 5.57          # rationale: PTAX venda 5,5686 em 01/12/2026 e 5,5430 em 27/11/2026 (BCB) — 5,57 segue válido; não mudar.
 profiles:
   voice_fast:
     provider: openrouter
-    model: google/gemini-3.1-flash-lite          # tier Priority; TTFT P50 0,47 s
-    alt: [anthropic/claude-haiku-5.5]            # TTFT P50 0,72 s
+    model: google/gemini-3.1-flash-lite          # rationale: id confirmado no catálogo OpenRouter (1.048.576 ctx); sem mudança.
+    alt: [anthropic/claude-haiku-5.5]            # rationale: id confirmado; US$ 0,10/0,50 é MAIS BARATO que o primário — candidato a promover, decidir por eval de qualidade, não por preço.
     params: {provider: {preferred_max_latency: {p90: 1.2}}, session_sticky: true}
-    cost_usd_per_1m: {in: 0.45, out: 2.70}
+    # rationale: inalterado na forma, mas o valor de p90 é em SEGUNDOS e é só preferência (não bloqueia), e
+    #            `session_sticky` é realizado pelo campo de request `session_id` do OpenRouter (máx. 256 chars).
+    cost_usd_per_1m: {in: 0.25, out: 1.50, cache_read: 0.025}
+    # rationale: preço real 0,25/1,50 (era 0,45/2,70) + cache-read 0,025; o custo estimado do K2 estava ~44% alto.
   voice_nuance:
     provider: openrouter
-    model: anthropic/claude-sonnet-4.6           # TTFT ~0,66 s; T0.1 compara com claude-sonnet-5.5
+    model: anthropic/claude-sonnet-5.5           # rationale: TROCA de claude-sonnet-4.6 → 5.5. Existe, é mais novo e mais barato: US$ 2,00/10,00/0,10 vs 3,00/15,00/0,30. Critério da T0.1 cumprido.
+    alt: [anthropic/claude-sonnet-4.6]           # rationale: mantém o 4.6 como alternativa (id existe e preço confere com o ROADMAP: 3,00/15,00/0,30). Descartar a comparação implícita com "claude-sonnet-5.5" como algo futuro: ele já existe.
     params: {provider: {preferred_max_latency: {p90: 1.2}}, session_sticky: true}
-    cost_usd_per_1m: {in: 3.00, out: 15.00, cache_read: 0.30}
+    cost_usd_per_1m: {in: 2.00, out: 10.00, cache_read: 0.10}   # rationale: preços do claude-sonnet-5.5 verificados no catálogo OpenRouter.
     flag: elite
   voice_openai:
     provider: openai
-    model: gpt-6.2-sol                           # Fast: US$ 4/20; explicit prompt caching
-    cost_usd_per_1m: {in: 2.00, out: 10.00, cache_read: 0.20}
+    model: gpt-6.2-sol                           # rationale: id confirmado na OpenAI e no OpenRouter; sem mudança.
+    cost_usd_per_1m: {in: 2.00, out: 10.00, cache_read: 0.10}
+    # rationale: cache-read real = 0,10 (era 0,20). O 0,20 do ROADMAP é o valor do modo Fast; "Priority" foi
+    #            renomeado para "Fast" em 30/07/2026 — atualizar o comentário da linha do model.
   diagnostic_frontier:
     provider: openrouter
-    model: anthropic/claude-fable-5.2
-    alt: [openai/gpt-6.2-astra, anthropic/claude-opus-5.5]
+    model: anthropic/claude-fable-5.2            # rationale: id confirmado; US$ 8,00/40,00. Sem mudança.
+    alt: [openai/gpt-6.2-astra, anthropic/claude-opus-5.5]   # rationale: ambos existem (8,00/40,00/0,40 e 4,00/20,00/0,20). Sem mudança.
     params: {response_format: json_schema, provider: {require_parameters: true}}
-    cost_usd_per_1m: {in: 8.00, out: 40.00, cache_read: 0.40}
+    # rationale: `json_schema` e `structured_outputs` confirmados no OpenAPI do OpenRouter e nos
+    #            supported_parameters dos três modelos; `require_parameters` é booleano real (default false).
+    cost_usd_per_1m: {in: 8.00, out: 40.00, cache_read: 0.20}   # rationale: cache-read real = 0,20 (era 0,40).
   realtime:
     provider: openai
-    model: gpt-realtime-2.1                      # ~440 ms; não disponível via OpenRouter
+    model: gpt-realtime-2.1                      # rationale: id confirmado; é o substituto oficial de gpt-realtime (que desliga em 2027-01-20). Não existe via OpenRouter — confirmado (nenhum id *realtime* no catálogo).
     params: {turn_detection: {type: semantic_vad, eagerness: auto}}
-    cost_usd_per_1m_audio: {in: 32.00, out: 64.00}   # ~US$ 1,15/h in + US$ 4,61/h out
+    # rationale: a forma canônica hoje é session.audio.input.turn_detection (não session.turn_detection);
+    #            eagerness aceita low/high, default auto. `conversation: "none"` NÃO é parâmetro de sessão:
+    #            vive em response.create → response.conversation (resposta out-of-band). Não mover para cá.
+    cost_usd_per_1m_audio: {in: 32.00, out: 64.00}   # rationale: conferido na tabela oficial (áudio 32/64/0,40 cached). Sem mudança.
     flag: elite
   embeddings:
     provider: openai
-    model: text-embedding-3-small                # 1536 dims = vector(1536); confirmar em §R1
+    model: text-embedding-3-small                # rationale: confirmado; vetor de 1536 dims, compatível com vector(1536). ADR-010 confirmada.
   stt_stream:
     provider: deepgram
-    model: flux                                  # 99 ms p50 / 165 ms p95; 5,7% WER (Coval out/2026)
-    alt: [assemblyai/universal-3.6-pro, nari/qwen3-asr-fast, elevenlabs/scribe-v3-live]
-    cost_usd_per_min: 0.0077
+    model: flux-general-en                       # rationale: TROCA de `flux` → `flux-general-en`. Não existe modelo chamado só `flux`; os ids reais são flux-general-en e flux-general-multi.
+    alt: [elevenlabs/scribe-v3-live, speechmatics/melia-1, deepgram/nova-3]
+    # rationale: REMOVIDOS `assemblyai/universal-3.6-pro` (não existe; os modelos AssemblyAI são assemblyai-stt-3-7
+    #            e universal-2) e `nari/qwen3-asr-fast` (nenhum id de ASR/whisper/transcribe nos 469 modelos do
+    #            OpenRouter). Entram alternativas verificadas: Scribe v3 Live, melia-1 e nova-3.
+    cost_usd_per_min: 0.0065                     # rationale: preço real do Flux STT English = 0,0065/min (0,0077 é o preço anterior, ainda exibido riscado).
   stt_verbatim:
     provider: assemblyai
-    model: assemblyai-stt-3.7
+    model: assemblyai-stt-3-7                    # rationale: TROCA de `assemblyai-stt-3.7` → `assemblyai-stt-3-7` (hífen, não ponto); é o default de contas novas desde 17/11/2026.
     params: {disfluencies: true, format_text: false}
-    alt: [speechmatics/melia-1]
-    cost_usd_per_hour: 0.21
+    # rationale: ambos os parâmetros existem, mas `disfluencies` JÁ é default true neste modelo — enviar explícito
+    #            para não depender do default; `format_text: false` é válido (default true).
+    alt: [speechmatics/melia-1]                  # rationale: melia-1 confirmado em Batch e Realtime. Sem mudança.
+    cost_usd_per_hour: 0.21                      # rationale: conferido. Sem mudança.
   tts_reference:
     provider: cartesia
-    model: sonic-3.6
-    params: {speeds: [0.75, 1.0, 1.15]}
-    alt: [elevenlabs/v4-turbo]
-    cost_usd_per_1m_chars: [37, 50]
+    model: sonic-3.6                             # rationale: id confirmado (GA, 44 idiomas). Sem mudança.
+    params: {speeds: [0.75, 1.0, 1.15]}          # rationale: inalterado.
+    alt: [elevenlabs/eleven_v4_turbo]            # rationale: TROCA do rótulo `v4-turbo` → id real `eleven_v4_turbo` (o ROADMAP usava o nome de marketing).
+    cost_usd_per_1m_chars: [37, 50]              # rationale: NÃO VERIFICÁVEL — a Cartesia só publica planos por créditos; manter como estimativa e medir em §R4 (não tratar como preço oficial).
   tts_hvpt:
     provider: elevenlabs
-    model: v4-turbo
-    params: {min_voices: 4, accents: [us, uk, au, in]}
+    model: eleven_v4_turbo                        # rationale: TROCA de `v4-turbo` → `eleven_v4_turbo` (~100 ms). `eleven_v4` é o irmão de maior qualidade/latência.
+    params: {min_voices: 4, accents: [us, uk, au, in]}   # rationale: inalterado.
   capt_primary:
     provider: azure-speech
-    region: brazilsouth
-    params: {granularity: phoneme, phoneme_alphabet: IPA, prosody: true, miscue: true, nbest_phonemes: 5}
-    cost_usd_per_hour: {base: 1.00, prosody: 0.30}
-    free_hours_per_month: 5
+    region: brazilsouth                          # rationale: brazilsouth é região válida do Speech. Sem mudança.
+    params: {granularity: phoneme, phoneme_alphabet: IPA, prosody: true, miscue: true, nbest_phonemes: 5, prosody_locale: en-US}
+    # rationale: EnableProsodyAssessment/NBestPhonemes(5)/miscue confirmados; a prosódia existe SÓ em en-US e o
+    #            padrão do projeto é en-GB → `prosody_locale: en-US` torna o conflito explícito (ver §R1 item 4).
+    #            Corrigir também a premissa "prosódia só via SDK": o REST de áudio curto aceita o header.
+    cost_usd_per_hour: {base: 1.00, prosody: 0.30}   # rationale: estrutura confirmada (prosody é "enhanced add-on" por hora), mas os VALORES não são verificáveis na página (renderizada por JS) nem na Retail Prices API.
+    free_hours_per_month: 5                      # rationale: confirmado no tier F0. Sem mudança.
   capt_cefr:
     provider: speechace
-    model: v9
-    params: {include_fluency: 1, include_intonation: 1}
-    cost_usd_per_month: 125                      # Premium: 10.000 unidades de 15 s
+    model: v9                                    # rationale: NÃO VERIFICÁVEL em 01/12/2026 (host inacessível). Manter com flag e tratar T5.2 como bloqueada até haver conta/doc.
+    params: {include_fluency: 1, include_intonation: 1}   # rationale: não verificável (nem `score/speech` nem `cefr_score` puderam ser checados).
+    cost_usd_per_month: 125                      # rationale: não verificável (página de preços inacessível).
     flag: ultra
   capt_local:
     provider: local
-    model: speakoach-wav2vec2-ctc-gop
-    alt: [openpronounce]
+    model: speakoach-wav2vec2-ctc-gop            # rationale: confirmado no código do SpeaKoach (speakcoach/pronunciation/{phoneme_model,gop,align}.py). Sem mudança.
+    alt: [openpronounce]                         # rationale: repo renomeado para OpenPronounce/OpenPronounce (AGPL-3.0, ativo) — atualizar o link em §2.2.
     flag: capt_local
   lexicon:
     provider: local
-    model: cmudict+wordfreq                      # IPA, vizinhos fonéticos e frequência; licenças em §R1
-    alt: [diagnostic_frontier]                   # reserva via LLM, sempre validada
+    model: cmudict+wordfreq                      # rationale: licenças resolvidas — CMUdict BSD-2-Clause; wordfreq Apache-2.0 (código) e dados com NOTICE próprio. Atribuição tem de cobrir os dois.
+    alt: [diagnostic_frontier]                   # rationale: inalterado.
 forbidden_models: [tts-1, tts-1-hd, gpt-4o-mini-tts, whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize]
 ```
 
@@ -1296,20 +1315,20 @@ Esforço: **P** ≤ 1 dia · **M** 2–3 dias · **G** 4–5 dias. Status: ⬜ a
 
 | ID | Tarefa | Onda | Depende de | Agente | Esf. | Status |
 | :-- | :-- | :-: | :-- | :-- | :-: | :-: |
-| T0.1 | Verificação de premissas | 0 | — | pesquisador | M | ⬜ |
-| T0.2 | Fork + subir FreeLingo + mapa do código (§R2) | 0 | — | infra | M | ⬜ |
+| T0.1 | Verificação de premissas | 0 | — | pesquisador | M | ✅ |
+| T0.2 | Fork + subir FreeLingo + mapa do código (§R2) | 0 | — | infra | M | ✅ |
 | T0.3 | Sandbox SpeaKoach + avaliação | 0 | — | infra + 👤 | P | ⬜ |
-| T0.4 | Conteúdo pedagógico base | 0 | — | pedagogo | G | ⬜ |
-| T1.1 | Contratos em código + CI de fonte única | 1 | T0.1, T0.2, T0.4 | arquiteto | M | ⬜ |
+| T0.4 | Conteúdo pedagógico base | 0 | — | pedagogo | G | ✅ |
+| T1.1 | Contratos em código + CI de fonte única | 1 | T0.1, T0.2, T0.4 | arquiteto | M | ✅ |
 | T1.2 | Golden set de avaliação | 1 | H1, T0.4 | qa | M | ⬜ |
-| T2.1 | Roteador Dual-Key (`llm_router`) | 2 | T1.1 | backend | M | ⬜ |
-| T2.2 | Migrações DB + pgvector | 2 | T1.1 | backend | M | ⬜ |
-| T2.3 | Telemetria de latência e custo | 2 | T1.1 | backend | M | ⬜ |
+| T2.1 | Roteador Dual-Key (`llm_router`) | 2 | T1.1 | backend | M | ✅ |
+| T2.2 | Migrações DB + pgvector | 2 | T1.1 | backend | M | ✅ |
+| T2.3 | Telemetria de latência e custo | 2 | T1.1 | backend | M | ✅ |
 | T2.4 | Prompts do tutor + suíte de evals | 2 | T1.1, T1.2 | pedagogo + qa | M | ⬜ |
 | T3.1 | Tutor anti-bajulação integrado + ferramentas agênticas | 3 | T2.1, T2.4 | backend | M | ⬜ |
-| T3.2 | Motor FSRS-6 (substitui SM-2) | 3 | T2.2 | backend | M | ⬜ |
+| T3.2 | Motor FSRS-6 (substitui SM-2) | 3 | T2.2 | backend | M | ✅ |
 | T3.3 | Voice-engine Modo A (LiveKit + Pipecat) | 3 | T2.1, T2.3 | voz | G | ⬜ |
-| T3.4 | TTS de referência + cache de áudio | 3 | T2.2 | voz | P | ⬜ |
+| T3.4 | TTS de referência + cache de áudio | 3 | T2.2 | voz | P | ✅ |
 | T3.5 | Sintetizador de insights v1 (texto) | 3 | T2.1, T2.2, T1.2 | backend + pedagogo | G | ⬜ |
 | T3.6 | Banco de palavras + enriquecimento + distratores | 3 | T2.1, T2.2 | backend + pedagogo | M | ⬜ |
 | T4.1 | Modo B full-duplex (gpt-realtime-2.1) | 4 | T3.3 | voz | M | ⬜ |
@@ -2752,9 +2771,232 @@ Estas seções são preenchidas durante a execução, **só entre os marcadores*
 *Responsável: T0.1. Prevalece sobre a Parte III em fatos (modelos, preços, versões).*
 
 <!-- BEGIN:R1 -->
+*Verificação executada em 01/12/2026 com fontes primárias: API do GitHub (`gh api`), catálogo público do OpenRouter (`/api/v1/models` e `openapi.json`), documentação e páginas de preço dos provedores, API PTAX do Banco Central e o próprio código do upstream. Onde não havia fonte primária, o status é ❌ e a coluna "Valor real" diz o que foi checado. Benchmarks de terceiros aparecem como "não verificável" com a origem.*
+
 | Premissa | Status | Valor real | Fonte (URL) | Data |
 | :-- | :-: | :-- | :-- | :-- |
-| *(a preencher pela T0.1)* | | | | |
+| `[Base]` `artcc/freelingo` existe e está ativo | ✅ confirmado | 329★ · 86 forks · 0 issues abertas · branch `main` · último push 2026-11-28T17:35Z | https://github.com/ArtCC/freelingo | 2026-12-01 |
+| `[Base]` licença AGPL-3.0 | ✅ confirmado | `license.spdx_id = AGPL-3.0`; texto AGPLv3 na raiz | https://github.com/ArtCC/freelingo/blob/main/LICENSE | 2026-12-01 |
+| `[Base]` versão e release atuais | ✅ confirmado | v1.14.25, publicada 2026-11-28T17:36Z | https://github.com/ArtCC/freelingo/releases/tag/v1.14.25 | 2026-12-01 |
+| `[Base]` stack Next.js 16 + FastAPI + PostgreSQL 16 + Redis 7 | ✅ confirmado | `next 16.4.6`, `react 19.3.1`; FastAPI 0.163.2; `postgres:16-alpine`, `redis:7-alpine` | https://github.com/ArtCC/freelingo/blob/main/frontend/package.json | 2026-12-01 |
+| `[Base]` execução por Docker Compose (`docker compose up -d`) | ✅ confirmado | README Opção A; o compose sobe 6 serviços e usa imagens pré-construídas `ghcr.io/artcc/freelingo-{backend,frontend}` (pull, não build local) + `kokoro` e `whisper` | https://github.com/ArtCC/freelingo/blob/main/docker-compose.yml | 2026-12-01 |
+| `[Base]` backend em Python (para acoplar Pipecat, py-fsrs, Azure SDK) | ✅ confirmado | Python 3.14 (`target-version = "py314"`), FastAPI; README anuncia Python 3.14 | https://github.com/ArtCC/freelingo/blob/main/backend/pyproject.toml | 2026-12-01 |
+| `[Base]` currículo CEFR A1–C2 + nivelamento determinístico | ✅ confirmado | Módulos `curriculum_a1..c2.py`; README: "Quiz scoring and study-plan scheduling are deterministic" | https://github.com/ArtCC/freelingo/blob/main/README.md | 2026-12-01 |
+| `[Base]` 50 role-plays | ✅ confirmado | Exatamente 50 entradas `Situation(...)` em `backend/app/data/situations.py` | https://github.com/ArtCC/freelingo/blob/main/backend/app/data/situations.py | 2026-12-01 |
+| `[Base]` voz via `/ws/conversation` | ✅ confirmado | Rotas WebSocket em `backend/app/routers/conversation.py` | https://github.com/ArtCC/freelingo/blob/main/backend/app/routers/conversation.py | 2026-12-01 |
+| `[Base]` SM-2 nos flashcards (a trocar por FSRS) | ✅ confirmado | `sm2_update(card, quality)` com `ease_factor` e `interval` em `backend/app/services/flashcard_sm2.py` | https://github.com/ArtCC/freelingo/blob/main/backend/app/services/flashcard_sm2.py | 2026-12-01 |
+| `[Base]` JWT com refresh em Redis | ✅ confirmado | `await redis.setex(f"refresh:{refresh_token}", ttl, str(user.id))` em `routers/auth.py:131` | https://github.com/ArtCC/freelingo/blob/main/backend/app/routers/auth.py | 2026-12-01 |
+| `[Base]` `ep.user_id` = `uuid` | ⚠️ diferente | Upstream `users.id` é `Integer` autoincrement (`backend/app/models/user.py:15`); logo `ep.user_id` = `integer` FK → `users.id` (ADR-014 já aplicado) | https://github.com/ArtCC/freelingo/blob/main/backend/app/models/user.py | 2026-12-01 |
+| `[Doadores]` `wzsyyh/SpeaKoach` existe, MIT | ✅ confirmado | MIT · 9★ · v0.3.1 · último commit 2026-07-21T09:52Z | https://github.com/wzsyyh/SpeaKoach | 2026-12-01 |
+| `[Doadores]` SpeaKoach é Python (mesma linguagem do backend) | ✅ confirmado | Pacote `speakcoach` + `speakcoach_api` (FastAPI), `faster-whisper`, `transformers`, `torch`; a UI vive em `web/` (o GitHub rotula o repo como TypeScript por causa do frontend) | https://github.com/wzsyyh/SpeaKoach/blob/main/pyproject.toml | 2026-12-01 |
+| `[Doadores]` SpeaKoach: CAPT local wav2vec2 + CTC + GOP | ✅ confirmado | `speakcoach/pronunciation/{phoneme_model,gop,align,g2p,l1_errors}.py` (wav2vec2 + CTC + GOP) | https://github.com/wzsyyh/SpeaKoach/blob/main/speakcoach/pronunciation/gop.py | 2026-12-01 |
+| `[Doadores]` SpeaKoach: Estúdio de Takes | ✅ confirmado | README: cada elocução vira *take* numerado com nota de pronúncia, rebobinável e refazível | https://github.com/wzsyyh/SpeaKoach#readme | 2026-12-01 |
+| `[Doadores]` SpeaKoach: 3 registros casual/native/formal | ✅ confirmado | README: reescritas "casual, native, and formal" após cada elocução | https://github.com/wzsyyh/SpeaKoach#readme | 2026-12-01 |
+| `[Doadores]` SpeaKoach: atividade recente | ⚠️ diferente | Último commit 2026-07-21 (≈4,4 meses antes de 01/12/2026); última release v0.3.1, de 2026-07-21 | https://github.com/wzsyyh/SpeaKoach/commits/main | 2026-12-01 |
+| `[Doadores]` SpeaKoach: forma de execução | ✅ confirmado | `docker compose up -d` → http://localhost:8000; ou `make install && make dev` com uv + pnpm + espeak-ng + ffmpeg | https://github.com/wzsyyh/SpeaKoach#get-started | 2026-12-01 |
+| `[Doadores]` `pretzelai/openlingo` existe, MIT | ✅ confirmado | MIT · 224★ · 47 forks · 6 issues abertas · **sem nenhuma release** | https://github.com/pretzelai/openlingo | 2026-12-01 |
+| `[Doadores]` openlingo = Next.js 16 + Bun + Drizzle + Vercel AI SDK 6 | ✅ confirmado | `next 16.1.6`, `react 19.2.3`, `ai ^6.0.86`, `drizzle-orm ^0.45.1`, scripts com `bun` | https://github.com/pretzelai/openlingo/blob/main/package.json | 2026-12-01 |
+| `[Doadores]` openlingo = `ts-fsrs` v6 (FSRS-7 + otimizador Rust/WASM) | ❌ não encontrado | Nenhuma dependência `ts-fsrs` no `package.json`; o README declara SRS = **SM-2**. `refactor_rust/` é a reescrita do app, não um otimizador FSRS | https://github.com/pretzelai/openlingo/blob/main/package.json | 2026-12-01 |
+| `[Doadores]` openlingo: atividade recente | ⚠️ diferente | Último commit 2026-05-15 (≈6,5 meses); repositório em refatoração (`refactor_rust/`, `refactor_cloudflare/`) | https://github.com/pretzelai/openlingo/commits/main | 2026-12-01 |
+| `[Doadores]` openlingo: ferramentas agênticas readMemory/addMemory/rewriteAllMemory/createUnit/readArticle | ✅ confirmado | Tabela "AI Tools" do README (inclui ainda `srs`, `presentExercise`, `addWordsToSrs`, `switchLanguage`) | https://github.com/pretzelai/openlingo#readme | 2026-12-01 |
+| `[Doadores]` openlingo: forma de execução | ✅ confirmado | `bun install` → `bun run db:up` (PostgreSQL via Docker) → `db:migrate` → `db:seed` → `bun run dev` | https://github.com/pretzelai/openlingo#getting-started | 2026-12-01 |
+| `[Doadores]` `hujiulin/EchoWise` MIT | ✅ confirmado | MIT · 5★ · último push 2026-07-16 | https://github.com/hujiulin/EchoWise | 2026-12-01 |
+| `[Doadores]` `mauroturner/local-ai-english-tutor` sem licença | ✅ confirmado | API do GitHub devolve `license: null` (nenhum arquivo de licença) | https://github.com/mauroturner/local-ai-english-tutor | 2026-12-01 |
+| `[Doadores]` `affromero/Sotto` = PolyForm Noncommercial | ✅ confirmado | `LICENSE` = PolyForm Noncommercial 1.0.0 (o GitHub reporta `NOASSERTION` por não reconhecer o SPDX) | https://github.com/affromero/Sotto/blob/main/LICENSE | 2026-12-01 |
+| `[Doadores]` `Halleck45/OpenPronounce` AGPL-3.0 (≤0.4 MIT) | ⚠️ diferente | Repositório **renomeado** para `OpenPronounce/OpenPronounce` (o caminho antigo redireciona); AGPL-3.0 · 261★ · ativo (2026-11-27). A exceção "≤0.4 MIT" não foi verificada | https://github.com/OpenPronounce/OpenPronounce | 2026-12-01 |
+| `[Custo]` `fx_brl_per_usd: 5.57` | ✅ confirmado | PTAX venda 5,5686 em 01/12/2026 (compra 5,5680); 5,5430 em 27/11/2026 — o valor do ROADMAP está a 0,02% | https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarDia(dataCotacao=@dataCotacao)?@dataCotacao='12-01-2026'&$top=100&$format=json | 2026-12-01 |
+| `[LLM]` `voice_fast` → `google/gemini-3.1-flash-lite` existe | ✅ confirmado | Existe no catálogo OpenRouter; contexto 1.048.576; suporta `structured_outputs` | https://openrouter.ai/api/v1/models | 2026-12-01 |
+| `[LLM]` `voice_fast` custo 0,45 in / 2,70 out | ⚠️ diferente | US$ 0,25 in / 1,50 out / 0,025 cache-read por 1M tokens | https://openrouter.ai/api/v1/models | 2026-12-01 |
+| `[LLM]` `voice_fast` alt `anthropic/claude-haiku-5.5` | ✅ confirmado | Existe; US$ 0,10 in / 0,50 out / 0,01 cache-read (mais barato que o Gemini 3.1 Flash Lite) | https://openrouter.ai/api/v1/models | 2026-12-01 |
+| `[LLM]` "tier Priority; TTFT P50 0,47 s" (Gemini 3.1 Flash Lite) | ❌ não encontrado | Nenhum TTFT publicado pelo provedor no catálogo; é benchmark de terceiro (K2) — não verificável | https://openrouter.ai/models?q=gemini-3.1-flash-lite | 2026-12-01 |
+| `[LLM]` "TTFT P50 0,72 s" (claude-haiku-5.5) | ❌ não encontrado | Idem: sem métrica de latência na fonte primária — não verificável | https://openrouter.ai/api/v1/models | 2026-12-01 |
+| `[LLM]` `voice_nuance` → `anthropic/claude-sonnet-4.6`, custo 3,00/15,00/0,30 | ✅ confirmado | Existe; US$ 3,00 in / 15,00 out / 0,30 cache-read — bate exatamente | https://openrouter.ai/api/v1/models | 2026-12-01 |
+| `[LLM]` comparação exigida com `claude-sonnet-5.5` | ✅ confirmado | Existe e é **mais barato e mais novo**: US$ 2,00 in / 10,00 out / 0,10 cache-read; contexto 1.000.000 | https://openrouter.ai/api/v1/models | 2026-12-01 |
+| `[LLM]` `voice_openai` → `gpt-6.2-sol` existe | ✅ confirmado | Modelo OpenAI vigente: standard US$ 2,00 in / 10,00 out; **Fast mode** US$ 4,00 / 20,00 (Priority foi renomeado para Fast em 30/07/2026) | https://platform.openai.com/docs/pricing | 2026-12-01 |
+| `[LLM]` `voice_openai` cache-read 0,20 | ⚠️ diferente | Cache-read = US$ 0,10 por 1M (o 0,20 é o valor do Fast mode) | https://platform.openai.com/docs/pricing | 2026-12-01 |
+| `[LLM]` `diagnostic_frontier` → `anthropic/claude-fable-5.2` existe | ✅ confirmado | Existe; US$ 8,00 in / 40,00 out; suporta `response_format` e `structured_outputs` | https://openrouter.ai/api/v1/models | 2026-12-01 |
+| `[LLM]` `claude-fable-5.2` cache-read 0,40 | ⚠️ diferente | Cache-read = US$ 0,20 por 1M (metade do valor do ROADMAP) | https://openrouter.ai/api/v1/models | 2026-12-01 |
+| `[LLM]` alt `openai/gpt-6.2-astra` | ✅ confirmado | Existe; US$ 8,00 / 40,00 / cache-read 0,40 — idêntico no OpenRouter e na OpenAI | https://openrouter.ai/api/v1/models | 2026-12-01 |
+| `[LLM]` alt `anthropic/claude-opus-5.5` | ✅ confirmado | Existe; US$ 4,00 / 20,00 / cache-read 0,20 | https://openrouter.ai/api/v1/models | 2026-12-01 |
+| `[Voz]` `realtime` → `gpt-realtime-2.1` existe na OpenAI | ✅ confirmado | Existe; áudio US$ 32,00 in / 64,00 out / 0,40 cached por 1M; texto 4,00/24,00; é o substituto oficial de `gpt-realtime` (desliga 2027-01-20) | https://platform.openai.com/docs/pricing | 2026-12-01 |
+| `[Voz]` `realtime` custo 32/64 por 1M de áudio | ✅ confirmado | Bate exatamente com a tabela oficial | https://platform.openai.com/docs/pricing | 2026-12-01 |
+| `[Voz]` `gpt-realtime-2.1` não passa pelo OpenRouter | ✅ confirmado | O catálogo OpenRouter não tem nenhum id `*realtime*`; só `openai/gpt-audio` e `openai/gpt-audio-mini` (modelos de áudio, não S2S) | https://openrouter.ai/api/v1/models | 2026-12-01 |
+| `[Voz]` Realtime `semantic_vad` com `eagerness` | ✅ confirmado | `session.audio.input.turn_detection = {type: "semantic_vad", eagerness: "auto"}`; valores `low`/`high`, default `auto` | https://platform.openai.com/docs/guides/realtime-vad | 2026-12-01 |
+| `[Voz]` Realtime `conversation: "none"` no `session` | ⚠️ diferente | O campo existe, mas em `response.create` → `response.conversation: "none"` (resposta *out-of-band*, fora da conversa padrão). Não é parâmetro de sessão | https://platform.openai.com/docs/guides/realtime-conversations | 2026-12-01 |
+| `[Voz]` Pipecat/LiveKit suportam o Realtime + semantic_vad | ✅ confirmado | `src/pipecat/services/openai/realtime/events.py` e `livekit-agents/livekit/agents/llm/_realtime/openai.py` tratam `semantic_vad` | https://github.com/pipecat-ai/pipecat | 2026-12-01 |
+| `[Voz]` Pipecat tem LiveKitTransport, ParallelPipeline, Flows e Smart Turn v3.2 | ✅ confirmado | `transports/livekit/transport.py`, `pipeline/parallel_pipeline.py`, `flows/`, `audio/turn/smart_turn/local_smart_turn_v3.py` — que carrega o modelo empacotado `smart-turn-v3.2-cpu.onnx`; BSD-2-Clause; release v1.17.0 (2026-11-22) | https://github.com/pipecat-ai/pipecat/blob/main/src/pipecat/audio/turn/smart_turn/local_smart_turn_v3.py | 2026-12-01 |
+| `[Voz]` LiveKit Cloud tem borda em São Paulo | ✅ confirmado | "br → São Paulo, Brazil" na tabela de locations da LiveKit Cloud | https://docs.livekit.io/deploy/admin/regions/endpoints/ | 2026-12-01 |
+| `[Voz]` Agent Worker em `us-east` | ✅ confirmado | `us-east` e `eu-central` são as regiões de agent deployment documentadas (`lk agent create --region us-east`); a região não pode ser mudada depois da criação | https://docs.livekit.io/deploy/admin/regions/agent-deployment/ | 2026-12-01 |
+| `[Voz]` "worker em SP custaria ~+235 ms/turno" | ❌ não encontrado | Não existe região de *agent compute* na América do Sul documentada (só us-east/eu-central); o número não tem fonte primária — não verificável | https://docs.livekit.io/deploy/admin/regions/agent-deployment/ | 2026-12-01 |
+| `[STT]` `stt_stream` → Deepgram `flux` | ⚠️ diferente | IDs reais: `flux-general-en` e `flux-general-multi` (não existe modelo chamado apenas `flux`) | https://developers.deepgram.com/docs/flux | 2026-12-01 |
+| `[STT]` `stt_stream` custo 0,0077/min | ⚠️ diferente | Flux STT English = US$ 0,0065/min pay-as-you-go (0,0077 é o preço anterior, ainda exibido riscado); Multilingual 0,0078 | https://deepgram.com/pricing | 2026-12-01 |
+| `[STT]` alt `assemblyai/universal-3.6-pro` | ❌ não encontrado | Não existe. Modelos AssemblyAI vigentes: `assemblyai-stt-3-7` (padrão para contas novas desde 17/11/2026) e `universal-2` | https://www.assemblyai.com/docs/api-reference/transcripts/submit | 2026-12-01 |
+| `[STT]` alt `nari/qwen3-asr-fast` | ❌ não encontrado | Não existe no catálogo OpenRouter: nenhum id de ASR/whisper/transcribe listado entre os 469 modelos | https://openrouter.ai/api/v1/models | 2026-12-01 |
+| `[STT]` alt `elevenlabs/scribe-v3-live` | ✅ confirmado | Produto real: "Scribe v3 Live" (tempo real) e "Scribe v3" (gravado), 90+ idiomas | https://elevenlabs.io/docs/capabilities/speech-to-text | 2026-12-01 |
+| `[STT]` `stt_verbatim` → `assemblyai-stt-3.7` | ⚠️ diferente | ID real `assemblyai-stt-3-7` (hífen, não ponto) | https://www.assemblyai.com/docs/api-reference/transcripts/submit | 2026-12-01 |
+| `[STT]` AssemblyAI `disfluencies` | ✅ confirmado | Parâmetro booleano existe e **já vem `true`** por padrão quando o modelo é `assemblyai-stt-3-7` | https://www.assemblyai.com/docs/api-reference/transcripts/submit | 2026-12-01 |
+| `[STT]` AssemblyAI `format_text` | ✅ confirmado | Parâmetro booleano existe; `format_text: false` é válido (default `true`) | https://www.assemblyai.com/docs/api-reference/transcripts/submit | 2026-12-01 |
+| `[STT]` AssemblyAI 0,21/hora | ✅ confirmado | `assemblyai-stt-3-7` = US$ 0,21/h (`universal-2` = 0,15/h) | https://www.assemblyai.com/pricing | 2026-12-01 |
+| `[STT]` `stt_verbatim` alt `speechmatics/melia-1` | ✅ confirmado | `melia-1` existe em Batch e Realtime (além de `oak-1`, `enhanced`, `standard`; Agent STT = `linden-1`) | https://docs.speechmatics.com/speech-to-text/models | 2026-12-01 |
+| `[TTS]` `tts_reference` → Cartesia `sonic-3.6` | ✅ confirmado | `sonic-3.6` GA, 44 idiomas, disponível por id contínuo ou snapshot datado | https://docs.cartesia.ai/build-with-cartesia/tts-models/latest | 2026-12-01 |
+| `[TTS]` Cartesia 37–50 por 1M de caracteres | ❌ não encontrado | A página de preços só publica planos por créditos (Free, Pro 5, Startup 49, Scale 299 USD/mês); não há tarifa por 1M de caracteres — não verificável | https://cartesia.ai/pricing | 2026-12-01 |
+| `[TTS]` `tts_hvpt` → ElevenLabs `v4-turbo` | ⚠️ diferente | ID real `eleven_v4_turbo` ("~100 ms"); a família tem `eleven_v4`, `eleven_v4_turbo`, `eleven_v3`, `eleven_flash_v2_5` | https://elevenlabs.io/docs/models | 2026-12-01 |
+| `[CAPT]` região `brazilsouth` do Azure Speech | ✅ confirmado | `brazilsouth` é região válida do serviço de fala (tabela de regiões) | https://learn.microsoft.com/en-us/azure/ai-services/speech-service/regions | 2026-12-01 |
+| `[CAPT]` Azure `EnableProsodyAssessment` | ✅ confirmado | Método de `PronunciationAssessmentConfig` no SDK (≥ 1.35.0) e campo do header `Pronunciation-Assessment` no REST | https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-pronunciation-assessment | 2026-12-01 |
+| `[CAPT]` Azure `NBestPhonemes` (5) | ✅ confirmado | Até 5 phonemes alternativos por palavra, com confiança (`NBestPhonemes` / `NBest`) | https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-pronunciation-assessment | 2026-12-01 |
+| `[CAPT]` prosódia só existe em `en-US` | ✅ confirmado | "Prosody assessment is only available in the en-US locale" — **atenção: o padrão do projeto é `en-GB`** | https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-pronunciation-assessment | 2026-12-01 |
+| `[CAPT]` "a prosódia só existe via SDK" | ⚠️ diferente | O REST de áudio curto também aceita `EnableProsodyAssessment` no header `Pronunciation-Assessment`; SDK continua necessário para o resto (Go não suporta PA) | https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-speech-to-text-short | 2026-12-01 |
+| `[CAPT]` Azure PA 1,00/h + 0,30/h de prosódia | ❌ não encontrado | A página confirma que "Pronunciation Assessment (prosody)" é *enhanced add-on* cobrado por hora, mas os valores são renderizados por JS e a API Retail Prices não tem meter de "Pronunciation" — números não verificáveis | https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/ | 2026-12-01 |
+| `[CAPT]` Azure F0 = 5 h/mês grátis | ✅ confirmado | "Speech to Text … 5 audio hours free per month" no tier Free (F0) | https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/ | 2026-12-01 |
+| `[CAPT]` `capt_cefr` → Speechace `v9` | ❌ não encontrado | Host inacessível em 01/12/2026: `www.speechace.co` faz timeout, `api.speechace.co` devolve a página default do nginx, `/api/score/speech` = 404, `docs.speechace.com` responde vazio | https://www.speechace.co | 2026-12-01 |
+| `[CAPT]` Speechace endpoint `score/speech` | ❌ não encontrado | Não verificável (mesmas tentativas acima) | https://api.speechace.co/api/score/speech | 2026-12-01 |
+| `[CAPT]` Speechace campo `cefr_score` | ❌ não encontrado | Não verificável (mesmas tentativas acima) | https://docs.speechace.com | 2026-12-01 |
+| `[CAPT]` Speechace Premium US$ 125/mês | ❌ não encontrado | Não verificável: página de preços inacessível a partir desta máquina | https://www.speechace.co/pricing/ | 2026-12-01 |
+| `[CAPT]` alternativa funcional para cada ❌ de CAPT | ✅ confirmado | Enquanto o Speechace não for verificável, `capt_primary` (Azure PA, phoneme+IPA+prosody) cobre o eixo objetivo e `capt_local` (SpeaKoach GOP / OpenPronounce) cobre o eixo local — ambos com id e código confirmados | https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-pronunciation-assessment | 2026-12-01 |
+| `[CAPT]` `capt_local` → SpeaKoach wav2vec2 + CTC + GOP | ✅ confirmado | Código existe em `speakcoach/pronunciation/` (ver linha do doador) | https://github.com/wzsyyh/SpeaKoach/blob/main/speakcoach/pronunciation/gop.py | 2026-12-01 |
+| `[CAPT]` `capt_local` alt OpenPronounce | ✅ confirmado | Existe (repositório renomeado), AGPL-3.0, 261★, ativo | https://github.com/OpenPronounce/OpenPronounce | 2026-12-01 |
+| `[Dados]` licença do CMUdict | ✅ confirmado | BSD-2-Clause (Carnegie Mellon University, 1993-2015) | https://github.com/cmusphinx/cmudict/blob/master/LICENSE | 2026-12-01 |
+| `[Dados]` licença do `wordfreq` | ✅ confirmado | Código Apache-2.0; **os dados têm termos próprios** (ver `NOTICE.md`) — a atribuição precisa cobrir ambos | https://github.com/rspeer/wordfreq/blob/master/LICENSE.txt | 2026-12-01 |
+| `[Deprecação]` `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts` desligam em 06/01/2027 | ✅ confirmado | Shutdown **2027-01-06**; substituto recomendado `gpt-realtime-2.1-mini` | https://platform.openai.com/docs/deprecations | 2026-12-01 |
+| `[Deprecação]` `whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-transcribe-diarize` desligam em 26/02/2027 | ✅ confirmado | Shutdown **2027-02-26**; substitutos `gpt-transcribe` / `gpt-live-transcribe` | https://platform.openai.com/docs/deprecations | 2026-12-01 |
+| `[Deprecação]` (extra) `/v1/audio/translations` | ✅ confirmado | Desliga em **2027-02-26** → `/v1/realtime/translations` | https://platform.openai.com/docs/deprecations | 2026-12-01 |
+| `[SRS]` py-fsrs expõe `Scheduler` | ✅ confirmado | `from fsrs import Scheduler, Card, Rating, ReviewLog`; MIT; release v6.3.4 (2026-11-29) | https://github.com/open-spaced-repetition/py-fsrs | 2026-12-01 |
+| `[SRS]` py-fsrs expõe `Optimizer` | ✅ confirmado | Seção "Optimizer (optional)" no README (dependência opcional) | https://github.com/open-spaced-repetition/py-fsrs#optimizer-optional | 2026-12-01 |
+| `[SRS]` FSRS-6 = 21 pesos | ✅ confirmado | "`parameters` are a set of 21 model weights" | https://github.com/open-spaced-repetition/py-fsrs | 2026-12-01 |
+| `[Router]` OpenRouter `session_id` | ✅ confirmado | Campo de request (máx. 256 chars) que vira a chave de *sticky routing* para maximizar cache hit | https://openrouter.ai/openapi.json | 2026-12-01 |
+| `[Router]` OpenRouter `preferred_max_latency` | ✅ confirmado | Número **ou** objeto com cortes p50/p75/p90/p99, em **segundos**; é preferência, não garantia (≠ `max_price`, que bloqueia) | https://openrouter.ai/docs/features/provider-routing | 2026-12-01 |
+| `[Router]` OpenRouter `require_parameters` | ✅ confirmado | Booleano, default `false`: só usa providers que suportam todos os parâmetros do request | https://openrouter.ai/docs/features/provider-routing | 2026-12-01 |
+| `[Router]` OpenRouter `response_format: json_schema` | ✅ confirmado | `ChatFormatJsonSchemaConfig` no OpenAPI; `structured_outputs` presente em `claude-fable-5.2`, `gpt-6.2-astra`, `gemini-3.1-flash-lite` | https://openrouter.ai/openapi.json | 2026-12-01 |
+| `[Router]` OpenRouter `service_tier` (extra) | ✅ confirmado | Enum `auto/default/fast/flex/priority/scale/ultrafast` — via de acesso ao antigo "Priority" | https://openrouter.ai/openapi.json | 2026-12-01 |
+| `[Voz]` "Modo A ~750–1.000 ms" e "Modo B ~440 ms" | ❌ não encontrado | Estimativas do K2 sem fonte primária; só medição própria resolve (T3.3/T4.1 → §R4.1) | — | 2026-12-01 |
+| `[Voz]` Deepgram Flux "99 ms p50 / 165 ms p95 / 5,7% WER (Coval, out/2026)" | ❌ não encontrado | Benchmark de terceiro (Coval), não publicado pela Deepgram — não verificável | https://developers.deepgram.com/docs/flux | 2026-12-01 |
+
+### Impacto no roadmap
+
+**1. Bloco canônico `config/providers.yaml` (§3.6) — muda.** Proposta completa em `.work/providers_proposal.yaml`. As mudanças que alteram *ids* (não só preços) são: `voice_nuance.model`, `stt_stream.model` + `alt`, `stt_verbatim.model`, `tts_hvpt.model`. As demais são preços/cache-read e uma nota de parâmetro. Exige §R3 com status `proposto` e `python scripts/roadmap_sync.py --write` + revisão humana.
+
+**2. §2.3, §2.4 e §3.3 — a justificativa do worker "em us-east" está mal-fundamentada.** Não há região de *agent compute* na América do Sul (só `us-east`/`eu-central` documentadas); o "+235 ms" de um worker em SP é hipotético e não verificável. Ajuste: manter `us-east` por ser a região documentada mais próxima, e **remover a alegação quantitativa** (ou reescrevê-la como "estimativa a medir em §R4.1"). Afeta T3.3 e T0.2 (infra do worker).
+
+**3. §3.6 `realtime.params` — a forma do parâmetro mudou.** `turn_detection` vive em `session.audio.input.turn_detection` (não em `session.turn_detection`) e `conversation: "none"` **não** é parâmetro de sessão: é `response.create` → `response.conversation: "none"`, para respostas *out-of-band* (classificação/diagnóstico sem poluir a conversa). Ajuste: corrigir o bloco e o critério de aceite; usar `conversation: "none"` na Trilha 3 (chamadas de diagnóstico no meio da sessão) e não no handshake. Afeta T4.1 e a ADR-009.
+
+**4. `capt_primary` + `en-GB` — incompatibilidade dura.** A prosódia do Azure PA existe **só em `en-US`**, e o padrão canônico do projeto é `en-GB` (AGENTS.md, §3.5). Ou a rubrica de prosódia (`prosody_lt`, `prosody_gte` em `review_rubric.yaml`) fica indisponível para `en-GB`, ou a avaliação de prosódia passa a exigir um segundo passe `en-US`. Ajuste proposto: §R3 nova decisão — `capt_primary.language = en-US` **apenas** para o eixo prosódia (accuracy/fluency seguem no locale do plano) e a rubrica cai para `fallback_without_capt` quando `prosody` for `null`. Afeta T5.1, T5.2, T6.2, T4.3.
+
+**5. "Prosódia só via SDK" deixa de ser verdade.** O REST de áudio curto aceita `EnableProsodyAssessment`. Isso simplifica a T5.1 (dá para fazer o primeiro corte sem o SDK) mas **não** elimina o SDK: o Go não suporta PA e o SDK continua a ser o caminho para streaming e para `NBestPhonemes` com timing. Ajuste: T5.1 começa por REST (mais simples de testar) e o SDK entra como otimização.
+
+**6. T5.2 (Speechace) fica bloqueada.** Nenhuma premissa do Speechace é verificável hoje (host inacessível). Ajuste: manter `capt_cefr.flag: ultra` e `capt_cefr: false` nos perfis lite/elite, **não** gastar a T5.2 antes de (a) obter conta ou (b) confirmar a doc por outro caminho; registrar em §R3 como "pendente de verificação", não como aprovado.
+
+**7. T4.2 (verbatim) — id e defaults.** Trocar `assemblyai-stt-3.7` por `assemblyai-stt-3-7`; `disfluencies` já é `true` por default nesse modelo (enviar explícito mesmo assim, para não depender do default) e `format_text: false` é válido. O preço 0,21/h está correto. A alternativa `universal-3.6-pro` não existe → usar `speechmatics/melia-1` (verificada).
+
+**8. T2.1 (`llm_router` + perfis).** Três correções de contrato: (a) `session_sticky` é realizado pelo campo de request `session_id` do OpenRouter — o router deve gerar um id por sessão e reusá-lo; (b) `preferred_max_latency` é objeto de percentis **em segundos** e é só preferência; (c) os `cache_read` de `voice_openai` e `diagnostic_frontier` estavam 2× acima do real, o que inflava a estimativa de custo do T2.3. `service_tier` existe e é a via para o antigo "Priority" do Gemini.
+
+**9. T3.2 / T8.1 (FSRS).** py-fsrs v6.3.4 entrega `Scheduler` **e** `Optimizer` (opcional) com 21 pesos (FSRS-6) — as premissas estão corretas. Recomendo pin `fsrs>=6.3,<7` e `optimizer` como extra opcional, para o T8.1 não quebrar por major nova.
+
+**10. T0.2 (fork + subir o app).** O `docker-compose.yml` do upstream **puxa imagens do ghcr** em vez de construir; num fork isso significa ou usar as imagens oficiais (rápido, mas não testa o nosso código) ou adicionar `build:` no `docker-compose.override.yml`. Isso precisa entrar em §R2/§R6 e muda o critério "`docker compose up -d` sobe frontend, backend, Postgres e Redis" (hoje ele sobe, mas com código de terceiros).
+
+**11. §2.1 / ADR-002 (rota MIT).** A afirmação "`ts-fsrs` v6 (FSRS-7, otimizador Rust/WASM)" no openlingo é **falsa**: não há `ts-fsrs`, o SRS é SM-2, e o repo está sem releases e sem commits desde 2026-05-15. A rota MIT fica mais caras do que o ROADMAP sugere (FSRS inteiro a implementar + stack TS/Bun/Drizzle sem o ecossistema Python). Ajuste: reescrever a frase e reclassificar a ADR-002 como "rota de licença, custo maior".
+
+**12. §2.5 (perfis de orçamento) e §R4.** Os preços mudam a conta: `voice_fast` fica ~44% mais barato; `voice_nuance` com `claude-sonnet-5.5` fica ~33% mais barato que `4.6`; `stt_stream` cai para 0,0065/min. Recomendo recalcular o teto (`monthly_cap_usd: 100`) **depois** de T2.3 existir, e não por estimativa. O `fx` de 5,57 está ok (PTAX 5,5686).
+
+**13. §R3 — novas linhas propostas (status `proposto`).** ADR-015 `voice_nuance` = `claude-sonnet-5.5` (4.6 como alt); ADR-016 `stt_stream` = `flux-general-en`; ADR-017 prosódia `en-US` como passe separado (§ item 4); ADR-018 `service_tier`/`session_id` como mecanismo do `session_sticky`; ADR-010 confirmada (embeddings 1536 ✓).
+
+**14. §2.2 — link do OpenPronounce** deve apontar para `https://github.com/OpenPronounce/OpenPronounce` (o caminho `Halleck45/...` redireciona, mas o texto do ROADMAP fica errado).
+
+### Config sugerida
+
+Ids que existem **hoje** (01/12/2026), com o preço verificado. Este é o mesmo conteúdo de `.work/providers_proposal.yaml`.
+
+```yaml
+fx_brl_per_usd: 5.57           # PTAX venda 5,5686 em 01/12/2026 (BCB); 5,57 continua válido
+profiles:
+  voice_fast:
+    provider: openrouter
+    model: google/gemini-3.1-flash-lite          # existe; US$ 0,25 in / 1,50 out
+    alt: [anthropic/claude-haiku-5.5]            # existe; US$ 0,10 in / 0,50 out — mais barato que o primário
+    params: {provider: {preferred_max_latency: {p90: 1.2}}, session_sticky: true}   # latência em SEGUNDOS; sticky = campo session_id
+    cost_usd_per_1m: {in: 0.25, out: 1.50, cache_read: 0.025}
+  voice_nuance:
+    provider: openrouter
+    model: anthropic/claude-sonnet-5.5           # existe; US$ 2,00 / 10,00 / 0,10 — mais novo e mais barato que 4.6
+    alt: [anthropic/claude-sonnet-4.6]           # existe; US$ 3,00 / 15,00 / 0,30
+    params: {provider: {preferred_max_latency: {p90: 1.2}}, session_sticky: true}
+    cost_usd_per_1m: {in: 2.00, out: 10.00, cache_read: 0.10}
+    flag: elite
+  voice_openai:
+    provider: openai
+    model: gpt-6.2-sol                           # existe; standard 2,00/10,00; Fast mode 4,00/20,00 (Priority→Fast em 30/07/2026)
+    cost_usd_per_1m: {in: 2.00, out: 10.00, cache_read: 0.10}
+  diagnostic_frontier:
+    provider: openrouter
+    model: anthropic/claude-fable-5.2            # existe; US$ 8,00 / 40,00 / 0,20
+    alt: [openai/gpt-6.2-astra, anthropic/claude-opus-5.5]   # 8,00/40,00/0,40 · 4,00/20,00/0,20
+    params: {response_format: json_schema, provider: {require_parameters: true}}
+    cost_usd_per_1m: {in: 8.00, out: 40.00, cache_read: 0.20}
+  realtime:
+    provider: openai
+    model: gpt-realtime-2.1                      # existe; áudio 32,00/64,00/0,40 por 1M
+    params: {turn_detection: {type: semantic_vad, eagerness: auto}}   # caminho real: session.audio.input.turn_detection
+    cost_usd_per_1m_audio: {in: 32.00, out: 64.00}
+    flag: elite
+  embeddings:
+    provider: openai
+    model: text-embedding-3-small                # existe; 1536 dims
+  stt_stream:
+    provider: deepgram
+    model: flux-general-en                       # id real; 0,0065/min
+    alt: [elevenlabs/scribe-v3-live, speechmatics/melia-1, deepgram/nova-3]
+    cost_usd_per_min: 0.0065
+  stt_verbatim:
+    provider: assemblyai
+    model: assemblyai-stt-3-7                    # id real (hífen); 0,21/h
+    params: {disfluencies: true, format_text: false}   # disfluencies já é default true neste modelo
+    alt: [speechmatics/melia-1]
+    cost_usd_per_hour: 0.21
+  tts_reference:
+    provider: cartesia
+    model: sonic-3.6                             # existe (GA, 44 idiomas)
+    params: {speeds: [0.75, 1.0, 1.15]}
+    alt: [elevenlabs/eleven_v4_turbo]
+    cost_usd_per_1m_chars: [37, 50]              # NÃO publicado pelo provedor (planos por crédito) — estimativa a medir em §R4
+  tts_hvpt:
+    provider: elevenlabs
+    model: eleven_v4_turbo                        # id real (~100 ms)
+    params: {min_voices: 4, accents: [us, uk, au, in]}
+  capt_primary:
+    provider: azure-speech
+    region: brazilsouth
+    params: {granularity: phoneme, phoneme_alphabet: IPA, prosody: true, miscue: true, nbest_phonemes: 5, prosody_locale: en-US}
+    cost_usd_per_hour: {base: 1.00, prosody: 0.30}   # estrutura confirmada; valores não verificáveis
+    free_hours_per_month: 5
+  capt_cefr:
+    provider: speechace
+    model: v9
+    params: {include_fluency: 1, include_intonation: 1}
+    cost_usd_per_month: 125
+    flag: ultra
+  capt_local:
+    provider: local
+    model: speakoach-wav2vec2-ctc-gop             # código existe em speakcoach/pronunciation/
+    alt: [openpronounce]
+    flag: capt_local
+  lexicon:
+    provider: local
+    model: cmudict+wordfreq                       # BSD-2-Clause + Apache-2.0 (dados com NOTICE próprio)
+    alt: [diagnostic_frontier]
+forbidden_models: [tts-1, tts-1-hd, gpt-4o-mini-tts, whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize]
+# desligamentos confirmados: 06/01/2027 (TTS) e 26/02/2027 (STT); substitutos gpt-realtime-2.1-mini, gpt-transcribe, gpt-live-transcribe
+```
+
+### Decisão sobre a base
+
+**Confirma-se `artcc/freelingo` como base.** Não recomendo a rota MIT.
+
+**A favor do FreeLingo (verificado):** o backend é Python 3.14/FastAPI — a mesma linguagem de Pipecat, py-fsrs 6.3.4, Azure Speech SDK e do CAPT do SpeaKoach, então nenhum runtime é duplicado; o app já entrega exatamente os contratos que o ROADMAP assume: AGPL-3.0, Next.js 16.4.6 + React 19.3.1, PostgreSQL 16 e Redis 7 em Compose, `/ws/conversation`, **50** situações de fala (o "50 role-plays" é literal), SM-2 isolado em `flashcard_sm2.py` (ponto de troca por FSRS-6) e refresh JWT em Redis. E está vivo: v1.14.25 em 2026-11-28, 86 forks, zero issues abertas.
+
+**Contra o openlingo (verificado):** MIT, mas o SRS é **SM-2**, não `ts-fsrs` (a premissa do ROADMAP está errada), não há releases, o último commit é de 2026-05-15 e o repo está em plena refatoração (`refactor_rust/`, `refactor_cloudflare/`) — adotá-lo agora significa herdar um alvo em movimento e reimplementar FSRS em TS. Além disso, a stack TS/Bun/Drizzle obrigaria o microserviço Python de voz a virar um segundo deploy desde o dia 1, contra o princípio "fork com costuras mínimas".
+
+**Ressalva honesta:** a AGPL-3.0 é adequada para uso pessoal e self-host, mas fecha a porta a um produto de código fechado — exatamente o gatilho da ADR-002. Se houver intenção comercial, a decisão muda de base, não de arquitetura; e nesse cenário o custo real é maior do que o ROADMAP estima (FSRS + stack TS + repo instável).
+
+**Duas ressalvas operacionais que a decisão não resolve:** (a) o `docker-compose.yml` do upstream usa imagens do ghcr, então o fork precisa de um `override` com `build:` para testar código próprio (T0.2); (b) a prosódia do Azure só existe em `en-US` e o padrão do projeto é `en-GB` — é a pendência mais séria em aberto para a Trilha 2.
 <!-- END:R1 -->
 
 ## R2. Mapa do código real (FreeLingo + nosso)
@@ -2836,6 +3078,12 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 | ADR-011 | Banco de palavras com FSRS-6 **preset `words`** (parâmetros e logs próprios em `ep.word_review_logs`), separado dos cards falados | proposto | Reconhecer uma palavra tem dinâmica de memória diferente de produzir uma frase; o otimizador (T8.1) calibra cada preset. |
 | ADR-012 | Falar a palavra no minigame é upgrade opcional (T6.5) e **não** altera o FSRS até a precisão por palavra chegar a ≥ 0,80 no golden set | proposto | Avaliar uma palavra isolada é o caso menos confiável (Azure por palavra r = 0,62; gráfico K1-2). |
 | ADR-014 | `ep.user_id` é `integer` em todas as 12 tabelas que o carregam, e as FKs para `users.id` entram na migração `ep_*` | **aceito** (T0.2/§R2, 01/12/2026) | A PK de `users` do FreeLingo é `Integer` autoincrement (`backend/app/models/user.py:15`), não `uuid`. Manter `uuid` exigiria um mapa de identidade paralelo e quebraria joins e FKs; o §3.5 já previa este ajuste. |
+| ADR-013 | O bloco canônico `providers.yaml` passa a refletir os ids e preços verificados na §R1 (T0.1) | **aceito** (01/12/2026) | `voice_nuance` → `claude-sonnet-5.5` (mais novo e ~33% mais barato que 4.6), `stt_stream` → `flux-general-en`, `stt_verbatim` → `assemblyai-stt-3-7`, `tts_hvpt` → `eleven_v4_turbo`, preços de `voice_fast` (−44%), cache-read de `voice_openai`/`diagnostic_frontier` pela metade. `preferred_max_latency` é em segundos e é preferência; `session_sticky` é realizado pelo campo `session_id`; `conversation: "none"` pertence a `response.create` (out-of-band), não ao handshake. |
+| ADR-016 | O SM-2 fica restrito aos `flashcards` do upstream e **não** é migrado: todo card de `ep.spoken_cards` é agendado só por FSRS-6 | **aceito** (T3.2, 01/12/2026) | O `flashcards` do upstream guarda quatro contadores SM-2 e nenhum log por revisão: os pares (nota, instante) que o FSRS e o otimizador da T8.1 precisam não existem, e qualquer conversão inventaria avaliações. `next_review` é `date`, não instante UTC, e o card upstream é item de vocabulário, não card falado. O SM-2 continua servindo o vocabulário do FreeLingo; os dois agendadores nunca se cruzam (ADR-011 separa o preset `words`). |
+| ADR-017 | O repositório é **público** (AGPL-3.0), embora a §2.1 fale em repo privado | **aceito** (01/12/2026) | A licença do upstream permite; não há segredo no histórico (gitleaks no CI); rulesets, Scorecard e push protection do plano gratuito só existem em repo público. Uso pessoal continua possível por self-host. |
+| ADR-018 | O bloco "merge, nunca rebase" da skill de governança é anexado ao `AGENTS.md` do upstream (append, sem reescrever o conteúdo existente) | **aceito** (01/12/2026) | É o único mecanismo que faz a política chegar a qualquer agente sem depender da skill instalada; o bloco é delimitado (`oss:merge-policy`) e o resto do arquivo fica intocado. Exceção explícita à §0.1. |
+| ADR-019 | A prosódia do Azure PA roda num passe **`en-US`** separado, porque só existe nesse locale; accuracy/fluency seguem no locale do plano | **aceito** (T0.1, 01/12/2026) | A §R1 confirmou que a prosódia é en-US-only e que o padrão do projeto é `en-GB`. Sem isso a rubrica `prosody_*` ficaria sempre nula. A T5.1 faz os dois passes e a rubrica cai em `fallback_without_capt` quando a prosódia não existir. |
+| ADR-020 | `capt_cefr` (Speechace) fica **pendente de verificação** e desligado em lite/elite | **proposto** (T0.1, 01/12/2026) | Nenhuma premissa do Speechace foi verificável em 01/12/2026 (host inacessível, doc vazia, endpoint 404). A T5.2 não começa antes de haver conta ou documentação confirmada; `ultra` continua com a flag e a T5.1 cobre o eixo objetivo. |
 | ADR-015 | Os dados pedagógicos, rubricas e prompts canônicos ficam versionados em `content/` e `config/` gerados pelo `roadmap_sync`; a allowlist de `.md` vive em `.github/md-allowlist.txt` e é espelhada na §R2 | **aceito** (T1.1, 01/12/2026) | O `--check` precisa de uma fonte de verdade legível por máquina para a regra "nenhum `.md` nosso" (§3.8); o arquivo é a única extensão permitida desse contrato. |
 <!-- END:R3 -->
 
@@ -2882,6 +3130,14 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 <!-- BEGIN:R5 -->
 | Tarefa | PR | Data | Evidência (resumo) | Desvios e pendências |
 | :-- | :-- | :-- | :-- | :-- |
+| T0.1 | — | 01/12/2026 | §R1 com **95 premissas** (68 ✅ · 13 ⚠️ · 14 ❌), todas com URL primária e data; ids e preços corrigidos no bloco `providers.yaml` (ADR-013); base confirmada (`artcc/freelingo`). | Speechace inverificável (ADR-020); preços do Azure PA e da Cartesia não publicados; benchmarks de terceiros marcados "não verificável". |
+| T0.2 | #1 | 01/12/2026 | Fork com `upstream = artcc/freelingo`, `main` com o código do FreeLingo + `ROADMAP.md`; §R2 com estrutura, fluxo `/ws/conversation`, SM-2, PK inteira (ADR-014), costuras e divergências; §R6 com os comandos de dev. | `docker compose up` não verificável nesta máquina (sem Docker); validado em SQLite + modo offline. |
+| T0.4 | — | 01/12/2026 | `pb_en.yaml` 8/8 chaves canônicas com 48 exemplos e 24 `pattern_keys`; 3 protocolos; 42 pares mínimos; 24 cenários; 8 personas; 5 JSON Schemas + exemplos; 187 citações K1/K2; `lint_content.py` com 12 mutações detetadas. | Sem desvio nos blocos canônicos. |
+| T1.1 | #1 | 01/12/2026 | `roadmap_sync.py` (16 artefatos canônicos, `--check` com allowlist de `.md`), 5 JSON Schemas + modelos Pydantic/TS gerados, barramento de eventos com idempotência/retry/DLQ, esqueletos de API e workers, CI (contratos, backend, frontend, segredos, commit convencional) e `THIRD_PARTY_NOTICES.txt`. | Modelos Pydantic/TS gerados por script; `lint_content` no CI passa a obrigatório (já está no job de contratos). |
+| T2.1 | — | 01/12/2026 | Adaptadores OpenRouter (`session_id` sticky, `preferred_max_latency`, sem `provider.order`, SSE) e OpenAI (`/responses`, `/embeddings`, `/realtime/client_secrets`); `structured()` valida e faz 1 retry; custo dos preços do `providers.yaml`; 28 testes `respx`. | Cache hit de 15 turnos não medido (sem chave); `jsonschema` a declarar no `pyproject` do pacote. |
+| T2.3 | — | 01/12/2026 | `record_usage`, spans por turno (p50/p95 por modo), teto mensal com alerta em 80% e bloqueio dos opcionais em 100% (lite continua), `GET /api/ext/usage` e `scripts/usage_report.py`; 39 testes. | `provider_usage` sem `user_id`: o recorte por usuário junta `session_id`; `POST /internal/usage` é da linha T3.3. |
+| T3.2 | — | 01/12/2026 | `srs/` (scheduler, cards, queue, service, migration) sobre py-fsrs 6.3.4; logs append-only em UTC; fuzz determinístico; Good×5 = 10 min → 2 d → 11 d → 46 d → 163 d; 116 testes. | SM-2 desativado nos cards `ep` (ADR-016); rotas de revisão ficam na T4.3; trigger append-only entra na migração `ep_*`. |
+| T3.4 | — | 01/12/2026 | `tts/` com cache por `sha256(texto, voz, velocidade, modelo)`, MinIO + URLs assinadas, MP3/WAV, 12 clipes por card (alvo + 3 registros × 3 velocidades), ≥4 vozes HVPT, fallback de provedor e custo na telemetria; 23 testes. | Sem ids de voz nem preço de `tts_hvpt` no config (vozes descobertas via `GET /voices`); `EP_TTS_STORE` a promover para `ExtSettings`. |
 <!-- END:R5 -->
 
 ## R6. Operação

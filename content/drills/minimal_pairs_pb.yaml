@@ -1,0 +1,370 @@
+# Pares mínimos PB→EN para o drill de percepção e produção (ROADMAP §7 T0.4).
+#
+# Schema: content/schemas/content_minimal_pairs.json
+# Verificação: .venv\Scripts\python.exe scripts\lint_content.py
+#
+# Desenho do drill (HVPT): percepção ABX com pelo menos 4 vozes e sotaques
+# diferentes e, só depois, produção com nota de CAPT. Cada par traz a armadilha,
+# o IPA e uma frase de exemplo em inglês profissional.
+content_schema: content_minimal_pairs
+version: 1
+id: minimal_pairs_pb
+title: "Pares mínimos PB→EN — vogais tensa/frouxa, codas e palatalização"
+summary_pt: |
+  42 pares mínimos em cinco famílias: /i–ɪ/, /ɛ–æ/, /u–ʊ/, codas finais com
+  epêntese de [i] e /t, d/ + /i/ com palatalização. A família é o contraste; o par
+  é o item; a armadilha diz o que o falante brasileiro faz.
+target_locale: en-US
+ipa_convention: "/…/ é a forma-alvo; [… ] é a produção típica do falante brasileiro, com a vogal ou a palatalização intrusa marcada. General American, transcrição larga."
+sources:
+  - "K1 §2 Colapso do espaço vocálico"
+  - "K1 §2 Epêntese vocálica"
+  - "K1 §2 Palatalização de /t, d/"
+  - "K1 §1 Shadowing Prosódico e HVPT"
+drill_design:
+  modality: "HVPT: percepção ABX com pelo menos 4 vozes e sotaques, depois produção"
+  voices_min: 4
+  feedback: "imediato e factual: certo ou errado, tempo de reação e IPA esperado vs. ouvido; sem elogio"
+  production_step: "a nota de CAPT é indicativa e não altera o agendamento do FSRS até ser validada (palavra isolada é o caso menos confiável)"
+  source: "K1 §1 Shadowing Prosódico e HVPT"
+categories:
+  - id: i_ih
+    label: "/i–ɪ/"
+    taxonomy: vowel_collapse
+    rule_pt: |
+      /iː/ é tenso, longo e espalhado; /ɪ/ é frouxo, curto e centralizado. O PB
+      tem só um /i/, então ship e sheep saem iguais — e a distância entre as duas
+      vogais fica reduzida mesmo em falantes muito proficientes (K1 §2).
+    source: "K1 §2 Colapso do espaço vocálico"
+    pairs:
+      - id: mp_i_01
+        kind: vowel_contrast
+        a: {word: ship, ipa: "/ʃɪp/", gloss_pt: "enviar, embarcar"}
+        b: {word: sheep, ipa: "/ʃiːp/", gloss_pt: "ovelha"}
+        trap_pt: "O /ɪ/ frouxo de ship sai como o /iː/ longo de sheep."
+        sentence: "We ship the release on Friday."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_i_02
+        kind: vowel_contrast
+        a: {word: live, ipa: "/lɪv/", gloss_pt: "morar"}
+        b: {word: leave, ipa: "/liːv/", gloss_pt: "sair, partir"}
+        trap_pt: "Sem a distinção, 'where do you live' soa como 'where do you leave'."
+        sentence: "Where do you live now?"
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_i_03
+        kind: vowel_contrast
+        a: {word: sit, ipa: "/sɪt/", gloss_pt: "sentar"}
+        b: {word: seat, ipa: "/siːt/", gloss_pt: "assento"}
+        trap_pt: "O /ɪ/ de sit encurta a palavra; seat tem /iː/ longo e tenso."
+        sentence: "Take a seat, we start in a minute."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_i_04
+        kind: vowel_contrast
+        a: {word: fill, ipa: "/fɪl/", gloss_pt: "preencher"}
+        b: {word: feel, ipa: "/fiːl/", gloss_pt: "sentir"}
+        trap_pt: "fill e feel viram a mesma palavra se o /ɪ/ alonga."
+        sentence: "Fill in the template and send it back."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_i_05
+        kind: vowel_contrast
+        a: {word: slip, ipa: "/slɪp/", gloss_pt: "escorregar, atrasar"}
+        b: {word: sleep, ipa: "/sliːp/", gloss_pt: "dormir"}
+        trap_pt: "slip tem /ɪ/ curto; sleep tem /iː/ longo e tenso."
+        sentence: "If we slip on the date, we lose the window."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_i_06
+        kind: vowel_contrast
+        a: {word: chip, ipa: "/tʃɪp/", gloss_pt: "chip, circuito"}
+        b: {word: cheap, ipa: "/tʃiːp/", gloss_pt: "barato"}
+        trap_pt: "A consoante é a mesma; só a vogal separa chip de cheap."
+        sentence: "The chip is cheap to test but expensive to ship."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_i_07
+        kind: vowel_contrast
+        a: {word: still, ipa: "/stɪl/", gloss_pt: "ainda"}
+        b: {word: steal, ipa: "/stiːl/", gloss_pt: "roubar"}
+        trap_pt: "still e steal ficam idênticos quando o /ɪ/ vira /iː/."
+        sentence: "We're still on track for Q3."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_i_08
+        kind: vowel_contrast
+        a: {word: hit, ipa: "/hɪt/", gloss_pt: "atingir"}
+        b: {word: heat, ipa: "/hiːt/", gloss_pt: "calor"}
+        trap_pt: "hit é curto e seco; heat é longo e tenso."
+        sentence: "The delay hit the launch date."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_i_09
+        kind: vowel_contrast
+        a: {word: bin, ipa: "/bɪn/", gloss_pt: "lixeira"}
+        b: {word: bean, ipa: "/biːn/", gloss_pt: "feijão, grão"}
+        trap_pt: "bin e bean se fundem no /i/ do PB."
+        sentence: "Put the old cables in the bin."
+        source: "K1 §2 Colapso do espaço vocálico"
+
+  - id: e_ae
+    label: "/ɛ–æ/"
+    taxonomy: vowel_collapse
+    rule_pt: |
+      /æ/ abre mais o maxilar e puxa o som para frente; /ɛ/ fica na altura média.
+      O PB não tem /æ/, então bad cai em bed e man cai em men (K1 §2).
+    source: "K1 §2 Colapso do espaço vocálico"
+    pairs:
+      - id: mp_e_01
+        kind: vowel_contrast
+        a: {word: bad, ipa: "/bæd/", gloss_pt: "ruim"}
+        b: {word: bed, ipa: "/bɛd/", gloss_pt: "cama"}
+        trap_pt: "Sem /æ/, bad soa como bed — e a frase muda de sentido."
+        sentence: "That's a bad assumption to build on."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_e_02
+        kind: vowel_contrast
+        a: {word: said, ipa: "/sɛd/", gloss_pt: "disse"}
+        b: {word: sad, ipa: "/sæd/", gloss_pt: "triste"}
+        trap_pt: "said tem /ɛ/ médio; sad abre o maxilar para /æ/."
+        sentence: "The client said the budget was approved."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_e_03
+        kind: vowel_contrast
+        a: {word: pen, ipa: "/pɛn/", gloss_pt: "caneta"}
+        b: {word: pan, ipa: "/pæn/", gloss_pt: "panela"}
+        trap_pt: "O /æ/ de pan é mais aberto e mais frontal que o /ɛ/ de pen."
+        sentence: "Sign with the pen on the left."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_e_04
+        kind: vowel_contrast
+        a: {word: men, ipa: "/mɛn/", gloss_pt: "homens"}
+        b: {word: man, ipa: "/mæn/", gloss_pt: "homem"}
+        trap_pt: "man e men se fundem; o plural fica ambíguo."
+        sentence: "The man from finance called twice."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_e_05
+        kind: vowel_contrast
+        a: {word: set, ipa: "/sɛt/", gloss_pt: "definir, ajustar"}
+        b: {word: sat, ipa: "/sæt/", gloss_pt: "sentou"}
+        trap_pt: "set e sat só se distinguem pela abertura do /ɛ/ vs. /æ/."
+        sentence: "We set the review for Thursday."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_e_06
+        kind: vowel_contrast
+        a: {word: left, ipa: "/lɛft/", gloss_pt: "deixou, esquerda"}
+        b: {word: laughed, ipa: "/læft/", gloss_pt: "riu"}
+        trap_pt: "O /æ/ de laughed é mais aberto que o /ɛ/ de left."
+        sentence: "The deadline left us no room."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_e_07
+        kind: vowel_contrast
+        a: {word: guess, ipa: "/ɡɛs/", gloss_pt: "palpite"}
+        b: {word: gas, ipa: "/ɡæs/", gloss_pt: "gás, combustível"}
+        trap_pt: "guess fica com /ɛ/; gas com /æ/ aberto."
+        sentence: "My guess is the migration slips a week."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_e_08
+        kind: vowel_contrast
+        a: {word: met, ipa: "/mɛt/", gloss_pt: "encontrou"}
+        b: {word: mat, ipa: "/mæt/", gloss_pt: "tapete"}
+        trap_pt: "met e mat se fundem no /ɛ/ do PB."
+        sentence: "We met the client on Monday."
+        source: "K1 §2 Colapso do espaço vocálico"
+
+  - id: u_uh
+    label: "/u–ʊ/"
+    taxonomy: vowel_collapse
+    rule_pt: |
+      /uː/ é longo, tenso e com lábios bem arredondados; /ʊ/ é curto e mais
+      centralizado. O PB só tem /u/, então full vira fool e could vira cooed
+      (K1 §2).
+    source: "K1 §2 Colapso do espaço vocálico"
+    pairs:
+      - id: mp_u_01
+        kind: vowel_contrast
+        a: {word: fool, ipa: "/fuːl/", gloss_pt: "tolo"}
+        b: {word: full, ipa: "/fʊl/", gloss_pt: "cheio, completo"}
+        trap_pt: "full tem /ʊ/ curto; fool tem /uː/ longo."
+        sentence: "Only a fool would sign that contract."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_u_02
+        kind: vowel_contrast
+        a: {word: pool, ipa: "/puːl/", gloss_pt: "reserva, pool"}
+        b: {word: pull, ipa: "/pʊl/", gloss_pt: "puxar"}
+        trap_pt: "pool e pull se fundem quando o /ʊ/ alonga."
+        sentence: "The candidate pool is thin."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_u_03
+        kind: vowel_contrast
+        a: {word: look, ipa: "/lʊk/", gloss_pt: "olhar"}
+        b: {word: Luke, ipa: "/luːk/", gloss_pt: "Luke (nome)"}
+        trap_pt: "look é curto e frouxo; Luke tem /uː/ longo."
+        sentence: "Look at Luke's numbers before the review."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_u_04
+        kind: vowel_contrast
+        a: {word: could, ipa: "/kʊd/", gloss_pt: "poderia"}
+        b: {word: cooed, ipa: "/kuːd/", gloss_pt: "arrulhou"}
+        trap_pt: "could tem /ʊ/; cooed tem /uː/ longo."
+        sentence: "Could you send the deck today?"
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_u_05
+        kind: vowel_contrast
+        a: {word: stood, ipa: "/stʊd/", gloss_pt: "ficou firme, permaneceu"}
+        b: {word: stewed, ipa: "/stuːd/", gloss_pt: "cozinhou em fogo baixo"}
+        trap_pt: "stood é /ʊ/ curto; stewed é /uː/ longo."
+        sentence: "We stood our ground on scope."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_u_06
+        kind: vowel_contrast
+        a: {word: "who'd", ipa: "/huːd/", gloss_pt: "quem teria (who would)"}
+        b: {word: hood, ipa: "/hʊd/", gloss_pt: "capô, capuz"}
+        trap_pt: "who'd mantém o /uː/; hood reduz para /ʊ/."
+        sentence: "Who'd have thought the forecast would flip?"
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_u_07
+        kind: vowel_contrast
+        a: {word: wooed, ipa: "/wuːd/", gloss_pt: "cortejou"}
+        b: {word: wood, ipa: "/wʊd/", gloss_pt: "madeira"}
+        trap_pt: "wooed tem /uː/ longo; wood tem /ʊ/ curto."
+        sentence: "The vendor wooed us for a month."
+        source: "K1 §2 Colapso do espaço vocálico"
+      - id: mp_u_08
+        kind: vowel_contrast
+        a: {word: should, ipa: "/ʃʊd/", gloss_pt: "deveria"}
+        b: {word: shooed, ipa: "/ʃuːd/", gloss_pt: "espantou, enxotou"}
+        trap_pt: "should tem /ʊ/; shooed tem /uː/."
+        sentence: "Should we push the release?"
+        source: "K1 §2 Colapso do espaço vocálico"
+
+  - id: coda_epenthesis
+    label: "Codas finais (epêntese de [i])"
+    taxonomy: pb_epenthesis
+    rule_pt: |
+      Em inglês a coda fecha sem vogal: /-kt/, /-st/, /-nts/, /-skt/. O PB quebra
+      o encontro com [i] e cria uma sílaba a mais — ask-ed, fix-ed, is-ky (K1 §2).
+    source: "K1 §2 Epêntese vocálica"
+    pairs:
+      - id: mp_coda_01
+        kind: trap_form
+        a: {word: sky, ipa: "/skaɪ/", gloss_pt: "céu"}
+        b: {word: is-ky, ipa: "[isˈkaɪ]", gloss_pt: "produção com [i] antes do /s/"}
+        trap_pt: "O /s/ cola no /k/; não existe vogal antes dele."
+        sentence: "Our cloud bill went sky high."
+        source: "K1 §2 Epêntese vocálica"
+      - id: mp_coda_02
+        kind: trap_form
+        a: {word: sprint, ipa: "/sprɪnt/", gloss_pt: "sprint, ciclo curto"}
+        b: {word: is-print, ipa: "[isˈprɪnt]", gloss_pt: "produção com [i] inicial"}
+        trap_pt: "Três consoantes no ataque /spr/ são permitidas; não insira [i]."
+        sentence: "The sprint ends on Thursday."
+        source: "K1 §2 Epêntese vocálica"
+      - id: mp_coda_03
+        kind: trap_form
+        a: {word: speak, ipa: "/spiːk/", gloss_pt: "falar"}
+        b: {word: is-peak, ipa: "[isˈpiːk]", gloss_pt: "produção com [i] inicial"}
+        trap_pt: "Comece pelo /s/ surdo colado no /p/."
+        sentence: "Let's speak to legal first."
+        source: "K1 §2 Epêntese vocálica"
+      - id: mp_coda_04
+        kind: trap_form
+        a: {word: street, ipa: "/striːt/", gloss_pt: "rua"}
+        b: {word: is-treet, ipa: "[isˈtriːt]", gloss_pt: "produção com [i] inicial"}
+        trap_pt: "O ataque /str/ é um só bloco, sem vogal de apoio."
+        sentence: "The street in front of the office is closed."
+        source: "K1 §2 Epêntese vocálica"
+      - id: mp_coda_05
+        kind: trap_form
+        a: {word: stone, ipa: "/stoʊn/", gloss_pt: "pedra"}
+        b: {word: is-tone, ipa: "[isˈstoʊn]", gloss_pt: "produção com [i] inicial"}
+        trap_pt: "O /s/ inicial não ganha [i]; a coda nasal não ganha vogal."
+        sentence: "That's a stepping stone, not the goal."
+        source: "K1 §2 Epêntese vocálica"
+      - id: mp_coda_06
+        kind: trap_form
+        a: {word: straight, ipa: "/streɪt/", gloss_pt: "direto, franco"}
+        b: {word: is-traight, ipa: "[isˈstreɪt]", gloss_pt: "produção com [i] inicial"}
+        trap_pt: "Ataque /str/ e coda /-t/: nenhuma vogal extra."
+        sentence: "Let me give you a straight answer."
+        source: "K1 §2 Epêntese vocálica"
+      - id: mp_coda_07
+        kind: trap_form
+        a: {word: worked, ipa: "/wɜːrkt/", gloss_pt: "trabalhou"}
+        b: {word: work-ed, ipa: "[ˈwɜːrkɪd]", gloss_pt: "produção com [i] no -ed"}
+        trap_pt: "Depois de /k/ surdo, o -ed é só /t/: uma sílaba, não duas."
+        sentence: "We worked through the weekend."
+        source: "K1 §2 Epêntese vocálica"
+      - id: mp_coda_08
+        kind: trap_form
+        a: {word: asked, ipa: "/æskt/", gloss_pt: "pediu, perguntou"}
+        b: {word: ask-ed, ipa: "[ˈæskɪd]", gloss_pt: "produção com [i] no -ed"}
+        trap_pt: "A coda /-skt/ fecha sem vogal."
+        sentence: "I asked for a new deadline."
+        source: "K1 §2 Epêntese vocálica"
+      - id: mp_coda_09
+        kind: trap_form
+        a: {word: fixed, ipa: "/fɪkst/", gloss_pt: "corrigiu"}
+        b: {word: fix-ed, ipa: "[ˈfɪksɪd]", gloss_pt: "produção com [i] no -ed"}
+        trap_pt: "O -ed de fix é /t/; a palavra tem uma sílaba."
+        sentence: "We fixed the bug on Monday."
+        source: "K1 §2 Epêntese vocálica"
+      - id: mp_coda_10
+        kind: trap_form
+        a: {word: texts, ipa: "/teksts/", gloss_pt: "manda mensagem (3ª pessoa)"}
+        b: {word: text-is, ipa: "[ˈtɛkstɪs]", gloss_pt: "produção com [i] na coda"}
+        trap_pt: "A coda /-ksts/ é longa, mas não ganha vogal de apoio."
+        sentence: "She texts the client every morning."
+        source: "K1 §2 Epêntese vocálica"
+
+  - id: palatalization
+    label: "/t, d/ + /i/ (palatalização)"
+    taxonomy: pb_palatalization
+    rule_pt: |
+      No PB, /t, d/ antes de /i/ viram [tʃ, dʒ]. Em inglês a língua toca o alvéolo
+      e sai direto, sem chiado — inclusive no fim de palavra (K1 §2).
+    source: "K1 §2 Palatalização de /t, d/"
+    pairs:
+      - id: mp_pal_01
+        kind: trap_form
+        a: {word: about, ipa: "/əˈbaʊt/", gloss_pt: "sobre, a respeito de"}
+        b: {word: abou-chi, ipa: "[əˈbaʊtʃi]", gloss_pt: "produção com [tʃ] final"}
+        trap_pt: "O /t/ final é alveolar e seco; não vira [tʃ]."
+        sentence: "Let's talk about the scope."
+        source: "K1 §2 Palatalização de /t, d/"
+      - id: mp_pal_02
+        kind: trap_form
+        a: {word: two, ipa: "/tuː/", gloss_pt: "dois"}
+        b: {word: tchu, ipa: "[tʃuː]", gloss_pt: "produção com [tʃ]"}
+        trap_pt: "/t/ + /uː/ não palataliza: a língua não encosta no palato."
+        sentence: "We have two options."
+        source: "K1 §2 Palatalização de /t, d/"
+      - id: mp_pal_03
+        kind: trap_form
+        a: {word: team, ipa: "/tiːm/", gloss_pt: "equipe"}
+        b: {word: tcheam, ipa: "[tʃiːm]", gloss_pt: "produção com [tʃ]"}
+        trap_pt: "Segure o /t/ alveolar antes do /iː/ longo."
+        sentence: "The team ships on Friday."
+        source: "K1 §2 Palatalização de /t, d/"
+      - id: mp_pal_04
+        kind: trap_form
+        a: {word: did, ipa: "/dɪd/", gloss_pt: "fez (auxiliar)"}
+        b: {word: dji-d, ipa: "[dʒɪd]", gloss_pt: "produção com [dʒ]"}
+        trap_pt: "O /d/ é alveolar e curto; não vira [dʒ]."
+        sentence: "I did the review myself."
+        source: "K1 §2 Palatalização de /t, d/"
+      - id: mp_pal_05
+        kind: trap_form
+        a: {word: city, ipa: "/ˈsɪti/", gloss_pt: "cidade"}
+        b: {word: si-tchi, ipa: "[ˈsɪtʃi]", gloss_pt: "produção com [tʃ]"}
+        trap_pt: "Entre vogais, o /t/ é uma batida rápida, sem fricção."
+        sentence: "The city office opens at nine."
+        source: "K1 §2 Palatalização de /t, d/"
+      - id: mp_pal_06
+        kind: trap_form
+        a: {word: today, ipa: "/təˈdeɪ/", gloss_pt: "hoje"}
+        b: {word: tchu-dei, ipa: "[tʃuˈdeɪ]", gloss_pt: "produção com [tʃ] inicial"}
+        trap_pt: "O /t/ inicial de today não palataliza."
+        sentence: "We need it today, not next week."
+        source: "K1 §2 Palatalização de /t, d/"
+      - id: mp_pal_07
+        kind: trap_form
+        a: {word: important, ipa: "/ɪmˈpɔːrtnt/", gloss_pt: "importante"}
+        b: {word: importan-tchi, ipa: "[ɪmˈpɔːrtntʃi]", gloss_pt: "produção com [tʃ] e [i] finais"}
+        trap_pt: "Termine no /t/ alveolar: sem [tʃ] e sem [i]."
+        sentence: "The important thing is the date."
+        source: "K1 §2 Palatalização de /t, d/"

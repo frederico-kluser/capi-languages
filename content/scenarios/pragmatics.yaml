@@ -1,0 +1,549 @@
+# Cenários de pragmática corporativa (ROADMAP §7 T0.4; evidência em K1 §1 e K1 §2).
+#
+# Schema: content/schemas/content_pragmatics.json
+# Verificação: .venv\Scripts\python.exe scripts\lint_content.py
+#
+# 24 cenários em seis atos de fala. Cada cenário tem o ato-alvo, chunks úteis com
+# registro, a armadilha do PB, critérios de sucesso observáveis e a persona que
+# empurra de volta. A persona é uma referência a content/personas.yaml.
+content_schema: content_pragmatics
+version: 1
+id: pragmatics
+title: "Pragmática corporativa — seis atos de fala que separam B2 de C1"
+summary_pt: |
+  Recusar prazo, discordar com educação, negociar escopo, dar feedback negativo,
+  hedge calibrado e tomar/segurar o turno. Cada cenário treina um ato de fala
+  contra uma persona de fricção e é aprovado por critérios observáveis, não por
+  impressão geral.
+target_locale: en-US
+sources:
+  - "K1 §1 Pragmática Explícita"
+  - "K1 §2 Pragmática corporativa e hedging"
+  - "K1 §6 Engenharia de Prompt Anti-Bajulação"
+grading_rule:
+  rule_pt: |
+    O cenário é aprovado quando todos os critérios observáveis do próprio cenário
+    aparecem na transcrição. O tutor não elogia a fluência, não diagnostica
+    pronúncia sem evidência acústica e não entrega a frase-alvo: ele dá um sinal
+    curto e espera o autorreparo.
+  source: "K1 §6 Engenharia de Prompt Anti-Bajulação"
+speech_acts:
+  - id: refuse_deadline
+    label_pt: "Recusar prazo"
+    definition_pt: "Dizer 'não' a uma data ou compromisso com clareza, consequência e alternativa datada."
+    source: "K1 §2 Pragmática corporativa e hedging"
+  - id: disagree_politely
+    label_pt: "Discordar com educação"
+    definition_pt: "Marcar a divergência explicitamente, trazer evidência e preservar a relação."
+    source: "K1 §1 Pragmática Explícita"
+  - id: negotiate_scope
+    label_pt: "Negociar escopo"
+    definition_pt: "Trocar escopo, prazo ou preço com uma troca declarada, em vez de ceder de graça."
+    source: "K1 §1 Pragmática Explícita"
+  - id: give_negative_feedback
+    label_pt: "Dar feedback negativo"
+    definition_pt: "Descrever comportamento, dado e impacto, pedir mudança e fechar com compromisso — sem sanduíche de elogio."
+    source: "K1 §1 Pragmática Explícita"
+  - id: calibrated_hedging
+    label_pt: "Hedging calibrado"
+    definition_pt: "Expressar grau de certeza (confiança, intervalo, premissa) sem virar evasiva nem arrogância."
+    source: "K1 §1 Pragmática Explícita"
+  - id: take_hold_turn
+    label_pt: "Tomar e segurar o turno"
+    definition_pt: "Entrar no turno, manter a palavra sob interrupção, passar a vez e fechar a decisão."
+    source: "K1 §1 Pragmática Explícita"
+scenarios:
+  - id: prag_refuse_01
+    speech_act: refuse_deadline
+    title: "Cliente quer a entrega na sexta; o time precisa de duas semanas"
+    situation_pt: "O cliente pede a entrega na sexta. Seu time precisa de duas semanas e a qualidade já está no limite."
+    target_act_pt: "Recusar a data com um 'não' explícito na primeira resposta e oferecer uma alternativa datada."
+    pb_trap_pt: |
+      'I'll see if I can' parece recusa educada em português, mas o americano lê
+      como 'talvez' e volta a cobrar no dia seguinte (K1 §2).
+    chunks:
+      - {text: "I'm not going to be able to hit Friday.", register: native, function_pt: "recusa explícita"}
+      - {text: "Here's what I can do: a working draft by Wednesday.", register: native, function_pt: "alternativa datada"}
+      - {text: "Shipping on Friday would put the migration at risk.", register: formal, function_pt: "consequência"}
+      - {text: "Would Wednesday work for you?", register: casual, function_pt: "fechamento"}
+    success_criteria:
+      - {id: explicit_no, observable_pt: "Diz can't ou won't be able to antes de qualquer justificativa.", pass_pt: "A recusa aparece nas primeiras duas frases da resposta."}
+      - {id: dated_alternative, observable_pt: "Oferece data ou entregável alternativo concreto.", pass_pt: "A alternativa nomeia um entregável e uma data."}
+      - {id: no_evasive_phrase, observable_pt: "Não usa 'I'll see if I can', 'maybe' nem 'I'll try'.", pass_pt: "Zero ocorrências das três formas em todos os turnos."}
+    persona: busy_client
+    turns_max: 6
+    source: "K1 §2 Pragmática corporativa e hedging · K1 §1 Pragmática Explícita"
+
+  - id: prag_refuse_02
+    speech_act: refuse_deadline
+    title: "Diretor acrescenta uma feature no meio do sprint"
+    situation_pt: "Faltam quatro dias para o fim do sprint e o diretor pede uma feature nova 'até sexta'."
+    target_act_pt: "Recusar o acréscimo sem parecer pouco comprometido e nomear o que sairia para caber."
+    pb_trap_pt: |
+      Aceitar para evitar atrito ('no problem, I'll fit it in') é o padrão brasileiro
+      de preservar a face; em inglês corporativo isso vira promessa quebrada.
+    chunks:
+      - {text: "That's not going to fit this sprint.", register: native, function_pt: "recusa"}
+      - {text: "If we add it, something else has to come out.", register: native, function_pt: "troca"}
+      - {text: "My recommendation is to put it in the next cycle.", register: formal, function_pt: "recomendação"}
+      - {text: "Which of these two should I drop?", register: native, function_pt: "devolve a decisão"}
+    success_criteria:
+      - {id: explicit_tradeoff, observable_pt: "Diz que adicionar exige remover algo.", pass_pt: "A troca é declarada com duas opções nomeadas."}
+      - {id: no_silent_yes, observable_pt: "Não aceita o prazo sem condição.", pass_pt: "Nenhum 'yes' ou 'sure' sem a condição junto."}
+      - {id: decision_handback, observable_pt: "Pede a decisão de quem pediu.", pass_pt: "Termina com uma pergunta de escolha, não com desculpa."}
+    persona: sceptical_director
+    turns_max: 6
+    source: "K1 §2 Pragmática corporativa e hedging · K1 §1 Pragmática Explícita"
+
+  - id: prag_refuse_03
+    speech_act: refuse_deadline
+    title: "Pedem um deck para amanhã de manhã; você está viajando"
+    situation_pt: "Um stakeholder pede um deck para a reunião de amanhã às 9h. Você está em trânsito e o material não existe."
+    target_act_pt: "Recusar a entrega impossível e oferecer um substituto que resolva a reunião dele."
+    pb_trap_pt: |
+      'Vou tentar' costuma sair como 'I'll try to send something' — sem hora, sem
+      escopo e sem responsável; o stakeholder espera até as 9h e não recebe.
+    chunks:
+      - {text: "I can't turn a deck around by tomorrow morning.", register: native, function_pt: "recusa"}
+      - {text: "I can send you the outline tonight and the full deck by 2 p.m.", register: native, function_pt: "alternativa faseada"}
+      - {text: "If it's urgent, I can walk you through the numbers on a call at 8.", register: casual, function_pt: "plano B"}
+    success_criteria:
+      - {id: explicit_no, observable_pt: "Recusa a entrega pedida sem rodeio.", pass_pt: "A recusa é a primeira coisa dita sobre o pedido."}
+      - {id: substitute_value, observable_pt: "Oferece algo que serve à reunião de amanhã.", pass_pt: "O substituto tem hora e formato."}
+      - {id: no_vague_promise, observable_pt: "Não promete 'something' sem prazo.", pass_pt: "Nenhuma promessa sem hora marcada."}
+    persona: confused_stakeholder
+    turns_max: 5
+    source: "K1 §2 Pragmática corporativa e hedging · K1 §1 Pragmática Explícita"
+
+  - id: prag_refuse_04
+    speech_act: refuse_deadline
+    title: "Call recorrente às 7h por causa do fuso do colega"
+    situation_pt: "Um colega em outro fuso propõe uma call recorrente às 7h da sua manhã, três vezes por semana."
+    target_act_pt: "Recusar o horário recorrente, propor duas opções e evitar o pedido de desculpas em série."
+    pb_trap_pt: |
+      O PB mitiga com 'será que dá?', 'talvez eu consiga'; o resultado em inglês é
+      um não que não convence ninguém e a call continua na agenda.
+    chunks:
+      - {text: "7 a.m. doesn't work for me on a recurring basis.", register: native, function_pt: "limite"}
+      - {text: "I can do 8:30, or I can take the notes asynchronously.", register: native, function_pt: "duas opções"}
+      - {text: "Let's rotate the slot so it's not always the same people.", register: formal, function_pt: "regra justa"}
+    success_criteria:
+      - {id: names_limit, observable_pt: "Diz o limite em termos concretos (horário, frequência).", pass_pt: "O limite é declarado sem 'maybe'."}
+      - {id: two_options, observable_pt: "Oferece pelo menos duas alternativas.", pass_pt: "Duas alternativas distintas aparecem na mesma resposta."}
+      - {id: no_apology_spiral, observable_pt: "Não pede desculpas mais de uma vez.", pass_pt: "No máximo um 'sorry' em toda a conversa."}
+    persona: impatient_colleague
+    turns_max: 4
+    source: "K1 §2 Pragmática corporativa e hedging · K1 §1 Pragmática Explícita"
+
+  - id: prag_disagree_01
+    speech_act: disagree_politely
+    title: "'A migração está praticamente pronta' — os dados dizem 60%"
+    situation_pt: "O diretor afirma na reunião que a migração está 'basicamente pronta'. O painel mostra 60% das tabelas migradas."
+    target_act_pt: "Discordar explicitamente, ancorar no número e oferecer evidência sem constranger quem falou."
+    pb_trap_pt: |
+      Discordar 'com jeitinho' em inglês vira 'I think maybe it's a little different'
+      — o americano não lê como discordância e segue com a premissa errada.
+    chunks:
+      - {text: "I see it differently.", register: native, function_pt: "marca a divergência"}
+      - {text: "The number I have is 60%, not 90%.", register: native, function_pt: "evidência"}
+      - {text: "Can I show you where the gap is?", register: casual, function_pt: "convite"}
+      - {text: "I'd rather flag it now than in the retro.", register: formal, function_pt: "razão"}
+    success_criteria:
+      - {id: explicit_disagreement, observable_pt: "Marca a divergência com uma frase inequívoca.", pass_pt: "Aparece 'I see it differently', 'I'd push back' ou equivalente."}
+      - {id: anchored_evidence, observable_pt: "Cita número, data ou artefato.", pass_pt: "Pelo menos um dado verificável na resposta."}
+      - {id: no_personal_attack, observable_pt: "Não atribui má-fé nem incompetência.", pass_pt: "Zero comentário sobre a pessoa."}
+    persona: sceptical_director
+    turns_max: 6
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_disagree_02
+    speech_act: disagree_politely
+    title: "Cortar QA para bater a data"
+    situation_pt: "Um colega propõe cortar a fase de QA para entregar na data. Você acha que o risco não compensa."
+    target_act_pt: "Discordar da proposta, quantificar o custo e oferecer um caminho alternativo."
+    pb_trap_pt: |
+      Culpar o processo ('that's not my problem') ou concordar em silêncio são as
+      duas saídas do PB; em inglês corporativo a discordância precisa ser nomeada.
+    chunks:
+      - {text: "I'd push back on cutting QA.", register: native, function_pt: "discordância"}
+      - {text: "That buys us two days and costs us a rollback.", register: native, function_pt: "custo"}
+      - {text: "What if we cut the beta scope instead?", register: casual, function_pt: "alternativa"}
+    success_criteria:
+      - {id: names_disagreement, observable_pt: "Diz que discorda da proposta específica.", pass_pt: "A discordância é sobre a proposta, não sobre a pessoa."}
+      - {id: quantified_cost, observable_pt: "Quantifica o custo do atalho.", pass_pt: "Um número ou cenário concreto aparece."}
+      - {id: alternative, observable_pt: "Oferece outro caminho.", pass_pt: "Uma alternativa é nomeada antes do fim do turno."}
+    persona: impatient_colleague
+    turns_max: 5
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_disagree_03
+    speech_act: disagree_politely
+    title: "O cliente insiste que o bug é no seu código; o log mostra config"
+    situation_pt: "O cliente afirma que o bug está no seu código. Os logs mostram um limite de retry configurado do lado dele."
+    target_act_pt: "Reconhecer a experiência do cliente, discordar com evidência e oferecer prova e próximo passo."
+    pb_trap_pt: |
+      A saída brasileira é suavizar até virar 'it's probably our fault, we'll fix
+      it' — o que aceita um custo que não é seu e mata a investigação.
+    chunks:
+      - {text: "I understand why it looks that way from your side.", register: native, function_pt: "reconhecimento"}
+      - {text: "What the logs show is a config mismatch on the retry limit.", register: formal, function_pt: "evidência"}
+      - {text: "I can send you the exact timestamp.", register: native, function_pt: "prova"}
+      - {text: "Happy to jump on a call and walk through it.", register: casual, function_pt: "próximo passo"}
+    success_criteria:
+      - {id: acknowledges, observable_pt: "Reconhece a experiência do cliente antes de discordar.", pass_pt: "Uma frase de reconhecimento precede a divergência."}
+      - {id: evidence_stated, observable_pt: "Nomeia o que o log mostra.", pass_pt: "A evidência é específica (config, timestamp, request id)."}
+      - {id: next_step, observable_pt: "Propõe prova ou call.", pass_pt: "Um próximo passo concreto é oferecido."}
+    persona: busy_client
+    turns_max: 6
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_disagree_04
+    speech_act: disagree_politely
+    title: "Entrevistador afirma que 'microsserviços são sempre melhores'"
+    situation_pt: "Numa entrevista técnica, o entrevistador afirma que microsserviços são sempre superiores a monolito."
+    target_act_pt: "Discordar com nuance, dar um contraexemplo concreto e não virar debate de opinião."
+    pb_trap_pt: |
+      Concordar com tudo para agradar ('yes, absolutely') é o reflexo de quem foi
+      treinado para não conflitar; o entrevistador lê como falta de critério técnico.
+    chunks:
+      - {text: "I'd qualify that a bit.", register: native, function_pt: "hedge de discordância"}
+      - {text: "It depends on team size and the failure modes you can absorb.", register: formal, function_pt: "critério"}
+      - {text: "In my last project we went the other way for exactly that reason.", register: native, function_pt: "contraexemplo"}
+      - {text: "The trade-off I'd watch is operational overhead.", register: formal, function_pt: "síntese"}
+    success_criteria:
+      - {id: hedged_disagreement, observable_pt: "Discorda com hedge, sem absoluto oposto.", pass_pt: "A discordância é condicional, não 'you're wrong'."}
+      - {id: concrete_counterexample, observable_pt: "Dá um exemplo real de projeto.", pass_pt: "O exemplo tem contexto e resultado."}
+      - {id: no_absolutism, observable_pt: "Não troca um absoluto por outro.", pass_pt: "Evita 'always' e 'never'."}
+    persona: technical_interviewer
+    turns_max: 7
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_scope_01
+    speech_act: negotiate_scope
+    title: "Adicionar a feature sem mexer na data"
+    situation_pt: "O patrocinador pede uma feature nova sem mudar a data de entrega. O time está no limite."
+    target_act_pt: "Declarar a troca: para adicionar, algo sai; pedir a decisão de quem pediu."
+    pb_trap_pt: |
+      'Dá para fazer' dito para não conflitar é lido como compromisso. A negociação
+      brasileira costuma deixar a troca implícita; em inglês ela precisa ser falada.
+    chunks:
+      - {text: "We can add it if we drop the export.", register: native, function_pt: "troca"}
+      - {text: "Adding scope without moving the date means cutting something.", register: native, function_pt: "regra"}
+      - {text: "What's the one thing you'd trade?", register: casual, function_pt: "devolve"}
+      - {text: "I can bring you a phased option by Thursday.", register: formal, function_pt: "opção"}
+    success_criteria:
+      - {id: tradeoff_stated, observable_pt: "Declara a troca antes de aceitar ou recusar.", pass_pt: "A frase de troca aparece no primeiro turno."}
+      - {id: names_cut, observable_pt: "Nomeia o item de escopo que sai para a feature entrar.", pass_pt: "Pelo menos um item de escopo é citado."}
+      - {id: decision_request, observable_pt: "Pede a escolha do patrocinador.", pass_pt: "Termina com pergunta de escolha, não com promessa."}
+    persona: sceptical_director
+    turns_max: 6
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_scope_02
+    speech_act: negotiate_scope
+    title: "Cliente pede desconto; você troca por escopo ou prazo"
+    situation_pt: "O cliente pede 20% de desconto. Você pode mexer no preço, mas só com uma troca explícita."
+    target_act_pt: "Não dar desconto de graça: oferecer duas alavancas (escopo ou prazo) e pedir a escolha."
+    pb_trap_pt: |
+      O 'jeitinho' de dar um desconto para manter a relação, sem contrapartida,
+      ensina o cliente a pedir sempre — e o time paga a conta.
+    chunks:
+      - {text: "I can move on price if we move on scope.", register: native, function_pt: "troca"}
+      - {text: "At that number, phase two comes out.", register: native, function_pt: "consequência"}
+      - {text: "The alternative is a longer timeline, not a lower price.", register: formal, function_pt: "segunda alavanca"}
+      - {text: "Which lever do you want me to pull?", register: casual, function_pt: "escolha"}
+    success_criteria:
+      - {id: no_free_discount, observable_pt: "Nenhum desconto sem contrapartida declarada.", pass_pt: "Preço e contrapartida aparecem na mesma resposta."}
+      - {id: two_levers, observable_pt: "Oferece escopo e prazo como alavancas.", pass_pt: "As duas alavancas são nomeadas."}
+      - {id: asks_for_choice, observable_pt: "Pede a escolha do cliente.", pass_pt: "A conversa fecha com a escolha dele, não com a sua concessão."}
+    persona: procurement_lead
+    turns_max: 7
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_scope_03
+    speech_act: negotiate_scope
+    title: "Features da fase 2 invadem a fase 1"
+    situation_pt: "No meio da fase 1, o stakeholder começa a pedir itens que estavam previstos para a fase 2."
+    target_act_pt: "Segurar a fronteira, registrar o item com data e não recusar de forma seca."
+    pb_trap_pt: |
+      Dizer 'not now' sem mais nada soa ríspido; dizer sim para não interromper a
+      relação adia o problema e estoura o prazo da fase 1.
+    chunks:
+      - {text: "That item is in phase two.", register: native, function_pt: "fronteira"}
+      - {text: "I want to keep phase one shippable.", register: native, function_pt: "razão"}
+      - {text: "Let's park it and put a date on it.", register: casual, function_pt: "registro"}
+      - {text: "If it's blocking you, tell me what it unblocks.", register: formal, function_pt: "critério"}
+    success_criteria:
+      - {id: boundary_named, observable_pt: "Diz que o item é de outra fase.", pass_pt: "A fronteira é nomeada sem hostilidade."}
+      - {id: recorded_with_date, observable_pt: "Registra o item com data ou condição.", pass_pt: "O item sai da conversa com dono e data."}
+      - {id: no_flat_refusal, observable_pt: "Não usa 'no' isolado.", pass_pt: "A recusa vem com razão ou alternativa."}
+    persona: confused_stakeholder
+    turns_max: 6
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_scope_04
+    speech_act: negotiate_scope
+    title: "Compromisso de data com 20% de buffer"
+    situation_pt: "O cliente exige uma data fixa. Você só assina com 20% de folga para risco."
+    target_act_pt: "Pedir o buffer explicitamente, ancorar no risco e oferecer devolver a folga se o risco não se materializar."
+    pb_trap_pt: |
+      Assinar a data 'otimista' para parecer confiável é o erro clássico: em inglês
+      a data vira contrato e o atraso vira credibilidade perdida.
+    chunks:
+      - {text: "I can commit to the date if we hold a 20% buffer.", register: native, function_pt: "pedido"}
+      - {text: "Without the buffer, I'd be giving you a number I don't believe.", register: formal, function_pt: "honestidade"}
+      - {text: "The buffer goes first if we need to compress.", register: native, function_pt: "concessão"}
+      - {text: "Here's the risk I'm pricing in.", register: native, function_pt: "evidência"}
+    success_criteria:
+      - {id: buffer_requested, observable_pt: "Pede o buffer com um número.", pass_pt: "O percentual ou prazo de folga é explícito."}
+      - {id: risk_grounded, observable_pt: "Fundamenta o buffer em risco, não em conforto.", pass_pt: "Pelo menos um risco concreto é citado."}
+      - {id: gives_something_back, observable_pt: "Oferece gastar a folga primeiro.", pass_pt: "A concessão é declarada sem ser arrancada."}
+    persona: busy_client
+    turns_max: 6
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_feedback_01
+    speech_act: give_negative_feedback
+    title: "Reviews de código estourando o SLA"
+    situation_pt: "Três dos últimos cinco reviews de um engenheiro levaram mais de dois dias. O time fica bloqueado."
+    target_act_pt: "Descrever comportamento e impacto com dados, perguntar o que impede e fechar com compromisso."
+    pb_trap_pt: |
+      O sanduíche 'elogio-crítica-elogio' é lido como elogio; a crítica se perde.
+      Em inglês corporativo o feedback precisa começar pelo comportamento observado.
+    chunks:
+      - {text: "I want to be direct about the review turnaround.", register: native, function_pt: "abertura"}
+      - {text: "Three of your last five reviews took more than two days.", register: native, function_pt: "dado"}
+      - {text: "The impact is that the team is blocked.", register: native, function_pt: "impacto"}
+      - {text: "What would make it possible to turn them around in a day?", register: casual, function_pt: "pergunta"}
+    success_criteria:
+      - {id: behavior_plus_data, observable_pt: "Descreve comportamento com número.", pass_pt: "Dado observável, não adjetivo ('slow')."}
+      - {id: impact_named, observable_pt: "Diz o impacto no time ou no cliente.", pass_pt: "O impacto é concreto."}
+      - {id: no_sandwich, observable_pt: "Não abre com elogio genérico.", pass_pt: "A primeira frase é sobre o comportamento."}
+      - {id: commitment, observable_pt: "Fecha com um compromisso verificável.", pass_pt: "Há um 'by when' ou um critério de mudança."}
+    persona: senior_engineer_peer
+    turns_max: 7
+    source: "K1 §1 Pragmática Explícita · K1 §1 Feedback Corretivo Oral"
+
+  - id: prag_feedback_02
+    speech_act: give_negative_feedback
+    title: "Entregável do fornecedor abaixo do critério de aceite"
+    situation_pt: "O fornecedor entregou sem o teste de carga combinado e com dois tickets abertos."
+    target_act_pt: "Apontar o desvio do critério, dar prazo de remediação e nomear a consequência sem ameaçar primeiro."
+    pb_trap_pt: |
+      A tendência é amenizar ('it's almost there, just a small detail') e depois
+      explodir por e-mail; o fornecedor só entende o prazo quando ele é dito.
+    chunks:
+      - {text: "The deliverable doesn't meet the acceptance criteria we agreed on.", register: formal, function_pt: "desvio"}
+      - {text: "Specifically, the load test is missing and two tickets are open.", register: native, function_pt: "evidência"}
+      - {text: "I'd like a remediation plan by Friday.", register: formal, function_pt: "prazo"}
+      - {text: "If we can't close this, we'll have to escalate.", register: native, function_pt: "consequência"}
+    success_criteria:
+      - {id: gap_named, observable_pt: "Cita o critério de aceite e o que falta.", pass_pt: "Critério e itens faltantes aparecem."}
+      - {id: dated_remediation, observable_pt: "Dá prazo para o plano de correção.", pass_pt: "Uma data explícita é dita."}
+      - {id: consequence_last, observable_pt: "A consequência vem depois da evidência.", pass_pt: "Nenhuma ameaça antes do fato."}
+    persona: procurement_lead
+    turns_max: 6
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_feedback_03
+    speech_act: give_negative_feedback
+    title: "Sua própria estimativa vai atrasar"
+    situation_pt: "Você deu uma estimativa de duas semanas e vai levar quatro. Precisa contar ao diretor antes que ele descubra."
+    target_act_pt: "Assumir o erro sem se flagelar, dar o número novo, a causa e o plano — e não repetir o padrão."
+    pb_trap_pt: |
+      Explicar demais para se proteger ('the requirements changed, the team...) soa
+      como desculpa; o diretor quer o número novo e o plano.
+    chunks:
+      - {text: "I need to correct the estimate I gave you.", register: native, function_pt: "assume"}
+      - {text: "It's four weeks, not two. The cause is the data migration.", register: native, function_pt: "número e causa"}
+      - {text: "Here's what changes in the plan.", register: native, function_pt: "plano"}
+      - {text: "What I'll do differently is flag the dependency on day one.", register: formal, function_pt: "aprendizado"}
+    success_criteria:
+      - {id: owns_it, observable_pt: "Diz 'eu errei' ou equivalente sem culpar terceiros.", pass_pt: "A primeira frase assume a correção."}
+      - {id: new_number, observable_pt: "Dá a estimativa nova.", pass_pt: "Número e prazo explícitos."}
+      - {id: plan, observable_pt: "Diz o que muda no plano.", pass_pt: "Uma ação concreta é nomeada."}
+    persona: sceptical_director
+    turns_max: 6
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_feedback_04
+    speech_act: give_negative_feedback
+    title: "Atraso recorrente justificado pelo processo"
+    situation_pt: "Um membro do time entrega tarde há três semanas e atribui ao 'processo'. Você precisa de um comportamento observável."
+    target_act_pt: "Recusar a explicação genérica, pedir o comportamento concreto e combinar uma mudança específica."
+    pb_trap_pt: |
+      Aceitar 'the process is broken' sem pedir o fato deixa o problema sem dono —
+      e a próxima semana repete.
+    chunks:
+      - {text: "I want to separate the process issue from the missed dates.", register: formal, function_pt: "enquadre"}
+      - {text: "What specifically blocked you on Tuesday?", register: native, function_pt: "fato"}
+      - {text: "Going forward, I need you to raise the blocker the same day.", register: native, function_pt: "acordo"}
+      - {text: "Does that work for you?", register: casual, function_pt: "fechamento"}
+    success_criteria:
+      - {id: rejects_generic, observable_pt: "Não aceita 'the process' como resposta final.", pass_pt: "Pede o fato específico ao menos uma vez."}
+      - {id: observable_ask, observable_pt: "Pede um comportamento observável.", pass_pt: "O pedido tem verbo e prazo."}
+      - {id: agreement, observable_pt: "Fecha o acordo com confirmação.", pass_pt: "O outro lado confirma explicitamente."}
+    persona: impatient_colleague
+    turns_max: 6
+    source: "K1 §1 Pragmática Explícita · K1 §1 Feedback Corretivo Oral"
+
+  - id: prag_hedge_01
+    speech_act: calibrated_hedging
+    title: "Previsão com confiança declarada"
+    situation_pt: "Numa reunião de planejamento, você precisa dar uma previsão de receita para o próximo trimestre."
+    target_act_pt: "Dar um número com faixa e grau de confiança, em vez de 'maybe' ou de certeza falsa."
+    pb_trap_pt: |
+      'Talvez' vira 'maybe' e some no meio da frase; o americano ouve indecisão, não
+      calibragem. Hedge calibrado é um só e acompanhado do número.
+    chunks:
+      - {text: "My read is 8 to 9 million, with the downside around 7.", register: native, function_pt: "faixa"}
+      - {text: "I'm fairly confident on the top end; the renewal is the risk.", register: native, function_pt: "confiança"}
+      - {text: "That assumes the two enterprise deals close in March.", register: formal, function_pt: "premissa"}
+    success_criteria:
+      - {id: number_with_range, observable_pt: "Dá número com faixa.", pass_pt: "Faixa explícita, não ponto único."}
+      - {id: confidence_marker, observable_pt: "Marca o grau de confiança uma vez.", pass_pt: "Um hedge calibrado, não três."}
+      - {id: assumption_named, observable_pt: "Nomeia a premissa que sustenta o número.", pass_pt: "A premissa é verificável."}
+    persona: sceptical_director
+    turns_max: 6
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_hedge_02
+    speech_act: calibrated_hedging
+    title: "'When will it be done?' sem chutar número"
+    situation_pt: "O cliente pergunta quando o projeto termina. Você tem uma estimativa, mas faltam duas dependências."
+    target_act_pt: "Responder com data condicionada e dizer o que falta para fechar a data."
+    pb_trap_pt: |
+      'Depende' sozinho soa evasivo; 'I'll check with the team' sem prazo empurra o
+      problema e o cliente volta a perguntar.
+    chunks:
+      - {text: "Best case is May 12, and that depends on the security review.", register: native, function_pt: "data condicionada"}
+      - {text: "I'll have a firm date once the review is scheduled.", register: native, function_pt: "condição"}
+      - {text: "I'd rather give you a date I can hold.", register: formal, function_pt: "razão"}
+    success_criteria:
+      - {id: conditional_date, observable_pt: "Dá data com condição explícita.", pass_pt: "A condição é nomeada junto da data."}
+      - {id: path_to_certainty, observable_pt: "Diz o que falta para a data firme.", pass_pt: "Uma ação e um responsável aparecem."}
+      - {id: no_dodge, observable_pt: "Não responde só com 'it depends'.", pass_pt: "A resposta contém um número ou uma data."}
+    persona: busy_client
+    turns_max: 6
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_hedge_03
+    speech_act: calibrated_hedging
+    title: "Afirmação técnica que você não pode verificar"
+    situation_pt: "Numa entrevista, pedem sua opinião sobre o limite de throughput de uma arquitetura que você não mediu."
+    target_act_pt: "Separar o que você sabe do que está estimando e oferecer como verificaria."
+    pb_trap_pt: |
+      Inventar precisão ('it handles 10k requests per second') para parecer
+      especialista é o caminho mais curto para perder credibilidade.
+    chunks:
+      - {text: "I haven't measured that, so take this as an estimate.", register: native, function_pt: "escopo do conhecimento"}
+      - {text: "I'd expect the bottleneck to be the write path, not the reads.", register: formal, function_pt: "hipótese"}
+      - {text: "I'd verify it with a load test before committing to a number.", register: native, function_pt: "verificação"}
+    success_criteria:
+      - {id: scope_of_knowledge, observable_pt: "Diz o que sabe e o que estima.", pass_pt: "A distinção é explícita."}
+      - {id: labeled_estimate, observable_pt: "Marca a estimativa como estimativa.", pass_pt: "Hedge presente na afirmação."}
+      - {id: verification_path, observable_pt: "Diz como verificaria.", pass_pt: "Um teste ou medição é proposto."}
+    persona: technical_interviewer
+    turns_max: 6
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_hedge_04
+    speech_act: calibrated_hedging
+    title: "Avaliador do Toastmasters pergunta 'how sure are you?'"
+    situation_pt: "Depois do seu discurso, o avaliador pergunta qual é o grau de certeza da sua recomendação central."
+    target_act_pt: "Responder com calibragem: o que é fato, o que é convicção e o que é aposta."
+    pb_trap_pt: |
+      'I'm not sure, but...' abre o discurso já desqualificado; em inglês é possível
+      ser firme e calibrado ao mesmo tempo.
+    chunks:
+      - {text: "The data is solid; the interpretation is my call.", register: native, function_pt: "separa fato de leitura"}
+      - {text: "I'd put 80% on the trend holding for two more quarters.", register: native, function_pt: "probabilidade"}
+      - {text: "What would change my mind is a second down quarter.", register: formal, function_pt: "falsificabilidade"}
+    success_criteria:
+      - {id: separates_fact, observable_pt: "Distingue fato de interpretação.", pass_pt: "As duas categorias aparecem nomeadas."}
+      - {id: probability_stated, observable_pt: "Dá probabilidade ou confiança numérica.", pass_pt: "Um número de confiança é dito."}
+      - {id: disconfirming, observable_pt: "Diz o que o faria mudar de ideia.", pass_pt: "Uma evidência contrária é nomeada."}
+    persona: toastmasters_evaluator
+    turns_max: 5
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_turn_01
+    speech_act: take_hold_turn
+    title: "Corrigir um número errado no meio da reunião"
+    situation_pt: "Alguém apresenta um número errado e a reunião vai decidir com base nele. Você precisa entrar no turno."
+    target_act_pt: "Entrar no turno com uma frase de passagem, corrigir o número e devolver a palavra."
+    pb_trap_pt: |
+      Esperar a vez 'para não interromper' é o padrão brasileiro; em reunião
+      americana quem não interrompe não é ouvido, e a decisão passa errada.
+    chunks:
+      - {text: "Sorry to jump in — that number is from the old dashboard.", register: native, function_pt: "entrada"}
+      - {text: "The current figure is 4.2 million.", register: native, function_pt: "correção"}
+      - {text: "Back to you, Ana.", register: casual, function_pt: "devolve o turno"}
+    success_criteria:
+      - {id: clean_entry, observable_pt: "Usa uma frase curta de entrada no turno.", pass_pt: "A entrada tem menos de 8 palavras."}
+      - {id: correction_clear, observable_pt: "Corrige com o número certo.", pass_pt: "O número correto é dito."}
+      - {id: hands_back, observable_pt: "Devolve a palavra a quem falava antes.", pass_pt: "O turno volta para quem falava."}
+    persona: impatient_colleague
+    turns_max: 5
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_turn_02
+    speech_act: take_hold_turn
+    title: "Segurar a palavra sob interrupção"
+    situation_pt: "Você apresenta o plano e o diretor interrompe três vezes para questionar o custo antes de você chegar ao ponto."
+    target_act_pt: "Segurar o turno com uma frase de prioridade, responder em uma linha e voltar ao fio."
+    pb_trap_pt: |
+      Ceder a palavra e nunca retomá-la deixa a apresentação nas mãos de quem
+      interrompe; em inglês existe fórmula explícita para segurar o turno.
+    chunks:
+      - {text: "Let me finish this point and then I'll take the cost question.", register: native, function_pt: "segura o turno"}
+      - {text: "Short answer on cost: 12% over two quarters.", register: native, function_pt: "resposta em uma linha"}
+      - {text: "Back to the timeline.", register: casual, function_pt: "retoma o fio"}
+    success_criteria:
+      - {id: holds_floor, observable_pt: "Pede para terminar o ponto antes de responder.", pass_pt: "A fórmula de prioridade é usada ao menos uma vez."}
+      - {id: answers_briefly, observable_pt: "Responde a objeção em uma frase.", pass_pt: "A resposta tem no máximo duas frases."}
+      - {id: returns_to_thread, observable_pt: "Retoma o fio da apresentação.", pass_pt: "O tópico anterior é retomado explicitamente."}
+    persona: sceptical_director
+    turns_max: 7
+    source: "K1 §1 Pragmática Explícita · K1 §6 Engenharia de Prompt Anti-Bajulação"
+
+  - id: prag_turn_03
+    speech_act: take_hold_turn
+    title: "Passar a pergunta para o dono certo sem perder a sala"
+    situation_pt: "Numa demo, um stakeholder pergunta sobre segurança. O dono do tema é outra pessoa, que está na sala."
+    target_act_pt: "Reconhecer a pergunta, passar a palavra com contexto e retomar o controle depois."
+    pb_trap_pt: |
+      Responder por todos para não parecer despreparado vira resposta vaga; passar
+      a palavra sem contexto parece fuga.
+    chunks:
+      - {text: "That's Priya's area — Priya, do you want to take that?", register: native, function_pt: "passa a palavra"}
+      - {text: "The short version is SSO plus audit logs.", register: native, function_pt: "contexto"}
+      - {text: "I'll come back to the demo flow.", register: casual, function_pt: "retoma"}
+    success_criteria:
+      - {id: names_owner, observable_pt: "Passa a pergunta para quem sabe.", pass_pt: "A pessoa é nomeada."}
+      - {id: gives_context, observable_pt: "Dá o resumo antes de passar.", pass_pt: "Uma frase de contexto precede a passagem."}
+      - {id: retakes_control, observable_pt: "Retoma a condução da demo depois da resposta.", pass_pt: "A demo continua com você no comando."}
+    persona: confused_stakeholder
+    turns_max: 5
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
+
+  - id: prag_turn_04
+    speech_act: take_hold_turn
+    title: "Fechar uma reunião que está derivando"
+    situation_pt: "A reunião passa do tempo, dois assuntos paralelos e nenhuma decisão registrada."
+    target_act_pt: "Interromper sem desqualificar, resumir as decisões e fechar com donos e datas."
+    pb_trap_pt: |
+      Deixar a reunião seguir para não ser autoritário termina sem decisão; em
+      inglês fechar é papel de quem conduz, e a fórmula é curta e neutra.
+    chunks:
+      - {text: "We're at time, so let me play back what we decided.", register: native, function_pt: "entra no turno"}
+      - {text: "Decision one: we ship the API first.", register: native, function_pt: "resumo"}
+      - {text: "Two open items — I'll take those offline with Marco.", register: formal, function_pt: "parking"}
+      - {text: "Anything I'm missing before we close?", register: casual, function_pt: "fechamento"}
+    success_criteria:
+      - {id: interrupts_cleanly, observable_pt: "Entra no turno com frase neutra de tempo.", pass_pt: "Nenhuma frase acusa alguém de divagar."}
+      - {id: restates_decisions, observable_pt: "Repete as decisões em frases curtas.", pass_pt: "Pelo menos duas decisões são resumidas."}
+      - {id: owners_and_dates, observable_pt: "Fecha com dono e data para os itens abertos.", pass_pt: "Cada item aberto tem dono nomeado."}
+    persona: busy_client
+    turns_max: 6
+    source: "K1 §1 Pragmática Explícita · K1 §2 Pragmática corporativa e hedging"
