@@ -104,6 +104,20 @@ class Settings:
     tts_sentence_max_chars: int = 240
     tts_buffer_chunks: int = 32
 
+    # -- mode B (Realtime, T4.1) ---------------------------------------------
+    #: WebSocket handshake budget of `{OPENAI_BASE_URL}/realtime`.
+    realtime_connect_timeout_s: float = 8.0
+    #: Optional voice of the `realtime` output (`providers.yaml` wins when empty).
+    realtime_voice: str = ""
+    #: Optional input-audio transcription model; without it Mode B has no display
+    #: text for the learner's side (the evidence is T4.2's verbatim pass anyway).
+    realtime_transcription_model: str = ""
+    #: Appendix A.1b override (`content/prompts/realtime_variant.txt` by default).
+    realtime_prompt: str = ""
+    #: End a Mode B session whose room is gone and whose conversation is idle.
+    #: 0 disables the watchdog (the LiveKit job lifecycle ends the session).
+    realtime_idle_timeout_s: float = 0.0
+
     # -- run -----------------------------------------------------------------
     max_turns: int = 0
     log_level: str = "INFO"
@@ -156,6 +170,15 @@ class Settings:
             tts_buffer_chunks=int(
                 _number(source, "EP_TTS_BUFFER_CHUNKS", 32, minimum=1, integer=True)
             ),
+            realtime_connect_timeout_s=float(
+                _number(source, "EP_REALTIME_CONNECT_TIMEOUT_S", 8.0, minimum=1.0)
+            ),
+            realtime_voice=_text(source, "EP_REALTIME_VOICE", ""),
+            realtime_transcription_model=_text(source, "EP_REALTIME_TRANSCRIPTION_MODEL", ""),
+            realtime_prompt=_text(source, "EP_REALTIME_PROMPT", ""),
+            realtime_idle_timeout_s=float(
+                _number(source, "EP_REALTIME_IDLE_TIMEOUT_S", 0.0, minimum=0.0)
+            ),
             max_turns=int(_number(source, "EP_MAX_TURNS", 0, minimum=0, integer=True)),
             log_level=_text(source, "EP_LOG_LEVEL", "INFO").upper(),
         )
@@ -172,6 +195,11 @@ class Settings:
     @property
     def has_llm(self) -> bool:
         return bool(self.openrouter_api_key or self.openai_api_key)
+
+    @property
+    def has_realtime(self) -> bool:
+        """Mode B needs the direct OpenAI key (ADR-009: it never leaves the worker)."""
+        return bool(self.openai_api_key)
 
     def providers_path(self) -> Path | None:
         """Path of ``config/providers.yaml``, when this image carries it."""

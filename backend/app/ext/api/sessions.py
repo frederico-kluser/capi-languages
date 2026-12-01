@@ -46,6 +46,7 @@ from app.ext.core.settings import ExtSettings, get_settings
 from app.ext.db.models import Utterance, VoiceSession
 from app.ext.db.session import session_scope
 from app.ext.events.bus import get_bus
+from app.ext.reinjection import remember_session_plan
 
 logger = logging.getLogger(__name__)
 
@@ -551,6 +552,9 @@ async def create_session(
             )
         )
         await db.flush()
+        # T4.5: the hidden targets of the session are chosen before it starts and
+        # remembered for the turn detector.  Inert while `reinjection` is off.
+        await remember_session_plan(db, session_id=session_id, user_id=user.id, now=issued)
     logger.info(
         "voice session %s created (kind=%s engine=%s room=%s dispatched=%s)",
         session_id,

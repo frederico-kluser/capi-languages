@@ -9,10 +9,10 @@ from __future__ import annotations
 from collections.abc import AsyncIterator
 
 import pytest
-from voice_engine.adapters import AudioFrame
-from voice_engine.turn import SentenceChunker, TurnPolicy, VADGate
 
 from tests.fakes import FakeVAD, silence_frame, speech_frame
+from voice_engine.adapters import AudioFrame
+from voice_engine.turn import SentenceChunker, TurnPolicy, VADGate
 
 
 # --------------------------------------------------------------------------- #

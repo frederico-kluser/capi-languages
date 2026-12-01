@@ -18,6 +18,11 @@ database or the prompts directly: it asks the backend, over HTTPS, with the
   is **display and telemetry only**: ``transcript_stream`` is never evidence,
   ``transcript_verbatim`` (T4.2, AssemblyAI) is.  The spans feed the p50/p95 of
   §R4.1.
+* ``POST /utterances`` — the WAV of one learner turn (T4.2): stored under the
+  §3.9 key, attached to the turn's ``ep.utterances`` row (creating it when the
+  audio arrives before the dialogue text) and announced with
+  ``utterance.recorded``.  The two calls are interchangeable in order because
+  each one fills only its own columns.
 * ``POST /sessions/{id}/end`` — ends the session and emits ``session.ended``.
 * ``POST /usage`` — records the worker's paid calls through
   :func:`app.ext.telemetry.usage.record_usage` (T2.3); prices come from
@@ -34,9 +39,9 @@ import os
 import uuid
 from collections.abc import Sequence
 from datetime import datetime
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
@@ -52,12 +57,33 @@ from app.ext.core.clock import utcnow
 from app.ext.core.settings import ExtSettings, get_settings
 from app.ext.db.models import Utterance, VoiceSession
 from app.ext.db.session import session_scope
+from app.ext.reinjection import (
+    InjectionError,
+    assert_targets_only_in_tail,
+    detect_after_turn,
+    session_targets,
+    wire_targets,
+)
 from app.ext.telemetry.spans import SPAN_KINDS, record_turn
 from app.ext.telemetry.usage import (
     PriceNotFoundError,
     TelemetryError,
     estimate_cost_usd,
     record_usage,
+)
+from app.ext.verbatim.errors import (
+    VerbatimAudioError,
+    VerbatimAudioTooLargeError,
+    VerbatimNotFoundError,
+    VerbatimStorageError,
+)
+from app.ext.verbatim.storage import get_audio_store
+from app.ext.verbatim.uploads import (
+    SPEAKER_LEARNER,
+    UtteranceRecord,
+    UtteranceUpload,
+    publish_utterance_recorded,
+    record_utterance,
 )
 
 logger = logging.getLogger(__name__)
@@ -461,6 +487,21 @@ class TurnsResponse(BaseModel):
     turns: list[TurnCreated]
 
 
+class UtteranceUploaded(BaseModel):
+    """Answer of ``POST /internal/utterances`` (T4.2, §3.4 steps 3–4)."""
+
+    utterance_id: uuid.UUID
+    session_id: uuid.UUID
+    turn_index: int
+    speaker: str
+    audio_s3_uri: str
+    duration_ms: int | None = None
+    #: True when this call created the ``ep.utterances`` row (audio-first order).
+    created: bool
+    #: True when the audio was attached to a row that only had the dialogue text.
+    attached: bool
+
+
 class InternalSessionEndResponse(BaseModel):
     session_id: uuid.UUID
     ended_at: datetime
@@ -514,10 +555,29 @@ async def internal_health() -> dict[str, str]:
 
 @router.get("/sessions/{session_id}/context", response_model=SessionContextResponse)
 async def get_session_context(session_id: uuid.UUID) -> SessionContextResponse:
-    """Prefix + tail + provider profile + flags (§3.4 step 2)."""
+    """Prefix + tail + provider profile + flags (§3.4 step 2).
+
+    T4.5: the ``[HIDDEN_TARGETS]`` block of the tail carries the targets selected
+    for this session (``app.ext.reinjection``).  They are checked to be in the tail
+    and *only* there before the payload leaves the process; a leak or a missing
+    bullet falls back to a target-less tail instead of sending a corrupted context
+    to a paid model.
+    """
     async with session_scope() as session:
         row = await load_session(session, session_id)
-        return build_session_context(row)
+        targets = await session_targets(session, row)
+        if not targets:
+            return build_session_context(row)
+        payload = build_session_context(
+            row,
+            hidden_targets=[HiddenTarget(**wire) for wire in wire_targets(targets)],
+        )
+        try:
+            assert_targets_only_in_tail(targets, prefix=payload.prefix, tail=payload.tail)
+        except InjectionError as error:  # pragma: no cover - guarded by the suite
+            logger.error("reinjection: refusing the tail of %s: %s", session_id, error)
+            return build_session_context(row)
+        return payload
 
 
 @router.post("/sessions/{session_id}/turns", response_model=TurnsResponse)
@@ -527,7 +587,14 @@ async def post_turns(session_id: uuid.UUID, payload: TurnsRequest) -> TurnsRespo
     Idempotent on ``(session_id, turn_index, speaker)`` — the table has that
     unique constraint and the worker may retry after a timeout.  Ending the
     session closes the door: a turn that arrives afterwards is a 409.
+
+    T4.5: after the turns are committed, every learner turn of this request goes
+    through the spontaneous-use detector (``app.ext.reinjection.detect_after_turn``),
+    which writes at most one ``spontaneous_live`` review per target.  Detection runs
+    in its own transaction and never fails the request: the turns are the evidence,
+    the review is an enhancement.
     """
+    learner_turns: list[Utterance] = []
     async with session_scope() as session:
         row = await load_session(session, session_id)
         if row.ended_at is not None:
@@ -545,6 +612,17 @@ async def post_turns(session_id: uuid.UUID, payload: TurnsRequest) -> TurnsRespo
                 )
             )
             if existing is not None:
+                # The audio of this turn may have arrived first (POST /utterances,
+                # T4.2): the dialogue text is *attached* to the same row, and the
+                # verbatim columns stay untouched — the dialogue STT is never
+                # evidence (P4).
+                if existing.transcript_stream is None and turn.text:
+                    existing.transcript_stream = turn.text
+                if existing.duration_ms is None and turn.duration_ms is not None:
+                    existing.duration_ms = turn.duration_ms
+                await session.flush()
+                if turn.speaker == "learner":
+                    learner_turns.append(existing)
                 created.append(
                     TurnCreated(
                         turn_index=existing.turn_index,
@@ -573,6 +651,7 @@ async def post_turns(session_id: uuid.UUID, payload: TurnsRequest) -> TurnsRespo
                 )
             )
             if turn.speaker == "learner":
+                learner_turns.append(utterance)
                 record_turn(
                     mode=_MODE_BY_ENGINE.get(row.engine, "A"),
                     session_id=str(session_id),
@@ -591,7 +670,90 @@ async def post_turns(session_id: uuid.UUID, payload: TurnsRequest) -> TurnsRespo
                 len(turn.text),
                 turn.barge_in,
             )
-        return TurnsResponse(session_id=session_id, turns=created)
+        response = TurnsResponse(session_id=session_id, turns=created)
+    for utterance in learner_turns:
+        async with session_scope() as detection:
+            await detect_after_turn(detection, row, utterance)
+    return response
+
+
+def _uploaded(record: UtteranceRecord) -> UtteranceUploaded:
+    return UtteranceUploaded(
+        utterance_id=record.utterance_id,
+        session_id=record.session_id,
+        turn_index=record.turn_index,
+        speaker=record.speaker,
+        audio_s3_uri=record.audio_s3_uri,
+        duration_ms=record.duration_ms,
+        created=record.created,
+        attached=record.attached,
+    )
+
+
+@router.post("/utterances", response_model=UtteranceUploaded)
+async def post_utterance(
+    session_id: Annotated[uuid.UUID, Form()],
+    turn_index: Annotated[int, Form(ge=0, le=100_000)],
+    file: Annotated[UploadFile, File()],
+    speaker: Annotated[Literal["learner", "tutor", "other"], Form()] = SPEAKER_LEARNER,
+) -> UtteranceUploaded:
+    """Store one learner turn's WAV and publish ``utterance.recorded`` (T4.2).
+
+    This is the backend half of the audio fork: the voice-engine sends the WAV of
+    a finished turn as ``multipart/form-data`` (``session_id``, ``turn_index``,
+    ``speaker``, ``file``) and gets back the row it belongs to.  The endpoint:
+
+    * requires the service token (the whole ``/internal`` router does);
+    * accepts only WAV PCM16 16 kHz mono (ADR-006) and refuses more than
+      :data:`~app.ext.verbatim.storage.MAX_WAV_BYTES` (413);
+    * is idempotent on ``(session_id, turn_index, speaker)``: a retried upload
+      finds the row with audio and reports ``created=False``;
+    * never writes ``transcript_stream`` — audio is not a transcript — and never
+      overwrites ``transcript_verbatim`` (that is the worker's, T4.2).
+    """
+    wav = await file.read()
+    if not wav:
+        raise HTTPException(
+            status_code=UNPROCESSABLE_STATUS, detail="the uploaded WAV is empty"
+        )
+    upload = UtteranceUpload(
+        session_id=session_id,
+        turn_index=turn_index,
+        speaker=speaker,
+        wav=wav,
+    )
+    try:
+        async with session_scope() as session:
+            record = await record_utterance(session, upload, store=get_audio_store())
+    except VerbatimNotFoundError as error:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail=str(error)
+        ) from error
+    except VerbatimAudioTooLargeError as error:
+        raise HTTPException(
+            status_code=status.HTTP_413_CONTENT_TOO_LARGE, detail=str(error)
+        ) from error
+    except VerbatimAudioError as error:
+        raise HTTPException(
+            status_code=UNPROCESSABLE_STATUS,
+            detail=str(error),
+        ) from error
+    except VerbatimStorageError as error:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(error)
+        ) from error
+    # Only after the row is committed: a consumer is another process (T4.2).
+    await publish_utterance_recorded(record)
+    logger.info(
+        "utterance %s for turn %s/%s (%d ms, created=%s attached=%s)",
+        record.utterance_id,
+        record.session_id,
+        record.turn_index,
+        record.duration_ms,
+        record.created,
+        record.attached,
+    )
+    return _uploaded(record)
 
 
 @router.post("/sessions/{session_id}/end", response_model=InternalSessionEndResponse)
@@ -696,11 +858,11 @@ async def post_usage(payload: UsageRequest) -> UsageResponse:
     )
 
 
-# TODO(T4.2): POST /utterances (WAV upload → MinIO → ep.utterances → utterance.recorded).
-# TODO(T4.2): the acoustic-evidence block of the tail is updated from LiveKit data
+# TODO(T5.1): the acoustic-evidence block of the tail is updated from LiveKit data
 #             (§3.4 step 6); today ``build_session_context`` renders ``none``.
-# TODO(T4.5): the hidden targets come from the reinjection selection; today the
-#             endpoint renders ``- none`` because no caller sends them yet.
+# T4.5: done — the hidden targets come from ``app.ext.reinjection`` (selected at
+# session creation and reused by ``GET /sessions/{id}/context``); the endpoint still
+# renders ``- none`` when the learner has no due, non-mastered card.
 
 
 __all__ = [
@@ -721,12 +883,14 @@ __all__ = [
     "TurnTimings",
     "TurnsRequest",
     "TurnsResponse",
+    "UtteranceUploaded",
     "UsageRecordIn",
     "UsageRequest",
     "UsageResponse",
     "build_session_context",
     "learner_goal",
     "post_turns",
+    "post_utterance",
     "post_usage",
     "render_prefix",
     "render_tail",
