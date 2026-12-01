@@ -234,6 +234,9 @@ async def conversation_ws(
         client_conversation_id_raw = auth_msg.get(
             "conversation_id"
         )  # optional: reserved for future API use
+        # app.ext (T3.1): the `ep` session the UI created through POST /api/ext/sessions.
+        # Sent next to `token`; absent for every upstream flow, so nothing changes here.
+        ext_session_id = str(auth_msg.get("ext_session_id") or "")
         if settings.TTS_PROVIDER in {"openai", "gemini"}:
             if not isinstance(voice_pref, str) or voice_pref not in CLOUD_TTS_VOICES:
                 voice_pref = ""
@@ -664,6 +667,19 @@ async def conversation_ws(
             ),
             user_agent=websocket.headers.get("user-agent", ""),
         )
+        # app.ext.tutor seam (ROADMAP §R2, T3.1): when the learner opened an `ep`
+        # session, our static prefix + dynamic tail replace the upstream system
+        # prompt. The pipeline keeps owning STT, TTS, barge-in and the history.
+        if ext_session_id:
+            from app.ext.tutor.service import tutor_system_prompt  # extension is optional
+
+            override = tutor_system_prompt(ext_session_id)
+            if override:
+                pipeline.system_prompt = override
+                logger.info(
+                    "[conversation] ext tutor prompt applied — session=%s", ext_session_id
+                )
+
         pipeline._redis = redis
         pipeline._freemium_voice = freemium_ok
 

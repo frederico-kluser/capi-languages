@@ -37,6 +37,18 @@ class ExtSettings(BaseSettings):
     EP_REPO_ROOT: str = ""
     EP_TEST_MODE: bool = False
 
+    # --- Extension behaviour ------------------------------------------------
+    #: Where generated reference audio is stored. Empty means "decide": MinIO in
+    #: production, the in-memory store under EP_TEST_MODE.
+    EP_TTS_STORE: Literal["", "minio", "local", "memory"] = ""
+    #: Tutor memory store: json (a file under EP_TUTOR_MEMORY_DIR) or memory.
+    EP_TUTOR_MEMORY_STORE: Literal["json", "memory"] = "json"
+    EP_TUTOR_MEMORY_DIR: str = ""
+    #: Comma-separated praise phrases the tutor must never use (T3.1 guards).
+    EP_TUTOR_PRAISE_BLOCKLIST: str = ""
+    #: The learner's goal, rendered in the session tail.
+    EP_LEARNER_GOAL: str = "Speak English confidently at work (meetings, negotiation, interviews)."
+
     # --- Data stores --------------------------------------------------------
     EP_DATABASE_URL: str = ""
     DATABASE_URL: str = ""
@@ -74,6 +86,8 @@ class ExtSettings(BaseSettings):
     LIVEKIT_URL: str = ""
     LIVEKIT_API_KEY: str = ""
     LIVEKIT_API_SECRET: str = ""
+    LIVEKIT_TOKEN_TTL_S: int = Field(default=3600, ge=60)
+    LIVEKIT_AGENT_NAME: str = "ep-voice-engine"
 
     # --- Budget and telemetry (ROADMAP §3.6 config/flags.yaml) --------------
     EP_MONTHLY_CAP_USD: float = Field(default=100.0, ge=0)
