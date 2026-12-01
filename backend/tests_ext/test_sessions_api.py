@@ -1023,3 +1023,62 @@ def test_known_content_ids_come_from_the_yaml_files() -> None:
     sessions_api.validate_selection(None, None)
     with pytest.raises(HTTPException, match="unknown persona"):
         sessions_api.validate_selection("ghost", None)
+
+
+# --------------------------------------------------------------------------- #
+# Mode B (Realtime, T4.1): the Realtime transcript is display-only
+# --------------------------------------------------------------------------- #
+async def test_mode_b_turns_are_dialogue_text_and_never_verbatim(
+    patched_scope: None, session
+) -> None:
+    """The worker's Mode B transcript must not become the evidence of T4.2.
+
+    ``POST /internal/sessions/{id}/turns`` is the only way a voice worker writes
+    a turn, and it writes ``transcript_stream`` only: the Realtime transcript is
+    display.  The verbatim pass (``transcript_verbatim``, ``words_json``) and the
+    CAPT payload belong to the parallel audit trail, never to the conversation
+    transcript (ROADMAP T4.1 acceptance, K2 §2.3).
+    """
+    row = await _new_session(session, engine="realtime")
+    spans_module.reset_span_ring()
+    body = {
+        "turns": [
+            {
+                "turn_index": 0,
+                "speaker": "learner",
+                "text": "I want to discuss the deadline",
+                "duration_ms": 840,
+                "barge_in": False,
+                "timings": {"eot": 240.0, "llm_ttft": 310.0},
+            },
+            {
+                "turn_index": 0,
+                "speaker": "tutor",
+                "text": "Which number matters most?",
+                "duration_ms": 1600,
+            },
+        ]
+    }
+    async with _client(_app()) as client:
+        response = await client.post(
+            f"/internal/sessions/{row.id}/turns", json=body, headers=_service_headers()
+        )
+
+    assert response.status_code == 200, response.text
+    rows = (
+        (await session.execute(select(Utterance).order_by(Utterance.speaker)))
+        .scalars()
+        .all()
+    )
+    assert len(rows) == 2
+    learner = next(item for item in rows if item.speaker == "learner")
+    assert learner.transcript_stream == "I want to discuss the deadline"
+    # "A transcrição do Realtime serve só para exibição; não é evidência" (T4.1).
+    assert learner.transcript_verbatim is None
+    assert learner.words_json is None and learner.azure_capt_json is None
+
+    # The two spans Mode B really measures are recorded under mode B.
+    recorded = spans_module.get_span_ring().spans()
+    assert {span.kind for span in recorded} == {"eot", "llm_ttft"}
+    assert {span.mode for span in recorded} == {"B"}
+    assert {span.turn_index for span in recorded} == {0}

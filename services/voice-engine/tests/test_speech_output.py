@@ -6,7 +6,6 @@ import asyncio
 from collections.abc import AsyncIterator
 
 import pytest
-from voice_engine.turn import SpeechOutput
 
 from tests.fakes import (
     BlockingTransport,
@@ -14,6 +13,7 @@ from tests.fakes import (
     FakeTTS,
     wait_until,
 )
+from voice_engine.turn import SpeechOutput
 
 
 async def _deltas(text: str) -> AsyncIterator[str]:

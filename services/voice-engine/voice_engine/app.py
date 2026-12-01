@@ -35,7 +35,14 @@ from voice_engine.pipecat_adapters import (
     SileroVAD,
     build_detector,
 )
+from voice_engine.pipelines.fork import AudioFork, ForkSettings, build_fork
 from voice_engine.pipelines.mode_a_cascade import ModeACascadePipeline, PipelineResult
+from voice_engine.pipelines.mode_b_realtime import (
+    Engine,
+    ModeBRealtimePipeline,
+    build_realtime_pipeline,
+    select_engine,
+)
 from voice_engine.turn import TurnPolicy
 
 logger = logging.getLogger(__name__)
@@ -82,18 +89,45 @@ def build_pipeline(
     llm: LLM | None = None,
     detector: TurnDetector | None = None,
     policy: TurnPolicy | None = None,
+    fork: AudioFork | None = None,
+    enable_fork: bool = True,
     clock: Callable[[], float] | None = None,
-) -> ModeACascadePipeline:
-    """Wire the real adapters of Mode A from the settings and the context.
+) -> ModeACascadePipeline | ModeBRealtimePipeline:
+    """Wire the engine the session asked for (A or B) — one builder, no reload.
 
     Every injected argument is an override for the tests; production passes only
     ``context``/``transport``/``settings``/``backend`` and the adapters are built
-    here.  Mode B is T4.1 and is refused explicitly rather than silently running
-    a cascade the session did not ask for.
+    here.  The engine comes from the session context (``engine`` →
+    ``mode_b_realtime.select_engine``): Mode B is a *server-side* session with
+    ``{OPENAI_BASE_URL}/realtime`` (ADR-009), and when its key or its budget
+    profile is missing the worker degrades to the cascade of Mode A instead of
+    failing a learner who is already in the room.
     """
-    if context.mode == "B":
-        raise PipelineError(
-            "this session asked for Mode B (gpt-realtime-2.1); mode_b_realtime.py lands with T4.1"
+    # T4.2: one audio fork for the session, whichever engine runs it.  Mode A
+    # pushes frames through it; Mode B hands it the assembled turn.
+    resolved_fork = fork
+    if resolved_fork is None and enable_fork:
+        resolved_fork = build_fork(
+            session_id=context.session_id, sink=backend, settings=ForkSettings.from_env()
+        )
+    selection = select_engine(context, settings=settings)
+    if selection.engine is Engine.REALTIME:
+        return build_realtime_pipeline(
+            context=context,
+            transport=transport,
+            settings=settings,
+            backend=backend,
+            vad=vad,
+            fork=resolved_fork,
+            clock=clock,
+        )
+    if selection.fallback:
+        logger.warning(
+            "session %s asked for engine %s but runs %s: %s",
+            context.session_id,
+            selection.requested.value,
+            selection.engine.value,
+            selection.reason,
         )
     resolved_vad = vad or SileroVAD(
         sample_rate=settings.sample_rate, confidence=settings.vad_threshold
@@ -133,6 +167,7 @@ def build_pipeline(
         barge_in_vad=resolved_barge_in_vad,
         detector=resolved_detector,
         policy=policy,
+        fork=resolved_fork,
         **kwargs,
     )
 

@@ -11,10 +11,6 @@ import importlib.util
 from collections.abc import AsyncIterator
 
 import pytest
-from voice_engine import app as worker
-from voice_engine.errors import ContextIntegrityError, EngineDependencyError, PipelineError
-from voice_engine.llm import LLMRouterAdapter
-from voice_engine.pipelines.mode_a_cascade import ModeACascadePipeline
 
 from tests.fakes import (
     FakeBackend,
@@ -28,6 +24,10 @@ from tests.fakes import (
     make_context,
     make_settings,
 )
+from voice_engine import app as worker
+from voice_engine.errors import ContextIntegrityError, EngineDependencyError, PipelineError
+from voice_engine.llm import LLMRouterAdapter
+from voice_engine.pipelines.mode_a_cascade import ModeACascadePipeline
 
 
 def _sdk_installed(name: str) -> bool:
@@ -107,6 +107,7 @@ def test_the_package_imports_without_any_optional_sdk() -> None:
         "voice_engine.pipecat_adapters",
         "voice_engine.livekit_transport",
         "voice_engine.pipelines.mode_a_cascade",
+        "voice_engine.pipelines.mode_b_realtime",
         "voice_engine.telemetry",
         "voice_engine.turn",
     ):
@@ -116,19 +117,25 @@ def test_the_package_imports_without_any_optional_sdk() -> None:
 # --------------------------------------------------------------------------- #
 # Pipeline construction
 # --------------------------------------------------------------------------- #
-def test_mode_b_is_refused_until_t4_1() -> None:
+def test_mode_b_without_a_key_degrades_to_mode_a() -> None:
+    """T4.1: Mode B is server-side and needs OPENAI_API_KEY; without it the
+    learner still gets the cascade instead of a failed session (ADR-009)."""
     context = make_context(mode="B", engine="realtime")
-    with pytest.raises(PipelineError, match="T4.1"):
-        worker.build_pipeline(
-            context=context,
-            transport=FakeTransport(),
-            settings=make_settings(),
-            backend=FakeBackend(context),
-            vad=FakeVAD(),
-            stt=FakeSTT(),
-            tts=FakeTTS(),
-            llm=FakeLLM(),
-        )
+    settings = make_settings()
+    assert not settings.has_realtime
+    pipeline = worker.build_pipeline(
+        context=context,
+        transport=FakeTransport(),
+        settings=settings,
+        backend=FakeBackend(context),
+        vad=FakeVAD(),
+        barge_in_vad=FakeVAD(),
+        stt=FakeSTT(),
+        tts=FakeTTS(),
+        llm=FakeLLM(),
+        detector=FakeDetector(0.9),
+    )
+    assert isinstance(pipeline, ModeACascadePipeline)
 
 
 def test_build_pipeline_wires_the_injected_adapters() -> None:

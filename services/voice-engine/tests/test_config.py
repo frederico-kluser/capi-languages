@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+
 from voice_engine.config import DEFAULT_SAMPLE_RATE, Settings, repo_root
 
 

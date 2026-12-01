@@ -1,11 +1,13 @@
-"""Client of the backend ``/internal`` API (ROADMAP T3.3, §3.7).
+"""Client of the backend ``/internal`` API (ROADMAP T3.3, T4.2, §3.7).
 
-Four calls, all authenticated with ``X-Service-Token``:
+Five calls, all authenticated with ``X-Service-Token``:
 
 * ``GET  /internal/sessions/{id}/context``  → :class:`SessionContext`
 * ``POST /internal/sessions/{id}/turns``    → dialogue text + timings
 * ``POST /internal/sessions/{id}/end``      → ``session.ended`` (§3.4 step 7)
 * ``POST /internal/usage``                  → T2.3 ledger + spans
+* ``POST /internal/utterances``             → one learner turn's WAV (T4.2, the
+  audio fork): multipart, idempotent on ``(session, turn_index, speaker)``
 
 The HTTP client is injected (``transport=``), so the suite asserts the wire
 contract with ``httpx.MockTransport`` and never opens a socket.  Errors are
@@ -50,6 +52,17 @@ class VoiceBackend(Protocol):
         records: Sequence[UsageRecord],
         spans: TurnSpans,
         turn_index: int | None = None,
+    ) -> Mapping[str, Any]: ...
+
+    async def post_utterance(
+        self,
+        session_id: str,
+        *,
+        turn_index: int,
+        speaker: str,
+        wav: bytes,
+        duration_ms: float | None = None,
+        content_type: str = "audio/wav",
     ) -> Mapping[str, Any]: ...
 
     async def aclose(self) -> None: ...
@@ -98,11 +111,17 @@ class BackendClient:
         return self._client
 
     async def _request(
-        self, method: str, path: str, *, json: Mapping[str, Any] | None = None
+        self,
+        method: str,
+        path: str,
+        *,
+        json: Mapping[str, Any] | None = None,
+        data: Mapping[str, str] | None = None,
+        files: Mapping[str, tuple[str, bytes, str]] | None = None,
     ) -> Mapping[str, Any]:
         client = self._http()
         try:
-            response = await client.request(method, path, json=json)
+            response = await client.request(method, path, json=json, data=data, files=files)
         except httpx.HTTPError as error:
             raise BackendError(f"{method} {path} failed: {error}") from error
         if response.status_code == 401:
@@ -166,6 +185,33 @@ class BackendClient:
         if turn_index is not None:
             body["turn_index"] = turn_index
         return await self._request("POST", "/internal/usage", json=body)
+
+    async def post_utterance(
+        self,
+        session_id: str,
+        *,
+        turn_index: int,
+        speaker: str,
+        wav: bytes,
+        duration_ms: float | None = None,
+        content_type: str = "audio/wav",
+    ) -> Mapping[str, Any]:
+        """Upload one learner turn's WAV (T4.2, ``POST /internal/utterances``).
+
+        ``duration_ms`` is advisory: the backend reads the authoritative duration
+        from the WAV header, so the two sides cannot disagree about the row.
+        """
+        del duration_ms
+        return await self._request(
+            "POST",
+            "/internal/utterances",
+            data={
+                "session_id": str(session_id),
+                "turn_index": str(int(turn_index)),
+                "speaker": speaker,
+            },
+            files={"file": (f"turn-{int(turn_index)}.wav", wav, content_type)},
+        )
 
     async def aclose(self) -> None:
         if self._client is not None and not self._closed:

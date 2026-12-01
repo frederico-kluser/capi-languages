@@ -11,11 +11,6 @@ import asyncio
 from collections.abc import AsyncIterator, Sequence
 
 import pytest
-from voice_engine.adapters import AudioFrame
-from voice_engine.config import Settings
-from voice_engine.context import SessionContext
-from voice_engine.errors import ContextIntegrityError
-from voice_engine.pipelines.mode_a_cascade import ModeACascadePipeline
 
 from tests.fakes import (
     BlockingTransport,
@@ -31,6 +26,11 @@ from tests.fakes import (
     make_settings,
     wait_until,
 )
+from voice_engine.adapters import AudioFrame
+from voice_engine.config import Settings
+from voice_engine.context import SessionContext
+from voice_engine.errors import ContextIntegrityError
+from voice_engine.pipelines.mode_a_cascade import ModeACascadePipeline
 
 ANSWER = "Which number matters most?"
 

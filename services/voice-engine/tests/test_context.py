@@ -5,10 +5,10 @@ from __future__ import annotations
 import hashlib
 
 import pytest
-from voice_engine.context import Message, ProviderRef, SessionContext, SessionFlags
-from voice_engine.errors import ContextIntegrityError
 
 from tests.fakes import PREFIX, make_context
+from voice_engine.context import Message, ProviderRef, SessionContext, SessionFlags
+from voice_engine.errors import ContextIntegrityError
 
 
 def test_payload_is_parsed_into_a_context() -> None:

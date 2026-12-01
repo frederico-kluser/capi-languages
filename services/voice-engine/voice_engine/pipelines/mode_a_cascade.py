@@ -20,6 +20,10 @@ What this module guarantees, and its tests assert:
   provider side;
 * **the prefix is verified every turn** and the tail is always the last message
   of the prompt (Appendix A.2);
+* **the learner's audio is forked** — every frame the gate forwards to the STT is
+  also handed to :class:`voice_engine.pipelines.fork.AudioFork`, which uploads one
+  WAV per accepted turn (T4.2); the two calls on that path are synchronous, so the
+  branch adds no await and no provider latency to the conversation;
 * **every turn is measured and recorded** (``/internal/turns`` and
   ``/internal/usage``) and the session is closed with ``/internal/sessions/{id}/end``
   even when the transport dies — that is what emits ``session.ended``.
@@ -40,6 +44,7 @@ from voice_engine.config import Settings
 from voice_engine.context import Message, SessionContext
 from voice_engine.errors import BackendError, SessionEnded
 from voice_engine.llm import LLM
+from voice_engine.pipelines.fork import AudioFork
 from voice_engine.telemetry import Stopwatch, TurnSpans, UsageRecord, stt_usage, tts_usage
 from voice_engine.turn import OutputStats, SpeechOutput, TurnPolicy, VADGate
 
@@ -100,6 +105,7 @@ class ModeACascadePipeline:
         detector: TurnDetector | None = None,
         policy: TurnPolicy | None = None,
         output: SpeechOutput | None = None,
+        fork: AudioFork | None = None,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self._transport = transport
@@ -135,6 +141,8 @@ class ModeACascadePipeline:
             buffer_chunks=settings.tts_buffer_chunks,
             sentence_max_chars=settings.tts_sentence_max_chars,
         )
+        #: T4.2 — the parallel branch of the microphone: ``None`` when disabled.
+        self._fork = fork
         self._clock = clock
 
         self._frames: asyncio.Queue[AudioFrame | None] = asyncio.Queue()
@@ -157,6 +165,11 @@ class ModeACascadePipeline:
     @property
     def turns(self) -> tuple[TurnOutcome, ...]:
         return tuple(self._turns)
+
+    @property
+    def fork(self) -> AudioFork | None:
+        """The audio fork of this session (``None`` when ``EP_FORK_ENABLED`` is off)."""
+        return self._fork
 
     async def run(self) -> PipelineResult:
         """Consume the room until the transport closes; always ends the session."""
@@ -204,6 +217,14 @@ class ModeACascadePipeline:
         if self._closed:
             return self._end_state
         self._closed = True
+        if self._fork is not None:
+            # The last turn's audio must land before ``session.ended``: the insights
+            # worker consumes that event and expects a complete session.
+            try:
+                await self._fork.drain()
+            except Exception:  # noqa: BLE001 - a lost upload never blocks the end
+                logger.warning("the audio fork could not drain", exc_info=True)
+            logger.info("audio fork: %s", self._fork.stats.as_dict())
         try:
             self._end_state = dict(await self._backend.end_session(self.session_id))
             logger.info("session %s ended: %s", self.session_id, self._end_state)
@@ -258,6 +279,8 @@ class ModeACascadePipeline:
                 await self._stt.start()
             for buffered in decision.frames:
                 await self._stt.push(buffered)
+                if self._fork is not None:
+                    self._fork.push(buffered)
             self._silence_ms = 0.0
             self._turn_ms += sum(item.duration_ms for item in decision.frames)
             return
@@ -307,9 +330,14 @@ class ModeACascadePipeline:
         if not transcript:
             # Silence or noise: never spend an LLM call on it and never invent a turn.
             logger.info("turn without transcript discarded (%.0f ms of audio)", turn_ms)
+            if self._fork is not None:
+                self._fork.discard()
             return
 
         turn_index = self._turn_index
+        if self._fork is not None:
+            # Cut before the LLM/TTS: the upload of the turn overlaps the answer.
+            self._fork.cut(turn_index=turn_index)
         self._context.verify_prefix()
         started = self._clock()
         first_delta_ms: list[float | None] = [None]

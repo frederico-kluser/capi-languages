@@ -257,7 +257,7 @@ class FakeLLM:
 
 
 class FakeBackend:
-    """The four ``/internal`` calls, recorded instead of sent."""
+    """The ``/internal`` calls, recorded instead of sent (T3.3 + T4.2 uploads)."""
 
     def __init__(
         self,
@@ -266,13 +266,21 @@ class FakeBackend:
         fail_turns: bool = False,
         fail_usage: bool = False,
         fail_end: bool = False,
+        fail_utterances: bool = False,
+        upload_delay_s: float = 0.0,
     ) -> None:
         self.context = context
         self.fail_turns = fail_turns
         self.fail_usage = fail_usage
         self.fail_end = fail_end
+        self.fail_utterances = fail_utterances
+        #: How long ``post_utterance`` pretends the network takes (T4.2 overhead test).
+        self.upload_delay_s = upload_delay_s
         self.turns: list[list[dict[str, Any]]] = []
         self.usage: list[dict[str, Any]] = []
+        self.utterances: list[dict[str, Any]] = []
+        #: Order of the calls, so a test can prove the fork drained before the end.
+        self.order: list[str] = []
         self.ended = 0
         self.closed = 0
 
@@ -287,6 +295,7 @@ class FakeBackend:
         if self.fail_turns:
             raise BackendError("turns endpoint down")
         self.turns.append([dict(turn) for turn in turns])
+        self.order.append("turns")
         return {"recorded": len(turns)}
 
     async def post_usage(
@@ -311,6 +320,7 @@ class FakeBackend:
                 "turn_index": turn_index,
             }
         )
+        self.order.append("usage")
         return {"recorded": len(records)}
 
     async def end_session(self, session_id: str) -> Mapping[str, Any]:
@@ -319,7 +329,38 @@ class FakeBackend:
         if self.fail_end:
             raise BackendError("end endpoint down")
         self.ended += 1
+        self.order.append("end")
         return {"session_id": session_id, "already_ended": self.ended > 1}
+
+    async def post_utterance(
+        self,
+        session_id: str,
+        *,
+        turn_index: int,
+        speaker: str,
+        wav: bytes,
+        duration_ms: float | None = None,
+        content_type: str = "audio/wav",
+    ) -> Mapping[str, Any]:
+        """Record one forked turn (T4.2); ``fail_utterances`` simulates MinIO down."""
+        from voice_engine.errors import BackendError
+
+        if self.upload_delay_s:
+            await asyncio.sleep(self.upload_delay_s)
+        if self.fail_utterances:
+            raise BackendError("utterances endpoint down")
+        self.order.append("utterance")
+        self.utterances.append(
+            {
+                "session_id": session_id,
+                "turn_index": turn_index,
+                "speaker": speaker,
+                "wav": wav,
+                "duration_ms": duration_ms,
+                "content_type": content_type,
+            }
+        )
+        return {"utterance_id": f"utt-{turn_index}", "created": True}
 
     async def aclose(self) -> None:
         self.closed += 1

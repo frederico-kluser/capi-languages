@@ -7,6 +7,8 @@ from collections.abc import Callable
 
 import httpx
 import pytest
+
+from tests.fakes import make_context
 from voice_engine.backend_client import BackendClient
 from voice_engine.errors import (
     BackendAuthError,
@@ -15,8 +17,6 @@ from voice_engine.errors import (
     SessionNotFound,
 )
 from voice_engine.telemetry import TurnSpans, stt_usage, tts_usage
-
-from tests.fakes import make_context
 
 BASE_URL = "http://backend:8000"
 TOKEN = "service-token"  # noqa: S105 - fake
