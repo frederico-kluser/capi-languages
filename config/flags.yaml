@@ -15,7 +15,10 @@ srs:
   new_cards_per_day: 10
   optimizer_min_reviews: 512
   optimizer_reoptimize_growth: 0.20
-reinjection: {targets_per_session: [3, 5], mastered_threshold: 0.85, include_words: false, words_per_session: 2}
+# rationale: T4.5 acrescentou `enabled` (kill switch; bloco ausente também desliga) e `detector_profile`
+#            (uma chamada por turno no perfil barato: ~US$ 0,008 por sessão de 20 turnos com `voice_fast`
+#            contra ~US$ 0,25 com `diagnostic_frontier`). Sem as chaves o código usa `true`/`voice_fast`.
+reinjection: {targets_per_session: [3, 5], mastered_threshold: 0.85, include_words: false, words_per_session: 2, detector_profile: voice_fast, enabled: true}
 insights: {version: 1, dedup_similarity: 0.88, max_patterns: 3, max_collocations: 3, cards: [3, 6], activities: [2, 4]}
 search:
   vector_weight: 0.7

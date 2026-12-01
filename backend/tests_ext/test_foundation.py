@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -14,6 +16,10 @@ from app.ext.db.models import ExtBase
 from app.ext.events.bus import EventBus, UnknownEventError
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+#: Mirrors ``CANONICAL_RE`` of ``scripts/roadmap_sync.py``: a marker counts only as
+#: a whole line, so the inline mentions of the syntax in ROADMAP §3.8 are ignored.
+CANONICAL_MARKER_RE = re.compile(r"^<!-- canonical: (?P<path>\S+) -->$", re.MULTILINE)
 
 
 def test_roadmap_sync_check_passes() -> None:
@@ -29,8 +35,6 @@ def test_roadmap_sync_check_passes() -> None:
 
 
 def test_roadmap_sync_lists_every_generated_artifact() -> None:
-    import json
-
     result = subprocess.run(
         [sys.executable, "scripts/roadmap_sync.py", "--list"],
         cwd=REPO_ROOT,
@@ -40,12 +44,20 @@ def test_roadmap_sync_lists_every_generated_artifact() -> None:
     )
     manifest = json.loads(result.stdout)
     paths = {entry["path"] for entry in manifest["generated"]}
+
+    # ROADMAP is the single source of truth (§3.8): every canonical marker must map
+    # to exactly one generated artifact, so a new canonical block never needs this
+    # test edited again — the marker itself is the expectation.
+    roadmap = (REPO_ROOT / "ROADMAP.md").read_text(encoding="utf-8")
+    markers = set(CANONICAL_MARKER_RE.findall(roadmap))
+    assert len(paths) == len(markers)
+    assert paths == markers, sorted(paths ^ markers)
+
     assert "packages/contracts/sql/ep_schema.sql" in paths
     assert "config/providers.yaml" in paths
     assert "config/flags.yaml" in paths
     assert "packages/contracts/events.yaml" in paths
     assert "content/prompts/tutor_core.txt" in paths
-    assert len(paths) == 16
 
 
 async def test_ep_schema_has_the_sixteen_tables(engine) -> None:
