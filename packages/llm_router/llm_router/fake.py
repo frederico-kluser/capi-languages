@@ -69,7 +69,8 @@ class FakeRouter:
         self.prompts.append((profile, list(messages)))
         queued = self.completions.get(profile) or []
         text = queued.pop(0) if queued else self.default_text
-        return Completion(text=text, usage=self._usage(profile, tokens_in=len(messages), tokens_out=len(text)))
+        usage = self._usage(profile, tokens_in=len(messages), tokens_out=len(text))
+        return Completion(text=text, usage=usage)
 
     async def stream(
         self,
@@ -104,9 +105,10 @@ class FakeRouter:
         else:  # derive a minimal valid object from the schema (required keys only)
             payload = _minimal_object(schema)
         _assert_schema(payload, schema)
+        tokens_out = len(json.dumps(payload))
         return StructuredResult(
             data=payload,
-            usage=self._usage(profile, tokens_in=len(messages), tokens_out=len(json.dumps(payload))),
+            usage=self._usage(profile, tokens_in=len(messages), tokens_out=tokens_out),
         )
 
     async def embed(self, texts: Sequence[str]) -> list[list[float]]:

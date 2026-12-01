@@ -15,3 +15,8 @@ ignore = ["E501", "ANN401", "S101", "S603", "S607"]
 "backend/tests_ext/**/*" = ["S", "ANN"]
 "scripts/*.py" = ["ANN", "S", "T201"]
 "services/capt-local/*" = ["S"]
+
+[lint.isort]
+# `app` lives in backend/, `llm_router` in packages/: declare them as first-party so
+# the import order is identical on every machine and in CI.
+known-first-party = ["app", "llm_router"]

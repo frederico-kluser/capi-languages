@@ -4,6 +4,8 @@
 # ROADMAP §R3; never add project documentation — it belongs in ROADMAP.md.
 # ROADMAP.md is the single source of truth. The entries below are either
 # upstream FreeLingo documents kept untouched (ROADMAP §0.1, §3.2) or the
+.github/ISSUE_TEMPLATE/bug_report.md
+.github/ISSUE_TEMPLATE/feature_request.md
 .github/PULL_REQUEST_TEMPLATE.md
 .opencode/agents/access-reviewer.md
 .opencode/agents/conversation-reviewer.md
