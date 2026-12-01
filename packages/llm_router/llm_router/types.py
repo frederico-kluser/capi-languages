@@ -12,15 +12,6 @@ class LLMError(RuntimeError):
     """Base class for router failures."""
 
 
-class LLMConfigurationError(LLMError):
-    """The router cannot route a profile with the configured adapters.
-
-    Raised when a profile is unknown, when ``config/providers.yaml`` cannot be
-    read, or when an adapter is asked for something its provider does not serve
-    (ROADMAP T2.1, §3.6).
-    """
-
-
 class ProviderError(LLMError):
     """The provider answered with an error (HTTP, timeout, rate limit)."""
 
@@ -84,18 +75,3 @@ class StructuredResult:
     data: dict[str, Any]
     usage: Usage
     attempts: int = 1
-
-
-@dataclass(frozen=True)
-class RealtimeToken:
-    """An ephemeral Realtime credential minted by the worker (ADR-009).
-
-    Only this short-lived ``ek_...`` value may travel to the browser; the real
-    provider key stays on the server (ROADMAP §3.1, rule 6).
-    """
-
-    value: str
-    model: str = ""
-    provider: str = "openai"
-    expires_at: int | None = None
-    session: dict[str, Any] = field(default_factory=dict)

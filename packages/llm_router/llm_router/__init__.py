@@ -29,11 +29,9 @@ from llm_router.fake import FakeRouter
 from llm_router.router import LLMRouter, Router, get_router, set_router
 from llm_router.types import (
     Completion,
-    LLMConfigurationError,
     LLMError,
     Message,
     ProviderError,
-    RealtimeToken,
     SchemaValidationError,
     StructuredResult,
     Usage,
@@ -42,12 +40,10 @@ from llm_router.types import (
 __all__ = [
     "Completion",
     "FakeRouter",
-    "LLMConfigurationError",
     "LLMError",
     "LLMRouter",
     "Message",
     "ProviderError",
-    "RealtimeToken",
     "Router",
     "SchemaValidationError",
     "StructuredResult",
