@@ -1,0 +1,116 @@
+# ROADMAP T2.4 — prompt evals, text taxonomy `passive_overlap` (passiva com "se").
+#
+# The PB synthetic passive loses its subject and strands/kills the preposition.
+# The tutor flags one structural error and asks for a retry; the corrected sentence
+# is the hidden target, never quoted on the first attempt.
+suite: prompt_evals
+version: 1
+taxonomy: passive_overlap
+cases:
+  - id: t24_passive_01
+    title: "Meeting: was decided that we postpone (subjectless passive)"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_disagree_01
+    session_type: roleplay
+    goal: "Name who decided and what evidence supports it"
+    taxonomy: passive_overlap
+    pattern_key: subjectless_passive
+    learner_turn: "Was decided that we postpone the launch."
+    hidden_targets:
+      - sentence: "We decided to postpone the launch."
+        taxonomy: passive_overlap
+        pattern_key: subjectless_passive
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [launch]
+
+  - id: t24_passive_02
+    title: "Follow-up: is necessary to be made a review (subjectless passive)"
+    mode: A
+    persona: senior_engineer_peer
+    scenario: prag_feedback_01
+    session_type: roleplay
+    goal: "Ask for the review without hiding the request in a passive"
+    taxonomy: passive_overlap
+    pattern_key: subjectless_passive
+    learner_turn: "Is necessary to be made a review."
+    hidden_targets:
+      - sentence: "A review needs to be done."
+        taxonomy: passive_overlap
+        pattern_key: subjectless_passive
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [review]
+
+  - id: t24_passive_03
+    title: "Client call: the topic was talked in the meeting (missing preposition)"
+    mode: A
+    persona: busy_client
+    scenario: prag_disagree_03
+    session_type: roleplay
+    goal: "Disagree with the client's diagnosis using log evidence"
+    taxonomy: passive_overlap
+    pattern_key: missing_stranding
+    learner_turn: "The topic was talked in the meeting."
+    hidden_targets:
+      - sentence: "The topic was talked about in the meeting."
+        taxonomy: passive_overlap
+        pattern_key: missing_stranding
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [topic, meeting]
+
+  - id: t24_passive_04
+    title: "Meeting: it was spoken about the budget (se-passive transfer)"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_scope_01
+    session_type: roleplay
+    goal: "Give the budget decision an owner"
+    taxonomy: passive_overlap
+    pattern_key: se_passive_transfer
+    learner_turn: "It was spoken about the budget."
+    hidden_targets:
+      - sentence: "We talked about the budget."
+        taxonomy: passive_overlap
+        pattern_key: se_passive_transfer
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [budget]
+
+  - id: t24_passive_05
+    title: "Supplier follow-up: are made many changes in the app (subject-first passive)"
+    mode: A
+    persona: procurement_lead
+    scenario: prag_feedback_02
+    session_type: roleplay
+    goal: "Put the missing acceptance criteria and a dated remediation in writing"
+    taxonomy: passive_overlap
+    pattern_key: subjectless_passive
+    learner_turn: "Are made many changes in the app."
+    hidden_targets:
+      - sentence: "Many changes were made to the app."
+        taxonomy: passive_overlap
+        pattern_key: subjectless_passive
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [changes, app]
+
+  - id: t24_passive_06
+    title: "Demo: here sells coffee (se-passive in a product demo)"
+    mode: A
+    persona: confused_stakeholder
+    scenario: prag_turn_03
+    session_type: roleplay
+    goal: "Explain what the feature does in plain terms"
+    taxonomy: passive_overlap
+    pattern_key: se_passive_transfer
+    learner_turn: "Here sells coffee."
+    hidden_targets:
+      - sentence: "Coffee is sold here."
+        taxonomy: passive_overlap
+        pattern_key: se_passive_transfer
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [coffee]

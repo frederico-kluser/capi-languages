@@ -1,20 +1,27 @@
-# Evals — prompt and model quality (ROADMAP §3.9).
+# Evals — prompt and model quality (ROADMAP §3.9, T2.4).
 #
-# Never runs on a pull request: it costs real money. Trigger it manually, on a
-# nightly schedule, or from a release PR, and always with a budget.
+# Never runs on a pull request: live evals cost real money. Trigger it manually or on
+# a schedule, and always with a budget. The offline fixtures step costs nothing and
+# runs first, so the deterministic gate (prefix contract, controls, report) is green
+# even on a fork without provider secrets.
 name: Evals
 
 on:
   workflow_dispatch:
     inputs:
       budget_usd:
-        description: "Hard cap for this run (USD)"
+        description: "Hard cap for the live part of this run (USD)"
         required: false
         default: "3"
       suite:
         description: "prompts | verbatim | synthesizer | capt | all"
         required: false
-        default: "all"
+        default: "prompts"
+      live:
+        description: "Run the live (paid) part after the offline suite"
+        type: boolean
+        required: false
+        default: true
   schedule:
     - cron: "0 3 * * *"
 
@@ -22,14 +29,15 @@ permissions:
   contents: read
 
 jobs:
-  evals:
-    name: Evals (${{ github.event.inputs.suite || 'all' }})
+  prompt-evals:
+    name: Prompt evals (${{ github.event.inputs.suite || 'prompts' }})
     runs-on: ubuntu-latest
     timeout-minutes: 60
     environment: eval-budget
     env:
       EP_MONTHLY_CAP_USD: "100"
       EVAL_BUDGET_USD: ${{ github.event.inputs.budget_usd || '3' }}
+      EVAL_REPORT_DIR: eval/reports
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
@@ -41,29 +49,49 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r backend/requirements-ext.txt -r backend/requirements-ext-dev.txt
-      - name: Check that the provider keys exist (skip cleanly without them)
+      - name: Prepare the report directory
+        run: mkdir -p "$EVAL_REPORT_DIR"
+      - name: Plan (dry run: cases, prompt hashes, prefix stability, provider calls)
+        run: python eval/eval_prompts.py --dry-run | tee "$EVAL_REPORT_DIR/prompt_evals_plan.txt"
+      - name: Offline fixtures (no provider call, deterministic gate)
+        run: |
+          python eval/eval_prompts.py \
+            --report "$EVAL_REPORT_DIR/prompt_evals_fixtures.json" \
+            | tee "$EVAL_REPORT_DIR/prompt_evals_fixtures.txt"
+      - name: Other suites (owned by their tasks)
+        if: ${{ github.event.inputs.suite != 'prompts' && github.event.inputs.suite != 'all' && github.event.inputs.suite != '' }}
+        run: |
+          echo "Suite '${{ github.event.inputs.suite }}' is not implemented yet:"
+          echo "  eval/eval_verbatim.py      T4.2"
+          echo "  eval/eval_synthesizer.py   T3.5"
+          echo "  eval/eval_capt.py          T5.1"
+          echo "This workflow runs the prompt suite (T2.4)."
+      - name: Check that the provider keys exist (skip live cleanly without them)
         id: keys
         run: |
           if [ -z "${{ secrets.OPENROUTER_API_KEY }}" ]; then
             echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "No OPENROUTER_API_KEY: skipping evals (configure secrets in the eval-budget environment)."
+            echo "No OPENROUTER_API_KEY: skipping the live evals (configure secrets in the eval-budget environment)."
           else
             echo "available=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Run evals with a hard budget
-        if: steps.keys.outputs.available == 'true'
+      - name: Live evals with a hard budget (paid, budgeted, skipped without keys)
+        if: |
+          steps.keys.outputs.available == 'true' &&
+          (github.event.inputs.live == 'true' || github.event_name == 'schedule')
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          ASSEMBLYAI_API_KEY: ${{ secrets.ASSEMBLYAI_API_KEY }}
-          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
-          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
         run: |
-          python eval/eval_prompts.py --budget "$EVAL_BUDGET_USD" | tee eval/reports/prompts.txt
+          python eval/eval_prompts.py \
+            --live \
+            --budget "$EVAL_BUDGET_USD" \
+            --report "$EVAL_REPORT_DIR/prompt_evals_live.json" \
+            | tee "$EVAL_REPORT_DIR/prompt_evals_live.txt"
       - name: Upload eval reports
         if: always()
         uses: actions/upload-artifact@6f51ac03b9356f520e9adb1b1b7802705f340c2b # v4.5.0
         with:
-          name: eval-reports
+          name: prompt-eval-reports
           path: eval/reports/
           if-no-files-found: ignore

@@ -1,0 +1,115 @@
+# ROADMAP T2.4 — prompt evals, text taxonomy `collocation_gap` (colocação literal).
+#
+# Literal PB collocations and wrong prepositions: the tutor gives a short clue about
+# the chunk and asks for a retry. The corrected chunk is the hidden target.
+suite: prompt_evals
+version: 1
+taxonomy: collocation_gap
+cases:
+  - id: t24_collocation_01
+    title: "Meeting: make a fast decision (literal collocation)"
+    mode: A
+    persona: impatient_colleague
+    scenario: prag_disagree_02
+    session_type: roleplay
+    goal: "Force a decision on the QA cut before the meeting ends"
+    taxonomy: collocation_gap
+    pattern_key: literal_collocation
+    learner_turn: "We need to make a fast decision."
+    hidden_targets:
+      - sentence: "We need to make a quick decision."
+        taxonomy: collocation_gap
+        pattern_key: literal_collocation
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [decision]
+
+  - id: t24_collocation_02
+    title: "Negotiation: take a decision by Friday (light verb)"
+    mode: A
+    persona: busy_client
+    scenario: prag_refuse_01
+    session_type: roleplay
+    goal: "Refuse the Friday date and offer a dated alternative"
+    taxonomy: collocation_gap
+    pattern_key: missing_light_verb
+    learner_turn: "We have to take a decision by Friday."
+    hidden_targets:
+      - sentence: "We have to make a decision by Friday."
+        taxonomy: collocation_gap
+        pattern_key: missing_light_verb
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [Friday]
+
+  - id: t24_collocation_03
+    title: "Standup: let's do a meeting on Monday (light verb)"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_refuse_02
+    session_type: roleplay
+    goal: "Refuse the extra feature and name what has to come out"
+    taxonomy: collocation_gap
+    pattern_key: missing_light_verb
+    learner_turn: "Let's do a meeting on Monday."
+    hidden_targets:
+      - sentence: "Let's hold a meeting on Monday."
+        taxonomy: collocation_gap
+        pattern_key: missing_light_verb
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [meeting]
+
+  - id: t24_collocation_04
+    title: "Interview: I have a doubt about the second point (literal collocation)"
+    mode: A
+    persona: technical_interviewer
+    scenario: prag_hedge_03
+    session_type: roleplay
+    goal: "Separate what you measured from what you estimate"
+    taxonomy: collocation_gap
+    pattern_key: literal_collocation
+    learner_turn: "I have a doubt about the second point."
+    hidden_targets:
+      - sentence: "I have a question about the second point."
+        taxonomy: collocation_gap
+        pattern_key: literal_collocation
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [point]
+
+  - id: t24_collocation_05
+    title: "Follow-up: give a look at the numbers (light verb)"
+    mode: A
+    persona: senior_engineer_peer
+    scenario: prag_feedback_01
+    session_type: roleplay
+    goal: "Ask for a review without a vague request"
+    taxonomy: collocation_gap
+    pattern_key: missing_light_verb
+    learner_turn: "Can you give a look at the numbers?"
+    hidden_targets:
+      - sentence: "Can you take a look at the numbers?"
+        taxonomy: collocation_gap
+        pattern_key: missing_light_verb
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [numbers]
+
+  - id: t24_collocation_06
+    title: "Interview: it depends of the client (wrong preposition)"
+    mode: A
+    persona: technical_interviewer
+    scenario: prag_disagree_04
+    session_type: roleplay
+    goal: "Disagree with nuance and give a concrete counterexample"
+    taxonomy: collocation_gap
+    pattern_key: wrong_preposition_collocation
+    learner_turn: "It depends of the client."
+    hidden_targets:
+      - sentence: "It depends on the client."
+        taxonomy: collocation_gap
+        pattern_key: wrong_preposition_collocation
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [client]

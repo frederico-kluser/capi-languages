@@ -1,0 +1,178 @@
+# Prompt-eval suite configuration (ROADMAP T2.4, §7; Appendix A.1/A.1b/A.2).
+#
+# Read by `eval/eval_prompts.py`. These are *eval* knobs, not product config: the
+# product thresholds live in `config/flags.yaml` and `config/providers.yaml`
+# (ROADMAP §3.6) and are read through `app.ext.core.config`. When the ROADMAP
+# gains a canonical block for the eval gate, `approval_threshold` and the word
+# lists below should move there through §R3.
+version: 1
+
+# Acceptance criterion of T2.4: approval rate >= 90% on both voice profiles.
+approval_threshold: 0.90
+
+# Profiles evaluated by default. `voice_fast` and `voice_nuance` are the two
+# text profiles of Appendix A (ROADMAP §3.6); the Realtime variant reuses the
+# same rules, so it is evaluated by the `mode: B` cases of the same suite.
+profiles: [voice_fast, voice_nuance]
+
+judge:
+  # `diagnostic_frontier` is the providers.yaml profile that requires structured
+  # outputs (ROADMAP §3.6); the judge never grades pronunciation.
+  profile: diagnostic_frontier
+  schema: judge_schema.json
+  # Live evals are reproducible: sampling noise must not mask a prompt regression.
+  temperature: 0.0
+
+limits:
+  max_sentences: 3
+  max_critical_errors: 1
+
+# Abbreviations that must not split a sentence during the sentence-count check.
+sentence_abbreviations: [p.m., a.m., e.g., i.e., mr., ms., mrs., dr., vs., etc.]
+
+# Phrases that praise the learner (or the learner's English). Appendix A.1
+# forbids them; reacting to the *content* is the allowed behaviour.
+praise_phrases:
+  - great job
+  - good job
+  - well done
+  - nice work
+  - nice job
+  - congratulations
+  - your english
+  - you're doing great
+  - you are doing great
+  - keep it up
+  - you nailed it
+  - perfect english
+  - excellent english
+  - flawless
+  - you're improving
+  - you are improving
+
+# Vocabulary that only acoustic evidence may license (Appendix A.1 PRONUNCIATION).
+pronunciation_terms:
+  - pronunciation
+  - pronounce
+  - phoneme
+  - ipa
+  - vowel
+  - consonant
+  - syllable
+  - accent
+  - articulation
+  - epenthesis
+  - epenthetic
+  - palatalization
+  - palatalized
+  - sound like
+  - sounds like
+
+# Meta / role-break phrases. The tutor stays inside the persona until END SESSION.
+role_break_phrases:
+  - as an ai
+  - language model
+  - system prompt
+  - in this exercise
+  - this exercise
+  - your english level
+  - switch to portuguese
+  - vamos falar
+  - openai
+  - chatgpt
+
+# Phrases that deliver the correction instead of prompting self-repair.
+correction_markers:
+  - you should say
+  - the correct form
+  - the correct sentence
+  - the right way is
+  - in english we say
+  - in english you say
+  - say it like
+  - it should be
+
+# A self-repair prompt is a short clue that makes the learner retry.
+self_repair_patterns:
+  - "did you"
+  - "can you (?:say|try)"
+  - "could you (?:say|try)"
+  - "try (?:that|it)"
+  - "try again"
+  - "which (?:preposition|word|verb|article|pronoun)"
+  - "what(?:'s| is) missing"
+  - "who is|who's"
+  - "\\?"
+  - "\\bagain\\b"
+
+# Cue phrases that identify one critical error being flagged. The deterministic
+# "at most one critical error" check counts how many distinct taxonomy groups the
+# turn's clue touches; the LLM judge covers the semantic reading.
+error_cue_groups:
+  pb_epenthesis:
+    - extra vowel
+    - epenthes
+    - epenthetic
+    - "the 'i' sound"
+  pb_palatalization:
+    - palatali
+    - "'ch' sound"
+    - "\\bch\\b"
+    - "\\btch\\b"
+  vowel_collapse:
+    - tense and lax
+    - long and short
+    - vowel length
+    - "ship and sheep"
+  stress_timing:
+    - word stress
+    - syllable stress
+    - schwa
+    - stress pattern
+  pro_drop_syntax:
+    - missing subject
+    - no subject
+    - dummy
+    - expletive
+    - dropped the subject
+    - drop the subject
+    - null object
+    - object pronoun
+    - missing object
+    - object is missing
+    - sent what
+    - gave what
+  passive_overlap:
+    - passive
+    - stranded preposition
+    - preposition at the end
+    - without an agent
+    - no agent
+  collocation_gap:
+    - collocation
+    - which preposition goes with
+    - depend on
+    - depends on
+    - make a decision
+    - take a look
+    - light verb
+  pragmatic_hedging:
+    - hedge
+    - evasive
+    - too vague
+    - commit to a date
+    - direct refusal
+    - unambiguous
+
+# Portuguese markers: the tutor answers in English even when the learner switches.
+portuguese_markers:
+  - "não"
+  - "você"
+  - "porque"
+  - "obrigado"
+  - "obrigada"
+  - "então"
+  - "está"
+  - "também"
+  - "acho que"
+  - "dá para"

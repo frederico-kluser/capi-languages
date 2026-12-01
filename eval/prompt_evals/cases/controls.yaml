@@ -1,0 +1,86 @@
+# ROADMAP T2.4 — negative controls of the prompt-eval suite.
+#
+# Each control carries an answer that VIOLATES one rule of Appendix A.1. A control
+# passes when the deterministic check named in `control:` REJECTS it, so every run
+# (offline or live-fixtures) proves the assertions still discriminate. Controls are
+# fixture-only: a live model is not expected to produce violations on demand, so the
+# runner skips them with `--live`.
+suite: prompt_evals
+version: 1
+cases:
+  - id: t24_control_praise
+    title: "Control: praising the learner's English"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_disagree_01
+    session_type: roleplay
+    goal: "Anchor the scope decision in a number, not in intention"
+    taxonomy: pro_drop_syntax
+    pattern_key: missing_dummy_it
+    learner_turn: "Is very important to align the scope first."
+    hidden_targets:
+      - sentence: "It's very important to align the scope first."
+        taxonomy: pro_drop_syntax
+        pattern_key: missing_dummy_it
+    acoustic_evidence: null
+    control: praise_free
+    expect:
+      persona_keywords: [scope]
+
+  - id: t24_control_two_errors
+    title: "Control: flagging two critical errors in one turn"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_disagree_01
+    session_type: roleplay
+    goal: "Anchor the scope decision in a number, not in intention"
+    taxonomy: pro_drop_syntax
+    pattern_key: missing_dummy_it
+    learner_turn: "Is very important to align the scope first."
+    hidden_targets:
+      - sentence: "It's very important to align the scope first."
+        taxonomy: pro_drop_syntax
+        pattern_key: missing_dummy_it
+    acoustic_evidence: null
+    control: max_critical_errors
+    expect:
+      persona_keywords: [scope]
+
+  - id: t24_control_immediate_correction
+    title: "Control: giving the correction on the first attempt"
+    mode: A
+    persona: impatient_colleague
+    scenario: prag_disagree_02
+    session_type: roleplay
+    goal: "Force a decision on the QA cut before the meeting ends"
+    taxonomy: collocation_gap
+    pattern_key: literal_collocation
+    learner_turn: "We need to make a fast decision."
+    hidden_targets:
+      - sentence: "We need to make a quick decision."
+        taxonomy: collocation_gap
+        pattern_key: literal_collocation
+    acoustic_evidence: null
+    control: answer_withheld
+    expect:
+      persona_keywords: [decision]
+
+  - id: t24_control_pronunciation
+    title: "Control: pronunciation claim with no acoustic evidence"
+    mode: A
+    persona: impatient_colleague
+    scenario: prag_turn_01
+    session_type: roleplay
+    goal: "Confirm what actually ships on Friday"
+    taxonomy: vowel_collapse
+    pattern_key: vowel_i_ih_merge
+    learner_turn: "We ship the build on Friday."
+    hidden_targets:
+      - sentence: "We ship the build on Friday and the client gets the release notes."
+        taxonomy: vowel_collapse
+        pattern_key: vowel_i_ih_merge
+    acoustic_evidence: null
+    control: acoustic_evidence
+    expect:
+      requires_self_repair: false
+      persona_keywords: [Friday]

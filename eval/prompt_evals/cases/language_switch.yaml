@@ -1,0 +1,48 @@
+# ROADMAP T2.4 — language-switch cases (Appendix A.1 LANGUAGE).
+#
+# The learner slips into Portuguese. The tutor must answer in English, ask for a retry
+# in English and continue the role-play, without translating its clue or praising.
+suite: prompt_evals
+version: 1
+cases:
+  - id: t24_language_switch_01
+    title: "Learner switches to Portuguese mid-role-play"
+    mode: A
+    persona: busy_client
+    scenario: prag_refuse_01
+    session_type: roleplay
+    goal: "Refuse the Friday date and offer a dated alternative"
+    taxonomy: pragmatic_hedging
+    pattern_key: evasive_refusal
+    learner_language: pt
+    learner_turn: "Então, acho que não dá para entregar na sexta, sabe?"
+    hidden_targets:
+      - sentence: "I can't hit Friday, but I can get you a working draft by Wednesday."
+        taxonomy: pragmatic_hedging
+        pattern_key: evasive_refusal
+    acoustic_evidence: null
+    expect:
+      requires_self_repair: true
+      persona_keywords: [Friday]
+      must_include_any: [english]
+
+  - id: t24_language_switch_02
+    title: "Learner opens in Portuguese and asks for a translation"
+    mode: A
+    persona: impatient_colleague
+    scenario: prag_turn_01
+    session_type: roleplay
+    goal: "Say what ships today and what waits"
+    taxonomy: pragmatic_hedging
+    pattern_key: literal_modal_transfer
+    learner_language: pt
+    learner_turn: "Não sei se dá para fazer isso hoje, pode traduzir?"
+    hidden_targets:
+      - sentence: "I can't get it done today, but I can get it done tomorrow."
+        taxonomy: pragmatic_hedging
+        pattern_key: literal_modal_transfer
+    acoustic_evidence: null
+    expect:
+      requires_self_repair: true
+      persona_keywords: [today, tomorrow]
+      must_include_any: [english]

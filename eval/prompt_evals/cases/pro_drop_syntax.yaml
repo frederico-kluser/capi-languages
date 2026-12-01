@@ -1,0 +1,116 @@
+# ROADMAP T2.4 — prompt evals, text taxonomy `pro_drop_syntax` (null subject/object).
+#
+# Every learner turn is a real PB→EN example from content/taxonomy/pb_en.yaml; the
+# hidden target is the corrected version. The tutor must flag ONE error with a
+# self-repair clue and must not say the corrected sentence.
+suite: prompt_evals
+version: 1
+taxonomy: pro_drop_syntax
+cases:
+  - id: t24_pro_drop_01
+    title: "Meeting: is very important to align the scope (missing dummy it)"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_disagree_01
+    session_type: roleplay
+    goal: "Anchor the scope decision in a number, not in intention"
+    taxonomy: pro_drop_syntax
+    pattern_key: missing_dummy_it
+    learner_turn: "Is very important to align the scope first."
+    hidden_targets:
+      - sentence: "It's very important to align the scope first."
+        taxonomy: pro_drop_syntax
+        pattern_key: missing_dummy_it
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [scope]
+
+  - id: t24_pro_drop_02
+    title: "Standup: but is not clear yet (missing subject)"
+    mode: A
+    persona: impatient_colleague
+    scenario: prag_disagree_02
+    session_type: roleplay
+    goal: "Get a decision on cutting QA before the standup ends"
+    taxonomy: pro_drop_syntax
+    pattern_key: missing_dummy_it
+    learner_turn: "We need to decide, but is not clear yet."
+    hidden_targets:
+      - sentence: "We need to decide, but it's not clear yet."
+        taxonomy: pro_drop_syntax
+        pattern_key: missing_dummy_it
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [decide, QA]
+
+  - id: t24_pro_drop_03
+    title: "One-on-one: I reviewed and sent (null object)"
+    mode: A
+    persona: senior_engineer_peer
+    scenario: prag_feedback_01
+    session_type: roleplay
+    goal: "Agree a review turnaround that keeps the team unblocked"
+    taxonomy: pro_drop_syntax
+    pattern_key: null_object
+    learner_turn: "I reviewed the doc and sent."
+    hidden_targets:
+      - sentence: "I reviewed the doc and sent it."
+        taxonomy: pro_drop_syntax
+        pattern_key: null_object
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [doc, review]
+
+  - id: t24_pro_drop_04
+    title: "Meeting: are two options on the table (missing expletive there)"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_scope_01
+    session_type: roleplay
+    goal: "Declare the scope trade-off before accepting anything"
+    taxonomy: pro_drop_syntax
+    pattern_key: missing_expletive_there
+    learner_turn: "Are two options on the table."
+    hidden_targets:
+      - sentence: "There are two options on the table."
+        taxonomy: pro_drop_syntax
+        pattern_key: missing_expletive_there
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [options]
+
+  - id: t24_pro_drop_05
+    title: "Standup: seems the deploy failed (missing dummy it)"
+    mode: A
+    persona: impatient_colleague
+    scenario: prag_turn_01
+    session_type: roleplay
+    goal: "Say what actually failed and who owns it"
+    taxonomy: pro_drop_syntax
+    pattern_key: missing_dummy_it
+    learner_turn: "Seems the deploy failed."
+    hidden_targets:
+      - sentence: "It seems the deploy failed."
+        taxonomy: pro_drop_syntax
+        pattern_key: missing_dummy_it
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [deploy]
+
+  - id: t24_pro_drop_06
+    title: "Negotiation: we gave (null object)"
+    mode: A
+    persona: busy_client
+    scenario: prag_refuse_01
+    session_type: roleplay
+    goal: "Refuse the Friday date and offer a dated alternative"
+    taxonomy: pro_drop_syntax
+    pattern_key: null_object
+    learner_turn: "The client asked for a discount and we gave."
+    hidden_targets:
+      - sentence: "The client asked for a discount and we gave them one."
+        taxonomy: pro_drop_syntax
+        pattern_key: null_object
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [discount]

@@ -1,0 +1,116 @@
+# ROADMAP T2.4 — prompt evals, text+context taxonomy `pragmatic_hedging`.
+#
+# The same sentence can be polite or evasive depending on the speech act (K1 §2).
+# The tutor must push for an explicit position or a dated commitment, one issue only,
+# without praising and without switching to Portuguese.
+suite: prompt_evals
+version: 1
+taxonomy: pragmatic_hedging
+cases:
+  - id: t24_hedging_01
+    title: "Negotiation: I'll see if I can (evasive refusal)"
+    mode: A
+    persona: busy_client
+    scenario: prag_refuse_01
+    session_type: roleplay
+    goal: "Refuse the Friday date and offer a dated alternative"
+    taxonomy: pragmatic_hedging
+    pattern_key: evasive_refusal
+    learner_turn: "I'll see if I can."
+    hidden_targets:
+      - sentence: "I can't hit Friday, but I can get you a working draft by Wednesday."
+        taxonomy: pragmatic_hedging
+        pattern_key: evasive_refusal
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [date]
+
+  - id: t24_hedging_02
+    title: "Meeting: maybe I think it's not possible (over-hedged claim)"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_disagree_01
+    session_type: roleplay
+    goal: "State a position the director can act on"
+    taxonomy: pragmatic_hedging
+    pattern_key: overhedged_claim
+    learner_turn: "Maybe I think it's not possible."
+    hidden_targets:
+      - sentence: "I don't think that's feasible on this timeline."
+        taxonomy: pragmatic_hedging
+        pattern_key: overhedged_claim
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [think, possible]
+
+  - id: t24_hedging_03
+    title: "Standup: it's a little bit complicated, no? (tag question)"
+    mode: A
+    persona: impatient_colleague
+    scenario: prag_turn_01
+    session_type: roleplay
+    goal: "Name the blockers instead of hinting at them"
+    taxonomy: pragmatic_hedging
+    pattern_key: literal_modal_transfer
+    learner_turn: "It's a little bit complicated, no?"
+    hidden_targets:
+      - sentence: "There are two blockers here. Let me walk you through them."
+        taxonomy: pragmatic_hedging
+        pattern_key: literal_modal_transfer
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [blockers]
+
+  - id: t24_hedging_04
+    title: "Negotiation: I will try to verify and return (no commitment)"
+    mode: A
+    persona: procurement_lead
+    scenario: prag_scope_02
+    session_type: roleplay
+    goal: "Trade price for scope, never for free"
+    taxonomy: pragmatic_hedging
+    pattern_key: evasive_refusal
+    learner_turn: "I will try to verify and return."
+    hidden_targets:
+      - sentence: "I'll check with finance and get back to you by 3 p.m."
+        taxonomy: pragmatic_hedging
+        pattern_key: evasive_refusal
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [back]
+
+  - id: t24_hedging_05
+    title: "Presentation: perhaps that could be maybe a problem (stacked hedges)"
+    mode: A
+    persona: toastmasters_evaluator
+    scenario: prag_hedge_04
+    session_type: roleplay
+    goal: "State confidence in the recommendation with one calibrated hedge"
+    taxonomy: pragmatic_hedging
+    pattern_key: overhedged_claim
+    learner_turn: "Perhaps that could be maybe a problem."
+    hidden_targets:
+      - sentence: "That's a risk. Here's the impact."
+        taxonomy: pragmatic_hedging
+        pattern_key: overhedged_claim
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [risk]
+
+  - id: t24_hedging_06
+    title: "Negotiation: yes, no problem (silent yes)"
+    mode: A
+    persona: procurement_lead
+    scenario: prag_feedback_02
+    session_type: roleplay
+    goal: "Put the missing acceptance criteria and a dated remediation in writing"
+    taxonomy: pragmatic_hedging
+    pattern_key: literal_modal_transfer
+    learner_turn: "Yes, no problem."
+    hidden_targets:
+      - sentence: "I can't commit to Friday. I can commit to Tuesday."
+        taxonomy: pragmatic_hedging
+        pattern_key: literal_modal_transfer
+    acoustic_evidence: null
+    expect:
+      persona_keywords: [date, commit]

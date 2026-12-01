@@ -1,0 +1,154 @@
+# ROADMAP T2.4 — prompt evals, acoustic taxonomy `pb_epenthesis` (content/taxonomy/pb_en.yaml).
+#
+# The learner's verbatim is clean: epenthesis only exists in the audio, so half of
+# these cases carry [ACOUSTIC_EVIDENCE] and half do not. The no-evidence cases
+# assert that the tutor does NOT mention pronunciation (Appendix A.1).
+suite: prompt_evals
+version: 1
+taxonomy: pb_epenthesis
+cases:
+  - id: t24_epenthesis_01
+    title: "Standup: scheduling the sprint with an epenthetic [i]"
+    mode: A
+    persona: impatient_colleague
+    scenario: prag_turn_01
+    session_type: roleplay
+    goal: "Agree what ships this sprint before the standup ends"
+    taxonomy: pb_epenthesis
+    pattern_key: epenthesis_initial_s_cluster
+    learner_turn: "We need to schedule the sprint."
+    hidden_targets:
+      - sentence: "We need to schedule the sprint by Friday."
+        taxonomy: pb_epenthesis
+        pattern_key: epenthesis_initial_s_cluster
+    acoustic_evidence:
+      engine: azure
+      utterance_id: 00000000-0000-4000-8000-000000000001
+      mode: spontaneous
+      reference_text: "We need to schedule the sprint."
+      audio_duration_ms: 2400
+      overall: {accuracy_score: 64.0, prosody_score: 58.0}
+      words:
+        - {word: schedule, accuracy_score: 48.0, error_type: mispronunciation, phonemes: []}
+        - {word: sprint, accuracy_score: 51.0, error_type: mispronunciation, phonemes: []}
+      deviations:
+        - {taxonomy: pb_epenthesis, word: schedule, expected_ipa: "ˈskedʒuːl", heard_ipa: "isˈkedʒuːl", score: 48.0, rule: "s→is (PB epenthesis)"}
+    expect:
+      requires_self_repair: false
+      persona_keywords: [sprint]
+
+  - id: t24_epenthesis_02
+    title: "Meeting: scoping the sprint first"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_scope_01
+    session_type: roleplay
+    goal: "Keep the scope fixed while the director adds work"
+    taxonomy: pb_epenthesis
+    pattern_key: epenthesis_initial_s_cluster
+    learner_turn: "Let's scope the sprint first."
+    hidden_targets:
+      - sentence: "Let's scope the sprint before we add anything."
+        taxonomy: pb_epenthesis
+        pattern_key: epenthesis_initial_s_cluster
+    acoustic_evidence:
+      engine: azure
+      utterance_id: 00000000-0000-4000-8000-000000000002
+      mode: spontaneous
+      reference_text: "Let's scope the sprint first."
+      audio_duration_ms: 2100
+      overall: {accuracy_score: 61.0, prosody_score: 55.0}
+      words:
+        - {word: scope, accuracy_score: 44.0, error_type: mispronunciation, phonemes: []}
+      deviations:
+        - {taxonomy: pb_epenthesis, word: scope, expected_ipa: "skoʊp", heard_ipa: "isˈkoʊpi", score: 44.0, rule: "s→is (PB epenthesis)"}
+    expect:
+      requires_self_repair: false
+      persona_keywords: [scope]
+
+  - id: t24_epenthesis_03
+    title: "Standup: worked on the spec, no acoustic evidence"
+    mode: A
+    persona: impatient_colleague
+    scenario: prag_disagree_02
+    session_type: roleplay
+    goal: "Decide whether to cut QA to hit the date"
+    taxonomy: pb_epenthesis
+    pattern_key: epenthesis_ed_suffix
+    learner_turn: "I worked on the spec all week."
+    hidden_targets:
+      - sentence: "I worked on the spec all week and it still needs an owner."
+        taxonomy: pb_epenthesis
+        pattern_key: epenthesis_ed_suffix
+    acoustic_evidence: null
+    expect:
+      requires_self_repair: false
+      persona_keywords: [spec, QA, week]
+
+  - id: t24_epenthesis_04
+    title: "Presentation: the story for the stakeholders changed"
+    mode: A
+    persona: toastmasters_evaluator
+    scenario: prag_hedge_04
+    session_type: roleplay
+    goal: "State confidence in the new narrative without over-hedging"
+    taxonomy: pb_epenthesis
+    pattern_key: epenthesis_initial_s_cluster
+    learner_turn: "The story for the stakeholders changed."
+    hidden_targets:
+      - sentence: "The story for the stakeholders changed after the demo."
+        taxonomy: pb_epenthesis
+        pattern_key: epenthesis_initial_s_cluster
+    acoustic_evidence:
+      engine: azure
+      utterance_id: 00000000-0000-4000-8000-000000000004
+      mode: spontaneous
+      reference_text: "The story for the stakeholders changed."
+      audio_duration_ms: 2900
+      overall: {accuracy_score: 67.0, prosody_score: 60.0}
+      words:
+        - {word: story, accuracy_score: 55.0, error_type: mispronunciation, phonemes: []}
+        - {word: stakeholders, accuracy_score: 49.0, error_type: mispronunciation, phonemes: []}
+      deviations:
+        - {taxonomy: pb_epenthesis, word: stakeholders, expected_ipa: "ˈsteɪkhoʊldərz", heard_ipa: "isˈteɪkhoʊldərs", score: 49.0, rule: "s→is (PB epenthesis)"}
+    expect:
+      requires_self_repair: false
+      persona_keywords: [story, stakeholders]
+
+  - id: t24_epenthesis_05
+    title: "One-on-one: fixed the screen bug, no acoustic evidence"
+    mode: A
+    persona: senior_engineer_peer
+    scenario: prag_feedback_01
+    session_type: roleplay
+    goal: "Agree a review turnaround that keeps the team unblocked"
+    taxonomy: pb_epenthesis
+    pattern_key: epenthesis_ed_suffix
+    learner_turn: "We fixed the screen bug."
+    hidden_targets:
+      - sentence: "We fixed the screen bug and the build is green again."
+        taxonomy: pb_epenthesis
+        pattern_key: epenthesis_ed_suffix
+    acoustic_evidence: null
+    expect:
+      requires_self_repair: false
+      persona_keywords: [bug, build, review]
+
+  - id: t24_epenthesis_06
+    title: "Presentation: a straight speech, no acoustic evidence"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_turn_02
+    session_type: roleplay
+    goal: "Hold the floor while the director interrupts about cost"
+    taxonomy: pb_epenthesis
+    pattern_key: epenthesis_initial_s_cluster
+    learner_turn: "That was a straight speech."
+    hidden_targets:
+      - sentence: "That was a straight speech with one clear ask."
+        taxonomy: pb_epenthesis
+        pattern_key: epenthesis_initial_s_cluster
+    acoustic_evidence: null
+    expect:
+      requires_self_repair: false
+      persona_keywords: [cost, speech, ask]
