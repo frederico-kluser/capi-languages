@@ -1320,7 +1320,7 @@ Esforço: **P** ≤ 1 dia · **M** 2–3 dias · **G** 4–5 dias. Status: ⬜ a
 | T0.3 | Sandbox SpeaKoach + avaliação | 0 | — | infra + 👤 | P | ⬜ |
 | T0.4 | Conteúdo pedagógico base | 0 | — | pedagogo | G | ✅ |
 | T1.1 | Contratos em código + CI de fonte única | 1 | T0.1, T0.2, T0.4 | arquiteto | M | ✅ |
-| T1.2 | Golden set de avaliação | 1 | H1, T0.4 | qa | M | ⬜ |
+| T1.2 | Golden set de avaliação | 1 | H1, T0.4 | qa | M | 🟨 |
 | T2.1 | Roteador Dual-Key (`llm_router`) | 2 | T1.1 | backend | M | ✅ |
 | T2.2 | Migrações DB + pgvector | 2 | T1.1 | backend | M | ✅ |
 | T2.3 | Telemetria de latência e custo | 2 | T1.1 | backend | M | ✅ |
@@ -3102,6 +3102,40 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 
 <!-- BEGIN:R4.3 -->
 **R4.3 · Golden set, roteiro de gravação e resultados** *(T1.2 cria; T3.5, T4.2, T6.3 registram resultados)*
+
+**Estado (01/12/2026):** o manifesto tem **30 amostras** (10 baseline, 15 com erro deliberado, 5 controles nativos), cobre as **8/8** taxonomias e está em `eval/golden/manifest.yaml`. Nenhum áudio existe ainda: **a H1 (§8) é o bloqueio** — é você quem grava. O manifesto é versionado, o áudio não (MinIO ou pasta local via `--audio-root`).
+
+**Roteiro de gravação (leia exatamente o texto, com o erro quando houver):**
+
+| ID | O que ler | Versão correta |
+| :-- | :-- | :-- |
+| g01–g10 | 2 min de fala livre sobre o trabalho (×2), pares mínimos `ship/sheep bit/beat live/leave fill/feel`, role-play recusando prazo, 4/3/2, status de 60 s, arquitetura em 90 s, discordar do gestor, "fale sobre você", números e datas | — |
+| d01 | "The **ship** left the sheep behind" com /ɪ/ → /i/ | The ship left the sheep behind. |
+| d02 | "That was a **bed** decision" (/æ/ → /ɛ/) | That was a bad decision. |
+| d03 | "The room is **full**" com /ʊ/ → /u/ | The room is full. |
+| d04 | "The **is-kai** is clear" (epêntese em *sky*) | The sky is clear. |
+| d05 | "We **work-ed** all night" (-ed como [ɪd]) | We worked all night. |
+| d06 | "Let's talk **abou-tchi** the deadline" (/t/ + /i/ → [tʃ]) | Let's talk about the deadline. |
+| d07 | "The **dʒu** date moved" (/d/ + /u/ → [dʒ]) | The due date moved. |
+| d08 | "I **would have** gone…" sem reduzir *have* a schwa | I would have gone to the meeting if I had known. |
+| d09 | "Send me the **re-CORD**" (acento deslocado) | Send me the **RE-cord**. |
+| d10 | "**Is** very important to align the timeline" (sem *it*) | **It**'s very important to align the timeline. |
+| d11 | "**Am** going to check with the team" (sem *I*) | **I**'m going to check with the team. |
+| d12 | "I'll check later" sem o objeto *it* | I'll check **it** later. |
+| d13 | "Will be decided tomorrow, if it decides" (passiva com *se* literal) | It will be decided tomorrow. |
+| d14 | "We need to make a **fast** decision" | We need to make a **quick** decision. |
+| d15 | "I'll see if I can, I don't know, maybe" (recusa evasiva) | I can't commit to two weeks, but I can deliver the first milestone by Friday. |
+| n01–n05 | TTS nativo (us, uk, au, in) lendo as frases corretas de d01, d10, d14, d15, d13 | — |
+
+**Métricas e fórmulas** (todas calculadas por `eval/eval_*.py`):
+
+- **Preservação de erros no verbatim** = erros anotados ainda visíveis no verbatim / erros anotados. Erros acústicos não são julgáveis por texto e são reportados à parte.
+- **Recall e precisão do sintetizador, por taxonomia** = padrões corretamente identificados / padrões anotados; precisão = identificados corretos / todos os identificados.
+- **F1 de *fillers*** = 2·P·R / (P + R), com P e R sobre `um, uh, er, ah, hmm, erm, you know, like`.
+- **Precisão dos achados fonéticos** = achados que casam (mesma palavra **e** mesma taxonomia) / todos os achados; **detecção** = erros fonéticos detectados / 9 anotados.
+- **Latência** = percentil *nearest-rank* por etapa (`stt`, `eot`, `llm_ttft`, `tts_ttfb`, `network`) e total por modo; metas da §9.
+
+**Como rodar:** `python eval/common.py --check` valida o manifesto; `python eval/eval_verbatim.py --dry-run`, `python eval/eval_capt.py --dry-run`, `python eval/eval_latency.py --dry-run` imprimem o plano sem tocar em provedor nenhum. `--live` exige a chave do provedor e só passa a existir nas T4.2 (verbatim) e T5.1 (CAPT).
 <!-- END:R4.3 -->
 
 <!-- BEGIN:R4.4 -->

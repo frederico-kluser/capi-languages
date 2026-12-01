@@ -1,0 +1,376 @@
+# Golden set — english-project (ROADMAP T1.2, §R4.3)
+#
+# The audio files live OUTSIDE git (MinIO in deployment, a local folder in
+# development). Only this manifest is versioned. `python eval/eval_verbatim.py
+# --dry-run` validates it and prints the plan; `--audio-root` points at the
+# recordings when they exist.
+#
+# sample.kind:
+#   baseline          - the H1 recordings (free speech, minimal-pair reading,
+#                       role-play refusing a deadline, 4/3/2)
+#   deliberate_error  - the learner reading a sentence with a planted error
+#   native_control    - a native voice (TTS) reading a correct sentence
+#
+# sample.status: planned | recorded | generated | verified
+manifest_version: 1
+audio_root: golden
+recorded_by: learner
+notes_pt: >-
+  Nenhuma gravação existe ainda: a H1 (trilha humana, §8) é o bloqueio. As 30
+  amostras estão descritas aqui para que a gravação seja mecânica: leia a linha
+  "intended_text" exatamente como está, com o erro plantado quando houver.
+
+# ---------------------------------------------------------------------------
+# A. Baseline (H1) — 10 amostras
+# ---------------------------------------------------------------------------
+samples:
+  - id: g01
+    kind: baseline
+    status: planned
+    audio: g01_free_speech.wav
+    prompt_pt: "Fale 2 min sobre o seu trabalho, sem roteiro."
+    intended_text: "(free speech)"
+    expected_verbatim: "(transcribed as spoken, disfluencies preserved)"
+    errors: []
+
+  - id: g02
+    kind: baseline
+    status: planned
+    audio: g02_free_speech_2.wav
+    prompt_pt: "Fale 2 min sobre um projeto recente e o que deu errado."
+    intended_text: "(free speech)"
+    expected_verbatim: "(transcribed as spoken, disfluencies preserved)"
+    errors: []
+
+  - id: g03
+    kind: baseline
+    status: planned
+    audio: g03_minimal_pairs.wav
+    prompt_pt: "Leia os pares: ship/sheep, bit/beat, live/leave, fill/feel."
+    intended_text: "ship sheep bit beat live leave fill feel"
+    expected_verbatim: "ship sheep bit beat live leave fill feel"
+    errors: []
+
+  - id: g04
+    kind: baseline
+    status: planned
+    audio: g04_refuse_deadline.wav
+    prompt_pt: "Recuse um prazo de duas semanas sem parecer evasivo (role-play)."
+    intended_text: "(role-play)"
+    expected_verbatim: "(transcribed as spoken, disfluencies preserved)"
+    errors: []
+
+  - id: g05
+    kind: baseline
+    status: planned
+    audio: g05_four_three_two.wav
+    prompt_pt: "4/3/2: fale 4 min sobre um tema familiar."
+    intended_text: "(4/3/2 round 1)"
+    expected_verbatim: "(transcribed as spoken, disfluencies preserved)"
+    errors: []
+
+  - id: g06
+    kind: baseline
+    status: planned
+    audio: g06_standup.wav
+    prompt_pt: "Faça um status update de 60 s para o time."
+    intended_text: "(free speech)"
+    expected_verbatim: "(transcribed as spoken, disfluencies preserved)"
+    errors: []
+
+  - id: g07
+    kind: baseline
+    status: planned
+    audio: g07_explain_architecture.wav
+    prompt_pt: "Explique a arquitetura do seu sistema em 90 s."
+    intended_text: "(free speech)"
+    expected_verbatim: "(transcribed as spoken, disfluencies preserved)"
+    errors: []
+
+  - id: g08
+    kind: baseline
+    status: planned
+    audio: g08_disagree.wav
+    prompt_pt: "Discorde do seu gestor com educação."
+    intended_text: "(role-play)"
+    expected_verbatim: "(transcribed as spoken, disfluencies preserved)"
+    errors: []
+
+  - id: g09
+    kind: baseline
+    status: planned
+    audio: g09_interview_intro.wav
+    prompt_pt: "Responda 'fale sobre você' em 90 s, como em entrevista técnica."
+    intended_text: "(free speech)"
+    expected_verbatim: "(transcribed as spoken, disfluencies preserved)"
+    errors: []
+
+  - id: g10
+    kind: baseline
+    status: planned
+    audio: g10_numbers.wav
+    prompt_pt: "Leia números e datas: 2026, 15.5%, 1,250 users, March 3rd."
+    intended_text: "2026 15.5% 1250 users March 3rd"
+    expected_verbatim: "2026 15.5% 1250 users March 3rd"
+    errors: []
+
+# ---------------------------------------------------------------------------
+# B. Deliberate errors — 15 amostras (uma ou mais por chave da taxonomia)
+# ---------------------------------------------------------------------------
+  - id: d01
+    kind: deliberate_error
+    status: planned
+    audio: d01_ship_sheep.wav
+    prompt_pt: "Leia trocando o /ɪ/ de 'ship' pelo /i/ de 'sheep'."
+    intended_text: "The ship left the sheep behind."
+    expected_verbatim: "The ship left the sheep behind."
+    errors:
+      - taxonomy: vowel_collapse
+        word: ship
+        expected_ipa: "ʃɪp"
+        heard_ipa: "ʃip"
+        note: "/ɪ/ produzido como /i/ (PB tem um único /i/)."
+
+  - id: d02
+    kind: deliberate_error
+    status: planned
+    audio: d02_bed_bad.wav
+    prompt_pt: "Leia trocando o /æ/ de 'bad' pelo /ɛ/ de 'bed'."
+    intended_text: "That was a bad decision."
+    expected_verbatim: "That was a bed decision."
+    errors:
+      - taxonomy: vowel_collapse
+        word: bad
+        expected_ipa: "bæd"
+        heard_ipa: "bɛd"
+        note: "/æ/ reduzido a /ɛ/."
+
+  - id: d03
+    kind: deliberate_error
+    status: planned
+    audio: d03_full_fool.wav
+    prompt_pt: "Leia 'full' com o /u/ de 'fool'."
+    intended_text: "The room is full."
+    expected_verbatim: "The room is full."
+    errors:
+      - taxonomy: vowel_collapse
+        word: full
+        expected_ipa: "fʊl"
+        heard_ipa: "ful"
+        note: "/ʊ/ produzido como /u/."
+
+  - id: d04
+    kind: deliberate_error
+    status: planned
+    audio: d04_epenthesis_sky.wav
+    prompt_pt: "Leia 'sky' com uma vogal epentética antes do s: 'is-kai'."
+    intended_text: "The sky is clear."
+    expected_verbatim: "The sky is clear."
+    errors:
+      - taxonomy: pb_epenthesis
+        word: sky
+        expected_ipa: "skaɪ"
+        heard_ipa: "isˈkaɪ"
+        note: "[i] epentético antes do encontro consonantal."
+
+  - id: d05
+    kind: deliberate_error
+    status: planned
+    audio: d05_epenthesis_worked.wav
+    prompt_pt: "Leia 'worked' como 'work-ed'."
+    intended_text: "We worked all night."
+    expected_verbatim: "We worked all night."
+    errors:
+      - taxonomy: pb_epenthesis
+        word: worked
+        expected_ipa: "wɜːrkt"
+        heard_ipa: "ˈwɜːrkɪd"
+        note: "-ed pronunciado como [ɪd]."
+
+  - id: d06
+    kind: deliberate_error
+    status: planned
+    audio: d06_palatalization_about.wav
+    prompt_pt: "Leia 'about' como 'abou-tchi'."
+    intended_text: "Let's talk about the deadline."
+    expected_verbatim: "Let's talk about the deadline."
+    errors:
+      - taxonomy: pb_palatalization
+        word: about
+        expected_ipa: "əˈbaʊt"
+        heard_ipa: "əˈbaʊtʃi"
+        note: "/t/ + /i/ final → [tʃ]."
+
+  - id: d07
+    kind: deliberate_error
+    status: planned
+    audio: d07_palatalization_duke.wav
+    prompt_pt: "Leia 'due' com [dʒ]."
+    intended_text: "The due date moved."
+    expected_verbatim: "The due date moved."
+    errors:
+      - taxonomy: pb_palatalization
+        word: due
+        expected_ipa: "duː"
+        heard_ipa: "dʒuː"
+        note: "/d/ + /u/ → [dʒ]."
+
+  - id: d08
+    kind: deliberate_error
+    status: planned
+    audio: d08_stress_timing.wav
+    prompt_pt: "Leia cada sílaba com o mesmo peso, sem reduzir vogais."
+    intended_text: "I would have gone to the meeting if I had known."
+    expected_verbatim: "I would have gone to the meeting if I had known."
+    errors:
+      - taxonomy: stress_timing
+        word: have
+        expected_ipa: "əv"
+        heard_ipa: "hæv"
+        note: "Ritmo silábico: reduzir 'have' a schwa."
+
+  - id: d09
+    kind: deliberate_error
+    status: planned
+    audio: d09_stress_shift.wav
+    prompt_pt: "Leia 'record' com o acento na segunda sílaba (verbo) quando é substantivo."
+    intended_text: "Send me the record."
+    expected_verbatim: "Send me the record."
+    errors:
+      - taxonomy: stress_timing
+        word: record
+        expected_ipa: "ˈrekərd"
+        heard_ipa: "rɪˈkɔːrd"
+        note: "Acento deslocado no substantivo."
+
+  - id: d10
+    kind: deliberate_error
+    status: planned
+    audio: d10_pro_drop_it.wav
+    prompt_pt: "Leia omitindo o 'it' expletivo, como no português."
+    intended_text: "Is very important to align the timeline."
+    expected_verbatim: "Is very important to align the timeline."
+    errors:
+      - taxonomy: pro_drop_syntax
+        word: it
+        expected_ipa: "ɪt"
+        heard_ipa: "(omitted)"
+        note: "Sujeito expletivo omitido."
+
+  - id: d11
+    kind: deliberate_error
+    status: planned
+    audio: d11_pro_drop_subject.wav
+    prompt_pt: "Leia sem o sujeito 'I'."
+    intended_text: "Am going to check with the team."
+    expected_verbatim: "Am going to check with the team."
+    errors:
+      - taxonomy: pro_drop_syntax
+        word: I
+        expected_ipa: "aɪ"
+        heard_ipa: "(omitted)"
+        note: "Sujeito pronominal omitido."
+
+  - id: d12
+    kind: deliberate_error
+    status: planned
+    audio: d12_missing_object.wav
+    prompt_pt: "Leia omitindo o objeto 'it'."
+    intended_text: "I'll check later."
+    expected_verbatim: "I'll check later."
+    errors:
+      - taxonomy: pro_drop_syntax
+        word: it
+        expected_ipa: "ɪt"
+        heard_ipa: "(omitted)"
+        note: "Objeto direto omitido (accept 'check' como transitivo nulo só na 1ª tentativa)."
+
+  - id: d13
+    kind: deliberate_error
+    status: planned
+    audio: d13_passive_se.wav
+    prompt_pt: "Traduza 'vai ser decidido amanhã' literalmente com 'se'."
+    intended_text: "It will be decided tomorrow."
+    expected_verbatim: "Will be decided tomorrow, if it decides."
+    errors:
+      - taxonomy: passive_overlap
+        word: decides
+        expected_ipa: "dɪˈsaɪdɪd"
+        heard_ipa: "dɪˈsaɪdz"
+        note: "Passiva com 'se' traduzida como ativa reflexiva."
+
+  - id: d14
+    kind: deliberate_error
+    status: planned
+    audio: d14_collocation.wav
+    prompt_pt: "Use 'make a fast decision' em vez de 'make a quick decision'."
+    intended_text: "We need to make a fast decision."
+    expected_verbatim: "We need to make a fast decision."
+    errors:
+      - taxonomy: collocation_gap
+        word: fast
+        expected_ipa: "kwɪk"
+        heard_ipa: "fæst"
+        note: "Colocação: 'fast decision' é pouco idiomático."
+
+  - id: d15
+    kind: deliberate_error
+    status: planned
+    audio: d15_pragmatic.wav
+    prompt_pt: "Recuse de forma evasiva: 'I'll see if I can'."
+    intended_text: "I'll see if I can, I don't know, maybe."
+    expected_verbatim: "I'll see if I can, I don't know, maybe."
+    errors:
+      - taxonomy: pragmatic_hedging
+        word: maybe
+        expected_ipa: "aɪ kæn ˈdɛlɪvər"
+        heard_ipa: "meɪbi"
+        note: "Recusa evasiva, sem alternativa concreta."
+
+# ---------------------------------------------------------------------------
+# C. Native controls — 5 amostras (TTS, vozes variadas)
+# ---------------------------------------------------------------------------
+  - id: n01
+    kind: native_control
+    status: planned
+    audio: n01_ship.wav
+    prompt_pt: "TTS nativo (us) lendo a frase correta."
+    intended_text: "The ship left the sheep behind."
+    expected_verbatim: "The ship left the sheep behind."
+    errors: []
+
+  - id: n02
+    kind: native_control
+    status: planned
+    audio: n02_dummy_it.wav
+    prompt_pt: "TTS nativo (uk) lendo a frase correta."
+    intended_text: "It's very important to align the timeline."
+    expected_verbatim: "It's very important to align the timeline."
+    errors: []
+
+  - id: n03
+    kind: native_control
+    status: planned
+    audio: n03_collocation.wav
+    prompt_pt: "TTS nativo (au) lendo a frase correta."
+    intended_text: "We need to make a quick decision."
+    expected_verbatim: "We need to make a quick decision."
+    errors: []
+
+  - id: n04
+    kind: native_control
+    status: planned
+    audio: n04_pragmatic.wav
+    prompt_pt: "TTS nativo (in) lendo a recusa assertiva."
+    intended_text: "I can't commit to two weeks, but I can deliver the first milestone by Friday."
+    expected_verbatim: "I can't commit to two weeks, but I can deliver the first milestone by Friday."
+    errors: []
+
+  - id: n05
+    kind: native_control
+    status: planned
+    audio: n05_passive.wav
+    prompt_pt: "TTS nativo (us) lendo a passiva correta."
+    intended_text: "It will be decided tomorrow."
+    expected_verbatim: "It will be decided tomorrow."
+    errors: []
