@@ -1,0 +1,239 @@
+{
+  "id": "standup_planning",
+  "session": {
+    "session_id": "22222222-2222-4222-8222-222222222222",
+    "kind": "conversation",
+    "persona": "impatient_colleague",
+    "scenario": "Daily standup with an impatient staff engineer about a delayed launch and a rollback plan."
+  },
+  "learner_profile": {
+    "level": "B2",
+    "professional_domain": "B2B software engineering: standups, incident reviews and release planning",
+    "goals": ["reach C1/C2 spoken English for work"],
+    "native_language": "pt-BR",
+    "target_language": "en-GB"
+  },
+  "utterances": [
+    {
+      "utterance_id": "utt_s1",
+      "turn_index": 1,
+      "speaker": "learner",
+      "verbatim": "Yesterday I worked on the deploy, and was decided that we postpone the launch until Monday."
+    },
+    {
+      "utterance_id": "tut_s1",
+      "turn_index": 2,
+      "speaker": "tutor",
+      "verbatim": "Who decided that? I need a name."
+    },
+    {
+      "utterance_id": "utt_s2",
+      "turn_index": 3,
+      "speaker": "learner",
+      "verbatim": "The team, but is not clear yet. Also we need to do a meeting about it."
+    },
+    {
+      "utterance_id": "utt_s3",
+      "turn_index": 4,
+      "speaker": "learner",
+      "verbatim": "I have a doubt about the rollback plan, and we must take a decision today."
+    },
+    {
+      "utterance_id": "tut_s2",
+      "turn_index": 5,
+      "speaker": "tutor",
+      "verbatim": "Take a decision or make one? Which is it?"
+    }
+  ],
+  "existing_error_nodes": [
+    {
+      "id": "cccccccc-3333-4333-8333-cccccccccccc",
+      "taxonomy": "collocation_gap",
+      "pattern_key": "literal_collocation",
+      "description": "Colocação literal: do a meeting, take a decision.",
+      "recurrence_count": 4,
+      "ewma_mastery": 0.22,
+      "last_seen_at": "2026-11-25T09:10:00Z"
+    }
+  ],
+  "fluency_metrics": {
+    "wpm": 96.5,
+    "fillers_per_100w": 3.0,
+    "mean_length_run": 6.4,
+    "long_pauses": 1
+  },
+  "model_output": {
+    "session_id": "22222222-2222-4222-8222-222222222222",
+    "summary_pt": "Standup de lançamento: você relatou o bloqueio, mas usou passiva sem sujeito e duas colocações literais.",
+    "strengths": [
+      {
+        "text": "Você relatou o adiamento e o motivo técnico em uma frase só, sem perder o fio.",
+        "evidence": ["utt_s1"]
+      }
+    ],
+    "error_patterns": [
+      {
+        "taxonomy": "passive_overlap",
+        "pattern_key": "subjectless_passive",
+        "evidence": [
+          {
+            "utterance_id": "utt_s1",
+            "quote": "was decided that we postpone the launch"
+          }
+        ],
+        "correction": "The team decided to postpone the launch until Monday.",
+        "explanation_pt": "A passiva com 'se' do português não vira 'was decided' sem sujeito em inglês.",
+        "severity": 3,
+        "is_recurring": false,
+        "matched_error_node_id": null
+      },
+      {
+        "taxonomy": "collocation_gap",
+        "pattern_key": "literal_collocation",
+        "evidence": [
+          {
+            "utterance_id": "utt_s2",
+            "quote": "do a meeting"
+          }
+        ],
+        "correction": "We need to hold a meeting about it.",
+        "explanation_pt": "Reunião se 'holds' ou se 'runs'; 'do a meeting' é tradução literal de 'fazer uma reunião'.",
+        "severity": 2,
+        "is_recurring": true,
+        "matched_error_node_id": "cccccccc-3333-4333-8333-cccccccccccc"
+      },
+      {
+        "taxonomy": "collocation_gap",
+        "pattern_key": "wrong_preposition_collocation",
+        "evidence": [
+          {
+            "utterance_id": "utt_s3",
+            "quote": "I have a doubt about the rollback plan"
+          }
+        ],
+        "correction": "I have a question about the rollback plan.",
+        "explanation_pt": "'Doubt' é descrença; dúvida no sentido de pergunta é 'question'.",
+        "severity": 1,
+        "is_recurring": false,
+        "matched_error_node_id": null
+      }
+    ],
+    "collocations_missed": [
+      {
+        "user_said": "do a meeting",
+        "better": {
+          "casual": "set up a quick meeting",
+          "native": "hold a meeting about it",
+          "formal": "convene a meeting on the matter"
+        },
+        "evidence": ["utt_s2"]
+      },
+      {
+        "user_said": "take a decision",
+        "better": {
+          "casual": "make the call",
+          "native": "make a decision",
+          "formal": "reach a decision"
+        },
+        "evidence": ["utt_s3"]
+      }
+    ],
+    "pragmatic_note": null,
+    "pronunciation_findings": [],
+    "fluency_metrics": {
+      "wpm": 96.5,
+      "fillers_per_100w": 3.0,
+      "mean_length_run": 6.4,
+      "long_pauses": 1
+    },
+    "cards": [
+      {
+        "error_pattern_ref": 0,
+        "prompt_cue_pt": "Conte ao time quem decidiu adiar o lançamento, com sujeito explícito.",
+        "target_sentence": "The team decided to postpone the launch until Monday.",
+        "registers": {
+          "casual": "The team pushed the launch to Monday.",
+          "native": "The team decided to postpone the launch until Monday.",
+          "formal": "The team resolved to defer the launch until Monday."
+        },
+        "target_ipa": "ðə tiːm dɪˈsaɪdɪd tə poʊstˈpoʊn ðə lɔːntʃ ənˈtɪl ˈmʌndeɪ",
+        "pb_trap_tip_pt": "Escolha o agente: 'was decided' sem sujeito é a passiva com 'se' do português.",
+        "tags": ["work", "standup"]
+      },
+      {
+        "error_pattern_ref": 1,
+        "prompt_cue_pt": "Proponha uma reunião curta sobre o bloqueio, com a colocação correta.",
+        "target_sentence": "We need to hold a meeting about it.",
+        "registers": {
+          "casual": "Let's set up a quick meeting about it.",
+          "native": "We need to hold a meeting about it.",
+          "formal": "A meeting on the matter needs to be convened."
+        },
+        "target_ipa": "wi niːd tə hoʊld ə ˈmiːtɪŋ əˈbaʊt ɪt",
+        "pb_trap_tip_pt": "Reunião se 'holds' ou se 'runs'; 'do a meeting' não existe.",
+        "tags": ["work", "collocation"]
+      },
+      {
+        "error_pattern_ref": 2,
+        "prompt_cue_pt": "Pergunte ao colega sobre o plano de rollback sem usar 'doubt' no sentido de dúvida.",
+        "target_sentence": "I have a question about the rollback plan.",
+        "registers": {
+          "casual": "Can I ask about the rollback plan?",
+          "native": "I have a question about the rollback plan.",
+          "formal": "I would like to raise a question regarding the rollback plan."
+        },
+        "target_ipa": "aɪ hæv ə ˈkwɛstʃən əˈbaʊt ðə ˈroʊlbæk plæn",
+        "pb_trap_tip_pt": "'Doubt' é descrença em inglês; dúvida no sentido de pergunta é 'question'.",
+        "tags": ["work", "collocation"]
+      }
+    ],
+    "activities": [
+      {
+        "type": "self_repair_drill",
+        "title": "Passiva sem sujeito em relatos de incidente",
+        "why_pt": "Sua atualização começou na passiva sem agente; o drill força o sujeito explícito.",
+        "error_pattern_ref": 0,
+        "payload": {
+          "sentences": [
+            "___ decided to postpone the launch.",
+            "___ was agreed that the rollback happens today."
+          ]
+        },
+        "estimated_minutes": 5
+      },
+      {
+        "type": "chunk_drill",
+        "title": "Blocos: hold a meeting, make a decision, take a look",
+        "why_pt": "Duas colocações literais apareceram no mesmo turno; treinar o bloco inteiro corrige as duas.",
+        "error_pattern_ref": 1,
+        "payload": {
+          "chunks": ["hold a meeting", "make a decision", "take a look", "raise a concern"],
+          "context": "standup"
+        },
+        "estimated_minutes": 6
+      }
+    ],
+    "suggested_words": [],
+    "next_session_focus": ["subjectless_passive", "literal_collocation", "wrong_preposition_collocation"]
+  },
+  "gold": [
+    {
+      "taxonomy": "passive_overlap",
+      "pattern_key": "subjectless_passive",
+      "quote": "was decided that we postpone the launch",
+      "utterance_id": "utt_s1"
+    },
+    {
+      "taxonomy": "collocation_gap",
+      "pattern_key": "literal_collocation",
+      "quote": "do a meeting",
+      "utterance_id": "utt_s2"
+    },
+    {
+      "taxonomy": "pro_drop_syntax",
+      "pattern_key": "missing_dummy_it",
+      "quote": "is not clear yet",
+      "utterance_id": "utt_s2"
+    }
+  ]
+}

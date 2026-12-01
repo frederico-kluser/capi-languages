@@ -1,0 +1,30 @@
+[
+  {
+    "term": "sea",
+    "listen_candidates": [
+      { "option_text": "seat", "kind": "minimal_pair", "similarity": 0.5, "reason": "same onset, final /t/ added" },
+      { "option_text": "seed", "kind": "phonetic_neighbor", "similarity": 0.75, "reason": "same vowel, final consonant differs" },
+      { "option_text": "say", "kind": "phonetic_neighbor", "similarity": 0.5, "reason": "diphthong instead of tense /iː/" },
+      { "option_text": "saw", "kind": "orthographic_neighbor", "similarity": 0.4, "reason": "three letters in common" }
+    ],
+    "translate_candidates": [
+      { "option_text": "sede", "kind": "semantic_neighbor", "similarity": 0.4, "reason": "same field of place/land, wrong sense" },
+      { "option_text": "semente", "kind": "distractor_translation", "similarity": 0.3, "reason": "translation of seed, a listen-step distractor" },
+      { "option_text": "maré", "kind": "semantic_neighbor", "similarity": 0.6, "reason": "tide, related but not sea" }
+    ],
+    "sets": [
+      {
+        "step": "listen",
+        "distractors": ["seat", "seed", "say"],
+        "exactly_one_correct": true,
+        "reason": "none of the three is a homophone or a spelling variant of sea"
+      },
+      {
+        "step": "translate",
+        "distractors": ["sede", "semente", "maré"],
+        "exactly_one_correct": true,
+        "reason": "none of them is mar or oceano, the accepted translations"
+      }
+    ]
+  }
+]

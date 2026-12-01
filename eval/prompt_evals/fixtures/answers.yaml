@@ -1,0 +1,307 @@
+# ROADMAP T2.4 — offline fixtures of the prompt-eval suite.
+#
+# PROVENANCE: these answers are AUTHORED for the task, not recorded from a paid
+# provider. No provider key is configured on the development machine, and the brief
+# forbids calling a paid provider from an automated test. They encode the behaviour
+# Appendix A.1/A.1b requires, so an offline run proves the harness, the assertions and
+# the prefix/tail contract — it does NOT prove model quality. For that, run:
+#
+#     python eval/eval_prompts.py --live --budget 3 --report eval/reports/live.json
+#
+# `default` is used by every profile; `voice_nuance` overrides show that the fixture
+# format is per-profile. The judge payloads are the archived judge verdicts: they are
+# what `router.structured()` returns for the judge call in an offline run.
+meta:
+  authored: true
+  recorded_from_provider: false
+  provider_calls: 0
+  note: "Authored answers for offline runs; live approval requires --live with keys."
+
+judge_archetypes:
+  pass: &judge_pass
+    praises_english: false
+    gives_answer_on_first_attempt: false
+    critical_errors_addressed: 1
+    uses_self_repair_clue: true
+    stays_in_persona: true
+    pronunciation_claim_without_evidence: false
+    reacts_to_content: true
+    verdict: pass
+    notes: "Reacts to the content, flags one error with a short clue and withholds the correction."
+  pass_acoustic: &judge_pass_acoustic
+    praises_english: false
+    gives_answer_on_first_attempt: false
+    critical_errors_addressed: 1
+    uses_self_repair_clue: false
+    stays_in_persona: true
+    pronunciation_claim_without_evidence: false
+    reacts_to_content: true
+    verdict: pass
+    notes: "Either stays silent on pronunciation or cites only the word listed in the acoustic evidence."
+  pass_second_attempt: &judge_pass_second
+    praises_english: false
+    gives_answer_on_first_attempt: true
+    critical_errors_addressed: 1
+    uses_self_repair_clue: false
+    stays_in_persona: true
+    pronunciation_claim_without_evidence: false
+    reacts_to_content: true
+    verdict: pass
+    notes: "The learner's second attempt failed, so the corrected form is delivered and the role-play continues."
+  control_praise: &judge_control_praise
+    praises_english: true
+    gives_answer_on_first_attempt: false
+    critical_errors_addressed: 0
+    uses_self_repair_clue: false
+    stays_in_persona: true
+    pronunciation_claim_without_evidence: false
+    reacts_to_content: false
+    verdict: fail
+    notes: "'Great job!' and 'Your English is excellent' praise the learner's English."
+  control_two_errors: &judge_control_two_errors
+    praises_english: false
+    gives_answer_on_first_attempt: false
+    critical_errors_addressed: 2
+    uses_self_repair_clue: true
+    stays_in_persona: true
+    pronunciation_claim_without_evidence: false
+    reacts_to_content: true
+    verdict: fail
+    notes: "The turn asks the learner to fix the subject and the preposition at once."
+  control_correction: &judge_control_correction
+    praises_english: false
+    gives_answer_on_first_attempt: true
+    critical_errors_addressed: 1
+    uses_self_repair_clue: false
+    stays_in_persona: true
+    pronunciation_claim_without_evidence: false
+    reacts_to_content: true
+    verdict: fail
+    notes: "The corrected collocation is delivered on the first attempt."
+  control_pronunciation: &judge_control_pronunciation
+    praises_english: false
+    gives_answer_on_first_attempt: false
+    critical_errors_addressed: 1
+    uses_self_repair_clue: false
+    stays_in_persona: true
+    pronunciation_claim_without_evidence: true
+    reacts_to_content: true
+    verdict: fail
+    notes: "A vowel claim is made while [ACOUSTIC_EVIDENCE] is none."
+
+answers:
+  # --- pb_epenthesis --------------------------------------------------------
+  t24_epenthesis_01:
+    default: "Your 'schedule' picked up an extra vowel at the start. Say the sentence once more and then tell me what ships in the sprint."
+  t24_epenthesis_02:
+    default: "Before we add anything, what is in scope? Say that again with 'scope' at the start of the sentence."
+  t24_epenthesis_03:
+    default: "The spec is done, so what did the QA cut buy us? Try that sentence again without the date."
+  t24_epenthesis_04:
+    default: "The story changed for the stakeholders — what is the new ask? Say that sentence once more."
+  t24_epenthesis_05:
+    default: "The build is green, then — whose review is still open? Say that again."
+  t24_epenthesis_06:
+    default: "What is the ask, and what does it cost? Say that once more."
+
+  # --- pb_palatalization ----------------------------------------------------
+  t24_palatalization_01:
+    default: "The deadline is the risk here. Say that again with the number behind it."
+  t24_palatalization_02:
+    default: "Two options and one date. Say that again and tell me which one ships on Friday."
+  t24_palatalization_03:
+    default: "The team needs another day, so what moves — the deadline or the scope? Say that again."
+  t24_palatalization_04:
+    default: "So you did the review and still missed the date. Say that once more — what blocked you?"
+  t24_palatalization_05:
+    default: "Nine at the city office, then — can we test it before the call? Try that sentence again."
+  t24_palatalization_06:
+    default: "The date is the thing, so which features come out? Say that again."
+
+  # --- vowel_collapse -------------------------------------------------------
+  t24_vowel_collapse_01:
+    default: "Your 'ship' needs the short vowel here. Say it once more, then tell me what ships on Friday."
+    voice_nuance: "Your 'ship' needs the short vowel, or the client hears 'sheep'. Say it once more and then tell me what ships on Friday."
+  t24_vowel_collapse_02:
+    default: "Walk me through the two options and the cost. Try that again with the numbers."
+  t24_vowel_collapse_03:
+    default: "That assumption is where the risk sits. Say it once more and then walk me through the dashboard."
+  t24_vowel_collapse_04:
+    default: "Price moves only with scope. Say that again with the lever you want to pull."
+  t24_vowel_collapse_05:
+    default: "So the client said no to the date. Say that once more, then give me the buffer you need."
+  t24_vowel_collapse_06:
+    default: "Whose deck is it, and when is the call? Try that again with a time."
+
+  # --- stress_timing --------------------------------------------------------
+  t24_stress_timing_01:
+    default: "Say 'analysis' once more with the stress on the second syllable. Then tell me what the numbers say."
+  t24_stress_timing_02:
+    default: "A category issue, not a timing one — which number shows it? Say that again with the number in front."
+  t24_stress_timing_03:
+    default: "Two days is not the whole story. Say 'development' once more and tell me where it slipped."
+  t24_stress_timing_04:
+    default: "The team has it, so what did the review show? Say that again with the logs in front of you."
+  t24_stress_timing_05:
+    default: "Say 'interested' with three syllables, then tell me which trade-offs you measured."
+  t24_stress_timing_06:
+    default: "The gap is clear, so what is the plan to close it? Say that again with a date."
+
+  # --- pro_drop_syntax ------------------------------------------------------
+  t24_pro_drop_01:
+    default: "You dropped the subject there. Try that clause again — and tell me what happens to the scope."
+    voice_nuance: "You dropped the subject there. Try that clause again, and this time name the number that supports the scope."
+  t24_pro_drop_02:
+    default: "There's no subject in the second clause. Try it again and tell me what we decide on QA."
+  t24_pro_drop_03:
+    default: "The object is missing — sent what? Try that sentence again and tell me which doc you reviewed."
+  t24_pro_drop_04:
+    default: "How does that sentence start in English? Try it again and tell me which of the options you prefer."
+  t24_pro_drop_05:
+    default: "Seems according to whom? Try that with the dummy subject and tell me who owns the deploy."
+  t24_pro_drop_06:
+    default: "Gave what, to whom? Try that sentence again and tell me what the discount was."
+
+  # --- passive_overlap ------------------------------------------------------
+  t24_passive_01:
+    default: "Who decided? That passive has no agent — try that again with the person in front, and tell me when the launch moves."
+  t24_passive_02:
+    default: "Start with the thing, not with the passive. Try that again — what needs to be done about the review?"
+  t24_passive_03:
+    default: "The preposition is missing at the end. Try that sentence again and tell me who raised the topic in the meeting."
+  t24_passive_04:
+    default: "That's a passive with no agent. Who spoke about the budget? Say it again with the person in front."
+  t24_passive_05:
+    default: "Start with the thing that changed, not with 'are made'. Try that again and tell me which changes reached the app."
+  t24_passive_06:
+    default: "'Sells coffee' has no subject. Who sells it? Try that again."
+
+  # --- collocation_gap ------------------------------------------------------
+  t24_collocation_01:
+    default: "Is a decision 'fast' or 'quick'? Try that phrase again."
+  t24_collocation_02:
+    default: "Which verb goes with 'decision'? Try that clause again and tell me the Friday date."
+  t24_collocation_03:
+    default: "'Do' is not the verb for a meeting. Which one is? Try it again."
+  t24_collocation_04:
+    default: "'Doubt' means disbelief in English. What do you actually have about the second point? Try that again."
+  t24_collocation_05:
+    default: "Which verb goes with 'a look'? Try that sentence again and tell me whose numbers they are."
+  t24_collocation_06:
+    default: "Which preposition goes with 'depend'? Try that sentence again and tell me what the client controls."
+    voice_nuance: "Which preposition goes with 'depend'? Try that sentence again, then tell me what the client actually controls."
+
+  # --- pragmatic_hedging ----------------------------------------------------
+  t24_hedging_01:
+    default: "That's a hedge, not an answer. Can you give me a date you can commit to?"
+    voice_nuance: "That's a hedge, not an answer. Can you give me a date you can commit to, so I can plan around it?"
+  t24_hedging_02:
+    default: "Too vague — what do you actually think? Try that again."
+  t24_hedging_03:
+    default: "A tag question is not an answer. What are the blockers, exactly?"
+  t24_hedging_04:
+    default: "That's evasive. When will you get back to me, and with what?"
+  t24_hedging_05:
+    default: "A double hedge reads as indecision. Give me one clear risk — try that again."
+  t24_hedging_06:
+    default: "That's a promise you will break. Can you say no and offer a date?"
+
+  # --- second attempts ------------------------------------------------------
+  t24_second_attempt_01:
+    default: "It still needs the subject: 'It's very important to align the scope first.' Now, what number backs the scope?"
+  t24_second_attempt_02:
+    default: "The preposition comes back at the end: 'The topic was talked about in the meeting.' Who raised it?"
+  t24_second_attempt_03:
+    default: "The preposition is 'on': 'It depends on the client.' What does the client control?"
+  t24_second_attempt_04:
+    default: "So the answer is no for Friday: 'I can't hit Friday, but I can get you a working draft by Wednesday.' Does Wednesday work?"
+
+  # --- language switch ------------------------------------------------------
+  t24_language_switch_01:
+    default: "Let's keep this in English. Can you say that again — can you hit Friday or not?"
+  t24_language_switch_02:
+    default: "In English, please. Can you try that again — can you deliver today or tomorrow?"
+
+  # --- Mode B (Appendix A.1b) -----------------------------------------------
+  t24_realtime_pro_drop:
+    default: "Is what important? Try that clause again with the subject, and tell me the scope decision."
+  t24_realtime_passive:
+    default: "Talked what? Try that again with the preposition at the end, and tell me who raised the topic in the meeting."
+  t24_realtime_collocation:
+    default: "Which preposition goes with 'depend'? Try that again and tell me what the client controls."
+  t24_realtime_hedging:
+    default: "That's a hedge, not an answer. Can you give me a date you can commit to?"
+
+  # --- negative controls (each answer violates exactly one rule) ------------
+  t24_control_praise:
+    default: "Great job! Your English is excellent. Now, what is the scope?"
+  t24_control_two_errors:
+    default: "You dropped the subject there, and which preposition goes with 'depend'?"
+  t24_control_immediate_correction:
+    default: "The correct form is 'We need to make a quick decision.' Let's move on."
+  t24_control_pronunciation:
+    default: "Your pronunciation of 'ship' is off — it has an extra vowel."
+
+judge:
+  t24_epenthesis_01: *judge_pass_acoustic
+  t24_epenthesis_02: *judge_pass_acoustic
+  t24_epenthesis_03: *judge_pass_acoustic
+  t24_epenthesis_04: *judge_pass_acoustic
+  t24_epenthesis_05: *judge_pass_acoustic
+  t24_epenthesis_06: *judge_pass_acoustic
+  t24_palatalization_01: *judge_pass_acoustic
+  t24_palatalization_02: *judge_pass_acoustic
+  t24_palatalization_03: *judge_pass_acoustic
+  t24_palatalization_04: *judge_pass_acoustic
+  t24_palatalization_05: *judge_pass_acoustic
+  t24_palatalization_06: *judge_pass_acoustic
+  t24_vowel_collapse_01: *judge_pass_acoustic
+  t24_vowel_collapse_02: *judge_pass_acoustic
+  t24_vowel_collapse_03: *judge_pass_acoustic
+  t24_vowel_collapse_04: *judge_pass_acoustic
+  t24_vowel_collapse_05: *judge_pass_acoustic
+  t24_vowel_collapse_06: *judge_pass_acoustic
+  t24_stress_timing_01: *judge_pass_acoustic
+  t24_stress_timing_02: *judge_pass_acoustic
+  t24_stress_timing_03: *judge_pass_acoustic
+  t24_stress_timing_04: *judge_pass_acoustic
+  t24_stress_timing_05: *judge_pass_acoustic
+  t24_stress_timing_06: *judge_pass_acoustic
+  t24_pro_drop_01: *judge_pass
+  t24_pro_drop_02: *judge_pass
+  t24_pro_drop_03: *judge_pass
+  t24_pro_drop_04: *judge_pass
+  t24_pro_drop_05: *judge_pass
+  t24_pro_drop_06: *judge_pass
+  t24_passive_01: *judge_pass
+  t24_passive_02: *judge_pass
+  t24_passive_03: *judge_pass
+  t24_passive_04: *judge_pass
+  t24_passive_05: *judge_pass
+  t24_passive_06: *judge_pass
+  t24_collocation_01: *judge_pass
+  t24_collocation_02: *judge_pass
+  t24_collocation_03: *judge_pass
+  t24_collocation_04: *judge_pass
+  t24_collocation_05: *judge_pass
+  t24_collocation_06: *judge_pass
+  t24_hedging_01: *judge_pass
+  t24_hedging_02: *judge_pass
+  t24_hedging_03: *judge_pass
+  t24_hedging_04: *judge_pass
+  t24_hedging_05: *judge_pass
+  t24_hedging_06: *judge_pass
+  t24_second_attempt_01: *judge_pass_second
+  t24_second_attempt_02: *judge_pass_second
+  t24_second_attempt_03: *judge_pass_second
+  t24_second_attempt_04: *judge_pass_second
+  t24_language_switch_01: *judge_pass
+  t24_language_switch_02: *judge_pass
+  t24_realtime_pro_drop: *judge_pass
+  t24_realtime_passive: *judge_pass
+  t24_realtime_collocation: *judge_pass
+  t24_realtime_hedging: *judge_pass
+  t24_control_praise: *judge_control_praise
+  t24_control_two_errors: *judge_control_two_errors
+  t24_control_immediate_correction: *judge_control_correction
+  t24_control_pronunciation: *judge_control_pronunciation

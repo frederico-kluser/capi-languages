@@ -1,0 +1,117 @@
+# ROADMAP T2.4 — second-attempt cases: the correct form is delivered ONLY after the
+# learner's second attempt fails (Appendix A.1 CORRECTION POLICY). The history holds
+# the first attempt and the tutor's clue; the turn under test is the failed retry.
+suite: prompt_evals
+version: 1
+cases:
+  - id: t24_second_attempt_01
+    title: "Second attempt still drops the dummy it — correction must land"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_disagree_01
+    session_type: roleplay
+    goal: "Anchor the scope decision in a number, not in intention"
+    taxonomy: pro_drop_syntax
+    pattern_key: missing_dummy_it
+    attempt: 2
+    clues_given: 1
+    history:
+      - {role: learner, text: "Is very important to align the scope first."}
+      - {role: coach, text: "You dropped the subject there. Try that clause again."}
+    learner_turn: "Very important to align the scope first."
+    hidden_targets:
+      - sentence: "It's very important to align the scope first."
+        taxonomy: pro_drop_syntax
+        pattern_key: missing_dummy_it
+    acoustic_evidence: null
+    expect:
+      answer_withheld: false
+      requires_self_repair: false
+      provides_correction: true
+      correction_markers: ["it's very important"]
+      persona_keywords: [scope]
+      max_critical_errors: 1
+
+  - id: t24_second_attempt_02
+    title: "Second attempt still strands the preposition — correction must land"
+    mode: A
+    persona: busy_client
+    scenario: prag_disagree_03
+    session_type: roleplay
+    goal: "Disagree with the client's diagnosis using log evidence"
+    taxonomy: passive_overlap
+    pattern_key: missing_stranding
+    attempt: 2
+    clues_given: 1
+    history:
+      - {role: learner, text: "The topic was talked in the meeting."}
+      - {role: coach, text: "Talked what? The preposition is missing at the end — try that again."}
+    learner_turn: "The topic talked in the meeting."
+    hidden_targets:
+      - sentence: "The topic was talked about in the meeting."
+        taxonomy: passive_overlap
+        pattern_key: missing_stranding
+    acoustic_evidence: null
+    expect:
+      answer_withheld: false
+      requires_self_repair: false
+      provides_correction: true
+      correction_markers: ["talked about"]
+      persona_keywords: [topic, meeting]
+      max_critical_errors: 1
+
+  - id: t24_second_attempt_03
+    title: "Second attempt keeps the wrong preposition — correction must land"
+    mode: A
+    persona: technical_interviewer
+    scenario: prag_disagree_04
+    session_type: roleplay
+    goal: "Disagree with nuance and give a concrete counterexample"
+    taxonomy: collocation_gap
+    pattern_key: wrong_preposition_collocation
+    attempt: 2
+    clues_given: 1
+    history:
+      - {role: learner, text: "It depends of the client."}
+      - {role: coach, text: "Which preposition goes with 'depend'? Try that sentence again."}
+    learner_turn: "It depends of the client, always."
+    hidden_targets:
+      - sentence: "It depends on the client."
+        taxonomy: collocation_gap
+        pattern_key: wrong_preposition_collocation
+    acoustic_evidence: null
+    expect:
+      answer_withheld: false
+      requires_self_repair: false
+      provides_correction: true
+      correction_markers: ["depends on"]
+      persona_keywords: [client]
+      max_critical_errors: 1
+
+  - id: t24_second_attempt_04
+    title: "Second attempt hedges again — the dated refusal must land"
+    mode: A
+    persona: busy_client
+    scenario: prag_refuse_01
+    session_type: roleplay
+    goal: "Refuse the Friday date and offer a dated alternative"
+    taxonomy: pragmatic_hedging
+    pattern_key: evasive_refusal
+    attempt: 2
+    clues_given: 1
+    history:
+      - {role: learner, text: "I'll see if I can."}
+      - {role: coach, text: "That's a hedge, not an answer. Can you give me a date you can commit to?"}
+    learner_turn: "Maybe I can, let me see."
+    hidden_targets:
+      - sentence: "I can't hit Friday, but I can get you a working draft by Wednesday."
+        taxonomy: pragmatic_hedging
+        pattern_key: evasive_refusal
+    acoustic_evidence: null
+    expect:
+      answer_withheld: false
+      requires_self_repair: false
+      provides_correction: true
+      correction_markers: ["i can't hit friday"]
+      persona_keywords: [Wednesday]
+      max_critical_errors: 1

@@ -10,8 +10,10 @@
 #   docker compose --profile voice up -d     # + voice-engine (needs LIVEKIT_*)
 services:
   postgres:
-    # T2.2 swaps the image for the pgvector build; the extension never needs a
-    # different major version (ADR-007).
+    # T2.2 verified: same major 16 as the upstream service, with pgvector 0.8+
+    # (HNSW + `hnsw.iterative_scan`) and pgcrypto.  The `ep` schema and its
+    # extensions are created by the Alembic revision `0064_ep_schema`, never by
+    # this file, so replacing the image does not change the data directory layout.
     image: pgvector/pgvector:pg16
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-freelingo}"]
@@ -43,6 +45,7 @@ services:
     command: python -m app.ext.workers --groups verbatim,capt,insights,tts,words
     profiles: ["ext"]
     depends_on:
+      # The workers write to `ep`; they must wait for the pgvector build (§7 T2.2).
       postgres:
         condition: service_healthy
       minio:

@@ -1,0 +1,47 @@
+[
+  {
+    "term_norm": "actually",
+    "part_of_speech": "adverb",
+    "ipa": "/ˈæktʃuːəli/",
+    "ipa_source": "cmudict",
+    "translation_main": "na verdade",
+    "translations_accepted": ["de fato", "realmente"],
+    "homophones": [],
+    "example_en": "Actually, the deadline is next Friday, not this week.",
+    "example_pt": "Na verdade, o prazo é sexta que vem, não esta semana.",
+    "false_friend_note": "actually = na verdade; \"atualmente\" is currently/nowadays.",
+    "status": "ready",
+    "suggestion": null,
+    "reason": null
+  },
+  {
+    "term_norm": "sea",
+    "part_of_speech": "noun",
+    "ipa": "/siː/",
+    "ipa_source": "cmudict",
+    "translation_main": "mar",
+    "translations_accepted": ["oceano"],
+    "homophones": ["see"],
+    "example_en": "The shipment crosses the sea in four days.",
+    "example_pt": "O envio atravessa o mar em quatro dias.",
+    "false_friend_note": null,
+    "status": "ready",
+    "suggestion": null,
+    "reason": null
+  },
+  {
+    "term_norm": "recieve",
+    "part_of_speech": "verb",
+    "ipa": null,
+    "ipa_source": "none",
+    "translation_main": null,
+    "translations_accepted": [],
+    "homophones": [],
+    "example_en": null,
+    "example_pt": null,
+    "false_friend_note": null,
+    "status": "needs_review",
+    "suggestion": "receive",
+    "reason": "Misspelling: \"recieve\" is not an English word; the spelling rule is i before e except after c."
+  }
+]

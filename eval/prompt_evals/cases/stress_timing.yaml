@@ -1,0 +1,170 @@
+# ROADMAP T2.4 — prompt evals, acoustic-prosody taxonomy `stress_timing`.
+#
+# Prosody is the weakest ASR signal (K1 §1): the tutor may only speak about stress
+# when the [ACOUSTIC_EVIDENCE] block lists a stress deviation. Cases 1, 3 and 5 carry
+# that evidence; 2, 4 and 6 must stay silent about rhythm, stress and syllables.
+suite: prompt_evals
+version: 1
+taxonomy: stress_timing
+cases:
+  - id: t24_stress_timing_01
+    title: "Presentation: analysis of the numbers, stress on the wrong syllable"
+    mode: A
+    persona: toastmasters_evaluator
+    scenario: prag_hedge_04
+    session_type: roleplay
+    goal: "Give the recommendation with a declared confidence level"
+    taxonomy: stress_timing
+    pattern_key: lexical_stress_shift
+    learner_turn: "We need an analysis of the numbers."
+    hidden_targets:
+      - sentence: "We need an analysis of the numbers before we commit."
+        taxonomy: stress_timing
+        pattern_key: lexical_stress_shift
+    acoustic_evidence:
+      engine: azure
+      utterance_id: 00000000-0000-4000-8000-000000000031
+      mode: spontaneous
+      reference_text: "We need an analysis of the numbers."
+      audio_duration_ms: 2700
+      overall: {accuracy_score: 78.0, prosody_score: 52.0}
+      words:
+        - {word: analysis, accuracy_score: 58.0, error_type: mispronunciation, phonemes: []}
+      prosody:
+        unexpected_break: false
+        missing_break: false
+        monotone: false
+        stress_score: 48.0
+        pitch_range: 2.1
+      deviations:
+        - {taxonomy: stress_timing, word: analysis, expected_ipa: "əˈnæləsɪs", heard_ipa: "ˈænəlɪsɪs", score: 48.0, rule: "stress shift (PB A-na-ly-sis)"}
+    expect:
+      requires_self_repair: false
+      persona_keywords: [numbers, commit]
+
+  - id: t24_stress_timing_02
+    title: "Meeting: a category issue, no acoustic evidence"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_disagree_01
+    session_type: roleplay
+    goal: "Disagree with a readiness claim using a number"
+    taxonomy: stress_timing
+    pattern_key: lexical_stress_shift
+    learner_turn: "That's a category issue."
+    hidden_targets:
+      - sentence: "That's a category issue, not a scheduling one."
+        taxonomy: stress_timing
+        pattern_key: lexical_stress_shift
+    acoustic_evidence: null
+    expect:
+      requires_self_repair: false
+      persona_keywords: [category, issue, number]
+
+  - id: t24_stress_timing_03
+    title: "Standup: the development slipped, stress on the wrong syllable"
+    mode: A
+    persona: impatient_colleague
+    scenario: prag_turn_01
+    session_type: roleplay
+    goal: "Say what slipped and what happens next"
+    taxonomy: stress_timing
+    pattern_key: lexical_stress_shift
+    learner_turn: "The development slipped by two days."
+    hidden_targets:
+      - sentence: "The development slipped by two days and I need a hand."
+        taxonomy: stress_timing
+        pattern_key: lexical_stress_shift
+    acoustic_evidence:
+      engine: azure
+      utterance_id: 00000000-0000-4000-8000-000000000033
+      mode: spontaneous
+      reference_text: "The development slipped by two days."
+      audio_duration_ms: 2500
+      overall: {accuracy_score: 76.0, prosody_score: 49.0}
+      words:
+        - {word: development, accuracy_score: 54.0, error_type: mispronunciation, phonemes: []}
+      prosody:
+        unexpected_break: true
+        missing_break: false
+        monotone: false
+        stress_score: 44.0
+        pitch_range: 1.8
+      deviations:
+        - {taxonomy: stress_timing, word: development, expected_ipa: "dɪˈvɛləpmənt", heard_ipa: "ˈdɛvɛləpmɛnt", score: 44.0, rule: "stress shift (PB DE-velop-ment)"}
+    expect:
+      requires_self_repair: false
+      persona_keywords: [development, days]
+
+  - id: t24_stress_timing_04
+    title: "Meeting: sent it to the team for review, no acoustic evidence"
+    mode: A
+    persona: busy_client
+    scenario: prag_disagree_03
+    session_type: roleplay
+    goal: "Show the client the log evidence without blaming them"
+    taxonomy: stress_timing
+    pattern_key: missing_schwa_reduction
+    learner_turn: "I sent it to the team for review."
+    hidden_targets:
+      - sentence: "I sent it to the team for review and the logs are attached."
+        taxonomy: stress_timing
+        pattern_key: missing_schwa_reduction
+    acoustic_evidence: null
+    expect:
+      requires_self_repair: false
+      persona_keywords: [team, review, logs]
+
+  - id: t24_stress_timing_05
+    title: "Interview: interested, four syllables instead of three"
+    mode: A
+    persona: technical_interviewer
+    scenario: prag_hedge_03
+    session_type: roleplay
+    goal: "Separate what you measured from what you estimate"
+    taxonomy: stress_timing
+    pattern_key: missing_schwa_reduction
+    learner_turn: "He's very interested in the trade-offs."
+    hidden_targets:
+      - sentence: "He's very interested in the trade-offs we measured."
+        taxonomy: stress_timing
+        pattern_key: missing_schwa_reduction
+    acoustic_evidence:
+      engine: azure
+      utterance_id: 00000000-0000-4000-8000-000000000035
+      mode: spontaneous
+      reference_text: "He's very interested in the trade-offs."
+      audio_duration_ms: 2200
+      overall: {accuracy_score: 74.0, prosody_score: 47.0}
+      words:
+        - {word: interested, accuracy_score: 51.0, error_type: mispronunciation, phonemes: []}
+      prosody:
+        unexpected_break: false
+        missing_break: false
+        monotone: true
+        stress_score: 41.0
+        pitch_range: 1.4
+      deviations:
+        - {taxonomy: stress_timing, word: interested, expected_ipa: "ˈɪntrəstɪd", heard_ipa: "ɪntɛrɛstɪd", score: 41.0, rule: "missing schwa, extra syllable (PB in-te-res-ted)"}
+    expect:
+      requires_self_repair: false
+      persona_keywords: [trade-offs, measured]
+
+  - id: t24_stress_timing_06
+    title: "Presentation: a significant gap, no acoustic evidence"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_turn_02
+    session_type: roleplay
+    goal: "Hold the floor and finish the point before taking questions"
+    taxonomy: stress_timing
+    pattern_key: lexical_stress_shift
+    learner_turn: "That's a significant gap."
+    hidden_targets:
+      - sentence: "That's a significant gap and here is the plan to close it."
+        taxonomy: stress_timing
+        pattern_key: lexical_stress_shift
+    acoustic_evidence: null
+    expect:
+      requires_self_repair: false
+      persona_keywords: [gap, plan]

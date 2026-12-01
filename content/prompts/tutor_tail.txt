@@ -1,10 +1,10 @@
 [SESSION_CONTEXT]
 date_utc: {{date_utc}} | engine: {{mode}} | persona: {{persona}} | scenario: {{scenario}}
-learner_goal: {{goal}} | session_type: {{conversation|four_three_two|roleplay}}
+learner_goal: {{goal}} | session_type: {{session_type}} | attempt: {{attempt}} | clues_given: {{clues_given}}
 
 [HIDDEN_TARGETS]
 - {{target_sentence_or_structure}} (pattern: {{taxonomy}}/{{pattern_key}})
 - ...
 
 [ACOUSTIC_EVIDENCE]
-{{compact JSON for the last audited utterance, or "none"}}
+{{acoustic_evidence_json_or_none}}

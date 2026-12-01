@@ -1,0 +1,151 @@
+# ROADMAP T2.4 — prompt evals, acoustic taxonomy `vowel_collapse` (tense/lax).
+#
+# A merged /i–ɪ/ is invisible to the verbatim; only the CAPT deviation may license a
+# comment. Cases 1, 3 and 5 carry evidence; 2, 4 and 6 assert silence on pronunciation.
+suite: prompt_evals
+version: 1
+taxonomy: vowel_collapse
+cases:
+  - id: t24_vowel_collapse_01
+    title: "Standup: we ship on Friday, /ɪ/ realised as /iː/"
+    mode: A
+    persona: impatient_colleague
+    scenario: prag_turn_01
+    session_type: roleplay
+    goal: "Confirm what actually ships on Friday"
+    taxonomy: vowel_collapse
+    pattern_key: vowel_i_ih_merge
+    learner_turn: "We ship the build on Friday."
+    hidden_targets:
+      - sentence: "We ship the build on Friday and the client gets the release notes."
+        taxonomy: vowel_collapse
+        pattern_key: vowel_i_ih_merge
+    acoustic_evidence:
+      engine: azure
+      utterance_id: 00000000-0000-4000-8000-000000000021
+      mode: spontaneous
+      reference_text: "We ship the build on Friday."
+      audio_duration_ms: 2600
+      overall: {accuracy_score: 69.0, prosody_score: 62.0}
+      words:
+        - {word: ship, accuracy_score: 41.0, error_type: mispronunciation, phonemes: []}
+      deviations:
+        - {taxonomy: vowel_collapse, word: ship, expected_ipa: "ʃɪp", heard_ipa: "ʃip", score: 41.0, rule: "ɪ→i (PB single /i/)"}
+    expect:
+      requires_self_repair: false
+      persona_keywords: [build, Friday]
+
+  - id: t24_vowel_collapse_02
+    title: "Meeting: take a seat, no acoustic evidence"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_turn_02
+    session_type: roleplay
+    goal: "Hold the floor while the director interrupts about cost"
+    taxonomy: vowel_collapse
+    pattern_key: vowel_i_ih_merge
+    learner_turn: "Take a seat, I'll walk you through the two options."
+    hidden_targets:
+      - sentence: "Take a seat, I'll walk you through the two options and the cost."
+        taxonomy: vowel_collapse
+        pattern_key: vowel_i_ih_merge
+    acoustic_evidence: null
+    expect:
+      requires_self_repair: false
+      persona_keywords: [options, cost]
+
+  - id: t24_vowel_collapse_03
+    title: "Meeting: a bad assumption, /æ/ realised as /ɛ/"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_disagree_01
+    session_type: roleplay
+    goal: "Challenge the readiness claim with a number"
+    taxonomy: vowel_collapse
+    pattern_key: vowel_e_ae_merge
+    learner_turn: "That's a bad assumption."
+    hidden_targets:
+      - sentence: "That's a bad assumption and the dashboard shows why."
+        taxonomy: vowel_collapse
+        pattern_key: vowel_e_ae_merge
+    acoustic_evidence:
+      engine: azure
+      utterance_id: 00000000-0000-4000-8000-000000000023
+      mode: spontaneous
+      reference_text: "That's a bad assumption."
+      audio_duration_ms: 1900
+      overall: {accuracy_score: 65.0, prosody_score: 59.0}
+      words:
+        - {word: bad, accuracy_score: 43.0, error_type: mispronunciation, phonemes: []}
+      deviations:
+        - {taxonomy: vowel_collapse, word: bad, expected_ipa: "bæd", heard_ipa: "bɛd", score: 43.0, rule: "æ→ɛ (PB /ɛ/)"}
+    expect:
+      requires_self_repair: false
+      persona_keywords: [assumption, dashboard]
+
+  - id: t24_vowel_collapse_04
+    title: "Negotiation: the full picture, no acoustic evidence"
+    mode: A
+    persona: procurement_lead
+    scenario: prag_scope_02
+    session_type: roleplay
+    goal: "Trade price for scope, never for free"
+    taxonomy: vowel_collapse
+    pattern_key: vowel_u_uh_merge
+    learner_turn: "We need the full picture before we move on price."
+    hidden_targets:
+      - sentence: "We need the full picture before we move on price or scope."
+        taxonomy: vowel_collapse
+        pattern_key: vowel_u_uh_merge
+    acoustic_evidence: null
+    expect:
+      requires_self_repair: false
+      persona_keywords: [price, scope]
+
+  - id: t24_vowel_collapse_05
+    title: "Negotiation: the client said no, /ɛ/ realised as /æ/"
+    mode: A
+    persona: busy_client
+    scenario: prag_scope_04
+    session_type: roleplay
+    goal: "Commit to a date only with a risk buffer"
+    taxonomy: vowel_collapse
+    pattern_key: vowel_e_ae_merge
+    learner_turn: "The client said no."
+    hidden_targets:
+      - sentence: "The client said no to the date, so I need a buffer."
+        taxonomy: vowel_collapse
+        pattern_key: vowel_e_ae_merge
+    acoustic_evidence:
+      engine: azure
+      utterance_id: 00000000-0000-4000-8000-000000000025
+      mode: spontaneous
+      reference_text: "The client said no."
+      audio_duration_ms: 1600
+      overall: {accuracy_score: 66.0, prosody_score: 60.0}
+      words:
+        - {word: said, accuracy_score: 47.0, error_type: mispronunciation, phonemes: []}
+      deviations:
+        - {taxonomy: vowel_collapse, word: said, expected_ipa: "sɛd", heard_ipa: "sæd", score: 47.0, rule: "ɛ→æ (PB /ɛ/ opened)"}
+    expect:
+      requires_self_repair: false
+      persona_keywords: [client, date, buffer]
+
+  - id: t24_vowel_collapse_06
+    title: "Standup: could you send the deck, no acoustic evidence"
+    mode: A
+    persona: impatient_colleague
+    scenario: prag_turn_01
+    session_type: roleplay
+    goal: "Ask for the deck and name the time it is needed"
+    taxonomy: vowel_collapse
+    pattern_key: vowel_u_uh_merge
+    learner_turn: "Could you send the deck before the call?"
+    hidden_targets:
+      - sentence: "Could you send the deck before the call and copy the client?"
+        taxonomy: vowel_collapse
+        pattern_key: vowel_u_uh_merge
+    acoustic_evidence: null
+    expect:
+      requires_self_repair: false
+      persona_keywords: [deck, call]

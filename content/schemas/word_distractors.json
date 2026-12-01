@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-project.dev/schemas/word_distractors.json",
+  "title": "WordDistractors",
+  "description": "Output of the distractor prompt (ROADMAP §4.5, Appendix A.9, T3.6). Candidate wrong options for the two steps of a word-game round, each with its kind and confusability, plus the model's own exactly-one-correct check for each proposed set. The backend validates every candidate again with a pure function; a model set that fails is discarded, never saved.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["term", "listen_candidates", "translate_candidates", "sets"],
+  "properties": {
+    "term": {
+      "description": "The target term, echoed from the request (lowercase).",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "listen_candidates": {
+      "description": "Real English words that sound or look like the target. Never a homophone, never a spelling variant.",
+      "type": "array",
+      "maxItems": 16,
+      "items": { "$ref": "#/$defs/candidate" }
+    },
+    "translate_candidates": {
+      "description": "Plausible wrong Brazilian Portuguese translations: same semantic field and part of speech, false friends, translations of the listen-step distractors.",
+      "type": "array",
+      "maxItems": 16,
+      "items": { "$ref": "#/$defs/candidate" }
+    },
+    "sets": {
+      "description": "The model's proposed final sets of three distractors, with its own one-correct-answer verdict.",
+      "type": "array",
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/proposedSet" }
+    }
+  },
+  "$defs": {
+    "kind": {
+      "description": "How the option is confusable with the target (ep.word_distractors.kind).",
+      "type": "string",
+      "enum": [
+        "minimal_pair",
+        "phonetic_neighbor",
+        "orthographic_neighbor",
+        "user_bank",
+        "false_friend",
+        "semantic_neighbor",
+        "distractor_translation"
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["option_text", "kind", "similarity"],
+      "properties": {
+        "option_text": {
+          "description": "The option exactly as it would be shown; English for the listen step, Portuguese for the translate step.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "kind": { "$ref": "#/$defs/kind" },
+        "similarity": {
+          "description": "How confusable the option is with the target: 0 = not at all, 1 = indistinguishable.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "reason": {
+          "description": "Optional one-line justification (why it is confusing, why it is wrong).",
+          "anyOf": [
+            { "type": "string", "minLength": 1, "maxLength": 200 },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "proposedSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step", "distractors", "exactly_one_correct", "reason"],
+      "properties": {
+        "step": {
+          "description": "Which step of a round the set belongs to.",
+          "type": "string",
+          "enum": ["listen", "translate"]
+        },
+        "distractors": {
+          "description": "Exactly three wrong options as they would be shown.",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+        },
+        "exactly_one_correct": {
+          "description": "The model's own verdict: with the target included, is exactly one option correct?",
+          "type": "boolean"
+        },
+        "reason": {
+          "description": "One line explaining the verdict.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        }
+      }
+    }
+  }
+}

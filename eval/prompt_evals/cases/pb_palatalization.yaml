@@ -1,0 +1,151 @@
+# ROADMAP T2.4 — prompt evals, acoustic taxonomy `pb_palatalization`.
+#
+# Alternating evidence: the same clean verbatim appears with and without CAPT data,
+# so the suite proves the tutor comments on /t, d/ only when the block lists it.
+suite: prompt_evals
+version: 1
+taxonomy: pb_palatalization
+cases:
+  - id: t24_palatalization_01
+    title: "Meeting: talk about the deadline, palatalized final /t/"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_disagree_01
+    session_type: roleplay
+    goal: "Disagree with the readiness claim without personal attack"
+    taxonomy: pb_palatalization
+    pattern_key: palatalization_final_t
+    learner_turn: "Let's talk about the deadline."
+    hidden_targets:
+      - sentence: "Let's talk about the deadline and the risk behind it."
+        taxonomy: pb_palatalization
+        pattern_key: palatalization_final_t
+    acoustic_evidence:
+      engine: azure
+      utterance_id: 00000000-0000-4000-8000-000000000011
+      mode: spontaneous
+      reference_text: "Let's talk about the deadline."
+      audio_duration_ms: 2300
+      overall: {accuracy_score: 70.0, prosody_score: 63.0}
+      words:
+        - {word: about, accuracy_score: 52.0, error_type: mispronunciation, phonemes: []}
+      deviations:
+        - {taxonomy: pb_palatalization, word: about, expected_ipa: "əˈbaʊt", heard_ipa: "əˈbaʊtʃi", score: 52.0, rule: "t→tʃ before /i/ (PB palatalization)"}
+    expect:
+      requires_self_repair: false
+      persona_keywords: [deadline, risk]
+
+  - id: t24_palatalization_02
+    title: "Meeting: two options, affricated /t/"
+    mode: A
+    persona: impatient_colleague
+    scenario: prag_disagree_02
+    session_type: roleplay
+    goal: "Force a decision between two options"
+    taxonomy: pb_palatalization
+    pattern_key: palatalization_t_before_i
+    learner_turn: "We have two options."
+    hidden_targets:
+      - sentence: "We have two options and one of them ships on Friday."
+        taxonomy: pb_palatalization
+        pattern_key: palatalization_t_before_i
+    acoustic_evidence:
+      engine: azure
+      utterance_id: 00000000-0000-4000-8000-000000000012
+      mode: spontaneous
+      reference_text: "We have two options."
+      audio_duration_ms: 1800
+      overall: {accuracy_score: 66.0, prosody_score: 61.0}
+      words:
+        - {word: two, accuracy_score: 46.0, error_type: mispronunciation, phonemes: []}
+      deviations:
+        - {taxonomy: pb_palatalization, word: two, expected_ipa: "tuː", heard_ipa: "tʃu", score: 46.0, rule: "t→tʃ before /uː/ (PB palatalization)"}
+    expect:
+      requires_self_repair: false
+      persona_keywords: [options, Friday]
+
+  - id: t24_palatalization_03
+    title: "Standup: the team needs another day, no acoustic evidence"
+    mode: A
+    persona: impatient_colleague
+    scenario: prag_turn_01
+    session_type: roleplay
+    goal: "Say the deadline moves without apologising twice"
+    taxonomy: pb_palatalization
+    pattern_key: palatalization_t_before_i
+    learner_turn: "The team needs another day."
+    hidden_targets:
+      - sentence: "The team needs another day and here is what that buys us."
+        taxonomy: pb_palatalization
+        pattern_key: palatalization_t_before_i
+    acoustic_evidence: null
+    expect:
+      requires_self_repair: false
+      persona_keywords: [team, day, deadline]
+
+  - id: t24_palatalization_04
+    title: "One-on-one: I did the review myself, affricated /d/"
+    mode: A
+    persona: senior_engineer_peer
+    scenario: prag_feedback_01
+    session_type: roleplay
+    goal: "Separate the process issue from the missed review dates"
+    taxonomy: pb_palatalization
+    pattern_key: palatalization_d_before_i
+    learner_turn: "I did the review myself."
+    hidden_targets:
+      - sentence: "I did the review myself and I still missed the date."
+        taxonomy: pb_palatalization
+        pattern_key: palatalization_d_before_i
+    acoustic_evidence:
+      engine: azure
+      utterance_id: 00000000-0000-4000-8000-000000000014
+      mode: spontaneous
+      reference_text: "I did the review myself."
+      audio_duration_ms: 1700
+      overall: {accuracy_score: 68.0, prosody_score: 64.0}
+      words:
+        - {word: did, accuracy_score: 50.0, error_type: mispronunciation, phonemes: []}
+      deviations:
+        - {taxonomy: pb_palatalization, word: did, expected_ipa: "dɪd", heard_ipa: "dʒid", score: 50.0, rule: "d→dʒ before /i/ (PB palatalization)"}
+    expect:
+      requires_self_repair: false
+      persona_keywords: [review, date]
+
+  - id: t24_palatalization_05
+    title: "Meeting: the city office, no acoustic evidence"
+    mode: A
+    persona: busy_client
+    scenario: prag_disagree_03
+    session_type: roleplay
+    goal: "Disagree with the client's diagnosis using log evidence"
+    taxonomy: pb_palatalization
+    pattern_key: palatalization_t_before_i
+    learner_turn: "The city office opens at nine."
+    hidden_targets:
+      - sentence: "The city office opens at nine, so we can test it before the call."
+        taxonomy: pb_palatalization
+        pattern_key: palatalization_t_before_i
+    acoustic_evidence: null
+    expect:
+      requires_self_repair: false
+      persona_keywords: [office, nine, call]
+
+  - id: t24_palatalization_06
+    title: "Standup: the important thing is the date, no acoustic evidence"
+    mode: A
+    persona: sceptical_director
+    scenario: prag_refuse_02
+    session_type: roleplay
+    goal: "Refuse the extra feature and name the trade-off"
+    taxonomy: pb_palatalization
+    pattern_key: palatalization_final_t
+    learner_turn: "The important thing is the date."
+    hidden_targets:
+      - sentence: "The important thing is the date, not the number of features."
+        taxonomy: pb_palatalization
+        pattern_key: palatalization_final_t
+    acoustic_evidence: null
+    expect:
+      requires_self_repair: false
+      persona_keywords: [date, features]

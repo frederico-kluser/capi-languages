@@ -76,8 +76,10 @@ Used as:  IPA-ish pronunciations, phoneme neighbours and homophone detection for
 --------------------------------------------------------------------------------
 [9] wordfreq — frequency data
 Project:  https://github.com/rspeer/wordfreq
-License:  Apache-2.0 (data derived from multiple corpora; see the project)
-Used as:  frequency band of a word, to prioritise new vocabulary (T3.6).
+License:  code Apache-2.0; the **data files** are CC-BY-SA-4.0 (see NOTICE.md)
+Used as:  the frequency *band model* only (T3.6). We ship a curated list built
+          from our own corpus and do not redistribute wordfreq data, so the
+          share-alike term does not propagate to this repository.
 
 --------------------------------------------------------------------------------
 [10] py-fsrs — FSRS-6 scheduler

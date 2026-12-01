@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import importlib.util
+import os
 import shutil
 import subprocess
 import sys
@@ -88,7 +89,7 @@ def generate_python(schema_path: Path, destination: Path) -> str:
 
 def generate_typescript(schema_path: Path) -> str:
     """Run json-schema-to-typescript (via npx) and return the generated source."""
-    npx = shutil.which("npx") or shutil.which("npx.cmd")
+    npx = shutil.which("npx.cmd") or shutil.which("npx")
     if not npx:
         raise SystemExit(
             "Erro: npx não encontrado — Solução: instale Node.js para gerar os tipos TS."
@@ -107,6 +108,9 @@ def generate_typescript(schema_path: Path) -> str:
             "--bannerComment",
             " ",
         ]
+        # On Windows ``npx`` is a .cmd shim: it needs the command processor to run.
+        if os.name == "nt" and npx.lower().endswith((".cmd", ".bat")):
+            command = ["cmd", "/c", *command]
         result = subprocess.run(command, capture_output=True, text=True, check=False, shell=False)
         if result.returncode != 0:
             raise SystemExit(

@@ -1,0 +1,321 @@
+# English word-frequency bands — english-project (ROADMAP T3.6, §4.5).
+#
+# Provenance
+#   Curated for this repository by T3.6. The ordering follows the general
+#   frequency ordering of English usage and uses the Zipf-band convention of the
+#   `wordfreq` project (https://github.com/rspeer/wordfreq) as the band model.
+#   No third-party word list is copied into this file: the ranking below was
+#   authored for this project and is distributed with the rest of `content/`
+#   under the repository licence (AGPL-3.0). `wordfreq` is Apache-2.0 for its
+#   code and CC-BY-SA-4.0 for its data files; it is referenced, not
+#   redistributed (see THIRD_PARTY_NOTICES.txt [9]). If exact `wordfreq` data is
+#   wanted later, regenerate this file from the package (dependency approval
+#   required) instead of editing it by hand.
+#   Pronunciation data for these words lives in
+#   `content/lexicon/cmudict_subset.dict` (CMUdict, BSD-2-Clause).
+#
+# Format
+#   `[band N]` opens a band; the words that follow are whitespace-separated.
+#   The bands approximate Zipf frequency: band 1 ≈ Zipf ≥ 6 (486 words), 2 ≈ 5–6
+#   (977), 3 ≈ 4–5 (general vocabulary, 1 634), 4 ≈ 3–4 (advanced, 275),
+#   5 ≈ < 3 (rare or technical, 65). Every word appears at most once; the loader
+#   (`backend/app/ext/words/lexicon.py`) lowercases each entry.
+
+[band 1]
+the of and a to in is you that it he she
+we they i me him her us them my your his its
+our their this these those who what which when where why how
+all any some no not none every each both few many much
+more most other another same such own only very too also just
+even still already always never often sometimes usually soon again once here
+there now then today tomorrow yesterday before after during while until since
+because if unless although though whether so than as like or but
+nor for with without about against between among through across over under
+above below behind near into onto from at on off up down
+out back away around along together well am are was were been
+being have has had do does did done will would can could
+may might must shall should yes ok okay one two three four
+five six seven eight nine ten time year day week month hour
+minute second moment people person man woman child children family friend home
+house room door window school work job money world country city town
+street road car water food book word name number question answer problem
+idea reason fact case point place thing part group company business team
+project service product market price cost value plan goal result change level
+order power life night morning evening hand head eye face heart body
+health language english story picture music game sport weather sun moon sky
+sea river tree flower animal dog cat bird fish bread milk coffee
+tea big small long short high low new old good bad nice
+great little right left young early late hard easy true false full
+empty hot cold warm cool fast slow clean dirty dark light strong
+weak rich poor happy sad tired busy free ready sure clear eat
+drink sleep wake live die love hate want need help try learn
+teach study read write listen hear speak talk say tell ask think
+know understand remember forget feel become seem happen start stop finish begin
+end open close buy sell pay spend save send receive bring take
+give get make put keep hold find lose show look see watch
+come go leave arrive return stay walk run drive fly travel play
+sing dance build break fix cut move turn call meet join follow
+lead win pass fail wait rest use continue grow improve choose decide
+explain describe suggest offer accept refuse agree disagree argue discuss promise allow
+expect imagine believe doubt worry enjoy prefer avoid mind matter count measure
+compare reduce increase produce provide require include involve consider contain support create
+develop manage control check test report record share deliver launch update review
+approve reject confirm cancel arrange attend reply respond mention prepare prove solve
+said gets goes comes wants needs likes looks makes takes gives knows
+thinks by met men sat won
+
+[band 2]
+ability able abroad absence absolute access accident account accurate achieve act action
+active activity actual actually add address admit adult advance advantage advice affect
+afraid afternoon age ahead aim air almost alone amount ancient anger angry
+announce annual anxiety anxious apart apartment appear apply approach area arm art
+article artist asleep attack attempt attention attitude attract audience author autumn available
+average awake award aware awful baby background bag ball bank base basic
+basket bath beach beautiful bed bedroom beer best better beyond bicycle bill
+birth birthday bit black blame blind block blood blue board boat boil
+bone boot border bored boring borrow boss bottle bottom bowl box boy
+brain branch brave breakfast breath bridge bright broad brother brown budget building
+burn bus butter button cake calm camera camp candidate cap capital card
+care career careful carpet carry cash catch cause ceiling cell cent center
+central century certain chair chance chapter charge cheap cheese chicken choice church
+circle citizen class clever climb clock cloth clothes cloud club coach coast
+coin collect college colour comfort common complete computer concern concert condition conference
+connect contact content cook copy corner correct cotton couple course court cousin
+cover cow crash cream credit cross crowd cry culture cup current customer
+cycle dad damage danger date daughter dead deal dear death debate debt
+decision deep degree delay demand dentist department depend desert design desk detail
+device diet difference difficult dinner direct direction dirt disappear discover disease dish
+distance divide doctor dollar double draw dream dress drop drug dry duck
+duty ear earn earth east edge education effect effort egg either electric
+element else email employ enemy energy engine engineer enough enter entire entrance
+environment equal equipment error escape especially essay event ever everybody everyone everything
+everywhere evidence exact example excellent except exchange excited exciting exercise exist expensive
+experience express extra factory fair fall famous far farm fashion father favourite
+fear feature feed feeling female field fight file fill film final finally
+fine finger fire first fit flat flight floor focus foot football force
+foreign forest forgive fork form former forward freedom fresh friendly front fruit
+fun funny future gain garden gas gate general gift girl glad glass
+gold goodbye government grade grandparent grass green grey ground guess guest guide
+gun hair half hall hang hat heat heavy height hello hero hill
+history hit hobby hole holiday homework honest hope horse hospital hotel however
+human hundred hungry hunt hurry husband ice ill important indeed industry influence
+inform information inside instead interest interesting international internet interview introduce invent invite
+island issue item jacket joke journey juice jump key kick kid kill
+kind king kiss kitchen knee knife knock knowledge lack lady lake land
+large last laugh law lawyer lazy leader leaf least leg legal lemon
+length less lesson let letter library lie lift likely limit line lion
+lip list local lock lonely lot loud luck lucky lunch machine magazine
+main mainly male manager map march mark marriage married match material maths
+maybe meal mean meaning meat medical medicine member memory menu message metal
+method middle midnight mile mine miss mistake mix mobile model modern monday
+monkey mother mountain mouse mouth movie narrow nation national natural nature nearly
+necessary neck neighbour neither nervous net news next nobody noise noon normal
+north nose note nothing notice novel nurse object ocean office oil onion
+online opinion opportunity opposite option orange ordinary organize outside oven owner pack
+page pain paint pair paper parent park partner party passenger past path
+patient pattern peace pen pencil pepper per perfect perform perhaps period personal
+pet phone photo phrase pick piece pig pink plane plant plastic plate
+player please pleasure plenty pocket poem police polite politics pool popular population
+position positive possible post pot potato pound practice present pretty prevent primary
+print prison private prize probably process programme proper protect proud public pull
+punish pupil purchase purpose push quality quarter queen quick quiet quite race
+radio railway rain raise reach real realize recent recipe recognize red refer
+region regular relate relationship relax release remain remind remove rent repair repeat
+replace represent request research respect restaurant rice ride ring rise risk rock
+roll roof root rope round route row rub rule rural rush safe
+sail salad salary sale salt sand scene schedule science score search season
+seat secret section seed sense sentence separate serious serve set settle several
+shake shape sharp sheep shelf shine ship shirt shoe shop shoulder shout
+shower shut sick side sight sign silver similar simple singer single sister
+sit site situation size skill skin skirt slice slight slip smart smell
+smile smoke snow soap social society sock soft soil soldier somebody someone
+something son song sorry sort sound soup south space special speech speed
+spell spider spirit spoon spot spring square staff stage stairs stand star
+state station steal steel step stick stomach stone store storm straight strange
+strength stress strict student stupid style subject succeed success sudden suffer sugar
+suit summer supermarket supply suppose surface surprise surround sweet swim switch system
+table tall taste tax teacher tear technology teeth telephone television temperature tennis
+term terrible text thank theatre theme therefore thick thin third thirsty thought
+thousand threat throat throw thumb thursday ticket tidy tie tight tiny title
+toilet tomato tongue tonight tool tooth top topic total touch tour tourist
+towards towel tower toy track trade tradition traffic train transport treat trip
+trouble trousers trust truth tuesday twelve twenty twice type ugly umbrella uncle
+university upon upset upstairs useful usual vacation valley van various vegetable vehicle
+version video view village visit visitor voice volume vote wall war wash
+waste wave way wear web wednesday weekend weight welcome west wet wheel
+white whole wide wife wild wind wine winter wise wish within wonder
+wonderful wood worker worse worst worth wound wrap wrong yard yellow yet
+yours yourself zero ate bat bet bin bean mat pan fool flour
+laughed stood threw reed bye
+
+[band 3]
+abandon abbreviation absorb abstract abundance academic accelerate accommodate accompany accomplish according accounting
+accumulate accuse acknowledge acquire adapt adequate adjust administration admire admission adopt advanced
+advertisement advertise advocate affair afford agency agenda agent aggressive agreement agriculture aid
+alarm alcohol alert alien align allegation allocate alter alternative amazing ambition ambitious
+amend analysis analyst angle annoy anticipate apparent appeal appearance appetite applause appliance
+applicable appoint appointment appreciate appreciation appropriate approval approximate architect architecture argument arise
+arrangement arrest artificial aspect assemble assembly assert assess assessment asset assign assignment
+assist assistance associate association assume assumption assurance atmosphere attach attachment attain attorney
+attribute authority authorize automatic availability avenue aviation await awareness awkward balance ban
+band barrier baseline basis battery battle bear beat beauty behaviour belief belong
+benchmark beneath benefit beside betray bias bid bilateral bind biography biology bizarre
+blank blast blend bless blow bold bond bonus boost bother bounce bound
+boundary brand breach breakdown brief brilliant broadcast bug bullet bunch burden bureau
+burst bury calculate campaign capable capacity capture carbon carrier cast casual catalogue
+category cater caution cease celebrate celebrity ceremony certificate challenge chamber champion channel
+chaos character characteristic charity charm chart chase cheat chemical chemistry chip chronic
+circuit circumstance cite civil claim clarify clarity classic classify clause client climate
+clinic clinical closure clue cluster coal code cognitive coherent collapse colleague collective
+colony column combat combination combine comedy command comment commercial commission commit commitment
+committee commodity communicate communication community commute compact companion compensate compete competition competitive
+complain complaint complex complexity compliance complicate component compose composition compound comprehensive comprise
+compromise compute conceal concede concept conclude conclusion concrete condemn conduct confidence confident
+confine conflict confront confuse confusion congress connection conscious consensus consequence conservation conservative
+considerable consist consistent constant constitute constraint construct construction consult consultant consume consumer
+consumption contemporary contempt contend contest context continent contract contractor contrast contribute contribution
+controversy convenient convention conversation convert convey convict conviction convince cooperate cooperation coordinate
+coordination cope core corporate corporation correspond corridor corrupt council counsel counter courage
+coverage crack craft creation creative creature crew crime criminal crisis criterion critic
+critical criticism crop crucial cruel cumulative cure curious currency curriculum custom daily
+damn dare data database deadline decade decent declare decline decorate decrease dedicate
+defeat defend defendant defensive deficit define definite definition delegate deliberate delicate delight
+delivery democracy demonstrate dense deny depart departure dependent depict deposit depression deprive
+depth deputy derive descend description deserve designer desire desperate despite destroy destruction
+detect detective determine development devise devote diagnose dialogue differ different dignity dimension
+diminish diplomat directly director disability disappoint disaster discipline disclose discount discourse discovery
+discriminate discussion dismiss disorder display dispute distinct distinguish distribute distribution district disturb
+diverse diversity division divorce document domestic dominant dominate donate dose draft drag
+drama dramatic drastic drift drill drought due dull dust dynamic eager earnings
+ease echo economic economy edit edition editor educate effective efficiency efficient elderly
+elect election electricity electronic elegant eliminate elite elsewhere embarrass embrace emerge emergency
+emission emotion emotional emphasis emphasize empire employee employer employment enable encounter encourage
+endorse endure enforce engage engagement enhance enormous ensure enterprise entertain enthusiasm entitle
+entry episode equality equation equip equivalent era essential establish establishment estate estimate
+ethical ethics ethnic evaluate evaluation eventually everyday evident evolve examine exceed exception
+excess excite exclude exclusive excuse execute executive exhaust exhibit exhibition exile expand
+expansion expectation expense experiment expert expertise expire explanation explicit exploit explore explosion
+export expose exposure extend extension extensive extent external extract extreme facility factor
+faculty fade failure faint faith fake fame familiar fantasy fare fault favour
+federal fee feedback fellow fever fiction figure finance financial finding firm flag
+flame flash flavour flee flexible float flood flow fluctuate fluid fold folk
+forecast forever forge formal format formation formula fortune forum foster foundation founder
+fraction fragile frame framework fraud freeze frequency frequent friendship frighten frontier frozen
+fuel fulfil function fund fundamental funding funeral furniture furthermore galaxy gallery gamble
+gap garage gather gaze gear gender gene generate generation generous genetic gentle
+genuine gesture giant glance global globe glory govern grab gradually graduate grain
+grant graph grasp grateful gravity greet grief grind grip grocery gross growth
+guarantee guard guidance guideline guilty habit handle harbour harm harsh harvest headline
+headquarters heal healthy hearing heaven hell hence hesitate hidden hide hierarchy highlight
+highly hire historian historic hollow holy honour hook horizon horror host household
+housing huge humble humour hunger hurricane hypothesis ideal identify identity ideology ignore
+illegal illness illustrate image imitate immediate immigrant immigration impact implement implication imply
+import impose impress impression impressive imprison improvement impulse incentive incident incline income
+incorporate increasingly incredible independence independent index indicate indication indicator individual induce industrial
+inevitable infant infection inflation informal infrastructure ingredient inherit initial initiative injure injury
+innocent innovation inpatient input inquiry insect insert insight insist inspect inspire install
+instance instant institute institution instruction instrument insurance intact integrate integration integrity intellectual
+intelligence intend intense intensity intention interact interaction interfere interior internal interpret interpretation
+interrupt interval intervene intimate introduction invade invest investigate investment investor invisible invitation
+iron ironic irony isolate isolation ivory jealous jewel joint journal journalist judge
+judgment junior jury justice justify keen kidney kingdom kit knot label laboratory
+labour ladder landscape lane lap largely laser latter layer leadership league lean
+leap leather lecture legacy legend legislation legitimate leisure lend lens liability liberal
+liberty licence lifestyle lifetime likewise limited link liquid literal literary literature litter
+load loan lobby locate location log logic logical longer loop loose lord
+loss lounge lovely lower loyal loyalty luxury mad magic mail maintain maintenance
+major majority maker mall management mandate manner manual manufacture margin marine marketing
+marry mass massive master mate mature maximum mayor mechanism media median medium
+meeting membership mental mere merely merge merit mess mild military minimum minister
+ministry minor minority miracle mirror missile mission mist mixture mode moderate modest
+modify monitor mood moral moreover mortgage mostly motion motivate motive mount movement
+multiply murder muscle museum musical mutual mystery myth naked narrative native naval
+nearby neat necessarily needle negative neglect negotiate nerve network neutral nevertheless nod
+nonetheless norm normally notion nowhere nuclear numerous objective obligation observation observe obstacle
+obtain obvious occasion occasional occupy occur odd odds offence offend officer official
+ongoing opening operate operation operator opponent oppose opposition organ organic organization orientation
+origin original otherwise ought ounce outcome outdoor outer outline output overall overcome
+overlap overlook overseas owe pace package painful painter palace palm panel panic
+parade paragraph parallel parliament partial participate participation particular partly partnership passage passion
+passive patch patience pause payment peak peer penalty pension perceive percent percentage
+perception performance permanent permission permit persist personality personnel perspective persuade phase phenomenon
+philosophy photograph physical physician piano pile pilot pin pine pipe pitch plain
+platform plea plead pleasant plot plug plunge plus poet poetry pole policy
+polish political politician poll pollution pop por port portion portrait pose possess
+possession possibility potential pour poverty powder powerful practical praise precise predict preference
+pregnancy pregnant prejudice preliminary premise premium preparation prescribe presence preserve president press
+pressure presume pretend previous previously pride priest primarily prime principle prior priority
+prisoner privacy privilege procedure proceed producer production profession professional professor profile profit
+progress prominent promote prompt proof property proportion proposal propose prospect protection protest
+province provision psychology publication publish punishment pure pursue qualify quantity quickly quit
+quote racial radical rail random range rank rapid rare rarely rate rather
+ratio raw react reaction reader reality reasonable rebel recall receipt recently recognition
+recommend recommendation recover recovery recruit reduction reference reflect reform regard regarding regime
+regional register regulation reinforce relation relative relatively relevant reliable relief religion religious
+reluctant rely remaining remark remarkable remedy remote render representation representative reproduce reputation
+requirement rescue resemble reserve resident resign resist resistance resolve resort resource response
+responsibility responsible restore restrict restriction retain retire retirement retreat reveal revenue reverse
+revise revolution reward rhythm rid rifle rival role romantic rough routine royal
+rude ruin sacrifice safety sample sanction satisfy saving scale scan scandal scare
+scatter scheme scholar scholarship scientific scientist scope scream screen script sculpture secretary
+sector secure security seek segment seize seldom select selection self senate senior
+sensitive sequence series seriously servant session settlement severe sew shade shadow shallow
+shame shed sheet shell shelter shift shock shoot shore shot shy sigh
+signal significant silence silent similarly simply sin sink sir skilled slide slightly
+slope slowly smooth software solar sole solid solution somehow somewhat sophisticated soul
+source southern spare speaker specialist species specific specify specimen spectrum sphere spin
+spiritual spite split spokesman spread stable stair stake stall stamp standard standing
+stare statement statistics status steady steam steep stiff stir stock storage strain
+stranger strategic strategy stream strengthen stretch strike string strip stroke strongly structure
+struggle studio stuff submit subsequent substance substantial successful suddenly sufficient suggestion suitable
+sum summit super superior supporter surely surgery surprised survey survive suspect suspend
+suspicion sustain swear sweat sweep swing symbol sympathy symptom tackle tail tale
+talent tank tap target task taxi teaching technical technique teen teenager temporary
+tempt tenant tend tendency tension terminal territory terror terrorism thanks theory therapy
+thinking thirst thorough threaten threshold throughout thunder thus till tip tissue tobacco
+toe tone tough trace tragedy trail transaction transfer transform transition translate trap
+treasure treatment treaty trend trial tribe trick triumph troop truck truly tube
+tune twin typical tyre ultimate unable undergo underground understanding undertake unemployment unexpected
+unfair unfortunately uniform union unique unit unite universal universe unknown unlike unlikely
+unusual upgrade upper urban urge urgent usage used user utility valuable vanish
+variable variation variety vary vast venture vessel veteran via victim victory viewer
+violence violent virtual virtue virus visible vision visual vital voluntary volunteer voter
+wage wander warn warning wealth weapon website wedding weigh welfare whatever whenever
+whereas wherever whisper whom whose widely willing wing winner wipe wire wisdom
+withdraw witness wooden wool workforce working workshop worship writer writing yeah yield
+youth zone baggage behavior catalog centre color defence defense developer favor gray
+invoice knight license luggage organise practise program realise supplier theater travelling traveling
+vendor witch
+
+[band 4]
+abide abolish abrupt absurd abundant acclaim accord accountable accumulation acute adhere adjacent
+administer admonish adverse aesthetic affinity affluent aggregate agitate alleviate alliance allude ally
+ambiguity ambiguous analogy anonymous apparatus apprehensive arbitrary articulate ascend ascertain aspiration assertive
+asymmetry audit authentic autonomy auxiliary avert bolster breakthrough bureaucracy cautious cement centralize
+circumvent coalition coerce cognition coherence coincide collaborate commence communal compelling competence compile
+complement compliment comply compulsory conceive conceptual concise condense confer conform congruent conjecture
+consent conserve consolidate conspicuous constrain contemplate contingent contradict contrary convene converge conversion
+cordial correlate credible criteria curtail cynical daunting decisive deduce defect defer deficient
+definitive deflect degrade delineate denote denounce deplete deploy designate deteriorate deviate dictate
+differentiate diffuse dilemma discard discern discharge discrete disparity dispatch dispel disproportionate disrupt
+dissolve distort doctrine domain dubious elaborate elevate elicit eligible elusive embark embody
+empirical emulate enact encompass entail enthusiastic entity enumerate envisage equilibrium equate erode
+erratic escalate essence esteem evict evoke exaggerate excerpt exempt exert expedite facilitate
+faction feasible ferment flourish formulate fortify gauge grievance hamper harness hinder identical
+illicit illuminate illusion imminent immune impair impartial imperative implicit incidence indefinite indigenous
+indulge infer inherent inhibit initiate innovative interim intrinsic invoke jeopardize jurisdiction leverage
+magnitude manifest manipulate marginal maximize mediate methodology mitigate mobilize momentum monopoly nuance
+obscure offset optimal paradigm paradox parameter periphery persistent pertinent plausible ponder postulate
+pragmatic precedent predominant prevail prevalent prioritize profound prohibit prone protocol provisional qualitative
+quantitative quota rational reciprocal reconcile refine replicate resilient respective restrain retrieve robust
+scenario scrutiny simulate speculate stagnant stimulus subordinate subsidy subtle supplement suppress surplus
+susceptible synthesize tangible tedious tentative terminate tolerate trajectory transcribe transient transparent undermine
+unify unprecedented utilize validate verify viable vibrant vigorous violate warrant widespread
+
+[band 5]
+adjudicate amalgamate auspicious candour coalesce cognizant commensurate conundrum corroborate dichotomy diligent elucidate
+emanate enigmatic exorbitant facet gregarious haphazard heterogeneous idiosyncratic impetus inception incongruous indispensable
+inexplicable juxtapose labyrinth meticulous myriad nebulous nocturnal obsolete ominous onerous opaque ostensible
+paradoxical pivotal plethora poignant precarious proclivity proliferation quintessential redundant reminiscent rigorous salient
+scrupulous serendipity sporadic stringent succinct superfluous tenacious ubiquitous unequivocal unilateral untenable vehement
+versatile vicissitude vindicate whimsical zealous

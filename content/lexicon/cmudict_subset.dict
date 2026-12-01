@@ -1,0 +1,4203 @@
+;;; CMUdict subset with General American IPA — english-project (ROADMAP T3.6, §4.5).
+;;;
+;;; Format: <term>(<n>)? <TAB> <ARPAbet phones> <TAB> /<ipa>/
+;;;   term(2), term(3)… are alternate pronunciations, in CMUdict order; the first
+;;;   entry of a term is its most common pronunciation. The IPA column is the
+;;;   broad General American transcription used by ipa_for() and the listening
+;;;   game, with ˈ/ˌ marking primary/secondary stress.
+;;;
+;;; Provenance: pronunciations extracted from CMUdict
+;;;   (Carnegie Mellon University Pronouncing Dictionary,
+;;;   https://github.com/cmusphinx/cmudict, BSD-2-Clause — see
+;;;   THIRD_PARTY_NOTICES.txt [8]). ARPAbet→IPA conversion is done once, offline,
+;;;   by T3.6 and reviewed by hand; the vocabulary is the word-frequency list of
+;;;   content/lexicon/frequency.txt plus the minimal pairs of
+;;;   content/drills/minimal_pairs_pb.yaml. Words CMUdict does not carry are
+;;;   marked with `; model` and use a hand-written IPA.
+;;;
+;;; This file is data, not code: it is regenerated only when the vocabulary grows.
+the	DH AH0	/ðə/
+the(2)	DH AH1	/ðʌ/
+the(3)	DH IY0	/ði/
+of	AH1 V	/ʌv/
+and	AH0 N D	/ənd/
+and(2)	AE1 N D	/ænd/
+a	AH0	/ə/
+a(2)	EY1	/eɪ/
+to	T UW1	/tuː/
+to(2)	T IH0	/tɪ/
+to(3)	T AH0	/tə/
+in	IH0 N	/ɪn/
+in(2)	IH1 N	/ɪn/
+is	IH1 Z	/ɪz/
+is(2)	IH0 Z	/ɪz/
+you	Y UW1	/juː/
+that	DH AE1 T	/ðæt/
+that(2)	DH AH0 T	/ðət/
+it	IH1 T	/ɪt/
+it(2)	IH0 T	/ɪt/
+he	HH IY1	/hiː/
+she	SH IY1	/ʃiː/
+we	W IY1	/wiː/
+they	DH EY1	/ðeɪ/
+i	AY1	/aɪ/
+me	M IY1	/miː/
+him	HH IH1 M	/hɪm/
+him(2)	IH0 M	/ɪm/
+her	HH ER1	/hɝ/
+her(2)	HH ER0	/hɚ/
+us	AH1 S	/ʌs/
+us(2)	Y UW2 EH1 S	/juːˈɛs/
+them	DH EH1 M	/ðɛm/
+them(2)	DH AH0 M	/ðəm/
+my	M AY1	/maɪ/
+your	Y AO1 R	/jɔɹ/
+your(2)	Y UH1 R	/jʊɹ/
+his	HH IH1 Z	/hɪz/
+his(2)	HH IH0 Z	/hɪz/
+its	IH1 T S	/ɪts/
+its(2)	IH0 T S	/ɪts/
+our	AW1 ER0	/ˈaʊɚ/
+our(2)	AW1 R	/aʊɹ/
+our(3)	AA1 R	/ɑɹ/
+their	DH EH1 R	/ðɛɹ/
+this	DH IH1 S	/ðɪs/
+this(2)	DH IH0 S	/ðɪs/
+these	DH IY1 Z	/ðiːz/
+those	DH OW1 Z	/ðoʊz/
+who	HH UW1	/huː/
+what	W AH1 T	/wʌt/
+what(2)	HH W AH1 T	/hwʌt/
+which	W IH1 CH	/wɪtʃ/
+which(2)	HH W IH1 CH	/hwɪtʃ/
+when	W EH1 N	/wɛn/
+when(2)	HH W EH1 N	/hwɛn/
+when(3)	W IH1 N	/wɪn/
+when(4)	HH W IH1 N	/hwɪn/
+where	W EH1 R	/wɛɹ/
+where(2)	HH W EH1 R	/hwɛɹ/
+why	W AY1	/waɪ/
+why(2)	HH W AY1	/hwaɪ/
+how	HH AW1	/haʊ/
+all	AO1 L	/ɔl/
+any	EH1 N IY0	/ˈɛni/
+some	S AH1 M	/sʌm/
+no	N OW1	/noʊ/
+not	N AA1 T	/nɑt/
+none	N AH1 N	/nʌn/
+every	EH1 V ER0 IY0	/ˈɛvɚi/
+every(2)	EH1 V R IY0	/ˈɛvɹi/
+each	IY1 CH	/iːtʃ/
+both	B OW1 TH	/boʊθ/
+few	F Y UW1	/fjuː/
+many	M EH1 N IY0	/ˈmɛni/
+much	M AH1 CH	/mʌtʃ/
+more	M AO1 R	/mɔɹ/
+most	M OW1 S T	/moʊst/
+most(2)	M OW1 S	/moʊs/
+other	AH1 DH ER0	/ˈʌðɚ/
+another	AH0 N AH1 DH ER0	/əˈnʌðɚ/
+same	S EY1 M	/seɪm/
+such	S AH1 CH	/sʌtʃ/
+own	OW1 N	/oʊn/
+only	OW1 N L IY0	/ˈoʊnli/
+very	V EH1 R IY0	/ˈvɛɹi/
+too	T UW1	/tuː/
+also	AO1 L S OW0	/ˈɔlsoʊ/
+just	JH AH1 S T	/dʒʌst/
+just(2)	JH IH0 S T	/dʒɪst/
+even	IY1 V IH0 N	/ˈiːvɪn/
+still	S T IH1 L	/stɪl/
+already	AO0 L R EH1 D IY0	/ɔlˈɹɛdi/
+already(2)	AO0 R EH1 D IY0	/ɔˈɹɛdi/
+always	AO1 L W EY2 Z	/ˈɔlweɪz/
+always(2)	AO1 L W IY0 Z	/ˈɔlwiz/
+never	N EH1 V ER0	/ˈnɛvɚ/
+often	AO1 F AH0 N	/ˈɔfən/
+often(2)	AO1 F T AH0 N	/ˈɔftən/
+sometimes	S AH0 M T AY1 M Z	/səmˈtaɪmz/
+sometimes(2)	S AH1 M T AY2 M Z	/ˈsʌmtaɪmz/
+usually	Y UW1 ZH AH0 W AH0 L IY0	/ˈjuːʒəwəli/
+usually(2)	Y UW1 ZH AH0 L IY0	/ˈjuːʒəli/
+soon	S UW1 N	/suːn/
+again	AH0 G EH1 N	/əɡˈɛn/
+again(2)	AH0 G EY1 N	/əɡˈeɪn/
+once	W AH1 N S	/wʌns/
+here	HH IY1 R	/hiːɹ/
+there	DH EH1 R	/ðɛɹ/
+now	N AW1	/naʊ/
+then	DH EH1 N	/ðɛn/
+today	T AH0 D EY1	/təˈdeɪ/
+today(2)	T UW0 D EY1	/tuˈdeɪ/
+tomorrow	T AH0 M AA1 R OW2	/təˈmɑɹoʊ/
+tomorrow(2)	T UW0 M AA1 R OW2	/tuˈmɑɹoʊ/
+yesterday	Y EH1 S T ER0 D EY2	/ˈjɛstɚdeɪ/
+yesterday(2)	Y EH1 S T ER0 D IY0	/ˈjɛstɚdi/
+before	B IH0 F AO1 R	/bɪˈfɔɹ/
+before(2)	B IY2 F AO1 R	/biːˈfɔɹ/
+after	AE1 F T ER0	/ˈæftɚ/
+during	D UH1 R IH0 NG	/ˈdʊɹɪŋ/
+during(2)	D Y UH1 R IH0 NG	/ˈdjʊɹɪŋ/
+during(3)	D ER1 IH0 NG	/ˈdɝɪŋ/
+while	W AY1 L	/waɪl/
+while(2)	HH W AY1 L	/hwaɪl/
+until	AH0 N T IH1 L	/ənˈtɪl/
+since	S IH1 N S	/sɪns/
+because	B IH0 K AO1 Z	/bɪˈkɔz/
+because(2)	B IH0 K AH1 Z	/bɪˈkʌz/
+because(3)	B IH0 K AA1 Z	/bɪˈkɑz/
+because(4)	B IH0 K AH0 Z	/bɪkəz/
+if	IH1 F	/ɪf/
+if(2)	IH0 F	/ɪf/
+unless	AH0 N L EH1 S	/ənˈlɛs/
+although	AO2 L DH OW1	/ɔlˈðoʊ/
+though	DH OW1	/ðoʊ/
+whether	W EH1 DH ER0	/ˈwɛðɚ/
+whether(2)	HH W EH1 DH ER0	/ˈhwɛðɚ/
+so	S OW1	/soʊ/
+than	DH AE1 N	/ðæn/
+than(2)	DH AH0 N	/ðən/
+as	AE1 Z	/æz/
+as(2)	EH1 Z	/ɛz/
+like	L AY1 K	/laɪk/
+or	AO1 R	/ɔɹ/
+or(2)	ER0	/ɚ/
+but	B AH1 T	/bʌt/
+nor	N AO1 R	/nɔɹ/
+for	F AO1 R	/fɔɹ/
+for(2)	F ER0	/fɚ/
+for(3)	F R ER0	/fɹɚ/
+with	W IH1 DH	/wɪð/
+with(2)	W IH1 TH	/wɪθ/
+with(3)	W IH0 TH	/wɪθ/
+with(4)	W IH0 DH	/wɪð/
+without	W IH0 TH AW1 T	/wɪˈθaʊt/
+without(2)	W IH0 DH AW1 T	/wɪˈðaʊt/
+about	AH0 B AW1 T	/əˈbaʊt/
+against	AH0 G EH1 N S T	/əɡˈɛnst/
+against(2)	AH0 G EY1 N S T	/əɡˈeɪnst/
+between	B IH0 T W IY1 N	/bɪˈtwiːn/
+between(2)	B IY0 T W IY1 N	/biˈtwiːn/
+among	AH0 M AH1 NG	/əˈmʌŋ/
+through	TH R UW1	/θɹuː/
+across	AH0 K R AO1 S	/əkˈɹɔs/
+over	OW1 V ER0	/ˈoʊvɚ/
+under	AH1 N D ER0	/ˈʌndɚ/
+above	AH0 B AH1 V	/əˈbʌv/
+below	B IH0 L OW1	/bɪˈloʊ/
+below(2)	B IY0 L OW1	/biˈloʊ/
+behind	B IH0 HH AY1 N D	/bɪˈhaɪnd/
+near	N IH1 R	/nɪɹ/
+into	IH1 N T UW0	/ˈɪntu/
+into(2)	IH0 N T UW1	/ɪnˈtuː/
+into(3)	IH0 N T AH0	/ɪntə/
+onto	AA1 N T UW0	/ˈɑntu/
+onto(2)	AO1 N T UW0	/ˈɔntu/
+from	F R AH1 M	/fɹʌm/
+at	AE1 T	/æt/
+on	AA1 N	/ɑn/
+on(2)	AO1 N	/ɔn/
+off	AO1 F	/ɔf/
+up	AH1 P	/ʌp/
+down	D AW1 N	/daʊn/
+out	AW1 T	/aʊt/
+back	B AE1 K	/bæk/
+away	AH0 W EY1	/əˈweɪ/
+around	ER0 AW1 N D	/ɚˈaʊnd/
+around(2)	ER0 AW1 N	/ɚˈaʊn/
+along	AH0 L AO1 NG	/əˈlɔŋ/
+together	T AH0 G EH1 DH ER0	/təɡˈɛðɚ/
+well	W EH1 L	/wɛl/
+am	AE1 M	/æm/
+am(2)	EY1 EH1 M	/ˈeɪˈɛm/
+are	AA1 R	/ɑɹ/
+are(2)	ER0	/ɚ/
+was	W AA1 Z	/wɑz/
+was(2)	W AH0 Z	/wəz/
+were	W ER1	/wɝ/
+been	B IH1 N	/bɪn/
+been(2)	B AH0 N	/bən/
+been(3)	B IH0 N	/bɪn/
+being	B IY1 IH0 NG	/ˈbiːɪŋ/
+have	HH AE1 V	/hæv/
+has	HH AE1 Z	/hæz/
+has(2)	HH AH0 Z	/həz/
+had	HH AE1 D	/hæd/
+do	D UW1	/duː/
+does	D AH1 Z	/dʌz/
+does(2)	D IH0 Z	/dɪz/
+did	D IH1 D	/dɪd/
+did(2)	D IH0 D	/dɪd/
+done	D AH1 N	/dʌn/
+will	W IH1 L	/wɪl/
+will(2)	W AH0 L	/wəl/
+would	W UH1 D	/wʊd/
+can	K AE1 N	/kæn/
+can(2)	K AH0 N	/kən/
+could	K UH1 D	/kʊd/
+may	M EY1	/meɪ/
+might	M AY1 T	/maɪt/
+must	M AH1 S T	/mʌst/
+shall	SH AE1 L	/ʃæl/
+should	SH UH1 D	/ʃʊd/
+yes	Y EH1 S	/jɛs/
+ok	OW1 K EY1	/ˈoʊˈkeɪ/
+okay	OW2 K EY1	/oʊˈkeɪ/
+one	W AH1 N	/wʌn/
+two	T UW1	/tuː/
+three	TH R IY1	/θɹiː/
+four	F AO1 R	/fɔɹ/
+five	F AY1 V	/faɪv/
+six	S IH1 K S	/sɪks/
+seven	S EH1 V AH0 N	/ˈsɛvən/
+eight	EY1 T	/eɪt/
+nine	N AY1 N	/naɪn/
+ten	T EH1 N	/tɛn/
+time	T AY1 M	/taɪm/
+year	Y IH1 R	/jɪɹ/
+day	D EY1	/deɪ/
+week	W IY1 K	/wiːk/
+month	M AH1 N TH	/mʌnθ/
+hour	AW1 ER0	/ˈaʊɚ/
+hour(2)	AW1 R	/aʊɹ/
+minute	M IH1 N AH0 T	/ˈmɪnət/
+minute(2)	M AY0 N UW1 T	/maɪˈnuːt/
+minute(3)	M AY0 N Y UW1 T	/maɪˈnjuːt/
+second	S EH1 K AH0 N D	/ˈsɛkənd/
+moment	M OW1 M AH0 N T	/ˈmoʊmənt/
+people	P IY1 P AH0 L	/ˈpiːpəl/
+person	P ER1 S AH0 N	/ˈpɝsən/
+man	M AE1 N	/mæn/
+woman	W UH1 M AH0 N	/ˈwʊmən/
+child	CH AY1 L D	/tʃaɪld/
+children	CH IH1 L D R AH0 N	/ˈtʃɪldɹən/
+family	F AE1 M AH0 L IY0	/ˈfæməli/
+family(2)	F AE1 M L IY0	/ˈfæmli/
+friend	F R EH1 N D	/fɹɛnd/
+home	HH OW1 M	/hoʊm/
+house	HH AW1 S	/haʊs/
+room	R UW1 M	/ɹuːm/
+door	D AO1 R	/dɔɹ/
+window	W IH1 N D OW0	/ˈwɪndoʊ/
+school	S K UW1 L	/skuːl/
+work	W ER1 K	/wɝk/
+job	JH AA1 B	/dʒɑb/
+job(2)	JH OW1 B	/dʒoʊb/
+money	M AH1 N IY0	/ˈmʌni/
+world	W ER1 L D	/wɝld/
+country	K AH1 N T R IY0	/ˈkʌntɹi/
+city	S IH1 T IY0	/ˈsɪti/
+town	T AW1 N	/taʊn/
+street	S T R IY1 T	/stɹiːt/
+road	R OW1 D	/ɹoʊd/
+car	K AA1 R	/kɑɹ/
+water	W AO1 T ER0	/ˈwɔtɚ/
+food	F UW1 D	/fuːd/
+book	B UH1 K	/bʊk/
+word	W ER1 D	/wɝd/
+name	N EY1 M	/neɪm/
+number	N AH1 M B ER0	/ˈnʌmbɚ/
+question	K W EH1 S CH AH0 N	/ˈkwɛstʃən/
+question(2)	K W EH1 SH AH0 N	/ˈkwɛʃən/
+answer	AE1 N S ER0	/ˈænsɚ/
+problem	P R AA1 B L AH0 M	/pˈɹɑbləm/
+idea	AY0 D IY1 AH0	/aɪˈdiːə/
+reason	R IY1 Z AH0 N	/ˈɹiːzən/
+fact	F AE1 K T	/fækt/
+case	K EY1 S	/keɪs/
+point	P OY1 N T	/pɔɪnt/
+place	P L EY1 S	/pleɪs/
+thing	TH IH1 NG	/θɪŋ/
+part	P AA1 R T	/pɑɹt/
+group	G R UW1 P	/ɡɹuːp/
+company	K AH1 M P AH0 N IY2	/ˈkʌmpəniː/
+business	B IH1 Z N AH0 S	/ˈbɪznəs/
+business(2)	B IH1 Z N IH0 S	/ˈbɪznɪs/
+team	T IY1 M	/tiːm/
+project	P R AA1 JH EH0 K T	/pˈɹɑdʒɛkt/
+project(2)	P R AH0 JH EH1 K T	/pɹəˈdʒɛkt/
+service	S ER1 V AH0 S	/ˈsɝvəs/
+service(2)	S ER1 V IH0 S	/ˈsɝvɪs/
+product	P R AA1 D AH0 K T	/pˈɹɑdəkt/
+market	M AA1 R K AH0 T	/ˈmɑɹkət/
+market(2)	M AA1 R K IH0 T	/ˈmɑɹkɪt/
+price	P R AY1 S	/pɹaɪs/
+cost	K AA1 S T	/kɑst/
+cost(2)	K AO1 S T	/kɔst/
+value	V AE1 L Y UW0	/ˈvælju/
+plan	P L AE1 N	/plæn/
+goal	G OW1 L	/ɡoʊl/
+result	R IH0 Z AH1 L T	/ɹɪˈzʌlt/
+result(2)	R IY0 Z AH1 L T	/ɹiˈzʌlt/
+change	CH EY1 N JH	/tʃeɪndʒ/
+level	L EH1 V AH0 L	/ˈlɛvəl/
+order	AO1 R D ER0	/ˈɔɹdɚ/
+power	P AW1 ER0	/ˈpaʊɚ/
+life	L AY1 F	/laɪf/
+night	N AY1 T	/naɪt/
+morning	M AO1 R N IH0 NG	/ˈmɔɹnɪŋ/
+evening	IY1 V N IH0 NG	/ˈiːvnɪŋ/
+hand	HH AE1 N D	/hænd/
+head	HH EH1 D	/hɛd/
+eye	AY1	/aɪ/
+face	F EY1 S	/feɪs/
+heart	HH AA1 R T	/hɑɹt/
+body	B AA1 D IY0	/ˈbɑdi/
+health	HH EH1 L TH	/hɛlθ/
+language	L AE1 NG G W AH0 JH	/ˈlæŋɡwədʒ/
+language(2)	L AE1 NG G W IH0 JH	/ˈlæŋɡwɪdʒ/
+english	IH1 NG G L IH0 SH	/ˈɪŋɡlɪʃ/
+english(2)	IH1 NG L IH0 SH	/ˈɪŋlɪʃ/
+story	S T AO1 R IY0	/ˈstɔɹi/
+picture	P IH1 K CH ER0	/ˈpɪktʃɚ/
+music	M Y UW1 Z IH0 K	/ˈmjuːzɪk/
+game	G EY1 M	/ɡeɪm/
+sport	S P AO1 R T	/spɔɹt/
+weather	W EH1 DH ER0	/ˈwɛðɚ/
+sun	S AH1 N	/sʌn/
+moon	M UW1 N	/muːn/
+sky	S K AY1	/skaɪ/
+sea	S IY1	/siː/
+river	R IH1 V ER0	/ˈɹɪvɚ/
+tree	T R IY1	/tɹiː/
+flower	F L AW1 ER0	/ˈflaʊɚ/
+animal	AE1 N AH0 M AH0 L	/ˈænəməl/
+dog	D AO1 G	/dɔɡ/
+cat	K AE1 T	/kæt/
+bird	B ER1 D	/bɝd/
+fish	F IH1 SH	/fɪʃ/
+bread	B R EH1 D	/bɹɛd/
+milk	M IH1 L K	/mɪlk/
+coffee	K AA1 F IY0	/ˈkɑfi/
+coffee(2)	K AO1 F IY0	/ˈkɔfi/
+tea	T IY1	/tiː/
+big	B IH1 G	/bɪɡ/
+small	S M AO1 L	/smɔl/
+long	L AO1 NG	/lɔŋ/
+short	SH AO1 R T	/ʃɔɹt/
+high	HH AY1	/haɪ/
+low	L OW1	/loʊ/
+new	N UW1	/nuː/
+new(2)	N Y UW1	/njuː/
+old	OW1 L D	/oʊld/
+good	G UH1 D	/ɡʊd/
+good(2)	G IH0 D	/ɡɪd/
+bad	B AE1 D	/bæd/
+nice	N AY1 S	/naɪs/
+nice(2)	N IY1 S	/niːs/
+great	G R EY1 T	/ɡɹeɪt/
+little	L IH1 T AH0 L	/ˈlɪtəl/
+right	R AY1 T	/ɹaɪt/
+left	L EH1 F T	/lɛft/
+young	Y AH1 NG	/jʌŋ/
+early	ER1 L IY0	/ˈɝli/
+late	L EY1 T	/leɪt/
+hard	HH AA1 R D	/hɑɹd/
+easy	IY1 Z IY0	/ˈiːzi/
+true	T R UW1	/tɹuː/
+false	F AO1 L S	/fɔls/
+full	F UH1 L	/fʊl/
+empty	EH1 M P T IY0	/ˈɛmpti/
+empty(2)	EH1 M T IY0	/ˈɛmti/
+hot	HH AA1 T	/hɑt/
+cold	K OW1 L D	/koʊld/
+warm	W AO1 R M	/wɔɹm/
+cool	K UW1 L	/kuːl/
+fast	F AE1 S T	/fæst/
+slow	S L OW1	/sloʊ/
+clean	K L IY1 N	/kliːn/
+dirty	D ER1 T IY0	/ˈdɝti/
+dark	D AA1 R K	/dɑɹk/
+light	L AY1 T	/laɪt/
+strong	S T R AO1 NG	/stɹɔŋ/
+weak	W IY1 K	/wiːk/
+rich	R IH1 CH	/ɹɪtʃ/
+poor	P UW1 R	/puːɹ/
+happy	HH AE1 P IY0	/ˈhæpi/
+sad	S AE1 D	/sæd/
+tired	T AY1 ER0 D	/ˈtaɪɚd/
+busy	B IH1 Z IY0	/ˈbɪzi/
+free	F R IY1	/fɹiː/
+ready	R EH1 D IY0	/ˈɹɛdi/
+sure	SH UH1 R	/ʃʊɹ/
+clear	K L IH1 R	/klɪɹ/
+eat	IY1 T	/iːt/
+drink	D R IH1 NG K	/dɹɪŋk/
+sleep	S L IY1 P	/sliːp/
+wake	W EY1 K	/weɪk/
+live	L AY1 V	/laɪv/
+live(2)	L IH1 V	/lɪv/
+die	D AY1	/daɪ/
+love	L AH1 V	/lʌv/
+hate	HH EY1 T	/heɪt/
+want	W AA1 N T	/wɑnt/
+want(2)	W AO1 N T	/wɔnt/
+need	N IY1 D	/niːd/
+help	HH EH1 L P	/hɛlp/
+try	T R AY1	/tɹaɪ/
+learn	L ER1 N	/lɝn/
+teach	T IY1 CH	/tiːtʃ/
+study	S T AH1 D IY0	/ˈstʌdi/
+read	R EH1 D	/ɹɛd/
+read(2)	R IY1 D	/ɹiːd/
+write	R AY1 T	/ɹaɪt/
+listen	L IH1 S AH0 N	/ˈlɪsən/
+hear	HH IY1 R	/hiːɹ/
+speak	S P IY1 K	/spiːk/
+talk	T AO1 K	/tɔk/
+say	S EY1	/seɪ/
+tell	T EH1 L	/tɛl/
+ask	AE1 S K	/æsk/
+think	TH IH1 NG K	/θɪŋk/
+know	N OW1	/noʊ/
+understand	AH2 N D ER0 S T AE1 N D	/ʌndɚˈstænd/
+remember	R IH0 M EH1 M B ER0	/ɹɪˈmɛmbɚ/
+remember(2)	R IY0 M EH1 M B ER0	/ɹiˈmɛmbɚ/
+forget	F ER0 G EH1 T	/fɚɡˈɛt/
+forget(2)	F AO0 R G EH1 T	/fɔɹɡˈɛt/
+feel	F IY1 L	/fiːl/
+become	B IH0 K AH1 M	/bɪˈkʌm/
+seem	S IY1 M	/siːm/
+happen	HH AE1 P AH0 N	/ˈhæpən/
+start	S T AA1 R T	/stɑɹt/
+stop	S T AA1 P	/stɑp/
+finish	F IH1 N IH0 SH	/ˈfɪnɪʃ/
+begin	B IH0 G IH1 N	/bɪɡˈɪn/
+end	EH1 N D	/ɛnd/
+open	OW1 P AH0 N	/ˈoʊpən/
+close	K L OW1 S	/kloʊs/
+close(2)	K L OW1 Z	/kloʊz/
+buy	B AY1	/baɪ/
+sell	S EH1 L	/sɛl/
+pay	P EY1	/peɪ/
+spend	S P EH1 N D	/spɛnd/
+save	S EY1 V	/seɪv/
+send	S EH1 N D	/sɛnd/
+receive	R AH0 S IY1 V	/ɹəˈsiːv/
+receive(2)	R IH0 S IY1 V	/ɹɪˈsiːv/
+receive(3)	R IY0 S IY1 V	/ɹiˈsiːv/
+bring	B R IH1 NG	/bɹɪŋ/
+take	T EY1 K	/teɪk/
+give	G IH1 V	/ɡɪv/
+get	G EH1 T	/ɡɛt/
+get(2)	G IH1 T	/ɡɪt/
+make	M EY1 K	/meɪk/
+put	P UH1 T	/pʊt/
+keep	K IY1 P	/kiːp/
+hold	HH OW1 L D	/hoʊld/
+find	F AY1 N D	/faɪnd/
+lose	L UW1 Z	/luːz/
+show	SH OW1	/ʃoʊ/
+look	L UH1 K	/lʊk/
+see	S IY1	/siː/
+watch	W AA1 CH	/wɑtʃ/
+watch(2)	W AO1 CH	/wɔtʃ/
+come	K AH1 M	/kʌm/
+go	G OW1	/ɡoʊ/
+leave	L IY1 V	/liːv/
+arrive	ER0 AY1 V	/ɚˈaɪv/
+return	R IH0 T ER1 N	/ɹɪˈtɝn/
+return(2)	R IY0 T ER1 N	/ɹiˈtɝn/
+stay	S T EY1	/steɪ/
+walk	W AO1 K	/wɔk/
+walk(2)	W AA1 K	/wɑk/
+run	R AH1 N	/ɹʌn/
+drive	D R AY1 V	/dɹaɪv/
+fly	F L AY1	/flaɪ/
+travel	T R AE1 V AH0 L	/tˈɹævəl/
+play	P L EY1	/pleɪ/
+sing	S IH1 NG	/sɪŋ/
+dance	D AE1 N S	/dæns/
+build	B IH1 L D	/bɪld/
+break	B R EY1 K	/bɹeɪk/
+fix	F IH1 K S	/fɪks/
+cut	K AH1 T	/kʌt/
+move	M UW1 V	/muːv/
+turn	T ER1 N	/tɝn/
+call	K AO1 L	/kɔl/
+meet	M IY1 T	/miːt/
+join	JH OY1 N	/dʒɔɪn/
+follow	F AA1 L OW0	/ˈfɑloʊ/
+lead	L EH1 D	/lɛd/
+lead(2)	L IY1 D	/liːd/
+win	W IH1 N	/wɪn/
+pass	P AE1 S	/pæs/
+fail	F EY1 L	/feɪl/
+wait	W EY1 T	/weɪt/
+rest	R EH1 S T	/ɹɛst/
+use	Y UW1 S	/juːs/
+use(2)	Y UW1 Z	/juːz/
+continue	K AH0 N T IH1 N Y UW0	/kənˈtɪnju/
+grow	G R OW1	/ɡɹoʊ/
+improve	IH2 M P R UW1 V	/ɪmpˈɹuːv/
+choose	CH UW1 Z	/tʃuːz/
+decide	D IH2 S AY1 D	/dɪˈsaɪd/
+explain	IH0 K S P L EY1 N	/ɪkˈspleɪn/
+describe	D IH0 S K R AY1 B	/dɪskˈɹaɪb/
+suggest	S AH0 JH EH1 S T	/səˈdʒɛst/
+offer	AO1 F ER0	/ˈɔfɚ/
+accept	AE0 K S EH1 P T	/ækˈsɛpt/
+accept(2)	AH0 K S EH1 P T	/əkˈsɛpt/
+refuse	R AH0 F Y UW1 Z	/ɹəˈfjuːz/
+refuse(2)	R EH1 F Y UW2 Z	/ˈɹɛfjuːz/
+refuse(3)	R IH0 F Y UW1 Z	/ɹɪˈfjuːz/
+agree	AH0 G R IY1	/əɡˈɹiː/
+disagree	D IH0 S AH0 G R IY1	/dɪsəɡˈɹiː/
+argue	AA1 R G Y UW0	/ˈɑɹɡju/
+discuss	D IH0 S K AH1 S	/dɪˈskʌs/
+promise	P R AA1 M AH0 S	/pˈɹɑməs/
+allow	AH0 L AW1	/əˈlaʊ/
+expect	IH0 K S P EH1 K T	/ɪkˈspɛkt/
+imagine	IH2 M AE1 JH AH0 N	/ɪˈmædʒən/
+believe	B IH0 L IY1 V	/bɪˈliːv/
+doubt	D AW1 T	/daʊt/
+worry	W ER1 IY0	/ˈwɝi/
+enjoy	EH2 N JH OY1	/ɛnˈdʒɔɪ/
+enjoy(2)	IH0 N JH OY1	/ɪnˈdʒɔɪ/
+prefer	P R AH0 F ER1	/pɹəˈfɝ/
+prefer(2)	P R IH0 F ER1	/pɹɪˈfɝ/
+prefer(3)	P R IY0 F ER1	/pɹiˈfɝ/
+avoid	AH0 V OY1 D	/əˈvɔɪd/
+mind	M AY1 N D	/maɪnd/
+matter	M AE1 T ER0	/ˈmætɚ/
+count	K AW1 N T	/kaʊnt/
+measure	M EH1 ZH ER0	/ˈmɛʒɚ/
+compare	K AH0 M P EH1 R	/kəmˈpɛɹ/
+reduce	R AH0 D UW1 S	/ɹəˈduːs/
+reduce(2)	R IH0 D UW1 S	/ɹɪˈduːs/
+reduce(3)	R IY0 D UW1 S	/ɹiˈduːs/
+increase	IH2 N K R IY1 S	/ɪnkˈɹiːs/
+increase(2)	IH1 N K R IY2 S	/ˈɪnkɹiːs/
+produce	P R AH0 D UW1 S	/pɹəˈduːs/
+produce(2)	P R OW1 D UW0 S	/pˈɹoʊdus/
+provide	P R AH0 V AY1 D	/pɹəˈvaɪd/
+require	R IY2 K W AY1 ER0	/ɹiːˈkwaɪɚ/
+require(2)	R IY0 K W AY1 R	/ɹiˈkwaɪɹ/
+require(3)	R IH0 K W AY1 ER0	/ɹɪˈkwaɪɚ/
+include	IH2 N K L UW1 D	/ɪnˈkluːd/
+involve	IH2 N V AA1 L V	/ɪnˈvɑlv/
+consider	K AH0 N S IH1 D ER0	/kənˈsɪdɚ/
+contain	K AH0 N T EY1 N	/kənˈteɪn/
+support	S AH0 P AO1 R T	/səˈpɔɹt/
+create	K R IY0 EY1 T	/kɹiˈeɪt/
+develop	D IH0 V EH1 L AH0 P	/dɪˈvɛləp/
+manage	M AE1 N AH0 JH	/ˈmænədʒ/
+manage(2)	M AE1 N IH0 JH	/ˈmænɪdʒ/
+control	K AH0 N T R OW1 L	/kəntˈɹoʊl/
+check	CH EH1 K	/tʃɛk/
+test	T EH1 S T	/tɛst/
+report	R IY0 P AO1 R T	/ɹiˈpɔɹt/
+report(2)	R IH0 P AO1 R T	/ɹɪˈpɔɹt/
+record	R AH0 K AO1 R D	/ɹəˈkɔɹd/
+record(2)	R EH1 K ER0 D	/ˈɹɛkɚd/
+record(3)	R IH0 K AO1 R D	/ɹɪˈkɔɹd/
+share	SH EH1 R	/ʃɛɹ/
+deliver	D IH0 L IH1 V ER0	/dɪˈlɪvɚ/
+launch	L AO1 N CH	/lɔntʃ/
+update	AH0 P D EY1 T	/əpˈdeɪt/
+update(2)	AH1 P D EY2 T	/ˈʌpdeɪt/
+review	R IY2 V Y UW1	/ɹiːˈvjuː/
+approve	AH0 P R UW1 V	/əpˈɹuːv/
+reject	R IH0 JH EH1 K T	/ɹɪˈdʒɛkt/
+reject(2)	R IY1 JH EH0 K T	/ˈɹiːdʒɛkt/
+confirm	K AH0 N F ER1 M	/kənˈfɝm/
+cancel	K AE1 N S AH0 L	/ˈkænsəl/
+arrange	ER0 EY1 N JH	/ɚˈeɪndʒ/
+attend	AH0 T EH1 N D	/əˈtɛnd/
+reply	R IH0 P L AY1	/ɹɪˈplaɪ/
+reply(2)	R IY0 P L AY1	/ɹiˈplaɪ/
+respond	R IH0 S P AA1 N D	/ɹɪˈspɑnd/
+respond(2)	R IY0 S P AA1 N D	/ɹiˈspɑnd/
+mention	M EH1 N SH AH0 N	/ˈmɛnʃən/
+prepare	P R IY0 P EH1 R	/pɹiˈpɛɹ/
+prove	P R UW1 V	/pɹuːv/
+solve	S AA1 L V	/sɑlv/
+said	S EH1 D	/sɛd/
+gets	G EH1 T S	/ɡɛts/
+gets(2)	G IH1 T S	/ɡɪts/
+goes	G OW1 Z	/ɡoʊz/
+comes	K AH1 M Z	/kʌmz/
+wants	W AA1 N T S	/wɑnts/
+wants(2)	W AO1 N T S	/wɔnts/
+needs	N IY1 D Z	/niːdz/
+likes	L AY1 K S	/laɪks/
+looks	L UH1 K S	/lʊks/
+makes	M EY1 K S	/meɪks/
+takes	T EY1 K S	/teɪks/
+gives	G IH1 V Z	/ɡɪvz/
+knows	N OW1 Z	/noʊz/
+thinks	TH IH1 NG K S	/θɪŋks/
+by	B AY1	/baɪ/
+met	M EH1 T	/mɛt/
+men	M EH1 N	/mɛn/
+sat	S AE1 T	/sæt/
+won	W AH1 N	/wʌn/
+won(2)	W AA1 N	/wɑn/
+ability	AH0 B IH1 L AH0 T IY2	/əˈbɪlətiː/
+able	EY1 B AH0 L	/ˈeɪbəl/
+abroad	AH0 B R AO1 D	/əbˈɹɔd/
+absence	AE1 B S AH0 N S	/ˈæbsəns/
+absolute	AE1 B S AH0 L UW2 T	/ˈæbsəluːt/
+access	AE1 K S EH2 S	/ˈæksɛs/
+accident	AE1 K S AH0 D AH0 N T	/ˈæksədənt/
+account	AH0 K AW1 N T	/əˈkaʊnt/
+accurate	AE1 K Y ER0 AH0 T	/ˈækjɚət/
+achieve	AH0 CH IY1 V	/əˈtʃiːv/
+act	AE1 K T	/ækt/
+action	AE1 K SH AH0 N	/ˈækʃən/
+active	AE1 K T IH0 V	/ˈæktɪv/
+activity	AE0 K T IH1 V AH0 T IY0	/ækˈtɪvəti/
+activity(2)	AE0 K T IH1 V IH0 T IY0	/ækˈtɪvɪti/
+actual	AE1 K CH AH0 W AH0 L	/ˈæktʃəwəl/
+actual(2)	AE1 K SH AH0 L	/ˈækʃəl/
+actually	AE1 K CH UW2 AH0 L IY0	/ˈæktʃuːəli/
+actually(2)	AE1 K CH L IY0	/ˈæktʃli/
+actually(3)	AE1 K SH AH0 L IY0	/ˈækʃəli/
+add	AE1 D	/æd/
+address	AE1 D R EH2 S	/ˈædɹɛs/
+address(2)	AH0 D R EH1 S	/ədˈɹɛs/
+admit	AH0 D M IH1 T	/ədˈmɪt/
+adult	AH0 D AH1 L T	/əˈdʌlt/
+adult(2)	AE1 D AH0 L T	/ˈædəlt/
+advance	AH0 D V AE1 N S	/ədˈvæns/
+advantage	AE0 D V AE1 N T IH0 JH	/ædˈvæntɪdʒ/
+advice	AE0 D V AY1 S	/ædˈvaɪs/
+advice(2)	AH0 D V AY1 S	/ədˈvaɪs/
+affect	AH0 F EH1 K T	/əˈfɛkt/
+afraid	AH0 F R EY1 D	/əfˈɹeɪd/
+afternoon	AE2 F T ER0 N UW1 N	/æftɚˈnuːn/
+age	EY1 JH	/eɪdʒ/
+ahead	AH0 HH EH1 D	/əˈhɛd/
+aim	EY1 M	/eɪm/
+air	EH1 R	/ɛɹ/
+almost	AO1 L M OW2 S T	/ˈɔlmoʊst/
+alone	AH0 L OW1 N	/əˈloʊn/
+amount	AH0 M AW1 N T	/əˈmaʊnt/
+ancient	EY1 N CH AH0 N T	/ˈeɪntʃənt/
+ancient(2)	EY1 N SH AH0 N T	/ˈeɪnʃənt/
+anger	AE1 NG G ER0	/ˈæŋɡɚ/
+angry	AE1 NG G R IY0	/ˈæŋɡɹi/
+announce	AH0 N AW1 N S	/əˈnaʊns/
+annual	AE1 N Y UW0 AH0 L	/ˈænjuəl/
+anxiety	AE0 NG Z AY1 AH0 T IY0	/æŋˈzaɪəti/
+anxious	AE1 NG K SH AH0 S	/ˈæŋkʃəs/
+anxious(2)	AE1 NG SH AH0 S	/ˈæŋʃəs/
+apart	AH0 P AA1 R T	/əˈpɑɹt/
+apartment	AH0 P AA1 R T M AH0 N T	/əˈpɑɹtmənt/
+appear	AH0 P IH1 R	/əˈpɪɹ/
+apply	AH0 P L AY1	/əˈplaɪ/
+approach	AH0 P R OW1 CH	/əpˈɹoʊtʃ/
+area	EH1 R IY0 AH0	/ˈɛɹiə/
+arm	AA1 R M	/ɑɹm/
+art	AA1 R T	/ɑɹt/
+article	AA1 R T AH0 K AH0 L	/ˈɑɹtəkəl/
+article(2)	AA1 R T IH0 K AH0 L	/ˈɑɹtɪkəl/
+artist	AA1 R T AH0 S T	/ˈɑɹtəst/
+artist(2)	AA1 R T IH0 S T	/ˈɑɹtɪst/
+asleep	AH0 S L IY1 P	/əˈsliːp/
+attack	AH0 T AE1 K	/əˈtæk/
+attempt	AH0 T EH1 M P T	/əˈtɛmpt/
+attention	AH0 T EH1 N SH AH0 N	/əˈtɛnʃən/
+attitude	AE1 T AH0 T UW2 D	/ˈætətuːd/
+attract	AH0 T R AE1 K T	/ətˈɹækt/
+audience	AA1 D IY0 AH0 N S	/ˈɑdiəns/
+audience(2)	AO1 D IY0 AH0 N S	/ˈɔdiəns/
+author	AO1 TH ER0	/ˈɔθɚ/
+autumn	AO1 T AH0 M	/ˈɔtəm/
+available	AH0 V EY1 L AH0 B AH0 L	/əˈveɪləbəl/
+average	AE1 V ER0 IH0 JH	/ˈævɚɪdʒ/
+average(2)	AE1 V R AH0 JH	/ˈævɹədʒ/
+average(3)	AE1 V R IH0 JH	/ˈævɹɪdʒ/
+awake	AH0 W EY1 K	/əˈweɪk/
+award	AH0 W AO1 R D	/əˈwɔɹd/
+aware	AH0 W EH1 R	/əˈwɛɹ/
+awful	AA1 F AH0 L	/ˈɑfəl/
+awful(2)	AO1 F AH0 L	/ˈɔfəl/
+baby	B EY1 B IY0	/ˈbeɪbi/
+background	B AE1 K G R AW2 N D	/ˈbækɡɹaʊnd/
+bag	B AE1 G	/bæɡ/
+ball	B AO1 L	/bɔl/
+bank	B AE1 NG K	/bæŋk/
+base	B EY1 S	/beɪs/
+basic	B EY1 S IH0 K	/ˈbeɪsɪk/
+basket	B AE1 S K AH0 T	/ˈbæskət/
+bath	B AE1 TH	/bæθ/
+beach	B IY1 CH	/biːtʃ/
+beautiful	B Y UW1 T AH0 F AH0 L	/ˈbjuːtəfəl/
+bed	B EH1 D	/bɛd/
+bedroom	B EH1 D R UW2 M	/ˈbɛdɹuːm/
+beer	B IH1 R	/bɪɹ/
+best	B EH1 S T	/bɛst/
+better	B EH1 T ER0	/ˈbɛtɚ/
+beyond	B IH0 AA1 N D	/bɪˈɑnd/
+beyond(2)	B IY2 AO1 N D	/biːˈɔnd/
+beyond(3)	B IH0 AO1 N D	/bɪˈɔnd/
+bicycle	B AY1 S IH0 K AH0 L	/ˈbaɪsɪkəl/
+bill	B IH1 L	/bɪl/
+birth	B ER1 TH	/bɝθ/
+birthday	B ER1 TH D EY2	/ˈbɝθdeɪ/
+bit	B IH1 T	/bɪt/
+black	B L AE1 K	/blæk/
+blame	B L EY1 M	/bleɪm/
+blind	B L AY1 N D	/blaɪnd/
+block	B L AA1 K	/blɑk/
+blood	B L AH1 D	/blʌd/
+blue	B L UW1	/bluː/
+board	B AO1 R D	/bɔɹd/
+boat	B OW1 T	/boʊt/
+boil	B OY1 L	/bɔɪl/
+bone	B OW1 N	/boʊn/
+boot	B UW1 T	/buːt/
+border	B AO1 R D ER0	/ˈbɔɹdɚ/
+bored	B AO1 R D	/bɔɹd/
+boring	B AO1 R IH0 NG	/ˈbɔɹɪŋ/
+borrow	B AA1 R OW2	/ˈbɑɹoʊ/
+boss	B AA1 S	/bɑs/
+boss(2)	B AO1 S	/bɔs/
+bottle	B AA1 T AH0 L	/ˈbɑtəl/
+bottom	B AA1 T AH0 M	/ˈbɑtəm/
+bowl	B OW1 L	/boʊl/
+box	B AA1 K S	/bɑks/
+boy	B OY1	/bɔɪ/
+brain	B R EY1 N	/bɹeɪn/
+branch	B R AE1 N CH	/bɹæntʃ/
+brave	B R EY1 V	/bɹeɪv/
+breakfast	B R EH1 K F AH0 S T	/bˈɹɛkfəst/
+breath	B R EH1 TH	/bɹɛθ/
+bridge	B R IH1 JH	/bɹɪdʒ/
+bright	B R AY1 T	/bɹaɪt/
+broad	B R AO1 D	/bɹɔd/
+brother	B R AH1 DH ER0	/bˈɹʌðɚ/
+brown	B R AW1 N	/bɹaʊn/
+budget	B AH1 JH IH0 T	/ˈbʌdʒɪt/
+building	B IH1 L D IH0 NG	/ˈbɪldɪŋ/
+burn	B ER1 N	/bɝn/
+bus	B AH1 S	/bʌs/
+butter	B AH1 T ER0	/ˈbʌtɚ/
+button	B AH1 T AH0 N	/ˈbʌtən/
+cake	K EY1 K	/keɪk/
+calm	K AA1 M	/kɑm/
+calm(2)	K AA1 L M	/kɑlm/
+camera	K AE1 M ER0 AH0	/ˈkæmɚə/
+camera(2)	K AE1 M R AH0	/ˈkæmɹə/
+camp	K AE1 M P	/kæmp/
+candidate	K AE1 N D AH0 D EY0 T	/ˈkændədeɪt/
+candidate(2)	K AE1 N AH0 D IH0 T	/ˈkænədɪt/
+cap	K AE1 P	/kæp/
+capital	K AE1 P AH0 T AH0 L	/ˈkæpətəl/
+capital(2)	K AE1 P IH0 T AH0 L	/ˈkæpɪtəl/
+card	K AA1 R D	/kɑɹd/
+care	K EH1 R	/kɛɹ/
+career	K ER0 IH1 R	/kɚˈɪɹ/
+careful	K EH1 R F AH0 L	/ˈkɛɹfəl/
+carpet	K AA1 R P AH0 T	/ˈkɑɹpət/
+carry	K AE1 R IY0	/ˈkæɹi/
+carry(2)	K EH1 R IY0	/ˈkɛɹi/
+cash	K AE1 SH	/kæʃ/
+catch	K AE1 CH	/kætʃ/
+cause	K AA1 Z	/kɑz/
+cause(2)	K AO1 Z	/kɔz/
+ceiling	S IY1 L IH0 NG	/ˈsiːlɪŋ/
+cell	S EH1 L	/sɛl/
+cent	S EH1 N T	/sɛnt/
+center	S EH1 N T ER0	/ˈsɛntɚ/
+center(2)	S EH1 N ER0	/ˈsɛnɚ/
+central	S EH1 N T R AH0 L	/ˈsɛntɹəl/
+century	S EH1 N CH ER0 IY0	/ˈsɛntʃɚi/
+certain	S ER1 T AH0 N	/ˈsɝtən/
+chair	CH EH1 R	/tʃɛɹ/
+chance	CH AE1 N S	/tʃæns/
+chapter	CH AE1 P T ER0	/ˈtʃæptɚ/
+charge	CH AA1 R JH	/tʃɑɹdʒ/
+cheap	CH IY1 P	/tʃiːp/
+cheese	CH IY1 Z	/tʃiːz/
+chicken	CH IH1 K AH0 N	/ˈtʃɪkən/
+choice	CH OY1 S	/tʃɔɪs/
+church	CH ER1 CH	/tʃɝtʃ/
+circle	S ER1 K AH0 L	/ˈsɝkəl/
+citizen	S IH1 T AH0 Z AH0 N	/ˈsɪtəzən/
+citizen(2)	S IH1 T IH0 Z AH0 N	/ˈsɪtɪzən/
+class	K L AE1 S	/klæs/
+clever	K L EH1 V ER0	/ˈklɛvɚ/
+climb	K L AY1 M	/klaɪm/
+clock	K L AA1 K	/klɑk/
+cloth	K L AO1 TH	/klɔθ/
+clothes	K L OW1 DH Z	/kloʊðz/
+clothes(2)	K L OW1 Z	/kloʊz/
+cloud	K L AW1 D	/klaʊd/
+club	K L AH1 B	/klʌb/
+coach	K OW1 CH	/koʊtʃ/
+coast	K OW1 S T	/koʊst/
+coin	K OY1 N	/kɔɪn/
+collect	K AH0 L EH1 K T	/kəˈlɛkt/
+college	K AA1 L IH0 JH	/ˈkɑlɪdʒ/
+colour	K AH1 L ER0	/ˈkʌlɚ/
+comfort	K AH1 M F ER0 T	/ˈkʌmfɚt/
+common	K AA1 M AH0 N	/ˈkɑmən/
+complete	K AH0 M P L IY1 T	/kəmˈpliːt/
+computer	K AH0 M P Y UW1 T ER0	/kəmˈpjuːtɚ/
+concern	K AH0 N S ER1 N	/kənˈsɝn/
+concert	K AA1 N S ER0 T	/ˈkɑnsɚt/
+concert(2)	K AH0 N S ER1 T	/kənˈsɝt/
+condition	K AH0 N D IH1 SH AH0 N	/kənˈdɪʃən/
+conference	K AA1 N F ER0 AH0 N S	/ˈkɑnfɚəns/
+conference(2)	K AA1 N F R AH0 N S	/ˈkɑnfɹəns/
+connect	K AH0 N EH1 K T	/kəˈnɛkt/
+contact	K AA1 N T AE2 K T	/ˈkɑntækt/
+content	K AA1 N T EH0 N T	/ˈkɑntɛnt/
+content(2)	K AH0 N T EH1 N T	/kənˈtɛnt/
+cook	K UH1 K	/kʊk/
+copy	K AA1 P IY0	/ˈkɑpi/
+corner	K AO1 R N ER0	/ˈkɔɹnɚ/
+correct	K ER0 EH1 K T	/kɚˈɛkt/
+cotton	K AA1 T AH0 N	/ˈkɑtən/
+cotton(2)	K AO1 T AH0 N	/ˈkɔtən/
+couple	K AH1 P AH0 L	/ˈkʌpəl/
+course	K AO1 R S	/kɔɹs/
+court	K AO1 R T	/kɔɹt/
+cousin	K AH1 Z AH0 N	/ˈkʌzən/
+cover	K AH1 V ER0	/ˈkʌvɚ/
+cow	K AW1	/kaʊ/
+crash	K R AE1 SH	/kɹæʃ/
+cream	K R IY1 M	/kɹiːm/
+credit	K R EH1 D AH0 T	/kˈɹɛdət/
+credit(2)	K R EH1 D IH0 T	/kˈɹɛdɪt/
+cross	K R AO1 S	/kɹɔs/
+crowd	K R AW1 D	/kɹaʊd/
+cry	K R AY1	/kɹaɪ/
+culture	K AH1 L CH ER0	/ˈkʌltʃɚ/
+cup	K AH1 P	/kʌp/
+current	K ER1 AH0 N T	/ˈkɝənt/
+current(2)	K ER1 N T	/kɝnt/
+current(3)	K AA1 R AH0 N T	/ˈkɑɹənt/
+customer	K AH1 S T AH0 M ER0	/ˈkʌstəmɚ/
+cycle	S AY1 K AH0 L	/ˈsaɪkəl/
+dad	D AE1 D	/dæd/
+damage	D AE1 M AH0 JH	/ˈdæmədʒ/
+damage(2)	D AE1 M IH0 JH	/ˈdæmɪdʒ/
+danger	D EY1 N JH ER0	/ˈdeɪndʒɚ/
+date	D EY1 T	/deɪt/
+daughter	D AO1 T ER0	/ˈdɔtɚ/
+dead	D EH1 D	/dɛd/
+deal	D IY1 L	/diːl/
+dear	D IH1 R	/dɪɹ/
+death	D EH1 TH	/dɛθ/
+debate	D AH0 B EY1 T	/dəˈbeɪt/
+debt	D EH1 T	/dɛt/
+decision	D IH0 S IH1 ZH AH0 N	/dɪˈsɪʒən/
+deep	D IY1 P	/diːp/
+degree	D IH0 G R IY1	/dɪɡˈɹiː/
+delay	D IH0 L EY1	/dɪˈleɪ/
+demand	D IH0 M AE1 N D	/dɪˈmænd/
+dentist	D EH1 N T AH0 S T	/ˈdɛntəst/
+dentist(2)	D EH1 N T IH0 S T	/ˈdɛntɪst/
+dentist(3)	D EH1 N IH0 S T	/ˈdɛnɪst/
+department	D IH0 P AA1 R T M AH0 N T	/dɪˈpɑɹtmənt/
+depend	D IH0 P EH1 N D	/dɪˈpɛnd/
+desert	D EH1 Z ER0 T	/ˈdɛzɚt/
+desert(2)	D IH0 Z ER1 T	/dɪˈzɝt/
+design	D IH0 Z AY1 N	/dɪˈzaɪn/
+desk	D EH1 S K	/dɛsk/
+detail	D IH0 T EY1 L	/dɪˈteɪl/
+detail(2)	D IY1 T EY0 L	/ˈdiːteɪl/
+device	D IH0 V AY1 S	/dɪˈvaɪs/
+diet	D AY1 AH0 T	/ˈdaɪət/
+difference	D IH1 F ER0 AH0 N S	/ˈdɪfɚəns/
+difference(2)	D IH1 F R AH0 N S	/ˈdɪfɹəns/
+difficult	D IH1 F AH0 K AH0 L T	/ˈdɪfəkəlt/
+dinner	D IH1 N ER0	/ˈdɪnɚ/
+direct	D ER0 EH1 K T	/dɚˈɛkt/
+direct(2)	D AY0 R EH1 K T	/daɪˈɹɛkt/
+direct(3)	D IH0 R EH1 K T	/dɪˈɹɛkt/
+direction	D ER0 EH1 K SH AH0 N	/dɚˈɛkʃən/
+direction(2)	D IY0 R EH1 K SH IH0 N	/diˈɹɛkʃɪn/
+direction(3)	D AY0 R EH1 K SH IH0 N	/daɪˈɹɛkʃɪn/
+direction(4)	D IH0 R EH1 K SH IH0 N	/dɪˈɹɛkʃɪn/
+dirt	D ER1 T	/dɝt/
+disappear	D IH2 S AH0 P IH1 R	/dɪsəˈpɪɹ/
+disappear(2)	D IH2 S AH0 P IY1 R	/dɪsəˈpiːɹ/
+discover	D IH0 S K AH1 V ER0	/dɪˈskʌvɚ/
+disease	D IH0 Z IY1 Z	/dɪˈziːz/
+dish	D IH1 SH	/dɪʃ/
+distance	D IH1 S T AH0 N S	/ˈdɪstəns/
+divide	D IH0 V AY1 D	/dɪˈvaɪd/
+doctor	D AA1 K T ER0	/ˈdɑktɚ/
+doctor(2)	D AO1 K T ER0	/ˈdɔktɚ/
+dollar	D AA1 L ER0	/ˈdɑlɚ/
+dollar(2)	D AO1 L ER0	/ˈdɔlɚ/
+double	D AH1 B AH0 L	/ˈdʌbəl/
+draw	D R AO1	/dɹɔ/
+dream	D R IY1 M	/dɹiːm/
+dress	D R EH1 S	/dɹɛs/
+drop	D R AA1 P	/dɹɑp/
+drop(2)	D R AO1 P	/dɹɔp/
+drug	D R AH1 G	/dɹʌɡ/
+dry	D R AY1	/dɹaɪ/
+duck	D AH1 K	/dʌk/
+duty	D UW1 T IY0	/ˈduːti/
+duty(2)	D Y UW1 T IY0	/ˈdjuːti/
+ear	IY1 R	/iːɹ/
+ear(2)	IH1 R	/ɪɹ/
+earn	ER1 N	/ɝn/
+earth	ER1 TH	/ɝθ/
+east	IY1 S T	/iːst/
+edge	EH1 JH	/ɛdʒ/
+education	EH2 JH AH0 K EY1 SH AH0 N	/ɛdʒəˈkeɪʃən/
+education(2)	EH2 JH Y UW0 K EY1 SH AH0 N	/ɛdʒjuˈkeɪʃən/
+effect	IH0 F EH1 K T	/ɪˈfɛkt/
+effect(2)	IY1 F EH0 K T	/ˈiːfɛkt/
+effect(3)	AH0 F EH1 K T	/əˈfɛkt/
+effort	EH1 F ER0 T	/ˈɛfɚt/
+egg	EH1 G	/ɛɡ/
+either	IY1 DH ER0	/ˈiːðɚ/
+either(2)	AY1 DH ER0	/ˈaɪðɚ/
+electric	IH0 L EH1 K T R IH0 K	/ɪˈlɛktɹɪk/
+element	EH1 L AH0 M AH0 N T	/ˈɛləmənt/
+else	EH1 L S	/ɛls/
+email	IY0 M EY1 L	/iˈmeɪl/
+employ	EH0 M P L OY1	/ɛmˈplɔɪ/
+employ(2)	IH0 M P L OY1	/ɪmˈplɔɪ/
+enemy	EH1 N AH0 M IY0	/ˈɛnəmi/
+energy	EH1 N ER0 JH IY0	/ˈɛnɚdʒi/
+engine	EH1 N JH AH0 N	/ˈɛndʒən/
+engine(2)	IH1 N JH AH0 N	/ˈɪndʒən/
+engineer	EH1 N JH AH0 N IH1 R	/ˈɛndʒəˈnɪɹ/
+enough	IH0 N AH1 F	/ɪˈnʌf/
+enough(2)	IY0 N AH1 F	/iˈnʌf/
+enter	EH1 N T ER0	/ˈɛntɚ/
+enter(2)	EH1 N ER0	/ˈɛnɚ/
+entire	IH0 N T AY1 ER0	/ɪnˈtaɪɚ/
+entrance	EH1 N T R AH0 N S	/ˈɛntɹəns/
+environment	IH0 N V AY1 R AH0 N M AH0 N T	/ɪnˈvaɪɹənmənt/
+equal	IY1 K W AH0 L	/ˈiːkwəl/
+equipment	IH0 K W IH1 P M AH0 N T	/ɪˈkwɪpmənt/
+error	EH1 R ER0	/ˈɛɹɚ/
+escape	IH0 S K EY1 P	/ɪˈskeɪp/
+especially	AH0 S P EH1 SH L IY0	/əˈspɛʃli/
+especially(2)	AH0 S P EH1 SH AH0 L IY0	/əˈspɛʃəli/
+essay	EH0 S EY1	/ɛˈseɪ/
+essay(2)	EH1 S EY2	/ˈɛseɪ/
+event	IH0 V EH1 N T	/ɪˈvɛnt/
+event(2)	IY0 V EH1 N T	/iˈvɛnt/
+ever	EH1 V ER0	/ˈɛvɚ/
+everybody	EH1 V R IY0 B AA2 D IY0	/ˈɛvɹibɑdi/
+everyone	EH1 V R IY0 W AH2 N	/ˈɛvɹiwʌn/
+everything	EH1 V R IY0 TH IH2 NG	/ˈɛvɹiθɪŋ/
+everywhere	EH1 V R IY0 W EH2 R	/ˈɛvɹiwɛɹ/
+everywhere(2)	EH1 V R IY0 HH W EH2 R	/ˈɛvɹihwɛɹ/
+evidence	EH1 V AH0 D AH0 N S	/ˈɛvədəns/
+exact	IH0 G Z AE1 K T	/ɪɡˈzækt/
+example	IH0 G Z AE1 M P AH0 L	/ɪɡˈzæmpəl/
+excellent	EH1 K S AH0 L AH0 N T	/ˈɛksələnt/
+except	IH0 K S EH1 P T	/ɪkˈsɛpt/
+exchange	IH0 K S CH EY1 N JH	/ɪksˈtʃeɪndʒ/
+excited	IH0 K S AY1 T AH0 D	/ɪkˈsaɪtəd/
+excited(2)	IH0 K S AY1 T IH0 D	/ɪkˈsaɪtɪd/
+exciting	IH0 K S AY1 T IH0 NG	/ɪkˈsaɪtɪŋ/
+exercise	EH1 K S ER0 S AY2 Z	/ˈɛksɚsaɪz/
+exist	IH0 G Z IH1 S T	/ɪɡˈzɪst/
+expensive	IH0 K S P EH1 N S IH0 V	/ɪkˈspɛnsɪv/
+experience	IH0 K S P IH1 R IY0 AH0 N S	/ɪkˈspɪɹiəns/
+express	IH0 K S P R EH1 S	/ɪkspˈɹɛs/
+extra	EH1 K S T R AH0	/ˈɛkstɹə/
+factory	F AE1 K T ER0 IY0	/ˈfæktɚi/
+fair	F EH1 R	/fɛɹ/
+fall	F AO1 L	/fɔl/
+fall(2)	F AA1 L	/fɑl/
+famous	F EY1 M AH0 S	/ˈfeɪməs/
+far	F AA1 R	/fɑɹ/
+farm	F AA1 R M	/fɑɹm/
+fashion	F AE1 SH AH0 N	/ˈfæʃən/
+father	F AA1 DH ER0	/ˈfɑðɚ/
+favourite	F EY1 V ER0 IH0 T	/ˈfeɪvɚɪt/
+fear	F IH1 R	/fɪɹ/
+feature	F IY1 CH ER0	/ˈfiːtʃɚ/
+feed	F IY1 D	/fiːd/
+feeling	F IY1 L IH0 NG	/ˈfiːlɪŋ/
+female	F IY1 M EY2 L	/ˈfiːmeɪl/
+field	F IY1 L D	/fiːld/
+fight	F AY1 T	/faɪt/
+file	F AY1 L	/faɪl/
+fill	F IH1 L	/fɪl/
+film	F IH1 L M	/fɪlm/
+final	F AY1 N AH0 L	/ˈfaɪnəl/
+finally	F AY1 N AH0 L IY0	/ˈfaɪnəli/
+fine	F AY1 N	/faɪn/
+finger	F IH1 NG G ER0	/ˈfɪŋɡɚ/
+fire	F AY1 ER0	/ˈfaɪɚ/
+fire(2)	F AY1 R	/faɪɹ/
+first	F ER1 S T	/fɝst/
+fit	F IH1 T	/fɪt/
+flat	F L AE1 T	/flæt/
+flight	F L AY1 T	/flaɪt/
+floor	F L AO1 R	/flɔɹ/
+focus	F OW1 K AH0 S	/ˈfoʊkəs/
+focus(2)	F OW1 K IH0 S	/ˈfoʊkɪs/
+foot	F UH1 T	/fʊt/
+football	F UH1 T B AO2 L	/ˈfʊtbɔl/
+force	F AO1 R S	/fɔɹs/
+foreign	F AO1 R AH0 N	/ˈfɔɹən/
+foreign(2)	F AA1 R AH0 N	/ˈfɑɹən/
+forest	F AO1 R AH0 S T	/ˈfɔɹəst/
+forest(2)	F AO1 R IH0 S T	/ˈfɔɹɪst/
+forgive	F ER0 G IH1 V	/fɚɡˈɪv/
+forgive(2)	F AO0 R G IH1 V	/fɔɹɡˈɪv/
+fork	F AO1 R K	/fɔɹk/
+form	F AO1 R M	/fɔɹm/
+former	F AO1 R M ER0	/ˈfɔɹmɚ/
+forward	F AO1 R W ER0 D	/ˈfɔɹwɚd/
+freedom	F R IY1 D AH0 M	/fˈɹiːdəm/
+fresh	F R EH1 SH	/fɹɛʃ/
+friendly	F R EH1 N D L IY0	/fˈɹɛndli/
+friendly(2)	F R EH1 N L IY0	/fˈɹɛnli/
+front	F R AH1 N T	/fɹʌnt/
+fruit	F R UW1 T	/fɹuːt/
+fun	F AH1 N	/fʌn/
+funny	F AH1 N IY0	/ˈfʌni/
+future	F Y UW1 CH ER0	/ˈfjuːtʃɚ/
+gain	G EY1 N	/ɡeɪn/
+garden	G AA1 R D AH0 N	/ɡˈɑɹdən/
+gas	G AE1 S	/ɡæs/
+gate	G EY1 T	/ɡeɪt/
+general	JH EH1 N ER0 AH0 L	/ˈdʒɛnɚəl/
+general(2)	JH EH1 N R AH0 L	/ˈdʒɛnɹəl/
+gift	G IH1 F T	/ɡɪft/
+girl	G ER1 L	/ɡɝl/
+glad	G L AE1 D	/ɡlæd/
+glass	G L AE1 S	/ɡlæs/
+gold	G OW1 L D	/ɡoʊld/
+goodbye	G UH2 D B AY1	/ɡʊdˈbaɪ/
+government	G AH1 V ER0 M AH0 N T	/ɡˈʌvɚmənt/
+government(2)	G AH1 V ER0 N M AH0 N T	/ɡˈʌvɚnmənt/
+grade	G R EY1 D	/ɡɹeɪd/
+grandparent	G R AE1 N D P EH2 R AH0 N T	/ɡˈɹændpɛɹənt/
+grass	G R AE1 S	/ɡɹæs/
+green	G R IY1 N	/ɡɹiːn/
+grey	G R EY1	/ɡɹeɪ/
+ground	G R AW1 N D	/ɡɹaʊnd/
+guess	G EH1 S	/ɡɛs/
+guest	G EH1 S T	/ɡɛst/
+guide	G AY1 D	/ɡaɪd/
+gun	G AH1 N	/ɡʌn/
+hair	HH EH1 R	/hɛɹ/
+half	HH AE1 F	/hæf/
+hall	HH AO1 L	/hɔl/
+hang	HH AE1 NG	/hæŋ/
+hat	HH AE1 T	/hæt/
+heat	HH IY1 T	/hiːt/
+heavy	HH EH1 V IY0	/ˈhɛvi/
+height	HH AY1 T	/haɪt/
+hello	HH AH0 L OW1	/həˈloʊ/
+hello(2)	HH EH0 L OW1	/hɛˈloʊ/
+hero	HH IH1 R OW0	/ˈhɪɹoʊ/
+hero(2)	HH IY1 R OW0	/ˈhiːɹoʊ/
+hill	HH IH1 L	/hɪl/
+history	HH IH1 S T ER0 IY0	/ˈhɪstɚi/
+history(2)	HH IH1 S T R IY0	/ˈhɪstɹi/
+hit	HH IH1 T	/hɪt/
+hobby	HH AA1 B IY0	/ˈhɑbi/
+hole	HH OW1 L	/hoʊl/
+holiday	HH AA1 L AH0 D EY2	/ˈhɑlədeɪ/
+holiday(2)	HH AA1 L IH0 D EY2	/ˈhɑlɪdeɪ/
+homework	HH OW1 M W ER2 K	/ˈhoʊmwɝk/
+honest	AA1 N AH0 S T	/ˈɑnəst/
+hope	HH OW1 P	/hoʊp/
+horse	HH AO1 R S	/hɔɹs/
+hospital	HH AA1 S P IH2 T AH0 L	/ˈhɑspɪtəl/
+hotel	HH OW0 T EH1 L	/hoʊˈtɛl/
+however	HH AW2 EH1 V ER0	/haʊˈɛvɚ/
+human	HH Y UW1 M AH0 N	/ˈhjuːmən/
+human(2)	Y UW1 M AH0 N	/ˈjuːmən/
+hundred	HH AH1 N D R AH0 D	/ˈhʌndɹəd/
+hundred(2)	HH AH1 N D R IH0 D	/ˈhʌndɹɪd/
+hundred(3)	HH AH1 N ER0 D	/ˈhʌnɚd/
+hundred(4)	HH AH1 N D ER0 D	/ˈhʌndɚd/
+hungry	HH AH1 NG G R IY0	/ˈhʌŋɡɹi/
+hunt	HH AH1 N T	/hʌnt/
+hurry	HH ER1 IY0	/ˈhɝi/
+husband	HH AH1 Z B AH0 N D	/ˈhʌzbənd/
+ice	AY1 S	/aɪs/
+ill	IH1 L	/ɪl/
+important	IH2 M P AO1 R T AH0 N T	/ɪmˈpɔɹtənt/
+indeed	IH2 N D IY1 D	/ɪnˈdiːd/
+industry	IH1 N D AH0 S T R IY0	/ˈɪndəstɹi/
+influence	IH1 N F L UW0 AH0 N S	/ˈɪnfluəns/
+inform	IH2 N F AO1 R M	/ɪnˈfɔɹm/
+information	IH2 N F ER0 M EY1 SH AH0 N	/ɪnfɚˈmeɪʃən/
+information(2)	IH0 N F AO1 R M EY1 SH AH0 N	/ɪnˈfɔɹˈmeɪʃən/
+inside	IH2 N S AY1 D	/ɪnˈsaɪd/
+inside(2)	IH1 N S AY2 D	/ˈɪnsaɪd/
+instead	IH2 N S T EH1 D	/ɪnˈstɛd/
+interest	IH1 N T R AH0 S T	/ˈɪntɹəst/
+interest(2)	IH1 N T R IH0 S T	/ˈɪntɹɪst/
+interest(3)	IH1 N T ER0 AH0 S T	/ˈɪntɚəst/
+interest(4)	IH1 N T ER0 IH0 S T	/ˈɪntɚɪst/
+interesting	IH1 N T R AH0 S T IH0 NG	/ˈɪntɹəstɪŋ/
+interesting(2)	IH1 N T R IH0 S T IH0 NG	/ˈɪntɹɪstɪŋ/
+interesting(3)	IH1 N T ER0 AH0 S T IH0 NG	/ˈɪntɚəstɪŋ/
+interesting(4)	IH1 N T ER0 IH0 S T IH0 NG	/ˈɪntɚɪstɪŋ/
+international	IH2 N T ER0 N AE1 SH AH0 N AH0 L	/ɪntɚˈnæʃənəl/
+international(2)	IH2 N ER0 N AE1 SH AH0 N AH0 L	/ɪnɚˈnæʃənəl/
+internet	IH1 N T ER0 N EH2 T	/ˈɪntɚnɛt/
+interview	IH1 N T ER0 V Y UW2	/ˈɪntɚvjuː/
+introduce	IH2 N T R AH0 D UW1 S	/ɪntɹəˈduːs/
+introduce(2)	IH2 N T R OW0 D UW1 S	/ɪntɹoʊˈduːs/
+invent	IH2 N V EH1 N T	/ɪnˈvɛnt/
+invite	IH2 N V AY1 T	/ɪnˈvaɪt/
+island	AY1 L AH0 N D	/ˈaɪlənd/
+issue	IH1 SH UW0	/ˈɪʃu/
+item	AY1 T AH0 M	/ˈaɪtəm/
+jacket	JH AE1 K AH0 T	/ˈdʒækət/
+jacket(2)	JH AE1 K IH0 T	/ˈdʒækɪt/
+joke	JH OW1 K	/dʒoʊk/
+journey	JH ER1 N IY0	/ˈdʒɝni/
+juice	JH UW1 S	/dʒuːs/
+jump	JH AH1 M P	/dʒʌmp/
+key	K IY1	/kiː/
+kick	K IH1 K	/kɪk/
+kid	K IH1 D	/kɪd/
+kill	K IH1 L	/kɪl/
+kind	K AY1 N D	/kaɪnd/
+king	K IH1 NG	/kɪŋ/
+kiss	K IH1 S	/kɪs/
+kitchen	K IH1 CH AH0 N	/ˈkɪtʃən/
+knee	N IY1	/niː/
+knife	N AY1 F	/naɪf/
+knock	N AA1 K	/nɑk/
+knowledge	N AA1 L AH0 JH	/ˈnɑlədʒ/
+knowledge(2)	N AA1 L IH0 JH	/ˈnɑlɪdʒ/
+lack	L AE1 K	/læk/
+lady	L EY1 D IY0	/ˈleɪdi/
+lake	L EY1 K	/leɪk/
+land	L AE1 N D	/lænd/
+large	L AA1 R JH	/lɑɹdʒ/
+last	L AE1 S T	/læst/
+last(2)	L AE1 S	/læs/
+laugh	L AE1 F	/læf/
+law	L AO1	/lɔ/
+law(2)	L AA1	/lɑ/
+lawyer	L AO1 Y ER0	/ˈlɔjɚ/
+lawyer(2)	L OY1 ER0	/ˈlɔɪɚ/
+lazy	L EY1 Z IY0	/ˈleɪzi/
+leader	L IY1 D ER0	/ˈliːdɚ/
+leaf	L IY1 F	/liːf/
+least	L IY1 S T	/liːst/
+leg	L EH1 G	/lɛɡ/
+legal	L IY1 G AH0 L	/ˈliːɡəl/
+lemon	L EH1 M AH0 N	/ˈlɛmən/
+length	L EH1 NG K TH	/lɛŋkθ/
+length(2)	L EH1 NG TH	/lɛŋθ/
+less	L EH1 S	/lɛs/
+lesson	L EH1 S AH0 N	/ˈlɛsən/
+let	L EH1 T	/lɛt/
+letter	L EH1 T ER0	/ˈlɛtɚ/
+library	L AY1 B R EH0 R IY2	/ˈlaɪbɹɛɹiː/
+lie	L AY1	/laɪ/
+lift	L IH1 F T	/lɪft/
+likely	L AY1 K L IY0	/ˈlaɪkli/
+limit	L IH1 M AH0 T	/ˈlɪmət/
+line	L AY1 N	/laɪn/
+lion	L AY1 AH0 N	/ˈlaɪən/
+lip	L IH1 P	/lɪp/
+list	L IH1 S T	/lɪst/
+local	L OW1 K AH0 L	/ˈloʊkəl/
+lock	L AA1 K	/lɑk/
+lonely	L OW1 N L IY0	/ˈloʊnli/
+lot	L AA1 T	/lɑt/
+lot(2)	L AO1 T	/lɔt/
+loud	L AW1 D	/laʊd/
+luck	L AH1 K	/lʌk/
+lucky	L AH1 K IY0	/ˈlʌki/
+lunch	L AH1 N CH	/lʌntʃ/
+machine	M AH0 SH IY1 N	/məˈʃiːn/
+magazine	M AE1 G AH0 Z IY2 N	/ˈmæɡəziːn/
+main	M EY1 N	/meɪn/
+mainly	M EY1 N L IY0	/ˈmeɪnli/
+male	M EY1 L	/meɪl/
+manager	M AE1 N AH0 JH ER0	/ˈmænədʒɚ/
+manager(2)	M AE1 N IH0 JH ER0	/ˈmænɪdʒɚ/
+map	M AE1 P	/mæp/
+march	M AA1 R CH	/mɑɹtʃ/
+mark	M AA1 R K	/mɑɹk/
+marriage	M EH1 R IH0 JH	/ˈmɛɹɪdʒ/
+married	M EH1 R IY0 D	/ˈmɛɹid/
+match	M AE1 CH	/mætʃ/
+material	M AH0 T IH1 R IY0 AH0 L	/məˈtɪɹiəl/
+maths		/mæθs/	; model
+maybe	M EY1 B IY0	/ˈmeɪbi/
+meal	M IY1 L	/miːl/
+mean	M IY1 N	/miːn/
+meaning	M IY1 N IH0 NG	/ˈmiːnɪŋ/
+meat	M IY1 T	/miːt/
+medical	M EH1 D AH0 K AH0 L	/ˈmɛdəkəl/
+medical(2)	M EH1 D IH0 K AH0 L	/ˈmɛdɪkəl/
+medicine	M EH1 D AH0 S AH0 N	/ˈmɛdəsən/
+member	M EH1 M B ER0	/ˈmɛmbɚ/
+memory	M EH1 M ER0 IY0	/ˈmɛmɚi/
+menu	M EH1 N Y UW0	/ˈmɛnju/
+message	M EH1 S AH0 JH	/ˈmɛsədʒ/
+message(2)	M EH1 S IH0 JH	/ˈmɛsɪdʒ/
+metal	M EH1 T AH0 L	/ˈmɛtəl/
+method	M EH1 TH AH0 D	/ˈmɛθəd/
+middle	M IH1 D AH0 L	/ˈmɪdəl/
+midnight	M IH1 D N AY2 T	/ˈmɪdnaɪt/
+mile	M AY1 L	/maɪl/
+mine	M AY1 N	/maɪn/
+miss	M IH1 S	/mɪs/
+mistake	M IH0 S T EY1 K	/mɪˈsteɪk/
+mix	M IH1 K S	/mɪks/
+mobile	M OW1 B AH0 L	/ˈmoʊbəl/
+model	M AA1 D AH0 L	/ˈmɑdəl/
+modern	M AA1 D ER0 N	/ˈmɑdɚn/
+monday	M AH1 N D IY0	/ˈmʌndi/
+monday(2)	M AH1 N D EY2	/ˈmʌndeɪ/
+monkey	M AH1 NG K IY0	/ˈmʌŋki/
+mother	M AH1 DH ER0	/ˈmʌðɚ/
+mountain	M AW1 N T AH0 N	/ˈmaʊntən/
+mouse	M AW1 S	/maʊs/
+mouth	M AW1 TH	/maʊθ/
+movie	M UW1 V IY0	/ˈmuːvi/
+narrow	N EH1 R OW0	/ˈnɛɹoʊ/
+narrow(2)	N AE1 R OW0	/ˈnæɹoʊ/
+nation	N EY1 SH AH0 N	/ˈneɪʃən/
+national	N AE1 SH AH0 N AH0 L	/ˈnæʃənəl/
+national(2)	N AE1 SH N AH0 L	/ˈnæʃnəl/
+natural	N AE1 CH ER0 AH0 L	/ˈnætʃɚəl/
+natural(2)	N AE1 CH R AH0 L	/ˈnætʃɹəl/
+nature	N EY1 CH ER0	/ˈneɪtʃɚ/
+nearly	N IH1 R L IY0	/ˈnɪɹli/
+necessary	N EH1 S AH0 S EH2 R IY0	/ˈnɛsəsɛɹi/
+neck	N EH1 K	/nɛk/
+neighbour	N EY1 B ER0	/ˈneɪbɚ/
+neither	N IY1 DH ER0	/ˈniːðɚ/
+neither(2)	N AY1 DH ER0	/ˈnaɪðɚ/
+nervous	N ER1 V AH0 S	/ˈnɝvəs/
+net	N EH1 T	/nɛt/
+news	N UW1 Z	/nuːz/
+news(2)	N Y UW1 Z	/njuːz/
+next	N EH1 K S T	/nɛkst/
+next(2)	N EH1 K S	/nɛks/
+nobody	N OW1 B AA2 D IY2	/ˈnoʊbɑdiː/
+nobody(2)	N OW1 B AH0 D IY0	/ˈnoʊbədi/
+noise	N OY1 Z	/nɔɪz/
+noon	N UW1 N	/nuːn/
+normal	N AO1 R M AH0 L	/ˈnɔɹməl/
+north	N AO1 R TH	/nɔɹθ/
+nose	N OW1 Z	/noʊz/
+note	N OW1 T	/noʊt/
+nothing	N AH1 TH IH0 NG	/ˈnʌθɪŋ/
+notice	N OW1 T AH0 S	/ˈnoʊtəs/
+notice(2)	N OW1 T IH0 S	/ˈnoʊtɪs/
+novel	N AA1 V AH0 L	/ˈnɑvəl/
+nurse	N ER1 S	/nɝs/
+object	AA1 B JH EH0 K T	/ˈɑbdʒɛkt/
+object(2)	AH0 B JH EH1 K T	/əbˈdʒɛkt/
+ocean	OW1 SH AH0 N	/ˈoʊʃən/
+office	AO1 F IH0 S	/ˈɔfɪs/
+oil	OY1 L	/ɔɪl/
+onion	AH1 N Y AH0 N	/ˈʌnjən/
+online	AO1 N L AY2 N	/ˈɔnlaɪn/
+opinion	AH0 P IH1 N Y AH0 N	/əˈpɪnjən/
+opportunity	AA2 P ER0 T UW1 N AH0 T IY0	/ɑpɚˈtuːnəti/
+opposite	AA1 P AH0 Z AH0 T	/ˈɑpəzət/
+opposite(2)	AA1 P Z AH0 T	/ˈɑpzət/
+option	AA1 P SH AH0 N	/ˈɑpʃən/
+option(2)	AO1 P SH AH0 N	/ˈɔpʃən/
+orange	AO1 R AH0 N JH	/ˈɔɹəndʒ/
+orange(2)	AO1 R IH0 N JH	/ˈɔɹɪndʒ/
+ordinary	AO1 R D AH0 N EH2 R IY0	/ˈɔɹdənɛɹi/
+organize	AO1 R G AH0 N AY2 Z	/ˈɔɹɡənaɪz/
+outside	AW1 T S AY1 D	/ˈaʊtˈsaɪd/
+oven	AH1 V AH0 N	/ˈʌvən/
+owner	OW1 N ER0	/ˈoʊnɚ/
+pack	P AE1 K	/pæk/
+page	P EY1 JH	/peɪdʒ/
+pain	P EY1 N	/peɪn/
+paint	P EY1 N T	/peɪnt/
+pair	P EH1 R	/pɛɹ/
+paper	P EY1 P ER0	/ˈpeɪpɚ/
+parent	P EH1 R AH0 N T	/ˈpɛɹənt/
+park	P AA1 R K	/pɑɹk/
+partner	P AA1 R T N ER0	/ˈpɑɹtnɚ/
+party	P AA1 R T IY0	/ˈpɑɹti/
+passenger	P AE1 S AH0 N JH ER0	/ˈpæsəndʒɚ/
+past	P AE1 S T	/pæst/
+path	P AE1 TH	/pæθ/
+patient	P EY1 SH AH0 N T	/ˈpeɪʃənt/
+pattern	P AE1 T ER0 N	/ˈpætɚn/
+peace	P IY1 S	/piːs/
+pen	P EH1 N	/pɛn/
+pencil	P EH1 N S AH0 L	/ˈpɛnsəl/
+pepper	P EH1 P ER0	/ˈpɛpɚ/
+per	P ER1	/pɝ/
+perfect	P ER0 F EH1 K T	/pɚˈfɛkt/
+perfect(2)	P ER1 F IH2 K T	/ˈpɝfɪkt/
+perform	P ER0 F AO1 R M	/pɚˈfɔɹm/
+perhaps	P ER0 HH AE1 P S	/pɚˈhæps/
+period	P IH1 R IY0 AH0 D	/ˈpɪɹiəd/
+personal	P ER1 S IH0 N AH0 L	/ˈpɝsɪnəl/
+pet	P EH1 T	/pɛt/
+phone	F OW1 N	/foʊn/
+photo	F OW1 T OW2	/ˈfoʊtoʊ/
+phrase	F R EY1 Z	/fɹeɪz/
+pick	P IH1 K	/pɪk/
+piece	P IY1 S	/piːs/
+pig	P IH1 G	/pɪɡ/
+pink	P IH1 NG K	/pɪŋk/
+plane	P L EY1 N	/pleɪn/
+plant	P L AE1 N T	/plænt/
+plastic	P L AE1 S T IH0 K	/ˈplæstɪk/
+plate	P L EY1 T	/pleɪt/
+player	P L EY1 ER0	/ˈpleɪɚ/
+please	P L IY1 Z	/pliːz/
+pleasure	P L EH1 ZH ER0	/ˈplɛʒɚ/
+plenty	P L EH1 N T IY0	/ˈplɛnti/
+plenty(2)	P L EH1 N IY0	/ˈplɛni/
+pocket	P AA1 K AH0 T	/ˈpɑkət/
+poem	P OW1 AH0 M	/ˈpoʊəm/
+police	P AH0 L IY1 S	/pəˈliːs/
+polite	P AH0 L AY1 T	/pəˈlaɪt/
+politics	P AA1 L AH0 T IH2 K S	/ˈpɑlətɪks/
+pool	P UW1 L	/puːl/
+popular	P AA1 P Y AH0 L ER0	/ˈpɑpjəlɚ/
+population	P AA2 P Y AH0 L EY1 SH AH0 N	/pɑpjəˈleɪʃən/
+position	P AH0 Z IH1 SH AH0 N	/pəˈzɪʃən/
+positive	P AA1 Z AH0 T IH0 V	/ˈpɑzətɪv/
+possible	P AA1 S AH0 B AH0 L	/ˈpɑsəbəl/
+post	P OW1 S T	/poʊst/
+pot	P AA1 T	/pɑt/
+potato	P AH0 T EY1 T OW2	/pəˈteɪtoʊ/
+pound	P AW1 N D	/paʊnd/
+practice	P R AE1 K T AH0 S	/pˈɹæktəs/
+practice(2)	P R AE1 K T IH0 S	/pˈɹæktɪs/
+present	P R EH1 Z AH0 N T	/pˈɹɛzənt/
+present(2)	P R IY0 Z EH1 N T	/pɹiˈzɛnt/
+present(3)	P ER0 Z EH1 N T	/pɚˈzɛnt/
+pretty	P R IH1 T IY0	/pˈɹɪti/
+prevent	P R IH0 V EH1 N T	/pɹɪˈvɛnt/
+prevent(2)	P R IY0 V EH1 N T	/pɹiˈvɛnt/
+primary	P R AY1 M EH2 R IY0	/pˈɹaɪmɛɹi/
+print	P R IH1 N T	/pɹɪnt/
+prison	P R IH1 Z AH0 N	/pˈɹɪzən/
+private	P R AY1 V AH0 T	/pˈɹaɪvət/
+prize	P R AY1 Z	/pɹaɪz/
+probably	P R AA1 B AH0 B L IY2	/pˈɹɑbəbliː/
+probably(2)	P R AA1 B L IY0	/pˈɹɑbli/
+process	P R AA1 S EH2 S	/pˈɹɑsɛs/
+process(2)	P R AO1 S EH2 S	/pˈɹɔsɛs/
+programme	P R OW1 G R AE2 M	/pˈɹoʊɡɹæm/
+proper	P R AA1 P ER0	/pˈɹɑpɚ/
+protect	P R AH0 T EH1 K T	/pɹəˈtɛkt/
+proud	P R AW1 D	/pɹaʊd/
+public	P AH1 B L IH0 K	/ˈpʌblɪk/
+pull	P UH1 L	/pʊl/
+punish	P AH1 N IH0 SH	/ˈpʌnɪʃ/
+pupil	P Y UW1 P AH0 L	/ˈpjuːpəl/
+purchase	P ER1 CH AH0 S	/ˈpɝtʃəs/
+purpose	P ER1 P AH0 S	/ˈpɝpəs/
+push	P UH1 SH	/pʊʃ/
+quality	K W AA1 L AH0 T IY0	/ˈkwɑləti/
+quarter	K W AO1 R T ER0	/ˈkwɔɹtɚ/
+queen	K W IY1 N	/kwiːn/
+quick	K W IH1 K	/kwɪk/
+quiet	K W AY1 AH0 T	/ˈkwaɪət/
+quite	K W AY1 T	/kwaɪt/
+race	R EY1 S	/ɹeɪs/
+radio	R EY1 D IY0 OW2	/ˈɹeɪdioʊ/
+railway	R EY1 L W EY2	/ˈɹeɪlweɪ/
+rain	R EY1 N	/ɹeɪn/
+raise	R EY1 Z	/ɹeɪz/
+reach	R IY1 CH	/ɹiːtʃ/
+real	R IY1 L	/ɹiːl/
+realize	R IY1 AH0 L AY2 Z	/ˈɹiːəlaɪz/
+recent	R IY1 S AH0 N T	/ˈɹiːsənt/
+recipe	R EH1 S AH0 P IY0	/ˈɹɛsəpi/
+recognize	R EH1 K AH0 G N AY2 Z	/ˈɹɛkəɡnaɪz/
+red	R EH1 D	/ɹɛd/
+refer	R AH0 F ER1	/ɹəˈfɝ/
+refer(2)	R IH0 F ER1	/ɹɪˈfɝ/
+region	R IY1 JH AH0 N	/ˈɹiːdʒən/
+regular	R EH1 G Y AH0 L ER0	/ˈɹɛɡjəlɚ/
+regular(2)	R EY1 G Y AH0 L ER0	/ˈɹeɪɡjəlɚ/
+relate	R IH0 L EY1 T	/ɹɪˈleɪt/
+relate(2)	R IY0 L EY1 T	/ɹiˈleɪt/
+relationship	R IY0 L EY1 SH AH0 N SH IH2 P	/ɹiˈleɪʃənʃɪp/
+relax	R IH0 L AE1 K S	/ɹɪˈlæks/
+relax(2)	R IY0 L AE1 K S	/ɹiˈlæks/
+release	R IY0 L IY1 S	/ɹiˈliːs/
+remain	R IH0 M EY1 N	/ɹɪˈmeɪn/
+remain(2)	R IY0 M EY1 N	/ɹiˈmeɪn/
+remind	R IY0 M AY1 N D	/ɹiˈmaɪnd/
+remove	R IY0 M UW1 V	/ɹiˈmuːv/
+rent	R EH1 N T	/ɹɛnt/
+repair	R IH0 P EH1 R	/ɹɪˈpɛɹ/
+repeat	R IH0 P IY1 T	/ɹɪˈpiːt/
+repeat(2)	R IY0 P IY1 T	/ɹiˈpiːt/
+replace	R IY2 P L EY1 S	/ɹiːˈpleɪs/
+replace(2)	ER0 P L EY1 S	/ɚˈpleɪs/
+represent	R EH2 P R IH0 Z EH1 N T	/ɹɛpɹɪˈzɛnt/
+request	R IH0 K W EH1 S T	/ɹɪˈkwɛst/
+request(2)	R IY0 K W EH1 S T	/ɹiˈkwɛst/
+research	R IY0 S ER1 CH	/ɹiˈsɝtʃ/
+research(2)	R IY1 S ER0 CH	/ˈɹiːsɚtʃ/
+respect	R IH0 S P EH1 K T	/ɹɪˈspɛkt/
+respect(2)	R IY0 S P EH1 K T	/ɹiˈspɛkt/
+restaurant	R EH1 S T ER0 AA2 N T	/ˈɹɛstɚɑnt/
+restaurant(2)	R EH1 S T R AA2 N T	/ˈɹɛstɹɑnt/
+rice	R AY1 S	/ɹaɪs/
+ride	R AY1 D	/ɹaɪd/
+ring	R IH1 NG	/ɹɪŋ/
+rise	R AY1 Z	/ɹaɪz/
+risk	R IH1 S K	/ɹɪsk/
+rock	R AA1 K	/ɹɑk/
+roll	R OW1 L	/ɹoʊl/
+roof	R UW1 F	/ɹuːf/
+roof(2)	R UH1 F	/ɹʊf/
+root	R UW1 T	/ɹuːt/
+rope	R OW1 P	/ɹoʊp/
+round	R AW1 N D	/ɹaʊnd/
+route	R UW1 T	/ɹuːt/
+route(2)	R AW1 T	/ɹaʊt/
+row	R OW1	/ɹoʊ/
+rub	R AH1 B	/ɹʌb/
+rule	R UW1 L	/ɹuːl/
+rural	R UH1 R AH0 L	/ˈɹʊɹəl/
+rush	R AH1 SH	/ɹʌʃ/
+safe	S EY1 F	/seɪf/
+sail	S EY1 L	/seɪl/
+salad	S AE1 L AH0 D	/ˈsæləd/
+salary	S AE1 L ER0 IY0	/ˈsælɚi/
+sale	S EY1 L	/seɪl/
+salt	S AO1 L T	/sɔlt/
+sand	S AE1 N D	/sænd/
+scene	S IY1 N	/siːn/
+schedule	S K EH1 JH UH0 L	/ˈskɛdʒʊl/
+schedule(2)	S K EH1 JH UW0 L	/ˈskɛdʒul/
+science	S AY1 AH0 N S	/ˈsaɪəns/
+score	S K AO1 R	/skɔɹ/
+search	S ER1 CH	/sɝtʃ/
+season	S IY1 Z AH0 N	/ˈsiːzən/
+seat	S IY1 T	/siːt/
+secret	S IY1 K R AH0 T	/ˈsiːkɹət/
+secret(2)	S IY1 K R IH0 T	/ˈsiːkɹɪt/
+section	S EH1 K SH AH0 N	/ˈsɛkʃən/
+seed	S IY1 D	/siːd/
+sense	S EH1 N S	/sɛns/
+sentence	S EH1 N T AH0 N S	/ˈsɛntəns/
+separate	S EH1 P ER0 EY2 T	/ˈsɛpɚeɪt/
+separate(2)	S EH1 P ER0 IH0 T	/ˈsɛpɚɪt/
+separate(3)	S EH1 P R AH0 T	/ˈsɛpɹət/
+serious	S IH1 R IY0 AH0 S	/ˈsɪɹiəs/
+serve	S ER1 V	/sɝv/
+set	S EH1 T	/sɛt/
+settle	S EH1 T AH0 L	/ˈsɛtəl/
+several	S EH1 V R AH0 L	/ˈsɛvɹəl/
+several(2)	S EH1 V ER0 AH0 L	/ˈsɛvɚəl/
+shake	SH EY1 K	/ʃeɪk/
+shape	SH EY1 P	/ʃeɪp/
+sharp	SH AA1 R P	/ʃɑɹp/
+sheep	SH IY1 P	/ʃiːp/
+shelf	SH EH1 L F	/ʃɛlf/
+shine	SH AY1 N	/ʃaɪn/
+ship	SH IH1 P	/ʃɪp/
+shirt	SH ER1 T	/ʃɝt/
+shoe	SH UW1	/ʃuː/
+shop	SH AA1 P	/ʃɑp/
+shoulder	SH OW1 L D ER0	/ˈʃoʊldɚ/
+shout	SH AW1 T	/ʃaʊt/
+shower	SH AW1 ER0	/ˈʃaʊɚ/
+shut	SH AH1 T	/ʃʌt/
+sick	S IH1 K	/sɪk/
+side	S AY1 D	/saɪd/
+sight	S AY1 T	/saɪt/
+sign	S AY1 N	/saɪn/
+silver	S IH1 L V ER0	/ˈsɪlvɚ/
+similar	S IH1 M AH0 L ER0	/ˈsɪməlɚ/
+simple	S IH1 M P AH0 L	/ˈsɪmpəl/
+singer	S IH1 NG ER0	/ˈsɪŋɚ/
+single	S IH1 NG G AH0 L	/ˈsɪŋɡəl/
+sister	S IH1 S T ER0	/ˈsɪstɚ/
+sit	S IH1 T	/sɪt/
+site	S AY1 T	/saɪt/
+situation	S IH2 CH UW0 EY1 SH AH0 N	/sɪtʃuˈeɪʃən/
+size	S AY1 Z	/saɪz/
+skill	S K IH1 L	/skɪl/
+skin	S K IH1 N	/skɪn/
+skirt	S K ER1 T	/skɝt/
+slice	S L AY1 S	/slaɪs/
+slight	S L AY1 T	/slaɪt/
+slip	S L IH1 P	/slɪp/
+smart	S M AA1 R T	/smɑɹt/
+smell	S M EH1 L	/smɛl/
+smile	S M AY1 L	/smaɪl/
+smoke	S M OW1 K	/smoʊk/
+snow	S N OW1	/snoʊ/
+soap	S OW1 P	/soʊp/
+social	S OW1 SH AH0 L	/ˈsoʊʃəl/
+society	S AH0 S AY1 AH0 T IY0	/səˈsaɪəti/
+sock	S AA1 K	/sɑk/
+soft	S AA1 F T	/sɑft/
+soft(2)	S AO1 F T	/sɔft/
+soil	S OY1 L	/sɔɪl/
+soldier	S OW1 L JH ER0	/ˈsoʊldʒɚ/
+somebody	S AH1 M B AA2 D IY0	/ˈsʌmbɑdi/
+somebody(2)	S AH1 M B AH0 D IY2	/ˈsʌmbədiː/
+someone	S AH1 M W AH2 N	/ˈsʌmwʌn/
+something	S AH1 M TH IH0 NG	/ˈsʌmθɪŋ/
+son	S AH1 N	/sʌn/
+song	S AO1 NG	/sɔŋ/
+sorry	S AA1 R IY0	/ˈsɑɹi/
+sort	S AO1 R T	/sɔɹt/
+sound	S AW1 N D	/saʊnd/
+soup	S UW1 P	/suːp/
+south	S AW1 TH	/saʊθ/
+space	S P EY1 S	/speɪs/
+special	S P EH1 SH AH0 L	/ˈspɛʃəl/
+speech	S P IY1 CH	/spiːtʃ/
+speed	S P IY1 D	/spiːd/
+spell	S P EH1 L	/spɛl/
+spider	S P AY1 D ER0	/ˈspaɪdɚ/
+spirit	S P IH1 R AH0 T	/ˈspɪɹət/
+spirit(2)	S P IH1 R IH0 T	/ˈspɪɹɪt/
+spoon	S P UW1 N	/spuːn/
+spot	S P AA1 T	/spɑt/
+spring	S P R IH1 NG	/spɹɪŋ/
+spring(2)	S P ER0 IH1 NG	/spɚˈɪŋ/
+square	S K W EH1 R	/skwɛɹ/
+staff	S T AE1 F	/stæf/
+stage	S T EY1 JH	/steɪdʒ/
+stairs	S T EH1 R Z	/stɛɹz/
+stand	S T AE1 N D	/stænd/
+star	S T AA1 R	/stɑɹ/
+state	S T EY1 T	/steɪt/
+station	S T EY1 SH AH0 N	/ˈsteɪʃən/
+steal	S T IY1 L	/stiːl/
+steel	S T IY1 L	/stiːl/
+step	S T EH1 P	/stɛp/
+stick	S T IH1 K	/stɪk/
+stomach	S T AH1 M AH0 K	/ˈstʌmək/
+stone	S T OW1 N	/stoʊn/
+store	S T AO1 R	/stɔɹ/
+storm	S T AO1 R M	/stɔɹm/
+straight	S T R EY1 T	/stɹeɪt/
+strange	S T R EY1 N JH	/stɹeɪndʒ/
+strength	S T R EH1 NG K TH	/stɹɛŋkθ/
+strength(2)	S T R EH1 NG TH	/stɹɛŋθ/
+stress	S T R EH1 S	/stɹɛs/
+strict	S T R IH1 K T	/stɹɪkt/
+student	S T UW1 D AH0 N T	/ˈstuːdənt/
+stupid	S T UW1 P AH0 D	/ˈstuːpəd/
+stupid(2)	S T UW1 P IH0 D	/ˈstuːpɪd/
+style	S T AY1 L	/staɪl/
+subject	S AH0 B JH EH1 K T	/səbˈdʒɛkt/
+subject(2)	S AH1 B JH IH0 K T	/ˈsʌbdʒɪkt/
+succeed	S AH0 K S IY1 D	/səkˈsiːd/
+success	S AH0 K S EH1 S	/səkˈsɛs/
+sudden	S AH1 D AH0 N	/ˈsʌdən/
+suffer	S AH1 F ER0	/ˈsʌfɚ/
+sugar	SH UH1 G ER0	/ˈʃʊɡɚ/
+suit	S UW1 T	/suːt/
+summer	S AH1 M ER0	/ˈsʌmɚ/
+supermarket	S UW1 P ER0 M AA2 R K IH0 T	/ˈsuːpɚmɑɹkɪt/
+supply	S AH0 P L AY1	/səˈplaɪ/
+suppose	S AH0 P OW1 Z	/səˈpoʊz/
+surface	S ER1 F AH0 S	/ˈsɝfəs/
+surprise	S ER0 P R AY1 Z	/sɚpˈɹaɪz/
+surprise(2)	S AH0 P R AY1 Z	/səpˈɹaɪz/
+surround	S ER0 AW1 N D	/sɚˈaʊnd/
+sweet	S W IY1 T	/swiːt/
+swim	S W IH1 M	/swɪm/
+switch	S W IH1 CH	/swɪtʃ/
+system	S IH1 S T AH0 M	/ˈsɪstəm/
+table	T EY1 B AH0 L	/ˈteɪbəl/
+tall	T AO1 L	/tɔl/
+taste	T EY1 S T	/teɪst/
+tax	T AE1 K S	/tæks/
+teacher	T IY1 CH ER0	/ˈtiːtʃɚ/
+tear	T EH1 R	/tɛɹ/
+tear(2)	T IH1 R	/tɪɹ/
+technology	T EH0 K N AA1 L AH0 JH IY0	/tɛkˈnɑlədʒi/
+teeth	T IY1 TH	/tiːθ/
+telephone	T EH1 L AH0 F OW2 N	/ˈtɛləfoʊn/
+television	T EH1 L AH0 V IH2 ZH AH0 N	/ˈtɛləvɪʒən/
+temperature	T EH1 M P R AH0 CH ER0	/ˈtɛmpɹətʃɚ/
+temperature(2)	T EH1 M P ER0 AH0 CH ER0	/ˈtɛmpɚətʃɚ/
+tennis	T EH1 N AH0 S	/ˈtɛnəs/
+tennis(2)	T EH1 N IH0 S	/ˈtɛnɪs/
+term	T ER1 M	/tɝm/
+terrible	T EH1 R AH0 B AH0 L	/ˈtɛɹəbəl/
+text	T EH1 K S T	/tɛkst/
+thank	TH AE1 NG K	/θæŋk/
+theatre	TH IY1 AH0 T ER0	/ˈθiːətɚ/
+theme	TH IY1 M	/θiːm/
+therefore	DH EH1 R F AO2 R	/ˈðɛɹfɔɹ/
+thick	TH IH1 K	/θɪk/
+thin	TH IH1 N	/θɪn/
+third	TH ER1 D	/θɝd/
+thirsty	TH ER1 S T IY0	/ˈθɝsti/
+thought	TH AO1 T	/θɔt/
+thousand	TH AW1 Z AH0 N D	/ˈθaʊzənd/
+thousand(2)	TH AW1 Z AH0 N	/ˈθaʊzən/
+threat	TH R EH1 T	/θɹɛt/
+throat	TH R OW1 T	/θɹoʊt/
+throw	TH R OW1	/θɹoʊ/
+thumb	TH AH1 M	/θʌm/
+thursday	TH ER1 Z D EY2	/ˈθɝzdeɪ/
+thursday(2)	TH ER1 Z D IY0	/ˈθɝzdi/
+ticket	T IH1 K AH0 T	/ˈtɪkət/
+ticket(2)	T IH1 K IH0 T	/ˈtɪkɪt/
+tidy	T AY1 D IY0	/ˈtaɪdi/
+tie	T AY1	/taɪ/
+tight	T AY1 T	/taɪt/
+tiny	T AY1 N IY0	/ˈtaɪni/
+title	T AY1 T AH0 L	/ˈtaɪtəl/
+toilet	T OY1 L AH0 T	/ˈtɔɪlət/
+tomato	T AH0 M EY1 T OW2	/təˈmeɪtoʊ/
+tomato(2)	T AH0 M AA1 T OW2	/təˈmɑtoʊ/
+tongue	T AH1 NG	/tʌŋ/
+tonight	T AH0 N AY1 T	/təˈnaɪt/
+tonight(2)	T UH0 N AY1 T	/tʊˈnaɪt/
+tool	T UW1 L	/tuːl/
+tooth	T UW1 TH	/tuːθ/
+top	T AA1 P	/tɑp/
+top(2)	T AO1 P	/tɔp/
+topic	T AA1 P IH0 K	/ˈtɑpɪk/
+total	T OW1 T AH0 L	/ˈtoʊtəl/
+touch	T AH1 CH	/tʌtʃ/
+tour	T UH1 R	/tʊɹ/
+tourist	T UH1 R AH0 S T	/ˈtʊɹəst/
+tourist(2)	T UH1 R IH0 S T	/ˈtʊɹɪst/
+towards	T AH0 W AO1 R D Z	/təˈwɔɹdz/
+towards(2)	T AO1 R D Z	/tɔɹdz/
+towel	T AW1 AH0 L	/ˈtaʊəl/
+towel(2)	T AW1 L	/taʊl/
+tower	T AW1 ER0	/ˈtaʊɚ/
+toy	T OY1	/tɔɪ/
+track	T R AE1 K	/tɹæk/
+trade	T R EY1 D	/tɹeɪd/
+tradition	T R AH0 D IH1 SH AH0 N	/tɹəˈdɪʃən/
+traffic	T R AE1 F IH0 K	/tˈɹæfɪk/
+train	T R EY1 N	/tɹeɪn/
+transport	T R AE0 N S P AO1 R T	/tɹænˈspɔɹt/
+transport(2)	T R AE1 N S P AO0 R T	/tˈɹænspɔɹt/
+treat	T R IY1 T	/tɹiːt/
+trip	T R IH1 P	/tɹɪp/
+trouble	T R AH1 B AH0 L	/tˈɹʌbəl/
+trousers	T R AW1 Z ER0 Z	/tˈɹaʊzɚz/
+trust	T R AH1 S T	/tɹʌst/
+truth	T R UW1 TH	/tɹuːθ/
+tuesday	T UW1 Z D IY0	/ˈtuːzdi/
+tuesday(2)	T UW1 Z D EY2	/ˈtuːzdeɪ/
+tuesday(3)	T Y UW1 Z D EY2	/ˈtjuːzdeɪ/
+twelve	T W EH1 L V	/twɛlv/
+twenty	T W EH1 N T IY0	/ˈtwɛnti/
+twenty(2)	T W EH1 N IY0	/ˈtwɛni/
+twice	T W AY1 S	/twaɪs/
+type	T AY1 P	/taɪp/
+ugly	AH1 G L IY0	/ˈʌɡli/
+umbrella	AH0 M B R EH1 L AH0	/əmbˈɹɛlə/
+umbrella(2)	AH1 M B R EH2 L AH0	/ˈʌmbɹɛlə/
+uncle	AH1 NG K AH0 L	/ˈʌŋkəl/
+university	Y UW2 N AH0 V ER1 S AH0 T IY0	/juːnəˈvɝsəti/
+upon	AH0 P AA1 N	/əˈpɑn/
+upset	AH0 P S EH1 T	/əpˈsɛt/
+upset(2)	AH1 P S EH2 T	/ˈʌpsɛt/
+upstairs	AH0 P S T EH1 R Z	/əpˈstɛɹz/
+useful	Y UW1 S F AH0 L	/ˈjuːsfəl/
+usual	Y UW1 ZH AH0 W AH0 L	/ˈjuːʒəwəl/
+usual(2)	Y UW1 ZH UW0 AH0 L	/ˈjuːʒuəl/
+vacation	V EY0 K EY1 SH AH0 N	/veɪˈkeɪʃən/
+valley	V AE1 L IY0	/ˈvæli/
+van	V AE1 N	/væn/
+various	V EH1 R IY0 AH0 S	/ˈvɛɹiəs/
+vegetable	V EH1 JH T AH0 B AH0 L	/ˈvɛdʒtəbəl/
+vehicle	V IY1 HH IH0 K AH0 L	/ˈviːhɪkəl/
+vehicle(2)	V IY1 IH0 K AH0 L	/ˈviːɪkəl/
+version	V ER1 ZH AH0 N	/ˈvɝʒən/
+video	V IH1 D IY0 OW0	/ˈvɪdioʊ/
+view	V Y UW1	/vjuː/
+village	V IH1 L AH0 JH	/ˈvɪlədʒ/
+village(2)	V IH1 L IH0 JH	/ˈvɪlɪdʒ/
+visit	V IH1 Z IH0 T	/ˈvɪzɪt/
+visitor	V IH1 Z IH0 T ER0	/ˈvɪzɪtɚ/
+voice	V OY1 S	/vɔɪs/
+volume	V AA1 L Y UW0 M	/ˈvɑljum/
+vote	V OW1 T	/voʊt/
+wall	W AO1 L	/wɔl/
+war	W AO1 R	/wɔɹ/
+wash	W AA1 SH	/wɑʃ/
+waste	W EY1 S T	/weɪst/
+wave	W EY1 V	/weɪv/
+way	W EY1	/weɪ/
+wear	W EH1 R	/wɛɹ/
+web	W EH1 B	/wɛb/
+wednesday	W EH1 N Z D IY0	/ˈwɛnzdi/
+wednesday(2)	W EH1 N Z D EY2	/ˈwɛnzdeɪ/
+weekend	W IY1 K EH2 N D	/ˈwiːkɛnd/
+weekend(2)	W IY1 K IH2 N D	/ˈwiːkɪnd/
+weight	W EY1 T	/weɪt/
+welcome	W EH1 L K AH0 M	/ˈwɛlkəm/
+west	W EH1 S T	/wɛst/
+wet	W EH1 T	/wɛt/
+wheel	W IY1 L	/wiːl/
+wheel(2)	HH W IY1 L	/hwiːl/
+white	W AY1 T	/waɪt/
+white(2)	HH W AY1 T	/hwaɪt/
+whole	HH OW1 L	/hoʊl/
+wide	W AY1 D	/waɪd/
+wife	W AY1 F	/waɪf/
+wild	W AY1 L D	/waɪld/
+wind	W AY1 N D	/waɪnd/
+wind(2)	W IH1 N D	/wɪnd/
+wine	W AY1 N	/waɪn/
+winter	W IH1 N T ER0	/ˈwɪntɚ/
+wise	W AY1 Z	/waɪz/
+wish	W IH1 SH	/wɪʃ/
+within	W IH0 DH IH1 N	/wɪˈðɪn/
+within(2)	W IH0 TH IH1 N	/wɪˈθɪn/
+wonder	W AH1 N D ER0	/ˈwʌndɚ/
+wonderful	W AH1 N D ER0 F AH0 L	/ˈwʌndɚfəl/
+wood	W UH1 D	/wʊd/
+worker	W ER1 K ER0	/ˈwɝkɚ/
+worse	W ER1 S	/wɝs/
+worst	W ER1 S T	/wɝst/
+worth	W ER1 TH	/wɝθ/
+wound	W AW1 N D	/waʊnd/
+wound(2)	W UW1 N D	/wuːnd/
+wrap	R AE1 P	/ɹæp/
+wrong	R AO1 NG	/ɹɔŋ/
+yard	Y AA1 R D	/jɑɹd/
+yellow	Y EH1 L OW0	/ˈjɛloʊ/
+yet	Y EH1 T	/jɛt/
+yours	Y UH1 R Z	/jʊɹz/
+yours(2)	Y AO1 R Z	/jɔɹz/
+yours(3)	Y ER0 Z	/jɚz/
+yourself	Y ER0 S EH1 L F	/jɚˈsɛlf/
+yourself(2)	Y UH0 R S EH1 L F	/jʊɹˈsɛlf/
+yourself(3)	Y AO1 R S EH0 L F	/ˈjɔɹsɛlf/
+zero	Z IH1 R OW0	/ˈzɪɹoʊ/
+zero(2)	Z IY1 R OW0	/ˈziːɹoʊ/
+ate	EY1 T	/eɪt/
+bat	B AE1 T	/bæt/
+bet	B EH1 T	/bɛt/
+bin	B IH1 N	/bɪn/
+bean	B IY1 N	/biːn/
+mat	M AE1 T	/mæt/
+pan	P AE1 N	/pæn/
+fool	F UW1 L	/fuːl/
+flour	F L AW1 ER0	/ˈflaʊɚ/
+flour(2)	F L AW1 R	/flaʊɹ/
+laughed	L AE1 F T	/læft/
+stood	S T UH1 D	/stʊd/
+threw	TH R UW1	/θɹuː/
+reed	R IY1 D	/ɹiːd/
+bye	B AY1	/baɪ/
+abandon	AH0 B AE1 N D AH0 N	/əˈbændən/
+abbreviation	AH0 B R IY2 V IY0 EY1 SH AH0 N	/əbɹiːviˈeɪʃən/
+absorb	AH0 B Z AO1 R B	/əbˈzɔɹb/
+abstract	AE0 B S T R AE1 K T	/æbstˈɹækt/
+abstract(2)	AE1 B S T R AE2 K T	/ˈæbstɹækt/
+abundance	AH0 B AH1 N D AH0 N S	/əˈbʌndəns/
+academic	AE2 K AH0 D EH1 M IH0 K	/ækəˈdɛmɪk/
+accelerate	AE0 K S EH1 L ER0 EY2 T	/ækˈsɛlɚeɪt/
+accommodate	AH0 K AA1 M AH0 D EY2 T	/əˈkɑmədeɪt/
+accompany	AH0 K AH1 M P AH0 N IY0	/əˈkʌmpəni/
+accomplish	AH0 K AA1 M P L IH0 SH	/əˈkɑmplɪʃ/
+according	AH0 K AO1 R D IH0 NG	/əˈkɔɹdɪŋ/
+accounting	AH0 K AW1 N T IH0 NG	/əˈkaʊntɪŋ/
+accounting(2)	AH0 K AW1 N IH0 NG	/əˈkaʊnɪŋ/
+accumulate	AH0 K Y UW1 M Y AH0 L EY2 T	/əˈkjuːmjəleɪt/
+accuse	AH0 K Y UW1 Z	/əˈkjuːz/
+acknowledge	AE0 K N AA1 L IH0 JH	/ækˈnɑlɪdʒ/
+acquire	AH0 K W AY1 ER0	/əˈkwaɪɚ/
+adapt	AH0 D AE1 P T	/əˈdæpt/
+adequate	AE1 D AH0 K W AH0 T	/ˈædəkwət/
+adequate(2)	AE1 D AH0 K W EY2 T	/ˈædəkweɪt/
+adjust	AH0 JH AH1 S T	/əˈdʒʌst/
+administration	AE0 D M IH2 N IH0 S T R EY1 SH AH0 N	/ædmɪnɪstˈɹeɪʃən/
+admire	AE0 D M AY1 R	/ædˈmaɪɹ/
+admission	AE0 D M IH1 SH AH0 N	/ædˈmɪʃən/
+admission(2)	AH0 D M IH1 SH AH0 N	/ədˈmɪʃən/
+adopt	AH0 D AA1 P T	/əˈdɑpt/
+advanced	AH0 D V AE1 N S T	/ədˈvænst/
+advertisement	AE0 D V ER1 T AH0 Z M AH0 N T	/ædˈvɝtəzmənt/
+advertisement(2)	AE2 D V ER0 T AY1 Z M AH0 N T	/ædvɚˈtaɪzmənt/
+advertise	AE1 D V ER0 T AY2 Z	/ˈædvɚtaɪz/
+advocate	AE1 D V AH0 K AH0 T	/ˈædvəkət/
+advocate(2)	AE1 D V AH0 K EY2 T	/ˈædvəkeɪt/
+affair	AH0 F EH1 R	/əˈfɛɹ/
+afford	AH0 F AO1 R D	/əˈfɔɹd/
+agency	EY1 JH AH0 N S IY0	/ˈeɪdʒənsi/
+agenda	AH0 JH EH1 N D AH0	/əˈdʒɛndə/
+agent	EY1 JH AH0 N T	/ˈeɪdʒənt/
+aggressive	AH0 G R EH1 S IH0 V	/əɡˈɹɛsɪv/
+agreement	AH0 G R IY1 M AH0 N T	/əɡˈɹiːmənt/
+agriculture	AE1 G R IH0 K AH2 L CH ER0	/ˈæɡɹɪkʌltʃɚ/
+aid	EY1 D	/eɪd/
+alarm	AH0 L AA1 R M	/əˈlɑɹm/
+alcohol	AE1 L K AH0 HH AA2 L	/ˈælkəhɑl/
+alert	AH0 L ER1 T	/əˈlɝt/
+alien	EY1 L IY0 AH0 N	/ˈeɪliən/
+align	AH0 L AY1 N	/əˈlaɪn/
+allegation	AE2 L AH0 G EY1 SH AH0 N	/æləɡˈeɪʃən/
+allocate	AE1 L AH0 K EY2 T	/ˈæləkeɪt/
+alter	AO1 L T ER0	/ˈɔltɚ/
+alternative	AO0 L T ER1 N AH0 T IH0 V	/ɔlˈtɝnətɪv/
+amazing	AH0 M EY1 Z IH0 NG	/əˈmeɪzɪŋ/
+ambition	AE0 M B IH1 SH AH0 N	/æmˈbɪʃən/
+ambitious	AE0 M B IH1 SH AH0 S	/æmˈbɪʃəs/
+amend	AH0 M EH1 N D	/əˈmɛnd/
+analysis	AH0 N AE1 L AH0 S AH0 S	/əˈnæləsəs/
+analysis(2)	AH0 N AE1 L IH0 S IH0 S	/əˈnælɪsɪs/
+analyst	AE1 N AH0 L IH0 S T	/ˈænəlɪst/
+angle	AE1 NG G AH0 L	/ˈæŋɡəl/
+annoy	AH0 N OY1	/əˈnɔɪ/
+anticipate	AE0 N T IH1 S AH0 P EY2 T	/ænˈtɪsəpeɪt/
+apparent	AH0 P EH1 R AH0 N T	/əˈpɛɹənt/
+appeal	AH0 P IY1 L	/əˈpiːl/
+appearance	AH0 P IH1 R AH0 N S	/əˈpɪɹəns/
+appetite	AE1 P AH0 T AY2 T	/ˈæpətaɪt/
+applause	AH0 P L AO1 Z	/əˈplɔz/
+appliance	AH0 P L AY1 AH0 N S	/əˈplaɪəns/
+applicable	AE1 P L AH0 K AH0 B AH0 L	/ˈæpləkəbəl/
+appoint	AH0 P OY1 N T	/əˈpɔɪnt/
+appointment	AH0 P OY1 N T M AH0 N T	/əˈpɔɪntmənt/
+appreciate	AH0 P R IY1 SH IY0 EY2 T	/əpˈɹiːʃieɪt/
+appreciation	AH0 P R IY2 SH IY0 EY1 SH AH0 N	/əpɹiːʃiˈeɪʃən/
+appropriate	AH0 P R OW1 P R IY0 AH0 T	/əpˈɹoʊpɹiət/
+appropriate(2)	AH0 P R OW1 P R IY0 EY2 T	/əpˈɹoʊpɹieɪt/
+approval	AH0 P R UW1 V AH0 L	/əpˈɹuːvəl/
+approximate	AH0 P R AA1 K S AH0 M AH0 T	/əpˈɹɑksəmət/
+approximate(2)	AH0 P R AA1 K S AH0 M EY2 T	/əpˈɹɑksəmeɪt/
+architect	AA1 R K AH0 T EH2 K T	/ˈɑɹkətɛkt/
+architecture	AA1 R K AH0 T EH2 K CH ER0	/ˈɑɹkətɛktʃɚ/
+argument	AA1 R G Y AH0 M AH0 N T	/ˈɑɹɡjəmənt/
+arise	ER0 AY1 Z	/ɚˈaɪz/
+arrangement	ER0 EY1 N JH M AH0 N T	/ɚˈeɪndʒmənt/
+arrest	ER0 EH1 S T	/ɚˈɛst/
+artificial	AA2 R T AH0 F IH1 SH AH0 L	/ɑɹtəˈfɪʃəl/
+aspect	AE1 S P EH2 K T	/ˈæspɛkt/
+assemble	AH0 S EH1 M B AH0 L	/əˈsɛmbəl/
+assembly	AH0 S EH1 M B L IY0	/əˈsɛmbli/
+assert	AH0 S ER1 T	/əˈsɝt/
+assess	AH0 S EH1 S	/əˈsɛs/
+assessment	AH0 S EH1 S M AH0 N T	/əˈsɛsmənt/
+asset	AE1 S EH2 T	/ˈæsɛt/
+assign	AH0 S AY1 N	/əˈsaɪn/
+assignment	AH0 S AY1 N M AH0 N T	/əˈsaɪnmənt/
+assist	AH0 S IH1 S T	/əˈsɪst/
+assistance	AH0 S IH1 S T AH0 N S	/əˈsɪstəns/
+associate	AH0 S OW1 S IY0 AH0 T	/əˈsoʊsiət/
+associate(2)	AH0 S OW1 S IY0 EY2 T	/əˈsoʊsieɪt/
+associate(3)	AH0 S OW1 SH IY0 AH0 T	/əˈsoʊʃiət/
+associate(4)	AH0 S OW1 SH IY0 EY2 T	/əˈsoʊʃieɪt/
+association	AH0 S OW2 S IY0 EY1 SH AH0 N	/əsoʊsiˈeɪʃən/
+association(2)	AH0 S OW2 SH IY0 EY1 SH AH0 N	/əsoʊʃiˈeɪʃən/
+assume	AH0 S UW1 M	/əˈsuːm/
+assumption	AH0 S AH1 M P SH AH0 N	/əˈsʌmpʃən/
+assurance	AH0 SH UH1 R AH0 N S	/əˈʃʊɹəns/
+atmosphere	AE1 T M AH0 S F IH2 R	/ˈætməsfɪɹ/
+attach	AH0 T AE1 CH	/əˈtætʃ/
+attachment	AH0 T AE1 CH M AH0 N T	/əˈtætʃmənt/
+attain	AH0 T EY1 N	/əˈteɪn/
+attorney	AH0 T ER1 N IY0	/əˈtɝni/
+attribute	AE1 T R AH0 B Y UW2 T	/ˈætɹəbjuːt/
+attribute(2)	AH0 T R IH1 B Y UW2 T	/ətˈɹɪbjuːt/
+authority	AH0 TH AO1 R AH0 T IY0	/əˈθɔɹəti/
+authorize	AO1 TH ER0 AY2 Z	/ˈɔθɚaɪz/
+automatic	AO2 T AH0 M AE1 T IH0 K	/ɔtəˈmætɪk/
+automatic(2)	AO2 T OW0 M AE1 T IH0 K	/ɔtoʊˈmætɪk/
+availability	AH0 V EY2 L AH0 B IH1 L AH0 T IY0	/əveɪləˈbɪləti/
+availability(2)	AH0 V EY2 L AH0 B IH1 L IH0 T IY0	/əveɪləˈbɪlɪti/
+avenue	AE1 V AH0 N UW2	/ˈævənuː/
+aviation	EY2 V IY0 EY1 SH AH0 N	/eɪviˈeɪʃən/
+await	AH0 W EY1 T	/əˈweɪt/
+awareness	AH0 W EH1 R N AH0 S	/əˈwɛɹnəs/
+awkward	AA1 K W ER0 D	/ˈɑkwɚd/
+awkward(2)	AO1 K W ER0 D	/ˈɔkwɚd/
+balance	B AE1 L AH0 N S	/ˈbæləns/
+ban	B AE1 N	/bæn/
+band	B AE1 N D	/bænd/
+barrier	B AE1 R IY0 ER0	/ˈbæɹiɚ/
+barrier(2)	B EH1 R IY0 ER0	/ˈbɛɹiɚ/
+baseline	B EY1 S L AY2 N	/ˈbeɪslaɪn/
+basis	B EY1 S AH0 S	/ˈbeɪsəs/
+basis(2)	B EY1 S IH0 S	/ˈbeɪsɪs/
+battery	B AE1 T ER0 IY0	/ˈbætɚi/
+battle	B AE1 T AH0 L	/ˈbætəl/
+bear	B EH1 R	/bɛɹ/
+beat	B IY1 T	/biːt/
+beauty	B Y UW1 T IY0	/ˈbjuːti/
+behaviour	B IH0 HH EY1 V Y ER0	/bɪˈheɪvjɚ/
+belief	B IH0 L IY1 F	/bɪˈliːf/
+belong	B IH0 L AO1 NG	/bɪˈlɔŋ/
+benchmark	B EH1 N CH M AA2 R K	/ˈbɛntʃmɑɹk/
+beneath	B IH0 N IY1 TH	/bɪˈniːθ/
+benefit	B EH1 N AH0 F IH0 T	/ˈbɛnəfɪt/
+beside	B IH0 S AY1 D	/bɪˈsaɪd/
+beside(2)	B IY2 S AY1 D	/biːˈsaɪd/
+betray	B IH0 T R EY1	/bɪtˈɹeɪ/
+bias	B AY1 AH0 S	/ˈbaɪəs/
+bid	B IH1 D	/bɪd/
+bilateral	B AY0 L AE1 T ER0 AH0 L	/baɪˈlætɚəl/
+bind	B AY1 N D	/baɪnd/
+biography	B AY0 AA1 G R AH0 F IY0	/baɪˈɑɡɹəfi/
+biology	B AY0 AA1 L AH0 JH IY0	/baɪˈɑlədʒi/
+bizarre	B AH0 Z AA1 R	/bəˈzɑɹ/
+bizarre(2)	B IH0 Z AA1 R	/bɪˈzɑɹ/
+blank	B L AE1 NG K	/blæŋk/
+blast	B L AE1 S T	/blæst/
+blend	B L EH1 N D	/blɛnd/
+bless	B L EH1 S	/blɛs/
+blow	B L OW1	/bloʊ/
+bold	B OW1 L D	/boʊld/
+bond	B AA1 N D	/bɑnd/
+bonus	B OW1 N AH0 S	/ˈboʊnəs/
+boost	B UW1 S T	/buːst/
+bother	B AA1 DH ER0	/ˈbɑðɚ/
+bounce	B AW1 N S	/baʊns/
+bound	B AW1 N D	/baʊnd/
+boundary	B AW1 N D ER0 IY0	/ˈbaʊndɚi/
+boundary(2)	B AW1 N D R IY0	/ˈbaʊndɹi/
+brand	B R AE1 N D	/bɹænd/
+breach	B R IY1 CH	/bɹiːtʃ/
+breakdown	B R EY1 K D AW2 N	/bˈɹeɪkdaʊn/
+brief	B R IY1 F	/bɹiːf/
+brilliant	B R IH1 L Y AH0 N T	/bˈɹɪljənt/
+broadcast	B R AO1 D K AE2 S T	/bˈɹɔdkæst/
+bug	B AH1 G	/bʌɡ/
+bullet	B UH1 L AH0 T	/ˈbʊlət/
+bunch	B AH1 N CH	/bʌntʃ/
+burden	B ER1 D AH0 N	/ˈbɝdən/
+bureau	B Y UH1 R OW0	/ˈbjʊɹoʊ/
+burst	B ER1 S T	/bɝst/
+bury	B EH1 R IY0	/ˈbɛɹi/
+calculate	K AE1 L K Y AH0 L EY2 T	/ˈkælkjəleɪt/
+campaign	K AE0 M P EY1 N	/kæmˈpeɪn/
+capable	K EY1 P AH0 B AH0 L	/ˈkeɪpəbəl/
+capacity	K AH0 P AE1 S AH0 T IY0	/kəˈpæsəti/
+capacity(2)	K AH0 P AE1 S IH0 T IY0	/kəˈpæsɪti/
+capture	K AE1 P CH ER0	/ˈkæptʃɚ/
+carbon	K AA1 R B AH0 N	/ˈkɑɹbən/
+carrier	K AE1 R IY0 ER0	/ˈkæɹiɚ/
+carrier(2)	K EH1 R IY0 ER0	/ˈkɛɹiɚ/
+cast	K AE1 S T	/kæst/
+casual	K AE1 ZH AH0 W AH0 L	/ˈkæʒəwəl/
+casual(2)	K AE1 ZH W AH0 L	/ˈkæʒwəl/
+catalogue	K AE1 T AH0 L AO2 G	/ˈkætəlɔɡ/
+category	K AE1 T AH0 G AO2 R IY0	/ˈkætəɡɔɹi/
+cater	K EY1 T ER0	/ˈkeɪtɚ/
+caution	K AA1 SH AH0 N	/ˈkɑʃən/
+caution(2)	K AO1 SH AH0 N	/ˈkɔʃən/
+cease	S IY1 S	/siːs/
+celebrate	S EH1 L AH0 B R EY2 T	/ˈsɛləbɹeɪt/
+celebrity	S AH0 L EH1 B R IH0 T IY0	/səˈlɛbɹɪti/
+ceremony	S EH1 R AH0 M OW2 N IY0	/ˈsɛɹəmoʊni/
+certificate	S ER0 T IH1 F IH0 K AH0 T	/sɚˈtɪfɪkət/
+challenge	CH AE1 L AH0 N JH	/ˈtʃæləndʒ/
+chamber	CH EY1 M B ER0	/ˈtʃeɪmbɚ/
+champion	CH AE1 M P IY0 AH0 N	/ˈtʃæmpiən/
+channel	CH AE1 N AH0 L	/ˈtʃænəl/
+chaos	K EY1 AA0 S	/ˈkeɪɑs/
+character	K EH1 R IH0 K T ER0	/ˈkɛɹɪktɚ/
+characteristic	K EH2 R AH0 K T ER0 IH1 S T IH0 K	/kɛɹəktɚˈɪstɪk/
+charity	CH EH1 R IH0 T IY0	/ˈtʃɛɹɪti/
+charm	CH AA1 R M	/tʃɑɹm/
+chart	CH AA1 R T	/tʃɑɹt/
+chase	CH EY1 S	/tʃeɪs/
+cheat	CH IY1 T	/tʃiːt/
+chemical	K EH1 M AH0 K AH0 L	/ˈkɛməkəl/
+chemical(2)	K EH1 M IH0 K AH0 L	/ˈkɛmɪkəl/
+chemistry	K EH1 M AH0 S T R IY0	/ˈkɛməstɹi/
+chemistry(2)	K EH1 M IH0 S T R IY0	/ˈkɛmɪstɹi/
+chip	CH IH1 P	/tʃɪp/
+chronic	K R AA1 N IH0 K	/kˈɹɑnɪk/
+circuit	S ER1 K AH0 T	/ˈsɝkət/
+circumstance	S ER1 K AH0 M S T AE2 N S	/ˈsɝkəmstæns/
+cite	S AY1 T	/saɪt/
+civil	S IH1 V AH0 L	/ˈsɪvəl/
+claim	K L EY1 M	/kleɪm/
+clarify	K L EH1 R AH0 F AY2	/ˈklɛɹəfaɪ/
+clarity	K L EH1 R AH0 T IY0	/ˈklɛɹəti/
+clarity(2)	K L EH1 R IH0 T IY0	/ˈklɛɹɪti/
+classic	K L AE1 S IH0 K	/ˈklæsɪk/
+classify	K L AE1 S AH0 F AY2	/ˈklæsəfaɪ/
+clause	K L AO1 Z	/klɔz/
+client	K L AY1 AH0 N T	/ˈklaɪənt/
+climate	K L AY1 M AH0 T	/ˈklaɪmət/
+climate(2)	K L AY1 M IH0 T	/ˈklaɪmɪt/
+clinic	K L IH1 N IH0 K	/ˈklɪnɪk/
+clinical	K L IH1 N AH0 K AH0 L	/ˈklɪnəkəl/
+clinical(2)	K L IH1 N IH0 K AH0 L	/ˈklɪnɪkəl/
+closure	K L OW1 ZH ER0	/ˈkloʊʒɚ/
+clue	K L UW1	/kluː/
+cluster	K L AH1 S T ER0	/ˈklʌstɚ/
+coal	K OW1 L	/koʊl/
+code	K OW1 D	/koʊd/
+cognitive	K AA1 G N IH0 T IH0 V	/ˈkɑɡnɪtɪv/
+coherent	K OW0 HH IH1 R AH0 N T	/koʊˈhɪɹənt/
+collapse	K AH0 L AE1 P S	/kəˈlæps/
+colleague	K AA1 L IY0 G	/ˈkɑliɡ/
+collective	K AH0 L EH1 K T IH0 V	/kəˈlɛktɪv/
+colony	K AA1 L AH0 N IY0	/ˈkɑləni/
+column	K AA1 L AH0 M	/ˈkɑləm/
+combat	K AA1 M B AE0 T	/ˈkɑmbæt/
+combat(2)	K AH0 M B AE1 T	/kəmˈbæt/
+combination	K AA2 M B AH0 N EY1 SH AH0 N	/kɑmbəˈneɪʃən/
+combine	K AA1 M B AY0 N	/ˈkɑmbaɪn/
+combine(2)	K AH0 M B AY1 N	/kəmˈbaɪn/
+comedy	K AA1 M AH0 D IY0	/ˈkɑmədi/
+command	K AH0 M AE1 N D	/kəˈmænd/
+comment	K AA1 M EH0 N T	/ˈkɑmɛnt/
+commercial	K AH0 M ER1 SH AH0 L	/kəˈmɝʃəl/
+commission	K AH0 M IH1 SH AH0 N	/kəˈmɪʃən/
+commit	K AH0 M IH1 T	/kəˈmɪt/
+commitment	K AH0 M IH1 T M AH0 N T	/kəˈmɪtmənt/
+committee	K AH0 M IH1 T IY0	/kəˈmɪti/
+commodity	K AH0 M AA1 D AH0 T IY0	/kəˈmɑdəti/
+communicate	K AH0 M Y UW1 N AH0 K EY2 T	/kəˈmjuːnəkeɪt/
+communication	K AH0 M Y UW2 N AH0 K EY1 SH AH0 N	/kəmjuːnəˈkeɪʃən/
+community	K AH0 M Y UW1 N AH0 T IY0	/kəˈmjuːnəti/
+community(2)	K AH0 M Y UW1 N IH0 T IY0	/kəˈmjuːnɪti/
+commute	K AH0 M Y UW1 T	/kəˈmjuːt/
+compact	K AA1 M P AE0 K T	/ˈkɑmpækt/
+compact(2)	K AH0 M P AE1 K T	/kəmˈpækt/
+companion	K AH0 M P AE1 N Y AH0 N	/kəmˈpænjən/
+compensate	K AA1 M P AH0 N S EY2 T	/ˈkɑmpənseɪt/
+compete	K AH0 M P IY1 T	/kəmˈpiːt/
+competition	K AA2 M P AH0 T IH1 SH AH0 N	/kɑmpəˈtɪʃən/
+competitive	K AH0 M P EH1 T AH0 T IH0 V	/kəmˈpɛtətɪv/
+competitive(2)	K AH0 M P EH1 T IH0 T IH0 V	/kəmˈpɛtɪtɪv/
+complain	K AH0 M P L EY1 N	/kəmˈpleɪn/
+complaint	K AH0 M P L EY1 N T	/kəmˈpleɪnt/
+complex	K AA1 M P L EH0 K S	/ˈkɑmplɛks/
+complex(2)	K AH0 M P L EH1 K S	/kəmˈplɛks/
+complexity	K AH0 M P L EH1 K S AH0 T IY0	/kəmˈplɛksəti/
+complexity(2)	K AH0 M P L EH1 K S IH0 T IY0	/kəmˈplɛksɪti/
+compliance	K AH0 M P L AY1 AH0 N S	/kəmˈplaɪəns/
+complicate	K AA1 M P L AH0 K EY2 T	/ˈkɑmpləkeɪt/
+component	K AH0 M P OW1 N AH0 N T	/kəmˈpoʊnənt/
+compose	K AH0 M P OW1 Z	/kəmˈpoʊz/
+composition	K AA2 M P AH0 Z IH1 SH AH0 N	/kɑmpəˈzɪʃən/
+compound	K AA1 M P AW0 N D	/ˈkɑmpaʊnd/
+compound(2)	K AH0 M P AW1 N D	/kəmˈpaʊnd/
+comprehensive	K AA2 M P R IY0 HH EH1 N S IH0 V	/kɑmpɹiˈhɛnsɪv/
+comprise	K AH0 M P R AY1 Z	/kəmpˈɹaɪz/
+compromise	K AA1 M P R AH0 M AY2 Z	/ˈkɑmpɹəmaɪz/
+compute	K AH0 M P Y UW1 T	/kəmˈpjuːt/
+conceal	K AH0 N S IY1 L	/kənˈsiːl/
+concede	K AH0 N S IY1 D	/kənˈsiːd/
+concept	K AA1 N S EH0 P T	/ˈkɑnsɛpt/
+conclude	K AH0 N K L UW1 D	/kənˈkluːd/
+conclusion	K AH0 N K L UW1 ZH AH0 N	/kənˈkluːʒən/
+concrete	K AH0 N K R IY1 T	/kənkˈɹiːt/
+concrete(2)	K AA1 N K R IY0 T	/ˈkɑnkɹit/
+condemn	K AH0 N D EH1 M	/kənˈdɛm/
+conduct	K AA1 N D AH0 K T	/ˈkɑndəkt/
+conduct(2)	K AA0 N D AH1 K T	/kɑnˈdʌkt/
+confidence	K AA1 N F AH0 D AH0 N S	/ˈkɑnfədəns/
+confident	K AA1 N F AH0 D AH0 N T	/ˈkɑnfədənt/
+confine	K AH0 N F AY1 N	/kənˈfaɪn/
+conflict	K AA1 N F L IH0 K T	/ˈkɑnflɪkt/
+conflict(2)	K AH0 N F L IH1 K T	/kənˈflɪkt/
+confront	K AH0 N F R AH1 N T	/kənfˈɹʌnt/
+confuse	K AH0 N F Y UW1 Z	/kənˈfjuːz/
+confusion	K AH0 N F Y UW1 ZH AH0 N	/kənˈfjuːʒən/
+congress	K AA1 NG G R AH0 S	/ˈkɑŋɡɹəs/
+connection	K AH0 N EH1 K SH AH0 N	/kəˈnɛkʃən/
+conscious	K AA1 N SH AH0 S	/ˈkɑnʃəs/
+consensus	K AH0 N S EH1 N S AH0 S	/kənˈsɛnsəs/
+consequence	K AA1 N S AH0 K W AH0 N S	/ˈkɑnsəkwəns/
+conservation	K AA2 N S ER0 V EY1 SH AH0 N	/kɑnsɚˈveɪʃən/
+conservative	K AH0 N S ER1 V AH0 T IH0 V	/kənˈsɝvətɪv/
+considerable	K AH0 N S IH1 D ER0 AH0 B AH0 L	/kənˈsɪdɚəbəl/
+consist	K AH0 N S IH1 S T	/kənˈsɪst/
+consistent	K AH0 N S IH1 S T AH0 N T	/kənˈsɪstənt/
+constant	K AA1 N S T AH0 N T	/ˈkɑnstənt/
+constitute	K AA1 N S T AH0 T UW2 T	/ˈkɑnstətuːt/
+constraint	K AH0 N S T R EY1 N T	/kənstˈɹeɪnt/
+construct	K AH0 N S T R AH1 K T	/kənstˈɹʌkt/
+construct(2)	K AA1 N S T R AH0 K T	/ˈkɑnstɹəkt/
+construction	K AH0 N S T R AH1 K SH AH0 N	/kənstˈɹʌkʃən/
+consult	K AH0 N S AH1 L T	/kənˈsʌlt/
+consultant	K AH0 N S AH1 L T AH0 N T	/kənˈsʌltənt/
+consume	K AH0 N S UW1 M	/kənˈsuːm/
+consumer	K AH0 N S UW1 M ER0	/kənˈsuːmɚ/
+consumption	K AH0 N S AH1 M P SH AH0 N	/kənˈsʌmpʃən/
+consumption(2)	K AH0 N S AH1 M SH AH0 N	/kənˈsʌmʃən/
+contemporary	K AH0 N T EH1 M P ER0 EH2 R IY0	/kənˈtɛmpɚɛɹi/
+contempt	K AH0 N T EH1 M P T	/kənˈtɛmpt/
+contend	K AH0 N T EH1 N D	/kənˈtɛnd/
+contest	K AA1 N T EH0 S T	/ˈkɑntɛst/
+contest(2)	K AH0 N T EH1 S T	/kənˈtɛst/
+context	K AA1 N T EH0 K S T	/ˈkɑntɛkst/
+continent	K AA1 N T AH0 N AH0 N T	/ˈkɑntənənt/
+contract	K AA1 N T R AE2 K T	/ˈkɑntɹækt/
+contract(2)	K AH0 N T R AE1 K T	/kəntˈɹækt/
+contractor	K AA1 N T R AE2 K T ER0	/ˈkɑntɹæktɚ/
+contrast	K AA1 N T R AE0 S T	/ˈkɑntɹæst/
+contrast(2)	K AH0 N T R AE1 S T	/kəntˈɹæst/
+contribute	K AH0 N T R IH1 B Y UW0 T	/kəntˈɹɪbjut/
+contribution	K AA2 N T R AH0 B Y UW1 SH AH0 N	/kɑntɹəˈbjuːʃən/
+controversy	K AA1 N T R AH0 V ER2 S IY0	/ˈkɑntɹəvɝsi/
+convenient	K AH0 N V IY1 N Y AH0 N T	/kənˈviːnjənt/
+convention	K AH0 N V EH1 N SH AH0 N	/kənˈvɛnʃən/
+conversation	K AA2 N V ER0 S EY1 SH AH0 N	/kɑnvɚˈseɪʃən/
+convert	K AA1 N V ER0 T	/ˈkɑnvɚt/
+convert(2)	K AH0 N V ER1 T	/kənˈvɝt/
+convey	K AH0 N V EY1	/kənˈveɪ/
+convict	K AA1 N V IH0 K T	/ˈkɑnvɪkt/
+convict(2)	K AH0 N V IH1 K T	/kənˈvɪkt/
+conviction	K AH0 N V IH1 K SH AH0 N	/kənˈvɪkʃən/
+convince	K AH0 N V IH1 N S	/kənˈvɪns/
+cooperate	K OW0 AA1 P ER0 EY2 T	/koʊˈɑpɚeɪt/
+cooperate(2)	K W AA1 P ER0 EY2 T	/ˈkwɑpɚeɪt/
+cooperation	K OW0 AA2 P ER0 EY1 SH AH0 N	/koʊɑpɚˈeɪʃən/
+cooperation(2)	K W AA2 P ER0 EY1 SH AH0 N	/kwɑpɚˈeɪʃən/
+cooperation(3)	K W AO2 P ER0 EY1 SH AH0 N	/kwɔpɚˈeɪʃən/
+coordinate	K OW0 AO1 R D AH0 N AH0 T	/koʊˈɔɹdənət/
+coordinate(2)	K OW0 AO1 R D AH0 N EY2 T	/koʊˈɔɹdəneɪt/
+coordination	K OW0 AO2 R D AH0 N EY1 SH AH0 N	/koʊɔɹdəˈneɪʃən/
+cope	K OW1 P	/koʊp/
+core	K AO1 R	/kɔɹ/
+corporate	K AO1 R P ER0 AH0 T	/ˈkɔɹpɚət/
+corporate(2)	K AO1 R P R AH0 T	/ˈkɔɹpɹət/
+corporation	K AO2 R P ER0 EY1 SH AH0 N	/kɔɹpɚˈeɪʃən/
+correspond	K AO2 R AH0 S P AA1 N D	/kɔɹəˈspɑnd/
+corridor	K AO1 R AH0 D ER0	/ˈkɔɹədɚ/
+corridor(2)	K AO1 R IH0 D ER0	/ˈkɔɹɪdɚ/
+corrupt	K ER0 AH1 P T	/kɚˈʌpt/
+council	K AW1 N S AH0 L	/ˈkaʊnsəl/
+counsel	K AW1 N S AH0 L	/ˈkaʊnsəl/
+counter	K AW1 N T ER0	/ˈkaʊntɚ/
+courage	K ER1 AH0 JH	/ˈkɝədʒ/
+courage(2)	K ER1 IH0 JH	/ˈkɝɪdʒ/
+coverage	K AH1 V ER0 AH0 JH	/ˈkʌvɚədʒ/
+coverage(2)	K AH1 V ER0 IH0 JH	/ˈkʌvɚɪdʒ/
+coverage(3)	K AH1 V R IH0 JH	/ˈkʌvɹɪdʒ/
+crack	K R AE1 K	/kɹæk/
+craft	K R AE1 F T	/kɹæft/
+creation	K R IY0 EY1 SH AH0 N	/kɹiˈeɪʃən/
+creative	K R IY0 EY1 T IH0 V	/kɹiˈeɪtɪv/
+creature	K R IY1 CH ER0	/kˈɹiːtʃɚ/
+crew	K R UW1	/kɹuː/
+crime	K R AY1 M	/kɹaɪm/
+criminal	K R IH1 M AH0 N AH0 L	/kˈɹɪmənəl/
+crisis	K R AY1 S AH0 S	/kˈɹaɪsəs/
+criterion	K R AY0 T IH1 R IY0 AH0 N	/kɹaɪˈtɪɹiən/
+critic	K R IH1 T IH0 K	/kˈɹɪtɪk/
+critical	K R IH1 T IH0 K AH0 L	/kˈɹɪtɪkəl/
+criticism	K R IH1 T IH0 S IH2 Z AH0 M	/kˈɹɪtɪsɪzəm/
+crop	K R AA1 P	/kɹɑp/
+crucial	K R UW1 SH AH0 L	/kˈɹuːʃəl/
+cruel	K R UW1 AH0 L	/kˈɹuːəl/
+cruel(2)	K R UW1 L	/kɹuːl/
+cumulative	K Y UW1 M Y AH0 L AH0 T IH0 V	/ˈkjuːmjələtɪv/
+cure	K Y UH1 R	/kjʊɹ/
+curious	K Y UH1 R IY0 AH0 S	/ˈkjʊɹiəs/
+currency	K ER1 AH0 N S IY0	/ˈkɝənsi/
+curriculum	K ER0 IH1 K Y AH0 L AH0 M	/kɚˈɪkjələm/
+custom	K AH1 S T AH0 M	/ˈkʌstəm/
+daily	D EY1 L IY0	/ˈdeɪli/
+damn	D AE1 M	/dæm/
+dare	D EH1 R	/dɛɹ/
+data	D EY1 T AH0	/ˈdeɪtə/
+data(2)	D AE1 T AH0	/ˈdætə/
+database	D EY1 T AH0 B EY2 S	/ˈdeɪtəbeɪs/
+database(2)	D AE1 T AH0 B EY2 S	/ˈdætəbeɪs/
+deadline	D EH1 D L AY2 N	/ˈdɛdlaɪn/
+decade	D EH0 K EY1 D	/dɛˈkeɪd/
+decade(2)	D EH1 K EY0 D	/ˈdɛkeɪd/
+decent	D IY1 S AH0 N T	/ˈdiːsənt/
+declare	D IH0 K L EH1 R	/dɪˈklɛɹ/
+decline	D IH0 K L AY1 N	/dɪˈklaɪn/
+decorate	D EH1 K ER0 EY2 T	/ˈdɛkɚeɪt/
+decrease	D IH0 K R IY1 S	/dɪkˈɹiːs/
+decrease(2)	D IY1 K R IY2 S	/ˈdiːkɹiːs/
+dedicate	D EH1 D AH0 K EY2 T	/ˈdɛdəkeɪt/
+defeat	D IH0 F IY1 T	/dɪˈfiːt/
+defend	D IH0 F EH1 N D	/dɪˈfɛnd/
+defendant	D IH0 F EH1 N D AH0 N T	/dɪˈfɛndənt/
+defensive	D IH0 F EH1 N S IH0 V	/dɪˈfɛnsɪv/
+deficit	D EH1 F AH0 S AH0 T	/ˈdɛfəsət/
+define	D IH0 F AY1 N	/dɪˈfaɪn/
+definite	D EH1 F AH0 N AH0 T	/ˈdɛfənət/
+definition	D EH2 F AH0 N IH1 SH AH0 N	/dɛfəˈnɪʃən/
+delegate	D EH1 L AH0 G EY2 T	/ˈdɛləɡeɪt/
+delegate(2)	D EH1 L AH0 G AH0 T	/ˈdɛləɡət/
+deliberate	D IH0 L IH1 B ER0 AH0 T	/dɪˈlɪbɚət/
+deliberate(2)	D IH0 L IH1 B ER0 EY2 T	/dɪˈlɪbɚeɪt/
+deliberate(3)	D IH0 L IH1 B R AH0 T	/dɪˈlɪbɹət/
+delicate	D EH1 L AH0 K AH0 T	/ˈdɛləkət/
+delight	D IH0 L AY1 T	/dɪˈlaɪt/
+delivery	D IH0 L IH1 V ER0 IY0	/dɪˈlɪvɚi/
+democracy	D IH0 M AA1 K R AH0 S IY0	/dɪˈmɑkɹəsi/
+demonstrate	D EH1 M AH0 N S T R EY2 T	/ˈdɛmənstɹeɪt/
+dense	D EH1 N S	/dɛns/
+deny	D IH0 N AY1	/dɪˈnaɪ/
+depart	D IH0 P AA1 R T	/dɪˈpɑɹt/
+departure	D IH0 P AA1 R CH ER0	/dɪˈpɑɹtʃɚ/
+dependent	D IH0 P EH1 N D AH0 N T	/dɪˈpɛndənt/
+depict	D IH0 P IH1 K T	/dɪˈpɪkt/
+deposit	D AH0 P AA1 Z IH0 T	/dəˈpɑzɪt/
+deposit(2)	D IH0 P AA1 Z AH0 T	/dɪˈpɑzət/
+depression	D IH0 P R EH1 SH AH0 N	/dɪpˈɹɛʃən/
+deprive	D IH0 P R AY1 V	/dɪpˈɹaɪv/
+depth	D EH1 P TH	/dɛpθ/
+deputy	D EH1 P Y AH0 T IY0	/ˈdɛpjəti/
+deputy(2)	D EH1 P Y UW0 T IY0	/ˈdɛpjuti/
+derive	D ER0 AY1 V	/dɚˈaɪv/
+descend	D IH0 S EH1 N D	/dɪˈsɛnd/
+description	D IH0 S K R IH1 P SH AH0 N	/dɪskˈɹɪpʃən/
+deserve	D IH0 Z ER1 V	/dɪˈzɝv/
+designer	D IH0 Z AY1 N ER0	/dɪˈzaɪnɚ/
+desire	D IH0 Z AY1 ER0	/dɪˈzaɪɚ/
+desperate	D EH1 S P R IH0 T	/ˈdɛspɹɪt/
+desperate(2)	D EH1 S P ER0 IH0 T	/ˈdɛspɚɪt/
+despite	D IH0 S P AY1 T	/dɪˈspaɪt/
+destroy	D IH0 S T R OY1	/dɪstˈɹɔɪ/
+destruction	D IH0 S T R AH1 K SH AH0 N	/dɪstˈɹʌkʃən/
+detect	D IH0 T EH1 K T	/dɪˈtɛkt/
+detective	D IH0 T EH1 K T IH0 V	/dɪˈtɛktɪv/
+determine	D AH0 T ER1 M AH0 N	/dəˈtɝmən/
+determine(2)	D IH0 T ER1 M AH0 N	/dɪˈtɝmən/
+development	D IH0 V EH1 L AH0 P M AH0 N T	/dɪˈvɛləpmənt/
+devise	D IH0 V AY1 Z	/dɪˈvaɪz/
+devise(2)	D IH0 V AY1 S	/dɪˈvaɪs/
+devote	D IH0 V OW1 T	/dɪˈvoʊt/
+diagnose	D AY2 AH0 G N OW1 S	/daɪəɡˈnoʊs/
+dialogue	D AY1 AH0 L AO2 G	/ˈdaɪəlɔɡ/
+differ	D IH1 F ER0	/ˈdɪfɚ/
+different	D IH1 F ER0 AH0 N T	/ˈdɪfɚənt/
+different(2)	D IH1 F R AH0 N T	/ˈdɪfɹənt/
+dignity	D IH1 G N AH0 T IY0	/ˈdɪɡnəti/
+dimension	D IH0 M EH1 N SH AH0 N	/dɪˈmɛnʃən/
+diminish	D IH0 M IH1 N IH0 SH	/dɪˈmɪnɪʃ/
+diplomat	D IH1 P L AH0 M AE2 T	/ˈdɪpləmæt/
+directly	D ER0 EH1 K T L IY0	/dɚˈɛktli/
+directly(2)	D IY0 R EH1 K L IY0	/diˈɹɛkli/
+directly(3)	D AY0 R EH1 K L IY0	/daɪˈɹɛkli/
+directly(4)	D IH0 R EH1 K L IY0	/dɪˈɹɛkli/
+director	D ER0 EH1 K T ER0	/dɚˈɛktɚ/
+director(2)	D AY0 R EH1 K T ER0	/daɪˈɹɛktɚ/
+director(3)	D IY0 R EH1 K T ER0	/diˈɹɛktɚ/
+director(4)	D IH0 R EH1 K T ER0	/dɪˈɹɛktɚ/
+disability	D IH2 S AH0 B IH1 L IH0 T IY0	/dɪsəˈbɪlɪti/
+disability(2)	D IH0 S AH0 B IH1 L IH0 T IY0 Z	/dɪsəˈbɪlɪtiz/
+disappoint	D IH2 S AH0 P OY1 N T	/dɪsəˈpɔɪnt/
+disaster	D IH0 Z AE1 S T ER0	/dɪˈzæstɚ/
+discipline	D IH1 S AH0 P L AH0 N	/ˈdɪsəplən/
+disclose	D IH0 S K L OW1 Z	/dɪsˈkloʊz/
+discount	D IH0 S K AW1 N T	/dɪˈskaʊnt/
+discount(2)	D IH1 S K AW0 N T	/ˈdɪskaʊnt/
+discourse	D IH1 S K AO0 R S	/ˈdɪskɔɹs/
+discovery	D IH0 S K AH1 V ER0 IY0	/dɪˈskʌvɚi/
+discovery(2)	D IH0 S K AH1 V R IY0	/dɪˈskʌvɹi/
+discovery(3)	D IH2 S K AH1 V R IY0	/dɪˈskʌvɹi/
+discriminate	D IH0 S K R IH1 M AH0 N EY2 T	/dɪskˈɹɪməneɪt/
+discussion	D IH0 S K AH1 SH AH0 N	/dɪˈskʌʃən/
+dismiss	D IH0 S M IH1 S	/dɪˈsmɪs/
+disorder	D IH0 S AO1 R D ER0	/dɪˈsɔɹdɚ/
+display	D IH0 S P L EY1	/dɪˈspleɪ/
+dispute	D IH0 S P Y UW1 T	/dɪˈspjuːt/
+distinct	D IH0 S T IH1 NG K T	/dɪˈstɪŋkt/
+distinguish	D IH0 S T IH1 NG G W IH0 SH	/dɪˈstɪŋɡwɪʃ/
+distribute	D IH0 S T R IH1 B Y UW0 T	/dɪstˈɹɪbjut/
+distribution	D IH2 S T R AH0 B Y UW1 SH AH0 N	/dɪstɹəˈbjuːʃən/
+district	D IH1 S T R IH0 K T	/ˈdɪstɹɪkt/
+disturb	D IH0 S T ER1 B	/dɪˈstɝb/
+diverse	D AY0 V ER1 S	/daɪˈvɝs/
+diverse(2)	D IH0 V ER1 S	/dɪˈvɝs/
+diversity	D IH0 V ER1 S IH0 T IY0	/dɪˈvɝsɪti/
+diversity(2)	D AY0 V ER1 S IH0 T IY0	/daɪˈvɝsɪti/
+division	D IH0 V IH1 ZH AH0 N	/dɪˈvɪʒən/
+divorce	D IH0 V AO1 R S	/dɪˈvɔɹs/
+document	D AA1 K Y AH0 M EH0 N T	/ˈdɑkjəmɛnt/
+document(2)	D AA1 K Y UW0 M EH0 N T	/ˈdɑkjumɛnt/
+domestic	D AH0 M EH1 S T IH0 K	/dəˈmɛstɪk/
+dominant	D AA1 M AH0 N AH0 N T	/ˈdɑmənənt/
+dominate	D AA1 M AH0 N EY2 T	/ˈdɑməneɪt/
+donate	D OW1 N EY2 T	/ˈdoʊneɪt/
+dose	D OW1 S	/doʊs/
+draft	D R AE1 F T	/dɹæft/
+drag	D R AE1 G	/dɹæɡ/
+drama	D R AA1 M AH0	/dˈɹɑmə/
+dramatic	D R AH0 M AE1 T IH0 K	/dɹəˈmætɪk/
+drastic	D R AE1 S T IH0 K	/dˈɹæstɪk/
+drift	D R IH1 F T	/dɹɪft/
+drill	D R IH1 L	/dɹɪl/
+drought	D R AW1 T	/dɹaʊt/
+due	D UW1	/duː/
+due(2)	D Y UW1	/djuː/
+dull	D AH1 L	/dʌl/
+dust	D AH1 S T	/dʌst/
+dynamic	D AY0 N AE1 M IH0 K	/daɪˈnæmɪk/
+eager	IY1 G ER0	/ˈiːɡɚ/
+earnings	ER1 N IH0 NG Z	/ˈɝnɪŋz/
+ease	IY1 Z	/iːz/
+echo	EH1 K OW0	/ˈɛkoʊ/
+economic	EH2 K AH0 N AA1 M IH0 K	/ɛkəˈnɑmɪk/
+economic(2)	IY2 K AH0 N AA1 M IH0 K	/iːkəˈnɑmɪk/
+economy	IH0 K AA1 N AH0 M IY0	/ɪˈkɑnəmi/
+economy(2)	IY0 K AA1 N AH0 M IY0	/iˈkɑnəmi/
+edit	EH1 D AH0 T	/ˈɛdət/
+edition	AH0 D IH1 SH AH0 N	/əˈdɪʃən/
+edition(2)	IH0 D IH1 SH AH0 N	/ɪˈdɪʃən/
+editor	EH1 D AH0 T ER0	/ˈɛdətɚ/
+editor(2)	EH1 D IH0 T ER0	/ˈɛdɪtɚ/
+educate	EH1 JH AH0 K EY2 T	/ˈɛdʒəkeɪt/
+educate(2)	EH1 JH Y UW0 K EY2 T	/ˈɛdʒjukeɪt/
+effective	IH0 F EH1 K T IH0 V	/ɪˈfɛktɪv/
+effective(2)	IY1 F EH0 K T IH0 V	/ˈiːfɛktɪv/
+efficiency	IH0 F IH1 SH AH0 N S IY0	/ɪˈfɪʃənsi/
+efficient	IH0 F IH1 SH AH0 N T	/ɪˈfɪʃənt/
+elderly	EH1 L D ER0 L IY0	/ˈɛldɚli/
+elect	IH0 L EH1 K T	/ɪˈlɛkt/
+election	IH0 L EH1 K SH AH0 N	/ɪˈlɛkʃən/
+electricity	IH0 L EH2 K T R IH1 S AH0 T IY0	/ɪlɛktˈɹɪsəti/
+electronic	IH2 L EH2 K T R AA1 N IH0 K	/ɪlɛktˈɹɑnɪk/
+elegant	EH1 L AH0 G AH0 N T	/ˈɛləɡənt/
+eliminate	IH0 L IH1 M AH0 N EY2 T	/ɪˈlɪməneɪt/
+elite	IH0 L IY1 T	/ɪˈliːt/
+elite(2)	EY0 L IY1 T	/eɪˈliːt/
+elsewhere	EH1 L S W EH2 R	/ˈɛlswɛɹ/
+embarrass	IH0 M B EH1 R AH0 S	/ɪmˈbɛɹəs/
+embrace	EH0 M B R EY1 S	/ɛmbˈɹeɪs/
+embrace(2)	IH0 M B R EY1 S	/ɪmbˈɹeɪs/
+emerge	IH0 M ER1 JH	/ɪˈmɝdʒ/
+emerge(2)	IY1 M ER0 JH	/ˈiːmɚdʒ/
+emergency	IH0 M ER1 JH AH0 N S IY0	/ɪˈmɝdʒənsi/
+emergency(2)	IY1 M ER0 JH AH0 N S IY0	/ˈiːmɚdʒənsi/
+emission	IH0 M IH1 SH AH0 N	/ɪˈmɪʃən/
+emotion	IH0 M OW1 SH AH0 N	/ɪˈmoʊʃən/
+emotion(2)	IY1 M OW2 SH AH0 N	/ˈiːmoʊʃən/
+emotional	IH0 M OW1 SH AH0 N AH0 L	/ɪˈmoʊʃənəl/
+emotional(2)	IY1 M OW2 SH AH0 N AH0 L	/ˈiːmoʊʃənəl/
+emphasis	EH1 M F AH0 S AH0 S	/ˈɛmfəsəs/
+emphasis(2)	EH1 M F AH0 S IH0 S	/ˈɛmfəsɪs/
+emphasize	EH1 M F AH0 S AY2 Z	/ˈɛmfəsaɪz/
+empire	EH1 M P AY0 ER0	/ˈɛmpaɪɚ/
+employee	EH0 M P L OY1 IY0	/ɛmˈplɔɪi/
+employee(2)	IH0 M P L OY1 IY0	/ɪmˈplɔɪi/
+employer	EH0 M P L OY1 ER0	/ɛmˈplɔɪɚ/
+employer(2)	IH0 M P L OY1 ER0	/ɪmˈplɔɪɚ/
+employment	EH0 M P L OY1 M AH0 N T	/ɛmˈplɔɪmənt/
+employment(2)	IH0 M P L OY1 M AH0 N T	/ɪmˈplɔɪmənt/
+enable	EH0 N EY1 B AH0 L	/ɛˈneɪbəl/
+enable(2)	IH0 N EY1 B AH0 L	/ɪˈneɪbəl/
+encounter	IH0 N K AW1 N T ER0	/ɪnˈkaʊntɚ/
+encounter(2)	IH0 N K AW1 N ER0	/ɪnˈkaʊnɚ/
+encourage	EH0 N K ER1 IH0 JH	/ɛnˈkɝɪdʒ/
+encourage(2)	IH0 N K ER1 AH0 JH	/ɪnˈkɝədʒ/
+endorse	EH0 N D AO1 R S	/ɛnˈdɔɹs/
+endure	EH0 N D Y UH1 R	/ɛnˈdjʊɹ/
+endure(2)	IH0 N D UH1 R	/ɪnˈdʊɹ/
+enforce	EH0 N F AO1 R S	/ɛnˈfɔɹs/
+engage	EH0 N G EY1 JH	/ɛnɡˈeɪdʒ/
+engagement	EH0 N G EY1 JH M AH0 N T	/ɛnɡˈeɪdʒmənt/
+enhance	EH0 N HH AE1 N S	/ɛnˈhæns/
+enormous	IH0 N AO1 R M AH0 S	/ɪˈnɔɹməs/
+enormous(2)	IH0 N AO1 R M IH0 S	/ɪˈnɔɹmɪs/
+enormous(3)	IY0 N AO1 R M AH0 S	/iˈnɔɹməs/
+enormous(4)	IY0 N AO1 R M IH0 S	/iˈnɔɹmɪs/
+ensure	EH0 N SH UH1 R	/ɛnˈʃʊɹ/
+ensure(2)	IH0 N SH UH1 R	/ɪnˈʃʊɹ/
+enterprise	EH1 N T ER0 P R AY2 Z	/ˈɛntɚpɹaɪz/
+enterprise(2)	EH1 N ER0 P R AY2 Z	/ˈɛnɚpɹaɪz/
+entertain	EH2 N T ER0 T EY1 N	/ɛntɚˈteɪn/
+entertain(2)	EH2 N ER0 T EY1 N	/ɛnɚˈteɪn/
+enthusiasm	IH0 N TH UW1 Z IY0 AE2 Z AH0 M	/ɪnˈθuːziæzəm/
+entitle	EH0 N T AY1 T AH0 L	/ɛnˈtaɪtəl/
+entitle(2)	IH0 N T AY1 T AH0 L	/ɪnˈtaɪtəl/
+entry	EH1 N T R IY0	/ˈɛntɹi/
+episode	EH1 P AH0 S OW2 D	/ˈɛpəsoʊd/
+episode(2)	EH1 P IH0 S OW2 D	/ˈɛpɪsoʊd/
+equality	IH0 K W AA1 L AH0 T IY0	/ɪˈkwɑləti/
+equation	IH0 K W EY1 ZH AH0 N	/ɪˈkweɪʒən/
+equip	IH0 K W IH1 P	/ɪˈkwɪp/
+equivalent	IH0 K W IH1 V AH0 L AH0 N T	/ɪˈkwɪvələnt/
+era	EH1 R AH0	/ˈɛɹə/
+era(2)	IH1 R AH0	/ˈɪɹə/
+essential	EH0 S EH1 N SH AH0 L	/ɛˈsɛnʃəl/
+essential(2)	IY0 S EH1 N SH AH0 L	/iˈsɛnʃəl/
+establish	IH0 S T AE1 B L IH0 SH	/ɪˈstæblɪʃ/
+establishment	IH0 S T AE1 B L IH0 SH M AH0 N T	/ɪˈstæblɪʃmənt/
+estate	IH0 S T EY1 T	/ɪˈsteɪt/
+estimate	EH1 S T AH0 M AH0 T	/ˈɛstəmət/
+estimate(2)	EH1 S T AH0 M EY2 T	/ˈɛstəmeɪt/
+ethical	EH1 TH IH0 K AH0 L	/ˈɛθɪkəl/
+ethics	EH1 TH IH0 K S	/ˈɛθɪks/
+ethnic	EH1 TH N IH0 K	/ˈɛθnɪk/
+evaluate	IH0 V AE1 L Y UW0 EY2 T	/ɪˈvæljueɪt/
+evaluate(2)	IY0 V AE1 L Y UW0 EY2 T	/iˈvæljueɪt/
+evaluation	IH0 V AE2 L Y UW0 EY1 SH AH0 N	/ɪvæljuˈeɪʃən/
+evaluation(2)	IY0 V AE2 L Y UW0 EY1 SH AH0 N	/ivæljuˈeɪʃən/
+eventually	IH0 V EH1 N CH AH0 W AH0 L IY0	/ɪˈvɛntʃəwəli/
+eventually(2)	IH0 V EH1 N SH AH0 L IY0	/ɪˈvɛnʃəli/
+eventually(3)	IY0 V EH1 N CH AH0 W AH0 L IY0	/iˈvɛntʃəwəli/
+eventually(4)	IY0 V EH1 N SH AH0 L IY0	/iˈvɛnʃəli/
+everyday	EH1 V R IY0 D EY1	/ˈɛvɹiˈdeɪ/
+evident	EH1 V AH0 D AH0 N T	/ˈɛvədənt/
+evolve	IH0 V AA1 L V	/ɪˈvɑlv/
+evolve(2)	IY0 V AA1 L V	/iˈvɑlv/
+examine	IH0 G Z AE1 M IH0 N	/ɪɡˈzæmɪn/
+exceed	IH0 K S IY1 D	/ɪkˈsiːd/
+exception	IH0 K S EH1 P SH AH0 N	/ɪkˈsɛpʃən/
+excess	EH1 K S EH2 S	/ˈɛksɛs/
+excess(2)	IH0 K S EH1 S	/ɪkˈsɛs/
+excite	IH0 K S AY1 T	/ɪkˈsaɪt/
+exclude	IH0 K S K L UW1 D	/ɪksˈkluːd/
+exclusive	IH0 K S K L UW1 S IH0 V	/ɪksˈkluːsɪv/
+excuse	IH0 K S K Y UW1 S	/ɪkˈskjuːs/
+excuse(2)	IH0 K S K Y UW1 Z	/ɪkˈskjuːz/
+execute	EH1 K S AH0 K Y UW2 T	/ˈɛksəkjuːt/
+executive	IH0 G Z EH1 K Y AH0 T IH0 V	/ɪɡˈzɛkjətɪv/
+exhaust	IH0 G Z AO1 S T	/ɪɡˈzɔst/
+exhibit	IH0 G Z IH1 B IH0 T	/ɪɡˈzɪbɪt/
+exhibition	EH2 K S AH0 B IH1 SH AH0 N	/ɛksəˈbɪʃən/
+exile	EH1 G Z AY2 L	/ˈɛɡzaɪl/
+exile(2)	EH1 K S AY2 L	/ˈɛksaɪl/
+expand	IH0 K S P AE1 N D	/ɪkˈspænd/
+expansion	IH0 K S P AE1 N SH AH0 N	/ɪkˈspænʃən/
+expansion(2)	IH0 K S P AE1 N CH AH0 N	/ɪkˈspæntʃən/
+expectation	EH2 K S P EH0 K T EY1 SH AH0 N	/ɛkspɛkˈteɪʃən/
+expense	IH0 K S P EH1 N S	/ɪkˈspɛns/
+experiment	IH0 K S P EH1 R AH0 M AH0 N T	/ɪkˈspɛɹəmənt/
+expert	EH1 K S P ER0 T	/ˈɛkspɚt/
+expertise	EH2 K S P ER0 T IY1 Z	/ɛkspɚˈtiːz/
+expire	IH0 K S P AY1 R	/ɪkˈspaɪɹ/
+explanation	EH2 K S P L AH0 N EY1 SH AH0 N	/ɛkspləˈneɪʃən/
+explicit	IH0 K S P L IH1 S AH0 T	/ɪkˈsplɪsət/
+exploit	EH1 K S P L OY2 T	/ˈɛksplɔɪt/
+exploit(2)	EH2 K S P L OY1 T	/ɛkˈsplɔɪt/
+explore	IH0 K S P L AO1 R	/ɪkˈsplɔɹ/
+explosion	IH0 K S P L OW1 ZH AH0 N	/ɪkˈsploʊʒən/
+export	EH1 K S P AO0 R T	/ˈɛkspɔɹt/
+expose	IH0 K S P OW1 Z	/ɪkˈspoʊz/
+exposure	IH0 K S P OW1 ZH ER0	/ɪkˈspoʊʒɚ/
+extend	IH0 K S T EH1 N D	/ɪkˈstɛnd/
+extension	IH0 K S T EH1 N SH AH0 N	/ɪkˈstɛnʃən/
+extensive	IH0 K S T EH1 N S IH0 V	/ɪkˈstɛnsɪv/
+extent	IH0 K S T EH1 N T	/ɪkˈstɛnt/
+external	IH0 K S T ER1 N AH0 L	/ɪkˈstɝnəl/
+extract	EH1 K S T R AE2 K T	/ˈɛkstɹækt/
+extract(2)	IH0 K S T R AE1 K T	/ɪkstˈɹækt/
+extreme	EH0 K S T R IY1 M	/ɛkstˈɹiːm/
+facility	F AH0 S IH1 L IH0 T IY0	/fəˈsɪlɪti/
+factor	F AE1 K T ER0	/ˈfæktɚ/
+faculty	F AE1 K AH0 L T IY0	/ˈfækəlti/
+fade	F EY1 D	/feɪd/
+failure	F EY1 L Y ER0	/ˈfeɪljɚ/
+faint	F EY1 N T	/feɪnt/
+faith	F EY1 TH	/feɪθ/
+fake	F EY1 K	/feɪk/
+fame	F EY1 M	/feɪm/
+familiar	F AH0 M IH1 L Y ER0	/fəˈmɪljɚ/
+fantasy	F AE1 N T AH0 S IY0	/ˈfæntəsi/
+fantasy(2)	F AE1 N AH0 S IY0	/ˈfænəsi/
+fare	F EH1 R	/fɛɹ/
+fault	F AO1 L T	/fɔlt/
+favour	F EY1 V ER0	/ˈfeɪvɚ/
+federal	F EH1 D ER0 AH0 L	/ˈfɛdɚəl/
+federal(2)	F EH1 D R AH0 L	/ˈfɛdɹəl/
+fee	F IY1	/fiː/
+feedback	F IY1 D B AE2 K	/ˈfiːdbæk/
+fellow	F EH1 L OW0	/ˈfɛloʊ/
+fever	F IY1 V ER0	/ˈfiːvɚ/
+fiction	F IH1 K SH AH0 N	/ˈfɪkʃən/
+figure	F IH1 G Y ER0	/ˈfɪɡjɚ/
+finance	F AH0 N AE1 N S	/fəˈnæns/
+finance(2)	F IH0 N AE1 N S	/fɪˈnæns/
+finance(3)	F AY1 N AE2 N S	/ˈfaɪnæns/
+financial	F AH0 N AE1 N SH AH0 L	/fəˈnænʃəl/
+financial(2)	F IH0 N AE1 N SH AH0 L	/fɪˈnænʃəl/
+financial(3)	F AY2 N AE1 N SH AH0 L	/faɪˈnænʃəl/
+finding	F AY1 N D IH0 NG	/ˈfaɪndɪŋ/
+firm	F ER1 M	/fɝm/
+flag	F L AE1 G	/flæɡ/
+flame	F L EY1 M	/fleɪm/
+flash	F L AE1 SH	/flæʃ/
+flavour		/ˈfleɪvəɹ/	; model
+flee	F L IY1	/fliː/
+flexible	F L EH1 K S AH0 B AH0 L	/ˈflɛksəbəl/
+float	F L OW1 T	/floʊt/
+flood	F L AH1 D	/flʌd/
+flow	F L OW1	/floʊ/
+fluctuate	F L AH1 K CH AH0 W EY2 T	/ˈflʌktʃəweɪt/
+fluid	F L UW1 AH0 D	/ˈfluːəd/
+fluid(2)	F L UW1 IH0 D	/ˈfluːɪd/
+fold	F OW1 L D	/foʊld/
+folk	F OW1 K	/foʊk/
+forecast	F AO1 R K AE2 S T	/ˈfɔɹkæst/
+forever	F ER0 EH1 V ER0	/fɚˈɛvɚ/
+forge	F AO1 R JH	/fɔɹdʒ/
+formal	F AO1 R M AH0 L	/ˈfɔɹməl/
+format	F AO1 R M AE2 T	/ˈfɔɹmæt/
+formation	F AO0 R M EY1 SH AH0 N	/fɔɹˈmeɪʃən/
+formula	F AO1 R M Y AH0 L AH0	/ˈfɔɹmjələ/
+fortune	F AO1 R CH AH0 N	/ˈfɔɹtʃən/
+fortune(2)	F AO1 R CH UW0 N	/ˈfɔɹtʃun/
+forum	F AO1 R AH0 M	/ˈfɔɹəm/
+foster	F AA1 S T ER0	/ˈfɑstɚ/
+foundation	F AW0 N D EY1 SH AH0 N	/faʊnˈdeɪʃən/
+founder	F AW1 N D ER0	/ˈfaʊndɚ/
+fraction	F R AE1 K SH AH0 N	/fˈɹækʃən/
+fragile	F R AE1 JH AH0 L	/fˈɹædʒəl/
+frame	F R EY1 M	/fɹeɪm/
+framework	F R EY1 M W ER2 K	/fˈɹeɪmwɝk/
+fraud	F R AO1 D	/fɹɔd/
+freeze	F R IY1 Z	/fɹiːz/
+frequency	F R IY1 K W AH0 N S IY0	/fˈɹiːkwənsi/
+frequent	F R IY1 K W AH0 N T	/fˈɹiːkwənt/
+frequent(2)	F R IY1 K W EH2 N T	/fˈɹiːkwɛnt/
+friendship	F R EH1 N D SH IH0 P	/fˈɹɛndʃɪp/
+friendship(2)	F R EH1 N SH IH0 P	/fˈɹɛnʃɪp/
+frighten	F R AY1 T AH0 N	/fˈɹaɪtən/
+frontier	F R AH0 N T IH1 R	/fɹənˈtɪɹ/
+frozen	F R OW1 Z AH0 N	/fˈɹoʊzən/
+fuel	F Y UW1 AH0 L	/ˈfjuːəl/
+fuel(2)	F Y UW1 L	/fjuːl/
+fulfil	F UH0 L F IH1 L	/fʊlˈfɪl/
+function	F AH1 NG K SH AH0 N	/ˈfʌŋkʃən/
+fund	F AH1 N D	/fʌnd/
+fundamental	F AH2 N D AH0 M EH1 N T AH0 L	/fʌndəˈmɛntəl/
+fundamental(2)	F AH2 N D AH0 M EH1 N AH0 L	/fʌndəˈmɛnəl/
+funding	F AH1 N D IH0 NG	/ˈfʌndɪŋ/
+funeral	F Y UW1 N ER0 AH0 L	/ˈfjuːnɚəl/
+furniture	F ER1 N IH0 CH ER0	/ˈfɝnɪtʃɚ/
+furthermore	F ER1 DH ER0 M AO2 R	/ˈfɝðɚmɔɹ/
+galaxy	G AE1 L AH0 K S IY0	/ɡˈæləksi/
+gallery	G AE1 L ER0 IY0	/ɡˈælɚi/
+gamble	G AE1 M B AH0 L	/ɡˈæmbəl/
+gap	G AE1 P	/ɡæp/
+garage	G ER0 AA1 ZH	/ɡɚˈɑʒ/
+gather	G AE1 DH ER0	/ɡˈæðɚ/
+gaze	G EY1 Z	/ɡeɪz/
+gear	G IH1 R	/ɡɪɹ/
+gender	JH EH1 N D ER0	/ˈdʒɛndɚ/
+gene	JH IY1 N	/dʒiːn/
+generate	JH EH1 N ER0 EY2 T	/ˈdʒɛnɚeɪt/
+generation	JH EH2 N ER0 EY1 SH AH0 N	/dʒɛnɚˈeɪʃən/
+generous	JH EH1 N ER0 AH0 S	/ˈdʒɛnɚəs/
+genetic	JH AH0 N EH1 T IH0 K	/dʒəˈnɛtɪk/
+gentle	JH EH1 N T AH0 L	/ˈdʒɛntəl/
+gentle(2)	JH EH1 N AH0 L	/ˈdʒɛnəl/
+genuine	JH EH1 N Y AH0 W AH0 N	/ˈdʒɛnjəwən/
+genuine(2)	JH EH1 N Y UW1 W AY2 N	/ˈdʒɛˈnjuːwaɪn/
+gesture	JH EH1 S CH ER0	/ˈdʒɛstʃɚ/
+giant	JH AY1 AH0 N T	/ˈdʒaɪənt/
+glance	G L AE1 N S	/ɡlæns/
+global	G L OW1 B AH0 L	/ɡˈloʊbəl/
+globe	G L OW1 B	/ɡloʊb/
+glory	G L AO1 R IY0	/ɡˈlɔɹi/
+govern	G AH1 V ER0 N	/ɡˈʌvɚn/
+grab	G R AE1 B	/ɡɹæb/
+gradually	G R AE1 JH UW0 AH0 L IY0	/ɡˈɹædʒuəli/
+gradually(2)	G R AE1 JH UW0 L IY0	/ɡˈɹædʒuli/
+graduate	G R AE1 JH AH0 W AH0 T	/ɡˈɹædʒəwət/
+graduate(2)	G R AE1 JH AH0 W EY2 T	/ɡˈɹædʒəweɪt/
+graduate(3)	G R AE1 JH UW0 W AH0 T	/ɡˈɹædʒuwət/
+graduate(4)	G R AE1 JH UW0 EY2 T	/ɡˈɹædʒueɪt/
+grain	G R EY1 N	/ɡɹeɪn/
+grant	G R AE1 N T	/ɡɹænt/
+graph	G R AE1 F	/ɡɹæf/
+grasp	G R AE1 S P	/ɡɹæsp/
+grateful	G R EY1 T F AH0 L	/ɡˈɹeɪtfəl/
+gravity	G R AE1 V AH0 T IY0	/ɡˈɹævəti/
+gravity(2)	G R AE1 V IH0 T IY0	/ɡˈɹævɪti/
+greet	G R IY1 T	/ɡɹiːt/
+grief	G R IY1 F	/ɡɹiːf/
+grind	G R AY1 N D	/ɡɹaɪnd/
+grip	G R IH1 P	/ɡɹɪp/
+grocery	G R OW1 S ER0 IY0	/ɡˈɹoʊsɚi/
+grocery(2)	G R OW1 S R IY0	/ɡˈɹoʊsɹi/
+gross	G R OW1 S	/ɡɹoʊs/
+growth	G R OW1 TH	/ɡɹoʊθ/
+guarantee	G EH2 R AH0 N T IY1	/ɡɛɹənˈtiː/
+guard	G AA1 R D	/ɡɑɹd/
+guidance	G AY1 D AH0 N S	/ɡˈaɪdəns/
+guideline	G AY1 D L AY2 N	/ɡˈaɪdlaɪn/
+guilty	G IH1 L T IY0	/ɡˈɪlti/
+habit	HH AE1 B AH0 T	/ˈhæbət/
+handle	HH AE1 N D AH0 L	/ˈhændəl/
+harbour	HH AA1 R B ER0	/ˈhɑɹbɚ/
+harm	HH AA1 R M	/hɑɹm/
+harsh	HH AA1 R SH	/hɑɹʃ/
+harvest	HH AA1 R V AH0 S T	/ˈhɑɹvəst/
+headline	HH EH1 D L AY2 N	/ˈhɛdlaɪn/
+headquarters	HH EH1 D K W AO2 R T ER0 Z	/ˈhɛdkwɔɹtɚz/
+headquarters(2)	HH EH1 D K AO2 R T ER0 Z	/ˈhɛdkɔɹtɚz/
+heal	HH IY1 L	/hiːl/
+healthy	HH EH1 L TH IY0	/ˈhɛlθi/
+hearing	HH IY1 R IH0 NG	/ˈhiːɹɪŋ/
+heaven	HH EH1 V AH0 N	/ˈhɛvən/
+hell	HH EH1 L	/hɛl/
+hence	HH EH1 N S	/hɛns/
+hesitate	HH EH1 Z AH0 T EY2 T	/ˈhɛzəteɪt/
+hidden	HH IH1 D AH0 N	/ˈhɪdən/
+hide	HH AY1 D	/haɪd/
+hierarchy	HH AY1 ER0 AA2 R K IY0	/ˈhaɪɚɑɹki/
+hierarchy(2)	HH AY1 R AA2 R K IY0	/ˈhaɪɹɑɹki/
+highlight	HH AY1 L AY2 T	/ˈhaɪlaɪt/
+highly	HH AY1 L IY0	/ˈhaɪli/
+hire	HH AY1 ER0	/ˈhaɪɚ/
+hire(2)	HH AY1 R	/haɪɹ/
+historian	HH IH0 S T AO1 R IY0 AH0 N	/hɪˈstɔɹiən/
+historic	HH IH0 S T AO1 R IH0 K	/hɪˈstɔɹɪk/
+hollow	HH AA1 L OW0	/ˈhɑloʊ/
+holy	HH OW1 L IY0	/ˈhoʊli/
+honour	AA1 N ER0	/ˈɑnɚ/
+hook	HH UH1 K	/hʊk/
+horizon	HH ER0 AY1 Z AH0 N	/hɚˈaɪzən/
+horror	HH AO1 R ER0	/ˈhɔɹɚ/
+host	HH OW1 S T	/hoʊst/
+household	HH AW1 S HH OW2 L D	/ˈhaʊshoʊld/
+housing	HH AW1 Z IH0 NG	/ˈhaʊzɪŋ/
+huge	HH Y UW1 JH	/hjuːdʒ/
+huge(2)	Y UW1 JH	/juːdʒ/
+humble	HH AH1 M B AH0 L	/ˈhʌmbəl/
+humour	HH Y UW1 M ER0	/ˈhjuːmɚ/
+hunger	HH AH1 NG G ER0	/ˈhʌŋɡɚ/
+hurricane	HH ER1 AH0 K EY2 N	/ˈhɝəkeɪn/
+hurricane(2)	HH AH1 R AH0 K EY2 N Z	/ˈhʌɹəkeɪnz/
+hypothesis	HH AY0 P AA1 TH AH0 S AH0 S	/haɪˈpɑθəsəs/
+ideal	AY0 D IY1 L	/aɪˈdiːl/
+identify	AY0 D EH1 N T AH0 F AY2	/aɪˈdɛntəfaɪ/
+identity	AY0 D EH1 N T IH0 T IY2	/aɪˈdɛntɪtiː/
+ideology	AY2 D IY0 AA1 L AH0 JH IY0	/aɪdiˈɑlədʒi/
+ignore	IH2 G N AO1 R	/ɪɡˈnɔɹ/
+illegal	IH2 L IY1 G AH0 L	/ɪˈliːɡəl/
+illness	IH1 L N AH0 S	/ˈɪlnəs/
+illustrate	IH1 L AH0 S T R EY2 T	/ˈɪləstɹeɪt/
+image	IH1 M AH0 JH	/ˈɪmədʒ/
+image(2)	IH1 M IH0 JH	/ˈɪmɪdʒ/
+imitate	IH1 M AH0 T EY2 T	/ˈɪməteɪt/
+immediate	IH2 M IY1 D IY2 AH0 T	/ɪˈmiːdiːət/
+immigrant	IH1 M AH0 G R AH0 N T	/ˈɪməɡɹənt/
+immigration	IH2 M AH0 G R EY1 SH AH0 N	/ɪməɡˈɹeɪʃən/
+impact	IH2 M P AE1 K T	/ɪmˈpækt/
+impact(2)	IH1 M P AE0 K T	/ˈɪmpækt/
+implement	IH1 M P L AH0 M AH0 N T	/ˈɪmpləmənt/
+implication	IH2 M P L AH0 K EY1 SH AH0 N	/ɪmpləˈkeɪʃən/
+imply	IH2 M P L AY1	/ɪmˈplaɪ/
+import	IH2 M P AO1 R T	/ɪmˈpɔɹt/
+import(2)	IH1 M P AO2 R T	/ˈɪmpɔɹt/
+impose	IH2 M P OW1 Z	/ɪmˈpoʊz/
+impress	IH2 M P R EH1 S	/ɪmpˈɹɛs/
+impress(2)	IH1 M P R EH2 S	/ˈɪmpɹɛs/
+impression	IH2 M P R EH1 SH AH0 N	/ɪmpˈɹɛʃən/
+impressive	IH2 M P R EH1 S IH0 V	/ɪmpˈɹɛsɪv/
+imprison	IH2 M P R IH1 Z AH0 N	/ɪmpˈɹɪzən/
+improvement	IH2 M P R UW1 V M AH0 N T	/ɪmpˈɹuːvmənt/
+impulse	IH1 M P AH0 L S	/ˈɪmpəls/
+impulse(2)	IH2 M P AH1 L S	/ɪmˈpʌls/
+incentive	IH2 N S EH1 N T IH0 V	/ɪnˈsɛntɪv/
+incentive(2)	IH2 N S EH1 N IH0 V	/ɪnˈsɛnɪv/
+incident	IH1 N S AH0 D AH0 N T	/ˈɪnsədənt/
+incline	IH2 N K L AY1 N	/ɪnˈklaɪn/
+incline(2)	IH1 N K L AY0 N	/ˈɪnklaɪn/
+income	IH1 N K AH2 M	/ˈɪnkʌm/
+incorporate	IH2 N K AO1 R P ER0 EY2 T	/ɪnˈkɔɹpɚeɪt/
+increasingly	IH0 N K R IY1 S IH0 NG L IY0	/ɪnkˈɹiːsɪŋli/
+increasingly(2)	IH0 N K R IY1 S IH0 NG G L IY0	/ɪnkˈɹiːsɪŋɡli/
+incredible	IH2 N K R EH1 D AH0 B AH0 L	/ɪnkˈɹɛdəbəl/
+independence	IH2 N D IH0 P EH1 N D AH0 N S	/ɪndɪˈpɛndəns/
+independent	IH2 N D IH0 P EH1 N D AH0 N T	/ɪndɪˈpɛndənt/
+index	IH1 N D EH0 K S	/ˈɪndɛks/
+indicate	IH1 N D AH0 K EY2 T	/ˈɪndəkeɪt/
+indication	IH2 N D AH0 K EY1 SH AH0 N	/ɪndəˈkeɪʃən/
+indicator	IH1 N D AH0 K EY2 T ER0	/ˈɪndəkeɪtɚ/
+individual	IH2 N D AH0 V IH1 JH AH0 W AH0 L	/ɪndəˈvɪdʒəwəl/
+induce	IH2 N D UW1 S	/ɪnˈduːs/
+industrial	IH2 N D AH1 S T R IY0 AH0 L	/ɪnˈdʌstɹiəl/
+inevitable	IH2 N EH1 V AH0 T AH0 B AH0 L	/ɪˈnɛvətəbəl/
+infant	IH1 N F AH0 N T	/ˈɪnfənt/
+infection	IH2 N F EH1 K SH AH0 N	/ɪnˈfɛkʃən/
+inflation	IH2 N F L EY1 SH AH0 N	/ɪnˈfleɪʃən/
+informal	IH2 N F AO1 R M AH0 L	/ɪnˈfɔɹməl/
+infrastructure	IH2 N F R AH0 S T R AH1 K CH ER0	/ɪnfɹəstˈɹʌktʃɚ/
+ingredient	IH2 N G R IY1 D IY0 AH0 N T	/ɪnɡˈɹiːdiənt/
+inherit	IH2 N HH EH1 R AH0 T	/ɪnˈhɛɹət/
+initial	IH2 N IH1 SH AH0 L	/ɪˈnɪʃəl/
+initiative	IH2 N IH1 SH AH0 T IH0 V	/ɪˈnɪʃətɪv/
+initiative(2)	IH2 N IH1 SH Y AH0 T IH0 V	/ɪˈnɪʃjətɪv/
+injure	IH1 N JH ER0	/ˈɪndʒɚ/
+injury	IH1 N JH ER0 IY0	/ˈɪndʒɚi/
+innocent	IH1 N AH0 S AH0 N T	/ˈɪnəsənt/
+innovation	IH2 N AH0 V EY1 SH AH0 N	/ɪnəˈveɪʃən/
+innovation(2)	IH2 N OW0 V EY1 SH AH0 N	/ɪnoʊˈveɪʃən/
+inpatient	IH1 N P EY2 SH AH0 N T	/ˈɪnpeɪʃənt/
+input	IH1 N P UH2 T	/ˈɪnpʊt/
+inquiry	IH2 N K W AY1 R IY2	/ɪnˈkwaɪɹiː/
+inquiry(2)	IH0 N K W ER0 R IY0	/ɪnkwɚɹi/
+insect	IH1 N S EH2 K T	/ˈɪnsɛkt/
+insert	IH2 N S ER1 T	/ɪnˈsɝt/
+insert(2)	IH1 N S ER2 T	/ˈɪnsɝt/
+insight	IH1 N S AY2 T	/ˈɪnsaɪt/
+insist	IH2 N S IH1 S T	/ɪnˈsɪst/
+inspect	IH2 N S P EH1 K T	/ɪnˈspɛkt/
+inspire	IH2 N S P AY1 R	/ɪnˈspaɪɹ/
+install	IH2 N S T AO1 L	/ɪnˈstɔl/
+instance	IH1 N S T AH0 N S	/ˈɪnstəns/
+instant	IH1 N S T AH0 N T	/ˈɪnstənt/
+institute	IH1 N S T AH0 T UW2 T	/ˈɪnstətuːt/
+institution	IH2 N S T IH0 T UW1 SH AH0 N	/ɪnstɪˈtuːʃən/
+instruction	IH2 N S T R AH1 K SH AH0 N	/ɪnstˈɹʌkʃən/
+instrument	IH1 N S T R AH0 M AH0 N T	/ˈɪnstɹəmənt/
+insurance	IH2 N SH UH1 R AH0 N S	/ɪnˈʃʊɹəns/
+intact	IH2 N T AE1 K T	/ɪnˈtækt/
+integrate	IH1 N T AH0 G R EY2 T	/ˈɪntəɡɹeɪt/
+integrate(2)	IH1 N AH0 G R EY2 T	/ˈɪnəɡɹeɪt/
+integration	IH2 N T AH0 G R EY1 SH AH0 N	/ɪntəɡˈɹeɪʃən/
+integration(2)	IH2 N AH0 G R EY1 SH AH0 N	/ɪnəɡˈɹeɪʃən/
+integrity	IH2 N T EH1 G R AH0 T IY0	/ɪnˈtɛɡɹəti/
+integrity(2)	IH0 N T EH1 G R IH0 T IY0	/ɪnˈtɛɡɹɪti/
+intellectual	IH2 N T AH0 L EH1 K CH UW0 AH0 L	/ɪntəˈlɛktʃuəl/
+intellectual(2)	IH2 N AH0 L EH1 K CH UW0 AH0 L	/ɪnəˈlɛktʃuəl/
+intelligence	IH2 N T EH1 L AH0 JH AH0 N S	/ɪnˈtɛlədʒəns/
+intend	IH2 N T EH1 N D	/ɪnˈtɛnd/
+intense	IH2 N T EH1 N S	/ɪnˈtɛns/
+intensity	IH0 N T EH1 N S AH0 T IY0	/ɪnˈtɛnsəti/
+intensity(2)	IH0 N T EH1 N S IH0 T IY0	/ɪnˈtɛnsɪti/
+intention	IH2 N T EH1 N CH AH0 N	/ɪnˈtɛntʃən/
+interact	IH2 N T ER0 AE1 K T	/ɪntɚˈækt/
+interact(2)	IH2 N ER0 AE1 K T	/ɪnɚˈækt/
+interaction	IH2 N T ER0 AE1 K SH AH0 N	/ɪntɚˈækʃən/
+interaction(2)	IH2 N ER0 AE1 K SH AH0 N	/ɪnɚˈækʃən/
+interfere	IH2 N T ER0 F IH1 R	/ɪntɚˈfɪɹ/
+interfere(2)	IH2 N ER0 F IH1 R	/ɪnɚˈfɪɹ/
+interior	IH2 N T IH1 R IY0 ER0	/ɪnˈtɪɹiɚ/
+internal	IH2 N T ER1 N AH0 L	/ɪnˈtɝnəl/
+interpret	IH2 N T ER1 P R AH0 T	/ɪnˈtɝpɹət/
+interpretation	IH2 N T ER2 P R IH0 T EY1 SH AH0 N	/ɪntɝpɹɪˈteɪʃən/
+interrupt	IH2 N T ER0 AH1 P T	/ɪntɚˈʌpt/
+interval	IH1 N T ER0 V AH0 L	/ˈɪntɚvəl/
+intervene	IH2 N T ER0 V IY1 N	/ɪntɚˈviːn/
+intimate	IH1 N T AH0 M AH0 T	/ˈɪntəmət/
+intimate(2)	IH1 N T AH0 M EY2 T	/ˈɪntəmeɪt/
+intimate(3)	IH1 N AH0 M AH0 T	/ˈɪnəmət/
+introduction	IH2 N T R AH0 D AH1 K SH AH0 N	/ɪntɹəˈdʌkʃən/
+introduction(2)	IH2 N T R OW0 D AH1 K SH AH0 N	/ɪntɹoʊˈdʌkʃən/
+invade	IH2 N V EY1 D	/ɪnˈveɪd/
+invest	IH2 N V EH1 S T	/ɪnˈvɛst/
+investigate	IH2 N V EH1 S T AH0 G EY2 T	/ɪnˈvɛstəɡeɪt/
+investment	IH2 N V EH1 S T M AH0 N T	/ɪnˈvɛstmənt/
+investment(2)	IH2 N V EH1 S M AH0 N T	/ɪnˈvɛsmənt/
+investor	IH2 N V EH1 S T ER0	/ɪnˈvɛstɚ/
+invisible	IH2 N V IH1 Z AH0 B AH0 L	/ɪnˈvɪzəbəl/
+invitation	IH2 N V IH0 T EY1 SH AH0 N	/ɪnvɪˈteɪʃən/
+iron	AY1 ER0 N	/ˈaɪɚn/
+ironic	AY0 R AA1 N IH0 K	/aɪˈɹɑnɪk/
+irony	AY1 R AH0 N IY0	/ˈaɪɹəni/
+isolate	AY1 S AH0 L EY2 T	/ˈaɪsəleɪt/
+isolation	AY2 S AH0 L EY1 SH AH0 N	/aɪsəˈleɪʃən/
+ivory	AY1 V ER0 IY0	/ˈaɪvɚi/
+ivory(2)	AY1 V R IY0	/ˈaɪvɹi/
+jealous	JH EH1 L AH0 S	/ˈdʒɛləs/
+jewel	JH UW1 AH0 L	/ˈdʒuːəl/
+jewel(2)	JH UW1 L	/dʒuːl/
+joint	JH OY1 N T	/dʒɔɪnt/
+journal	JH ER1 N AH0 L	/ˈdʒɝnəl/
+journalist	JH ER1 N AH0 L AH0 S T	/ˈdʒɝnələst/
+journalist(2)	JH ER1 N AH0 L IH0 S T	/ˈdʒɝnəlɪst/
+judge	JH AH1 JH	/dʒʌdʒ/
+judgment	JH AH1 JH M AH0 N T	/ˈdʒʌdʒmənt/
+junior	JH UW1 N Y ER0	/ˈdʒuːnjɚ/
+jury	JH UH1 R IY0	/ˈdʒʊɹi/
+justice	JH AH1 S T AH0 S	/ˈdʒʌstəs/
+justice(2)	JH AH1 S T IH0 S	/ˈdʒʌstɪs/
+justify	JH AH1 S T AH0 F AY2	/ˈdʒʌstəfaɪ/
+keen	K IY1 N	/kiːn/
+kidney	K IH1 D N IY0	/ˈkɪdni/
+kingdom	K IH1 NG D AH0 M	/ˈkɪŋdəm/
+kit	K IH1 T	/kɪt/
+knot	N AA1 T	/nɑt/
+label	L EY1 B AH0 L	/ˈleɪbəl/
+laboratory	L AE1 B R AH0 T AO2 R IY0	/ˈlæbɹətɔɹi/
+labour	L EY1 B ER0	/ˈleɪbɚ/
+ladder	L AE1 D ER0	/ˈlædɚ/
+landscape	L AE1 N D S K EY2 P	/ˈlændskeɪp/
+landscape(2)	L AE1 N S K EY2 P	/ˈlænskeɪp/
+lane	L EY1 N	/leɪn/
+lap	L AE1 P	/læp/
+largely	L AA1 R JH L IY0	/ˈlɑɹdʒli/
+laser	L EY1 Z ER0	/ˈleɪzɚ/
+latter	L AE1 T ER0	/ˈlætɚ/
+layer	L EY1 ER0	/ˈleɪɚ/
+leadership	L IY1 D ER0 SH IH2 P	/ˈliːdɚʃɪp/
+league	L IY1 G	/liːɡ/
+lean	L IY1 N	/liːn/
+leap	L IY1 P	/liːp/
+leather	L EH1 DH ER0	/ˈlɛðɚ/
+lecture	L EH1 K CH ER0	/ˈlɛktʃɚ/
+legacy	L EH1 G AH0 S IY0	/ˈlɛɡəsi/
+legend	L EH1 JH AH0 N D	/ˈlɛdʒənd/
+legislation	L EH2 JH AH0 S L EY1 SH AH0 N	/lɛdʒəˈsleɪʃən/
+legitimate	L AH0 JH IH1 T AH0 M AH0 T	/ləˈdʒɪtəmət/
+leisure	L EH1 ZH ER0	/ˈlɛʒɚ/
+leisure(2)	L IY1 ZH ER0	/ˈliːʒɚ/
+lend	L EH1 N D	/lɛnd/
+lens	L EH1 N Z	/lɛnz/
+liability	L AY2 AH0 B IH1 L IH0 T IY0	/laɪəˈbɪlɪti/
+liberal	L IH1 B ER2 AH0 L	/ˈlɪbɝəl/
+liberty	L IH1 B ER0 T IY2	/ˈlɪbɚtiː/
+licence	L AY1 S AH0 N S	/ˈlaɪsəns/
+lifestyle	L AY1 F S T AY2 L	/ˈlaɪfstaɪl/
+lifetime	L AY1 F T AY2 M	/ˈlaɪftaɪm/
+likewise	L AY1 K W AY2 Z	/ˈlaɪkwaɪz/
+limited	L IH1 M AH0 T AH0 D	/ˈlɪmətəd/
+limited(2)	L IH1 M IH0 T IH0 D	/ˈlɪmɪtɪd/
+link	L IH1 NG K	/lɪŋk/
+liquid	L IH1 K W AH0 D	/ˈlɪkwəd/
+liquid(2)	L IH1 K W IH0 D	/ˈlɪkwɪd/
+literal	L IH1 T ER0 AH0 L	/ˈlɪtɚəl/
+literary	L IH1 T ER0 EH2 R IY0	/ˈlɪtɚɛɹi/
+literature	L IH1 T ER0 AH0 CH ER0	/ˈlɪtɚətʃɚ/
+litter	L IH1 T ER0	/ˈlɪtɚ/
+load	L OW1 D	/loʊd/
+loan	L OW1 N	/loʊn/
+lobby	L AA1 B IY0	/ˈlɑbi/
+locate	L OW1 K EY2 T	/ˈloʊkeɪt/
+location	L OW0 K EY1 SH AH0 N	/loʊˈkeɪʃən/
+log	L AO1 G	/lɔɡ/
+logic	L AA1 JH IH0 K	/ˈlɑdʒɪk/
+logical	L AA1 JH IH0 K AH0 L	/ˈlɑdʒɪkəl/
+longer	L AO1 NG G ER0	/ˈlɔŋɡɚ/
+loop	L UW1 P	/luːp/
+loose	L UW1 S	/luːs/
+lord	L AO1 R D	/lɔɹd/
+loss	L AO1 S	/lɔs/
+lounge	L AW1 N JH	/laʊndʒ/
+lovely	L AH1 V L IY0	/ˈlʌvli/
+lower	L OW1 ER0	/ˈloʊɚ/
+loyal	L OY1 AH0 L	/ˈlɔɪəl/
+loyalty	L OY1 AH0 L T IY0	/ˈlɔɪəlti/
+luxury	L AH1 G ZH ER0 IY0	/ˈlʌɡʒɚi/
+mad	M AE1 D	/mæd/
+magic	M AE1 JH IH0 K	/ˈmædʒɪk/
+mail	M EY1 L	/meɪl/
+maintain	M EY0 N T EY1 N	/meɪnˈteɪn/
+maintenance	M EY1 N T AH0 N AH0 N S	/ˈmeɪntənəns/
+maintenance(2)	M EY1 N T N AH0 N S	/ˈmeɪntnəns/
+major	M EY1 JH ER0	/ˈmeɪdʒɚ/
+majority	M AH0 JH AO1 R AH0 T IY0	/məˈdʒɔɹəti/
+maker	M EY1 K ER0	/ˈmeɪkɚ/
+mall	M AO1 L	/mɔl/
+management	M AE1 N AH0 JH M AH0 N T	/ˈmænədʒmənt/
+management(2)	M AE1 N IH0 JH M AH0 N T	/ˈmænɪdʒmənt/
+mandate	M AE1 N D EY2 T	/ˈmændeɪt/
+manner	M AE1 N ER0	/ˈmænɚ/
+manual	M AE1 N Y UW0 AH0 L	/ˈmænjuəl/
+manufacture	M AE2 N Y AH0 F AE1 K CH ER0	/mænjəˈfæktʃɚ/
+margin	M AA1 R JH AH0 N	/ˈmɑɹdʒən/
+marine	M ER0 IY1 N	/mɚˈiːn/
+marketing	M AA1 R K AH0 T IH0 NG	/ˈmɑɹkətɪŋ/
+marry	M EH1 R IY0	/ˈmɛɹi/
+mass	M AE1 S	/mæs/
+massive	M AE1 S IH0 V	/ˈmæsɪv/
+master	M AE1 S T ER0	/ˈmæstɚ/
+mate	M EY1 T	/meɪt/
+mature	M AH0 CH UH1 R	/məˈtʃʊɹ/
+mature(2)	M AH0 T Y UH1 R	/məˈtjʊɹ/
+maximum	M AE1 K S AH0 M AH0 M	/ˈmæksəməm/
+mayor	M EY1 ER0	/ˈmeɪɚ/
+mechanism	M EH1 K AH0 N IH2 Z AH0 M	/ˈmɛkənɪzəm/
+media	M IY1 D IY0 AH0	/ˈmiːdiə/
+median	M IY1 D IY0 AH0 N	/ˈmiːdiən/
+medium	M IY1 D IY0 AH0 M	/ˈmiːdiəm/
+meeting	M IY1 T IH0 NG	/ˈmiːtɪŋ/
+membership	M EH1 M B ER0 SH IH2 P	/ˈmɛmbɚʃɪp/
+mental	M EH1 N T AH0 L	/ˈmɛntəl/
+mere	M IH1 R	/mɪɹ/
+merely	M IH1 R L IY0	/ˈmɪɹli/
+merge	M ER1 JH	/mɝdʒ/
+merit	M EH1 R AH0 T	/ˈmɛɹət/
+mess	M EH1 S	/mɛs/
+mild	M AY1 L D	/maɪld/
+military	M IH1 L AH0 T EH2 R IY0	/ˈmɪlətɛɹi/
+military(2)	M IH1 L IH0 T EH2 R IY0	/ˈmɪlɪtɛɹi/
+minimum	M IH1 N AH0 M AH0 M	/ˈmɪnəməm/
+minister	M IH1 N AH0 S T ER0	/ˈmɪnəstɚ/
+minister(2)	M IH1 N IH0 S T ER0	/ˈmɪnɪstɚ/
+ministry	M IH1 N AH0 S T R IY0	/ˈmɪnəstɹi/
+ministry(2)	M IH1 N IH0 S T R IY0	/ˈmɪnɪstɹi/
+minor	M AY1 N ER0	/ˈmaɪnɚ/
+minority	M AY0 N AO1 R AH0 T IY0	/maɪˈnɔɹəti/
+minority(2)	M AH0 N AO1 R AH0 T IY0	/məˈnɔɹəti/
+miracle	M IH1 R AH0 K AH0 L	/ˈmɪɹəkəl/
+mirror	M IH1 R ER0	/ˈmɪɹɚ/
+missile	M IH1 S AH0 L	/ˈmɪsəl/
+mission	M IH1 SH AH0 N	/ˈmɪʃən/
+mist	M IH1 S T	/mɪst/
+mixture	M IH1 K S CH ER0	/ˈmɪkstʃɚ/
+mode	M OW1 D	/moʊd/
+moderate	M AA1 D ER0 AH0 T	/ˈmɑdɚət/
+moderate(2)	M AA1 D ER0 EY2 T	/ˈmɑdɚeɪt/
+modest	M AA1 D AH0 S T	/ˈmɑdəst/
+modify	M AA1 D AH0 F AY2	/ˈmɑdəfaɪ/
+monitor	M AA1 N AH0 T ER0	/ˈmɑnətɚ/
+mood	M UW1 D	/muːd/
+moral	M AO1 R AH0 L	/ˈmɔɹəl/
+moreover	M AO0 R OW1 V ER0	/mɔˈɹoʊvɚ/
+mortgage	M AO1 R G AH0 JH	/ˈmɔɹɡədʒ/
+mortgage(2)	M AO1 R G IH0 JH	/ˈmɔɹɡɪdʒ/
+mostly	M OW1 S T L IY0	/ˈmoʊstli/
+mostly(2)	M OW1 S L IY0	/ˈmoʊsli/
+motion	M OW1 SH AH0 N	/ˈmoʊʃən/
+motivate	M OW1 T AH0 V EY2 T	/ˈmoʊtəveɪt/
+motive	M OW1 T IH0 V	/ˈmoʊtɪv/
+mount	M AW1 N T	/maʊnt/
+movement	M UW1 V M AH0 N T	/ˈmuːvmənt/
+multiply	M AH1 L T AH0 P L AY2	/ˈmʌltəplaɪ/
+murder	M ER1 D ER0	/ˈmɝdɚ/
+muscle	M AH1 S AH0 L	/ˈmʌsəl/
+museum	M Y UW0 Z IY1 AH0 M	/mjuˈziːəm/
+museum(2)	M Y UW1 Z IY0 AH0 M	/ˈmjuːziəm/
+musical	M Y UW1 Z IH0 K AH0 L	/ˈmjuːzɪkəl/
+mutual	M Y UW1 CH UW0 AH0 L	/ˈmjuːtʃuəl/
+mystery	M IH1 S T ER0 IY0	/ˈmɪstɚi/
+myth	M IH1 TH	/mɪθ/
+naked	N EY1 K AH0 D	/ˈneɪkəd/
+narrative	N AE1 R AH0 T IH0 V	/ˈnæɹətɪv/
+narrative(2)	N EH1 R AH0 T IH0 V	/ˈnɛɹətɪv/
+native	N EY1 T IH0 V	/ˈneɪtɪv/
+naval	N EY1 V AH0 L	/ˈneɪvəl/
+nearby	N IH1 R B AY1	/ˈnɪɹˈbaɪ/
+neat	N IY1 T	/niːt/
+necessarily	N EH2 S AH0 S EH1 R AH0 L IY0	/nɛsəˈsɛɹəli/
+needle	N IY1 D AH0 L	/ˈniːdəl/
+negative	N EH1 G AH0 T IH0 V	/ˈnɛɡətɪv/
+neglect	N AH0 G L EH1 K T	/nəɡˈlɛkt/
+neglect(2)	N IH0 G L EH1 K T	/nɪɡˈlɛkt/
+negotiate	N AH0 G OW1 SH IY0 EY2 T	/nəɡˈoʊʃieɪt/
+negotiate(2)	N IH0 G OW1 SH IY0 EY2 T	/nɪɡˈoʊʃieɪt/
+nerve	N ER1 V	/nɝv/
+network	N EH1 T W ER2 K	/ˈnɛtwɝk/
+neutral	N UW1 T R AH0 L	/ˈnuːtɹəl/
+nevertheless	N EH2 V ER0 DH AH0 L EH1 S	/nɛvɚðəˈlɛs/
+nod	N AA1 D	/nɑd/
+nonetheless	N AH2 N DH AH0 L EH1 S	/nʌnðəˈlɛs/
+norm	N AO1 R M	/nɔɹm/
+normally	N AO1 R M AH0 L IY0	/ˈnɔɹməli/
+normally(2)	N AO1 R M L IY0	/ˈnɔɹmli/
+notion	N OW1 SH AH0 N	/ˈnoʊʃən/
+nowhere	N OW1 W EH2 R	/ˈnoʊwɛɹ/
+nowhere(2)	N OW1 HH W EH2 R	/ˈnoʊhwɛɹ/
+nuclear	N UW1 K L IY0 ER0	/ˈnuːkliɚ/
+numerous	N UW1 M ER0 AH0 S	/ˈnuːmɚəs/
+objective	AH0 B JH EH1 K T IH0 V	/əbˈdʒɛktɪv/
+obligation	AA2 B L AH0 G EY1 SH AH0 N	/ɑbləɡˈeɪʃən/
+observation	AA2 B Z ER0 V EY1 SH AH0 N	/ɑbzɚˈveɪʃən/
+observe	AH0 B Z ER1 V	/əbˈzɝv/
+obstacle	AA1 B S T AH0 K AH0 L	/ˈɑbstəkəl/
+obtain	AH0 B T EY1 N	/əbˈteɪn/
+obvious	AA1 B V IY0 AH0 S	/ˈɑbviəs/
+occasion	AH0 K EY1 ZH AH0 N	/əˈkeɪʒən/
+occasional	AH0 K EY1 ZH AH0 N AH0 L	/əˈkeɪʒənəl/
+occupy	AA1 K Y AH0 P AY2	/ˈɑkjəpaɪ/
+occur	AH0 K ER1	/əˈkɝ/
+odd	AA1 D	/ɑd/
+odds	AA1 D Z	/ɑdz/
+offence		/əˈfɛns/	; model
+offend	AH0 F EH1 N D	/əˈfɛnd/
+officer	AO1 F AH0 S ER0	/ˈɔfəsɚ/
+officer(2)	AO1 F IH0 S ER0	/ˈɔfɪsɚ/
+official	AH0 F IH1 SH AH0 L	/əˈfɪʃəl/
+ongoing	AA1 N G OW2 IH0 NG	/ˈɑnɡoʊɪŋ/
+ongoing(2)	AO1 N G OW2 IH0 NG	/ˈɔnɡoʊɪŋ/
+opening	OW1 P AH0 N IH0 NG	/ˈoʊpənɪŋ/
+operate	AA1 P ER0 EY2 T	/ˈɑpɚeɪt/
+operate(2)	AO1 P ER0 EY2 T	/ˈɔpɚeɪt/
+operation	AA2 P ER0 EY1 SH AH0 N	/ɑpɚˈeɪʃən/
+operator	AA1 P ER0 EY2 T ER0	/ˈɑpɚeɪtɚ/
+opponent	AH0 P OW1 N AH0 N T	/əˈpoʊnənt/
+oppose	AH0 P OW1 Z	/əˈpoʊz/
+opposition	AA2 P AH0 Z IH1 SH AH0 N	/ɑpəˈzɪʃən/
+organ	AO1 R G AH0 N	/ˈɔɹɡən/
+organic	AO0 R G AE1 N IH0 K	/ɔɹɡˈænɪk/
+organization	AO2 R G AH0 N AH0 Z EY1 SH AH0 N	/ɔɹɡənəˈzeɪʃən/
+orientation	AO2 R IY0 EH0 N T EY1 SH AH0 N	/ɔɹiɛnˈteɪʃən/
+origin	AO1 R AH0 JH AH0 N	/ˈɔɹədʒən/
+original	ER0 IH1 JH AH0 N AH0 L	/ɚˈɪdʒənəl/
+otherwise	AH1 DH ER0 W AY2 Z	/ˈʌðɚwaɪz/
+ought	AO1 T	/ɔt/
+ounce	AW1 N S	/aʊns/
+outcome	AW1 T K AH2 M	/ˈaʊtkʌm/
+outdoor	AW1 T D AO2 R	/ˈaʊtdɔɹ/
+outer	AW1 T ER0	/ˈaʊtɚ/
+outline	AW1 T L AY2 N	/ˈaʊtlaɪn/
+output	AW1 T P UH2 T	/ˈaʊtpʊt/
+overall	OW1 V ER0 AO2 L	/ˈoʊvɚɔl/
+overcome	OW1 V ER0 K AH2 M	/ˈoʊvɚkʌm/
+overlap	OW1 V ER0 L AE2 P	/ˈoʊvɚlæp/
+overlook	OW1 V ER0 L UH2 K	/ˈoʊvɚlʊk/
+overseas	OW1 V ER0 S IY1 Z	/ˈoʊvɚˈsiːz/
+owe	OW1	/oʊ/
+pace	P EY1 S	/peɪs/
+package	P AE1 K AH0 JH	/ˈpækədʒ/
+package(2)	P AE1 K IH0 JH	/ˈpækɪdʒ/
+painful	P EY1 N F AH0 L	/ˈpeɪnfəl/
+painter	P EY1 N T ER0	/ˈpeɪntɚ/
+palace	P AE1 L AH0 S	/ˈpæləs/
+palm	P AA1 M	/pɑm/
+palm(2)	P AA1 L M	/pɑlm/
+panel	P AE1 N AH0 L	/ˈpænəl/
+panic	P AE1 N IH0 K	/ˈpænɪk/
+parade	P ER0 EY1 D	/pɚˈeɪd/
+paragraph	P AE1 R AH0 G R AE2 F	/ˈpæɹəɡɹæf/
+paragraph(2)	P EH1 R AH0 G R AE2 F	/ˈpɛɹəɡɹæf/
+parallel	P EH1 R AH0 L EH2 L	/ˈpɛɹəlɛl/
+parliament	P AA1 R L AH0 M AH0 N T	/ˈpɑɹləmənt/
+partial	P AA1 R SH AH0 L	/ˈpɑɹʃəl/
+participate	P AA0 R T IH1 S AH0 P EY2 T	/pɑɹˈtɪsəpeɪt/
+participation	P AA0 R T IH2 S AH0 P EY1 SH AH0 N	/pɑɹtɪsəˈpeɪʃən/
+particular	P ER0 T IH1 K Y AH0 L ER0	/pɚˈtɪkjəlɚ/
+particular(2)	P AA2 T IH1 K Y AH0 L ER0	/pɑˈtɪkjəlɚ/
+partly	P AA1 R T L IY0	/ˈpɑɹtli/
+partnership	P AA1 R T N ER0 SH IH2 P	/ˈpɑɹtnɚʃɪp/
+passage	P AE1 S AH0 JH	/ˈpæsədʒ/
+passage(2)	P AE1 S IH0 JH	/ˈpæsɪdʒ/
+passion	P AE1 SH AH0 N	/ˈpæʃən/
+passive	P AE1 S IH0 V	/ˈpæsɪv/
+patch	P AE1 CH	/pætʃ/
+patience	P EY1 SH AH0 N S	/ˈpeɪʃəns/
+pause	P AO1 Z	/pɔz/
+payment	P EY1 M AH0 N T	/ˈpeɪmənt/
+peak	P IY1 K	/piːk/
+peer	P IH1 R	/pɪɹ/
+penalty	P EH1 N AH0 L T IY0	/ˈpɛnəlti/
+pension	P EH1 N SH AH0 N	/ˈpɛnʃən/
+perceive	P ER0 S IY1 V	/pɚˈsiːv/
+percent	P ER0 S EH1 N T	/pɚˈsɛnt/
+percentage	P ER0 S EH1 N T AH0 JH	/pɚˈsɛntədʒ/
+percentage(2)	P ER0 S EH1 N AH0 JH	/pɚˈsɛnədʒ/
+percentage(3)	P ER0 S EH1 N T IH0 JH	/pɚˈsɛntɪdʒ/
+percentage(4)	P ER0 S EH1 N IH0 JH	/pɚˈsɛnɪdʒ/
+perception	P ER0 S EH1 P SH AH0 N	/pɚˈsɛpʃən/
+performance	P ER0 F AO1 R M AH0 N S	/pɚˈfɔɹməns/
+permanent	P ER1 M AH0 N AH0 N T	/ˈpɝmənənt/
+permission	P ER0 M IH1 SH AH0 N	/pɚˈmɪʃən/
+permit	P ER0 M IH1 T	/pɚˈmɪt/
+permit(2)	P ER1 M IH2 T	/ˈpɝmɪt/
+persist	P ER0 S IH1 S T	/pɚˈsɪst/
+personality	P ER2 S AH0 N AE1 L IH0 T IY0	/pɝsəˈnælɪti/
+personnel	P ER2 S AH0 N EH1 L	/pɝsəˈnɛl/
+perspective	P ER0 S P EH1 K T IH0 V	/pɚˈspɛktɪv/
+persuade	P ER0 S W EY1 D	/pɚˈsweɪd/
+phase	F EY1 Z	/feɪz/
+phenomenon	F AH0 N AA1 M AH0 N AA2 N	/fəˈnɑmənɑn/
+philosophy	F AH0 L AA1 S AH0 F IY0	/fəˈlɑsəfi/
+photograph	F OW1 T AH0 G R AE2 F	/ˈfoʊtəɡɹæf/
+physical	F IH1 Z IH0 K AH0 L	/ˈfɪzɪkəl/
+physician	F AH0 Z IH1 SH AH0 N	/fəˈzɪʃən/
+piano	P IY0 AE1 N OW0	/piˈænoʊ/
+piano(2)	P IY0 AE1 N AH0	/piˈænə/
+pile	P AY1 L	/paɪl/
+pilot	P AY1 L AH0 T	/ˈpaɪlət/
+pin	P IH1 N	/pɪn/
+pine	P AY1 N	/paɪn/
+pipe	P AY1 P	/paɪp/
+pitch	P IH1 CH	/pɪtʃ/
+plain	P L EY1 N	/pleɪn/
+platform	P L AE1 T F AO2 R M	/ˈplætfɔɹm/
+plea	P L IY1	/pliː/
+plead	P L IY1 D	/pliːd/
+pleasant	P L EH1 Z AH0 N T	/ˈplɛzənt/
+plot	P L AA1 T	/plɑt/
+plug	P L AH1 G	/plʌɡ/
+plunge	P L AH1 N JH	/plʌndʒ/
+plus	P L AH1 S	/plʌs/
+poet	P OW1 AH0 T	/ˈpoʊət/
+poetry	P OW1 AH0 T R IY0	/ˈpoʊətɹi/
+pole	P OW1 L	/poʊl/
+policy	P AA1 L AH0 S IY0	/ˈpɑləsi/
+polish	P AA1 L IH0 SH	/ˈpɑlɪʃ/
+polish(2)	P OW1 L IH0 SH	/ˈpoʊlɪʃ/
+political	P AH0 L IH1 T AH0 K AH0 L	/pəˈlɪtəkəl/
+political(2)	P AH0 L IH1 T IH0 K AH0 L	/pəˈlɪtɪkəl/
+politician	P AA2 L AH0 T IH1 SH AH0 N	/pɑləˈtɪʃən/
+poll	P OW1 L	/poʊl/
+pollution	P AH0 L UW1 SH AH0 N	/pəˈluːʃən/
+pop	P AA1 P	/pɑp/
+por	P AO1 R	/pɔɹ/
+port	P AO1 R T	/pɔɹt/
+portion	P AO1 R SH AH0 N	/ˈpɔɹʃən/
+portrait	P AO1 R T R AH0 T	/ˈpɔɹtɹət/
+pose	P OW1 Z	/poʊz/
+possess	P AH0 Z EH1 S	/pəˈzɛs/
+possession	P AH0 Z EH1 SH AH0 N	/pəˈzɛʃən/
+possibility	P AA2 S AH0 B IH1 L AH0 T IY2	/pɑsəˈbɪlətiː/
+potential	P AH0 T EH1 N SH AH0 L	/pəˈtɛnʃəl/
+pour	P AO1 R	/pɔɹ/
+poverty	P AA1 V ER0 T IY0	/ˈpɑvɚti/
+powder	P AW1 D ER0	/ˈpaʊdɚ/
+powerful	P AW1 ER0 F AH0 L	/ˈpaʊɚfəl/
+practical	P R AE1 K T AH0 K AH0 L	/pˈɹæktəkəl/
+practical(2)	P R AE1 K T IH0 K AH0 L	/pˈɹæktɪkəl/
+praise	P R EY1 Z	/pɹeɪz/
+precise	P R IH0 S AY1 S	/pɹɪˈsaɪs/
+precise(2)	P R IY0 S AY1 S	/pɹiˈsaɪs/
+predict	P R IH0 D IH1 K T	/pɹɪˈdɪkt/
+predict(2)	P R IY0 D IH1 K T	/pɹiˈdɪkt/
+preference	P R EH1 F ER0 AH0 N S	/pˈɹɛfɚəns/
+preference(2)	P R EH1 F R AH0 N S	/pˈɹɛfɹəns/
+pregnancy	P R EH1 G N AH0 N S IY0	/pˈɹɛɡnənsi/
+pregnant	P R EH1 G N AH0 N T	/pˈɹɛɡnənt/
+prejudice	P R EH1 JH AH0 D IH0 S	/pˈɹɛdʒədɪs/
+preliminary	P R IH0 L IH1 M AH0 N EH2 R IY0	/pɹɪˈlɪmənɛɹi/
+preliminary(2)	P R IY0 L IH1 M AH0 N EH2 R IY0	/pɹiˈlɪmənɛɹi/
+premise	P R EH1 M IH0 S	/pˈɹɛmɪs/
+premium	P R IY1 M IY0 AH0 M	/pˈɹiːmiəm/
+preparation	P R EH2 P ER0 EY1 SH AH0 N	/pɹɛpɚˈeɪʃən/
+prescribe	P R AH0 S K R AY1 B	/pɹəskˈɹaɪb/
+prescribe(2)	P R IY0 S K R AY1 B	/pɹiskˈɹaɪb/
+presence	P R EH1 Z AH0 N S	/pˈɹɛzəns/
+preserve	P R AH0 Z ER1 V	/pɹəˈzɝv/
+preserve(2)	P R IH0 Z ER1 V	/pɹɪˈzɝv/
+preserve(3)	P R IY0 Z ER1 V	/pɹiˈzɝv/
+president	P R EH1 Z AH0 D EH2 N T	/pˈɹɛzədɛnt/
+president(2)	P R EH1 Z IH0 D AH0 N T	/pˈɹɛzɪdənt/
+press	P R EH1 S	/pɹɛs/
+pressure	P R EH1 SH ER0	/pˈɹɛʃɚ/
+presume	P R IH0 Z UW1 M	/pɹɪˈzuːm/
+pretend	P R IY0 T EH1 N D	/pɹiˈtɛnd/
+previous	P R IY1 V IY0 AH0 S	/pˈɹiːviəs/
+previously	P R IY1 V IY0 AH0 S L IY0	/pˈɹiːviəsli/
+pride	P R AY1 D	/pɹaɪd/
+priest	P R IY1 S T	/pɹiːst/
+primarily	P R AY0 M EH1 R AH0 L IY0	/pɹaɪˈmɛɹəli/
+prime	P R AY1 M	/pɹaɪm/
+principle	P R IH1 N S AH0 P AH0 L	/pˈɹɪnsəpəl/
+prior	P R AY1 ER0	/pˈɹaɪɚ/
+priority	P R AY0 AO1 R AH0 T IY0	/pɹaɪˈɔɹəti/
+prisoner	P R IH1 Z AH0 N ER0	/pˈɹɪzənɚ/
+prisoner(2)	P R IH1 Z N ER0	/pˈɹɪznɚ/
+privacy	P R AY1 V AH0 S IY0	/pˈɹaɪvəsi/
+privilege	P R IH1 V L AH0 JH	/pˈɹɪvlədʒ/
+privilege(2)	P R IH1 V L IH0 JH	/pˈɹɪvlɪdʒ/
+privilege(3)	P R IH1 V IH0 L AH0 JH	/pˈɹɪvɪlədʒ/
+privilege(4)	P R IH1 V IH0 L IH0 JH	/pˈɹɪvɪlɪdʒ/
+procedure	P R AH0 S IY1 JH ER0	/pɹəˈsiːdʒɚ/
+procedure(2)	P R OW0 S IY1 JH ER0	/pɹoʊˈsiːdʒɚ/
+proceed	P R AH0 S IY1 D	/pɹəˈsiːd/
+proceed(2)	P R OW0 S IY1 D	/pɹoʊˈsiːd/
+proceed(3)	P ER0 S IY1 D	/pɚˈsiːd/
+producer	P R AH0 D UW1 S ER0	/pɹəˈduːsɚ/
+production	P R AH0 D AH1 K SH AH0 N	/pɹəˈdʌkʃən/
+production(2)	P R OW0 D AH1 K SH AH0 N	/pɹoʊˈdʌkʃən/
+production(3)	P ER0 D AH1 K SH AH0 N	/pɚˈdʌkʃən/
+profession	P R AH0 F EH1 SH AH0 N	/pɹəˈfɛʃən/
+professional	P R AH0 F EH1 SH AH0 N AH0 L	/pɹəˈfɛʃənəl/
+professor	P R AH0 F EH1 S ER0	/pɹəˈfɛsɚ/
+profile	P R OW1 F AY2 L	/pˈɹoʊfaɪl/
+profit	P R AA1 F AH0 T	/pˈɹɑfət/
+profit(2)	P R AA1 F IH0 T	/pˈɹɑfɪt/
+progress	P R AA1 G R EH2 S	/pˈɹɑɡɹɛs/
+progress(2)	P R AH0 G R EH1 S	/pɹəɡˈɹɛs/
+progress(3)	P R OW0 G R EH1 S	/pɹoʊɡˈɹɛs/
+prominent	P R AA1 M AH0 N AH0 N T	/pˈɹɑmənənt/
+promote	P R AH0 M OW1 T	/pɹəˈmoʊt/
+prompt	P R AA1 M P T	/pɹɑmpt/
+proof	P R UW1 F	/pɹuːf/
+property	P R AA1 P ER0 T IY0	/pˈɹɑpɚti/
+proportion	P R AH0 P AO1 R SH AH0 N	/pɹəˈpɔɹʃən/
+proposal	P R AH0 P OW1 Z AH0 L	/pɹəˈpoʊzəl/
+propose	P R AH0 P OW1 Z	/pɹəˈpoʊz/
+prospect	P R AA1 S P EH0 K T	/pˈɹɑspɛkt/
+protection	P R AH0 T EH1 K SH AH0 N	/pɹəˈtɛkʃən/
+protest	P R OW1 T EH2 S T	/pˈɹoʊtɛst/
+protest(2)	P R AH0 T EH1 S T	/pɹəˈtɛst/
+province	P R AA1 V AH0 N S	/pˈɹɑvəns/
+province(2)	P R AA1 V IH0 N S	/pˈɹɑvɪns/
+provision	P R AH0 V IH1 ZH AH0 N	/pɹəˈvɪʒən/
+psychology	S AY0 K AA1 L AH0 JH IY0	/saɪˈkɑlədʒi/
+publication	P AH2 B L IH0 K EY1 SH AH0 N	/pʌblɪˈkeɪʃən/
+publish	P AH1 B L IH0 SH	/ˈpʌblɪʃ/
+punishment	P AH1 N IH0 SH M AH0 N T	/ˈpʌnɪʃmənt/
+pure	P Y UH1 R	/pjʊɹ/
+pursue	P ER0 S UW1	/pɚˈsuː/
+qualify	K W AA1 L AH0 F AY2	/ˈkwɑləfaɪ/
+quantity	K W AA1 N T AH0 T IY0	/ˈkwɑntəti/
+quickly	K W IH1 K L IY0	/ˈkwɪkli/
+quit	K W IH1 T	/kwɪt/
+quote	K W OW1 T	/kwoʊt/
+racial	R EY1 SH AH0 L	/ˈɹeɪʃəl/
+radical	R AE1 D AH0 K AH0 L	/ˈɹædəkəl/
+radical(2)	R AE1 D IH0 K AH0 L	/ˈɹædɪkəl/
+rail	R EY1 L	/ɹeɪl/
+random	R AE1 N D AH0 M	/ˈɹændəm/
+range	R EY1 N JH	/ɹeɪndʒ/
+rank	R AE1 NG K	/ɹæŋk/
+rapid	R AE1 P AH0 D	/ˈɹæpəd/
+rapid(2)	R AE1 P IH0 D	/ˈɹæpɪd/
+rare	R EH1 R	/ɹɛɹ/
+rarely	R EH1 R L IY0	/ˈɹɛɹli/
+rate	R EY1 T	/ɹeɪt/
+rather	R AE1 DH ER0	/ˈɹæðɚ/
+rather(2)	R AH1 DH ER0	/ˈɹʌðɚ/
+ratio	R EY1 SH IY0 OW2	/ˈɹeɪʃioʊ/
+raw	R AA1	/ɹɑ/
+react	R IY0 AE1 K T	/ɹiˈækt/
+reaction	R IY0 AE1 K SH AH0 N	/ɹiˈækʃən/
+reader	R IY1 D ER0	/ˈɹiːdɚ/
+reality	R IY2 AE1 L AH0 T IY2	/ɹiːˈælətiː/
+reasonable	R IY1 Z AH0 N AH0 B AH0 L	/ˈɹiːzənəbəl/
+reasonable(2)	R IY1 Z N AH0 B AH0 L	/ˈɹiːznəbəl/
+rebel	R EH1 B AH0 L	/ˈɹɛbəl/
+rebel(2)	R IH0 B EH1 L	/ɹɪˈbɛl/
+recall	R IY1 K AO2 L	/ˈɹiːkɔl/
+recall(2)	R IH0 K AO1 L	/ɹɪˈkɔl/
+receipt	R IH0 S IY1 T	/ɹɪˈsiːt/
+receipt(2)	R IY0 S IY1 T	/ɹiˈsiːt/
+recently	R IY1 S AH0 N T L IY0	/ˈɹiːsəntli/
+recently(2)	R IY1 S AH0 N L IY0	/ˈɹiːsənli/
+recognition	R EH2 K AH0 G N IH1 SH AH0 N	/ɹɛkəɡˈnɪʃən/
+recognition(2)	R EH2 K IH0 G N IH1 SH AH0 N	/ɹɛkɪɡˈnɪʃən/
+recommend	R EH2 K AH0 M EH1 N D	/ɹɛkəˈmɛnd/
+recommendation	R EH2 K AH0 M AH0 N D EY1 SH AH0 N	/ɹɛkəmənˈdeɪʃən/
+recover	R IH0 K AH1 V ER0	/ɹɪˈkʌvɚ/
+recovery	R IH0 K AH1 V R IY0	/ɹɪˈkʌvɹi/
+recovery(2)	R IH0 K AH1 V ER0 IY0	/ɹɪˈkʌvɚi/
+recruit	R AH0 K R UW1 T	/ɹəkˈɹuːt/
+recruit(2)	R IH0 K R UW1 T	/ɹɪkˈɹuːt/
+recruit(3)	R IY0 K R UW1 T	/ɹikˈɹuːt/
+reduction	R AH0 D AH1 K SH AH0 N	/ɹəˈdʌkʃən/
+reduction(2)	R IY0 D AH1 K SH AH0 N	/ɹiˈdʌkʃən/
+reference	R EH1 F ER0 AH0 N S	/ˈɹɛfɚəns/
+reference(2)	R EH1 F R AH0 N S	/ˈɹɛfɹəns/
+reflect	R IH0 F L EH1 K T	/ɹɪˈflɛkt/
+reform	R AH0 F AO1 R M	/ɹəˈfɔɹm/
+reform(2)	R IH0 F AO1 R M	/ɹɪˈfɔɹm/
+regard	R IH0 G AA1 R D	/ɹɪɡˈɑɹd/
+regarding	R IH0 G AA1 R D IH0 NG	/ɹɪɡˈɑɹdɪŋ/
+regime	R AH0 ZH IY1 M	/ɹəˈʒiːm/
+regime(2)	R EY0 ZH IY1 M	/ɹeɪˈʒiːm/
+regional	R IY1 JH AH0 N AH0 L	/ˈɹiːdʒənəl/
+register	R EH1 JH IH0 S T ER0	/ˈɹɛdʒɪstɚ/
+regulation	R EH2 G Y AH0 L EY1 SH AH0 N	/ɹɛɡjəˈleɪʃən/
+reinforce	R IY2 IH0 N F AO1 R S	/ɹiːɪnˈfɔɹs/
+relation	R IY0 L EY1 SH AH0 N	/ɹiˈleɪʃən/
+relative	R EH1 L AH0 T IH0 V	/ˈɹɛlətɪv/
+relatively	R EH1 L AH0 T IH0 V L IY0	/ˈɹɛlətɪvli/
+relevant	R EH1 L AH0 V AH0 N T	/ˈɹɛləvənt/
+reliable	R IH0 L AY1 AH0 B AH0 L	/ɹɪˈlaɪəbəl/
+reliable(2)	R IY0 L AY1 AH0 B AH0 L	/ɹiˈlaɪəbəl/
+relief	R IH0 L IY1 F	/ɹɪˈliːf/
+relief(2)	R IY0 L IY1 F	/ɹiˈliːf/
+religion	R IH0 L IH1 JH AH0 N	/ɹɪˈlɪdʒən/
+religion(2)	R IY0 L IH1 JH AH0 N	/ɹiˈlɪdʒən/
+religious	R IH0 L IH1 JH AH0 S	/ɹɪˈlɪdʒəs/
+religious(2)	R IY0 L IH1 JH AH0 S	/ɹiˈlɪdʒəs/
+reluctant	R IH0 L AH1 K T AH0 N T	/ɹɪˈlʌktənt/
+reluctant(2)	R IY0 L AH1 K T AH0 N T	/ɹiˈlʌktənt/
+rely	R IH0 L AY1	/ɹɪˈlaɪ/
+rely(2)	R IY0 L AY1	/ɹiˈlaɪ/
+remaining	R IH0 M EY1 N IH0 NG	/ɹɪˈmeɪnɪŋ/
+remaining(2)	R IY0 M EY1 N IH0 NG	/ɹiˈmeɪnɪŋ/
+remark	R IH0 M AA1 R K	/ɹɪˈmɑɹk/
+remark(2)	R IY0 M AA1 R K	/ɹiˈmɑɹk/
+remarkable	R IH0 M AA1 R K AH0 B AH0 L	/ɹɪˈmɑɹkəbəl/
+remarkable(2)	R IY0 M AA1 R K AH0 B AH0 L	/ɹiˈmɑɹkəbəl/
+remedy	R EH1 M AH0 D IY0	/ˈɹɛmədi/
+remote	R IH0 M OW1 T	/ɹɪˈmoʊt/
+remote(2)	R IY0 M OW1 T	/ɹiˈmoʊt/
+render	R EH1 N D ER0	/ˈɹɛndɚ/
+representation	R EH2 P R AH0 Z EH0 N T EY1 SH AH0 N	/ɹɛpɹəzɛnˈteɪʃən/
+representative	R EH2 P R AH0 Z EH1 N T AH0 T IH0 V	/ɹɛpɹəˈzɛntətɪv/
+representative(2)	R EH2 P R IH0 Z EH1 N T AH0 T IH0 V	/ɹɛpɹɪˈzɛntətɪv/
+representative(3)	R EH2 P R AH0 Z EH1 N AH0 T IH0 V	/ɹɛpɹəˈzɛnətɪv/
+representative(4)	R EH2 P R IH0 Z EH1 N AH0 T IH0 V	/ɹɛpɹɪˈzɛnətɪv/
+reproduce	R IY2 P R AH0 D UW1 S	/ɹiːpɹəˈduːs/
+reputation	R EH2 P Y AH0 T EY1 SH AH0 N	/ɹɛpjəˈteɪʃən/
+requirement	R IH0 K W AY1 R M AH0 N T	/ɹɪˈkwaɪɹmənt/
+rescue	R EH1 S K Y UW0	/ˈɹɛskju/
+resemble	R IH0 Z EH1 M B AH0 L	/ɹɪˈzɛmbəl/
+resemble(2)	R IY0 Z EH1 M B AH0 L	/ɹiˈzɛmbəl/
+reserve	R IH0 Z ER1 V	/ɹɪˈzɝv/
+reserve(2)	R IY0 Z ER1 V	/ɹiˈzɝv/
+resident	R EH1 Z IH0 D AH0 N T	/ˈɹɛzɪdənt/
+resign	R IH0 Z AY1 N	/ɹɪˈzaɪn/
+resign(2)	R IY0 Z AY1 N	/ɹiˈzaɪn/
+resign(3)	R IY0 S AY1 N	/ɹiˈsaɪn/
+resist	R IH0 Z IH1 S T	/ɹɪˈzɪst/
+resist(2)	R IY0 Z IH1 S T	/ɹiˈzɪst/
+resistance	R IH0 Z IH1 S T AH0 N S	/ɹɪˈzɪstəns/
+resistance(2)	R IY0 Z IH1 S T AH0 N S	/ɹiˈzɪstəns/
+resolve	R IY0 Z AA1 L V	/ɹiˈzɑlv/
+resort	R IH0 Z AO1 R T	/ɹɪˈzɔɹt/
+resort(2)	R IY0 Z AO1 R T	/ɹiˈzɔɹt/
+resort(3)	R IY0 S AO1 R T	/ɹiˈsɔɹt/
+resource	R IY1 S AO0 R S	/ˈɹiːsɔɹs/
+response	R IH0 S P AA1 N S	/ɹɪˈspɑns/
+response(2)	R IY0 S P AA1 N S	/ɹiˈspɑns/
+responsibility	R IY0 S P AA2 N S AH0 B IH1 L AH0 T IY0	/ɹispɑnsəˈbɪləti/
+responsible	R IY0 S P AA1 N S AH0 B AH0 L	/ɹiˈspɑnsəbəl/
+restore	R IH0 S T AO1 R	/ɹɪˈstɔɹ/
+restrict	R IY0 S T R IH1 K T	/ɹistˈɹɪkt/
+restriction	R IY0 S T R IH1 K SH AH0 N	/ɹistˈɹɪkʃən/
+retain	R IH0 T EY1 N	/ɹɪˈteɪn/
+retain(2)	R IY0 T EY1 N	/ɹiˈteɪn/
+retire	R IH0 T AY1 R	/ɹɪˈtaɪɹ/
+retire(2)	R IY0 T AY1 R	/ɹiˈtaɪɹ/
+retire(3)	R IY2 T AY1 ER0	/ɹiːˈtaɪɚ/
+retirement	R IY0 T AY1 ER0 M AH0 N T	/ɹiˈtaɪɚmənt/
+retirement(2)	R IH0 T AY1 ER0 M AH0 N T	/ɹɪˈtaɪɚmənt/
+retreat	R IY0 T R IY1 T	/ɹitˈɹiːt/
+reveal	R IH0 V IY1 L	/ɹɪˈviːl/
+reveal(2)	R IY0 V IY1 L	/ɹiˈviːl/
+revenue	R EH1 V AH0 N UW2	/ˈɹɛvənuː/
+revenue(2)	R EH1 V AH0 N Y UW2	/ˈɹɛvənjuː/
+reverse	R IH0 V ER1 S	/ɹɪˈvɝs/
+reverse(2)	R IY0 V ER1 S	/ɹiˈvɝs/
+revise	R IH0 V AY1 Z	/ɹɪˈvaɪz/
+revise(2)	R IY0 V AY1 Z	/ɹiˈvaɪz/
+revolution	R EH2 V AH0 L UW1 SH AH0 N	/ɹɛvəˈluːʃən/
+reward	R IH0 W AO1 R D	/ɹɪˈwɔɹd/
+reward(2)	R IY0 W AO1 R D	/ɹiˈwɔɹd/
+rhythm	R IH1 DH AH0 M	/ˈɹɪðəm/
+rid	R IH1 D	/ɹɪd/
+rifle	R AY1 F AH0 L	/ˈɹaɪfəl/
+rival	R AY1 V AH0 L	/ˈɹaɪvəl/
+role	R OW1 L	/ɹoʊl/
+romantic	R OW0 M AE1 N T IH0 K	/ɹoʊˈmæntɪk/
+rough	R AH1 F	/ɹʌf/
+routine	R UW0 T IY1 N	/ɹuˈtiːn/
+royal	R OY1 AH0 L	/ˈɹɔɪəl/
+rude	R UW1 D	/ɹuːd/
+ruin	R UW1 AH0 N	/ˈɹuːən/
+ruin(2)	R UW1 IH0 N	/ˈɹuːɪn/
+sacrifice	S AE1 K R AH0 F AY2 S	/ˈsækɹəfaɪs/
+safety	S EY1 F T IY0	/ˈseɪfti/
+sample	S AE1 M P AH0 L	/ˈsæmpəl/
+sanction	S AE1 NG K SH AH0 N	/ˈsæŋkʃən/
+satisfy	S AE1 T AH0 S F AY2	/ˈsætəsfaɪ/
+satisfy(2)	S AE1 T IH0 S F AY2	/ˈsætɪsfaɪ/
+saving	S EY1 V IH0 NG	/ˈseɪvɪŋ/
+scale	S K EY1 L	/skeɪl/
+scan	S K AE1 N	/skæn/
+scandal	S K AE1 N D AH0 L	/ˈskændəl/
+scare	S K EH1 R	/skɛɹ/
+scatter	S K AE1 T ER0	/ˈskætɚ/
+scheme	S K IY1 M	/skiːm/
+scholar	S K AA1 L ER0	/ˈskɑlɚ/
+scholarship	S K AA1 L ER0 SH IH2 P	/ˈskɑlɚʃɪp/
+scientific	S AY2 AH0 N T IH1 F IH0 K	/saɪənˈtɪfɪk/
+scientist	S AY1 AH0 N T IH0 S T	/ˈsaɪəntɪst/
+scope	S K OW1 P	/skoʊp/
+scream	S K R IY1 M	/skɹiːm/
+screen	S K R IY1 N	/skɹiːn/
+script	S K R IH1 P T	/skɹɪpt/
+sculpture	S K AH1 L P CH ER0	/ˈskʌlptʃɚ/
+secretary	S EH1 K R AH0 T EH2 R IY0	/ˈsɛkɹətɛɹi/
+sector	S EH1 K T ER0	/ˈsɛktɚ/
+secure	S IH0 K Y UH1 R	/sɪˈkjʊɹ/
+security	S IH0 K Y UH1 R AH0 T IY0	/sɪˈkjʊɹəti/
+seek	S IY1 K	/siːk/
+segment	S EH1 G M AH0 N T	/ˈsɛɡmənt/
+segment(2)	S EH2 G M EH1 N T	/sɛɡˈmɛnt/
+seize	S IY1 Z	/siːz/
+seldom	S EH1 L D AH0 M	/ˈsɛldəm/
+select	S AH0 L EH1 K T	/səˈlɛkt/
+selection	S AH0 L EH1 K SH AH0 N	/səˈlɛkʃən/
+self	S EH1 L F	/sɛlf/
+senate	S EH1 N AH0 T	/ˈsɛnət/
+senate(2)	S EH1 N IH0 T	/ˈsɛnɪt/
+senior	S IY1 N Y ER0	/ˈsiːnjɚ/
+sensitive	S EH1 N S AH0 T IH0 V	/ˈsɛnsətɪv/
+sensitive(2)	S EH1 N S IH0 T IH0 V	/ˈsɛnsɪtɪv/
+sequence	S IY1 K W AH0 N S	/ˈsiːkwəns/
+series	S IH1 R IY0 Z	/ˈsɪɹiz/
+seriously	S IH1 R IY0 AH0 S L IY0	/ˈsɪɹiəsli/
+servant	S ER1 V AH0 N T	/ˈsɝvənt/
+session	S EH1 SH AH0 N	/ˈsɛʃən/
+settlement	S EH1 T AH0 L M AH0 N T	/ˈsɛtəlmənt/
+severe	S AH0 V IH1 R	/səˈvɪɹ/
+sew	S OW1	/soʊ/
+shade	SH EY1 D	/ʃeɪd/
+shadow	SH AE1 D OW2	/ˈʃædoʊ/
+shallow	SH AE1 L OW0	/ˈʃæloʊ/
+shame	SH EY1 M	/ʃeɪm/
+shed	SH EH1 D	/ʃɛd/
+sheet	SH IY1 T	/ʃiːt/
+shell	SH EH1 L	/ʃɛl/
+shelter	SH EH1 L T ER0	/ˈʃɛltɚ/
+shift	SH IH1 F T	/ʃɪft/
+shock	SH AA1 K	/ʃɑk/
+shoot	SH UW1 T	/ʃuːt/
+shore	SH AO1 R	/ʃɔɹ/
+shot	SH AA1 T	/ʃɑt/
+shy	SH AY1	/ʃaɪ/
+sigh	S AY1	/saɪ/
+signal	S IH1 G N AH0 L	/ˈsɪɡnəl/
+significant	S AH0 G N IH1 F IH0 K AH0 N T	/səɡˈnɪfɪkənt/
+significant(2)	S IH0 G N IH1 F IH0 K AH0 N T	/sɪɡˈnɪfɪkənt/
+silence	S AY1 L AH0 N S	/ˈsaɪləns/
+silent	S AY1 L AH0 N T	/ˈsaɪlənt/
+similarly	S IH1 M AH0 L ER0 L IY0	/ˈsɪməlɚli/
+simply	S IH1 M P L IY0	/ˈsɪmpli/
+sin	S IH1 N	/sɪn/
+sink	S IH1 NG K	/sɪŋk/
+sir	S ER1	/sɝ/
+skilled	S K IH1 L D	/skɪld/
+slide	S L AY1 D	/slaɪd/
+slightly	S L AY1 T L IY0	/ˈslaɪtli/
+slope	S L OW1 P	/sloʊp/
+slowly	S L OW1 L IY0	/ˈsloʊli/
+smooth	S M UW1 DH	/smuːð/
+software	S AO1 F T W EH2 R	/ˈsɔftwɛɹ/
+software(2)	S AO1 F W EH2 R	/ˈsɔfwɛɹ/
+solar	S OW1 L ER0	/ˈsoʊlɚ/
+sole	S OW1 L	/soʊl/
+solid	S AA1 L AH0 D	/ˈsɑləd/
+solution	S AH0 L UW1 SH AH0 N	/səˈluːʃən/
+somehow	S AH1 M HH AW2	/ˈsʌmhaʊ/
+somewhat	S AH1 M W AH1 T	/ˈsʌmˈwʌt/
+somewhat(2)	S AH1 M HH W AH1 T	/ˈsʌmˈhwʌt/
+sophisticated	S AH0 F IH1 S T AH0 K EY2 T IH0 D	/səˈfɪstəkeɪtɪd/
+sophisticated(2)	S AH0 F IH1 S T IH0 K EY2 T AH0 D	/səˈfɪstɪkeɪtəd/
+soul	S OW1 L	/soʊl/
+source	S AO1 R S	/sɔɹs/
+southern	S AH1 DH ER0 N	/ˈsʌðɚn/
+spare	S P EH1 R	/spɛɹ/
+speaker	S P IY1 K ER0	/ˈspiːkɚ/
+specialist	S P EH1 SH AH0 L AH0 S T	/ˈspɛʃələst/
+specialist(2)	S P EH1 SH AH0 L IH0 S T	/ˈspɛʃəlɪst/
+species	S P IY1 SH IY0 Z	/ˈspiːʃiz/
+specific	S P AH0 S IH1 F IH0 K	/spəˈsɪfɪk/
+specific(2)	S P IH0 S IH1 F IH0 K	/spɪˈsɪfɪk/
+specify	S P EH1 S AH0 F AY2	/ˈspɛsəfaɪ/
+specimen	S P EH1 S AH0 M AH0 N	/ˈspɛsəmən/
+spectrum	S P EH1 K T R AH0 M	/ˈspɛktɹəm/
+sphere	S F IH1 R	/sfɪɹ/
+spin	S P IH1 N	/spɪn/
+spiritual	S P IH1 R IH0 CH UW2 AH0 L	/ˈspɪɹɪtʃuːəl/
+spite	S P AY1 T	/spaɪt/
+split	S P L IH1 T	/splɪt/
+spokesman	S P OW1 K S M AH0 N	/ˈspoʊksmən/
+spread	S P R EH1 D	/spɹɛd/
+stable	S T EY1 B AH0 L	/ˈsteɪbəl/
+stair	S T EH1 R	/stɛɹ/
+stake	S T EY1 K	/steɪk/
+stall	S T AO1 L	/stɔl/
+stamp	S T AE1 M P	/stæmp/
+standard	S T AE1 N D ER0 D	/ˈstændɚd/
+standing	S T AE1 N D IH0 NG	/ˈstændɪŋ/
+stare	S T EH1 R	/stɛɹ/
+statement	S T EY1 T M AH0 N T	/ˈsteɪtmənt/
+statistics	S T AH0 T IH1 S T IH0 K S	/stəˈtɪstɪks/
+status	S T AE1 T AH0 S	/ˈstætəs/
+status(2)	S T EY1 T AH0 S	/ˈsteɪtəs/
+steady	S T EH1 D IY0	/ˈstɛdi/
+steam	S T IY1 M	/stiːm/
+steep	S T IY1 P	/stiːp/
+stiff	S T IH1 F	/stɪf/
+stir	S T ER1	/stɝ/
+stock	S T AA1 K	/stɑk/
+storage	S T AO1 R AH0 JH	/ˈstɔɹədʒ/
+storage(2)	S T AO1 R IH0 JH	/ˈstɔɹɪdʒ/
+strain	S T R EY1 N	/stɹeɪn/
+stranger	S T R EY1 N JH ER0	/stˈɹeɪndʒɚ/
+strategic	S T R AH0 T IY1 JH IH0 K	/stɹəˈtiːdʒɪk/
+strategy	S T R AE1 T AH0 JH IY0	/stˈɹætədʒi/
+stream	S T R IY1 M	/stɹiːm/
+strengthen	S T R EH1 NG TH AH0 N	/stˈɹɛŋθən/
+stretch	S T R EH1 CH	/stɹɛtʃ/
+strike	S T R AY1 K	/stɹaɪk/
+string	S T R IH1 NG	/stɹɪŋ/
+strip	S T R IH1 P	/stɹɪp/
+stroke	S T R OW1 K	/stɹoʊk/
+strongly	S T R AO1 NG L IY0	/stˈɹɔŋli/
+structure	S T R AH1 K CH ER0	/stˈɹʌktʃɚ/
+struggle	S T R AH1 G AH0 L	/stˈɹʌɡəl/
+studio	S T UW1 D IY0 OW2	/ˈstuːdioʊ/
+stuff	S T AH1 F	/stʌf/
+submit	S AH0 B M IH1 T	/səbˈmɪt/
+subsequent	S AH1 B S AH0 K W AH0 N T	/ˈsʌbsəkwənt/
+substance	S AH1 B S T AH0 N S	/ˈsʌbstəns/
+substantial	S AH0 B S T AE1 N SH AH0 L	/səbˈstænʃəl/
+successful	S AH0 K S EH1 S F AH0 L	/səkˈsɛsfəl/
+suddenly	S AH1 D AH0 N L IY0	/ˈsʌdənli/
+sufficient	S AH0 F IH1 SH AH0 N T	/səˈfɪʃənt/
+suggestion	S AH0 JH EH1 S CH AH0 N	/səˈdʒɛstʃən/
+suitable	S UW1 T AH0 B AH0 L	/ˈsuːtəbəl/
+sum	S AH1 M	/sʌm/
+summit	S AH1 M AH0 T	/ˈsʌmət/
+summit(2)	S AH1 M IH0 T	/ˈsʌmɪt/
+super	S UW1 P ER0	/ˈsuːpɚ/
+superior	S UW0 P IH1 R IY0 ER0	/suˈpɪɹiɚ/
+supporter	S AH0 P AO1 R T ER0	/səˈpɔɹtɚ/
+surely	SH UH1 R L IY0	/ˈʃʊɹli/
+surgery	S ER1 JH ER0 IY0	/ˈsɝdʒɚi/
+surprised	S ER0 P R AY1 Z D	/sɚpˈɹaɪzd/
+surprised(2)	S AH0 P R AY1 Z D	/səpˈɹaɪzd/
+survey	S ER0 V EY1	/sɚˈveɪ/
+survey(2)	S ER1 V EY2	/ˈsɝveɪ/
+survive	S ER0 V AY1 V	/sɚˈvaɪv/
+suspect	S AH0 S P EH1 K T	/səˈspɛkt/
+suspect(2)	S AH1 S P EH2 K T	/ˈsʌspɛkt/
+suspend	S AH0 S P EH1 N D	/səˈspɛnd/
+suspicion	S AH0 S P IH1 SH AH0 N	/səˈspɪʃən/
+sustain	S AH0 S T EY1 N	/səˈsteɪn/
+swear	S W EH1 R	/swɛɹ/
+sweat	S W EH1 T	/swɛt/
+sweep	S W IY1 P	/swiːp/
+swing	S W IH1 NG	/swɪŋ/
+symbol	S IH1 M B AH0 L	/ˈsɪmbəl/
+sympathy	S IH1 M P AH0 TH IY0	/ˈsɪmpəθi/
+symptom	S IH1 M P T AH0 M	/ˈsɪmptəm/
+tackle	T AE1 K AH0 L	/ˈtækəl/
+tail	T EY1 L	/teɪl/
+tale	T EY1 L	/teɪl/
+talent	T AE1 L AH0 N T	/ˈtælənt/
+tank	T AE1 NG K	/tæŋk/
+tap	T AE1 P	/tæp/
+target	T AA1 R G AH0 T	/ˈtɑɹɡət/
+target(2)	T ER1 G AH0 T	/ˈtɝɡət/
+task	T AE1 S K	/tæsk/
+taxi	T AE1 K S IY0	/ˈtæksi/
+teaching	T IY1 CH IH0 NG	/ˈtiːtʃɪŋ/
+technical	T EH1 K N IH0 K AH0 L	/ˈtɛknɪkəl/
+technique	T EH0 K N IY1 K	/tɛkˈniːk/
+teen	T IY1 N	/tiːn/
+teenager	T IY1 N EY2 JH ER0	/ˈtiːneɪdʒɚ/
+temporary	T EH1 M P ER0 EH2 R IY0	/ˈtɛmpɚɛɹi/
+tempt	T EH1 M P T	/tɛmpt/
+tenant	T EH1 N AH0 N T	/ˈtɛnənt/
+tend	T EH1 N D	/tɛnd/
+tendency	T EH1 N D AH0 N S IY0	/ˈtɛndənsi/
+tension	T EH1 N SH AH0 N	/ˈtɛnʃən/
+terminal	T ER1 M AH0 N AH0 L	/ˈtɝmənəl/
+territory	T EH1 R IH0 T AO2 R IY0	/ˈtɛɹɪtɔɹi/
+terror	T EH1 R ER0	/ˈtɛɹɚ/
+terrorism	T EH1 R ER0 IH2 Z AH0 M	/ˈtɛɹɚɪzəm/
+thanks	TH AE1 NG K S	/θæŋks/
+theory	TH IH1 R IY0	/ˈθɪɹi/
+theory(2)	TH IY1 ER0 IY0	/ˈθiːɚi/
+therapy	TH EH1 R AH0 P IY0	/ˈθɛɹəpi/
+thinking	TH IH1 NG K IH0 NG	/ˈθɪŋkɪŋ/
+thirst	TH ER1 S T	/θɝst/
+thorough	TH ER1 OW0	/ˈθɝoʊ/
+thorough(2)	TH AO1 R OW0	/ˈθɔɹoʊ/
+threaten	TH R EH1 T AH0 N	/θˈɹɛtən/
+threshold	TH R EH1 SH OW2 L D	/θˈɹɛʃoʊld/
+throughout	TH R UW0 AW1 T	/θɹuˈaʊt/
+thunder	TH AH1 N D ER0	/ˈθʌndɚ/
+thus	DH AH1 S	/ðʌs/
+till	T IH1 L	/tɪl/
+tip	T IH1 P	/tɪp/
+tissue	T IH1 S Y UW2	/ˈtɪsjuː/
+tissue(2)	T IH1 SH UW0	/ˈtɪʃu/
+tobacco	T AH0 B AE1 K OW2	/təˈbækoʊ/
+toe	T OW1	/toʊ/
+tone	T OW1 N	/toʊn/
+tough	T AH1 F	/tʌf/
+trace	T R EY1 S	/tɹeɪs/
+tragedy	T R AE1 JH AH0 D IY0	/tˈɹædʒədi/
+trail	T R EY1 L	/tɹeɪl/
+transaction	T R AE0 N Z AE1 K SH AH0 N	/tɹænˈzækʃən/
+transfer	T R AE0 N S F ER1	/tɹænˈsfɝ/
+transfer(2)	T R AE1 N S F ER0	/tˈɹænsfɚ/
+transform	T R AE0 N S F AO1 R M	/tɹænˈsfɔɹm/
+transform(2)	T R AE1 N S F AO0 R M	/tˈɹænsfɔɹm/
+transition	T R AE0 N Z IH1 SH AH0 N	/tɹænˈzɪʃən/
+translate	T R AE0 N Z L EY1 T	/tɹænzˈleɪt/
+translate(2)	T R AE0 N S L EY1 T	/tɹænˈsleɪt/
+trap	T R AE1 P	/tɹæp/
+treasure	T R EH1 ZH ER0	/tˈɹɛʒɚ/
+treatment	T R IY1 T M AH0 N T	/tˈɹiːtmənt/
+treaty	T R IY1 T IY0	/tˈɹiːti/
+trend	T R EH1 N D	/tɹɛnd/
+trial	T R AY1 AH0 L	/tˈɹaɪəl/
+trial(2)	T R AY1 L	/tɹaɪl/
+tribe	T R AY1 B	/tɹaɪb/
+trick	T R IH1 K	/tɹɪk/
+triumph	T R AY1 AH0 M F	/tˈɹaɪəmf/
+troop	T R UW1 P	/tɹuːp/
+truck	T R AH1 K	/tɹʌk/
+truly	T R UW1 L IY0	/tˈɹuːli/
+tube	T UW1 B	/tuːb/
+tube(2)	T Y UW1 B	/tjuːb/
+tune	T UW1 N	/tuːn/
+twin	T W IH1 N	/twɪn/
+typical	T IH1 P AH0 K AH0 L	/ˈtɪpəkəl/
+typical(2)	T IH1 P IH0 K AH0 L	/ˈtɪpɪkəl/
+tyre	T AY1 R	/taɪɹ/
+ultimate	AH1 L T AH0 M AH0 T	/ˈʌltəmət/
+unable	AH0 N EY1 B AH0 L	/əˈneɪbəl/
+undergo	AH2 N D ER0 G OW1	/ʌndɚɡˈoʊ/
+underground	AH1 N D ER0 G R AW2 N D	/ˈʌndɚɡɹaʊnd/
+understanding	AH2 N D ER0 S T AE1 N D IH0 NG	/ʌndɚˈstændɪŋ/
+undertake	AH1 N D ER0 T EY2 K	/ˈʌndɚteɪk/
+unemployment	AH2 N IH0 M P L OY1 M AH0 N T	/ʌnɪmˈplɔɪmənt/
+unexpected	AH2 N IH0 K S P EH1 K T IH0 D	/ʌnɪkˈspɛktɪd/
+unfair	AH0 N F EH1 R	/ənˈfɛɹ/
+unfair(2)	AH1 N F EH1 R	/ˈʌnˈfɛɹ/
+unfair(3)	AO2 N F EH1 R	/ɔnˈfɛɹ/
+unfortunately	AH0 N F AO1 R CH AH0 N AH0 T L IY0	/ənˈfɔɹtʃənətli/
+unfortunately(2)	AH0 N F AO1 R CH UW0 N AH0 T L IY0	/ənˈfɔɹtʃunətli/
+uniform	Y UW1 N AH0 F AO2 R M	/ˈjuːnəfɔɹm/
+union	Y UW1 N Y AH0 N	/ˈjuːnjən/
+unique	Y UW0 N IY1 K	/juˈniːk/
+unit	Y UW1 N AH0 T	/ˈjuːnət/
+unit(2)	Y UW1 N IH0 T	/ˈjuːnɪt/
+unite	Y UW1 N AY2 T	/ˈjuːnaɪt/
+universal	Y UW2 N AH0 V ER1 S AH0 L	/juːnəˈvɝsəl/
+universe	Y UW1 N AH0 V ER2 S	/ˈjuːnəvɝs/
+unknown	AH0 N N OW1 N	/ənˈnoʊn/
+unlike	AH0 N L AY1 K	/ənˈlaɪk/
+unlikely	AH0 N L AY1 K L IY0	/ənˈlaɪkli/
+unusual	AH0 N Y UW1 ZH UW2 AH0 L	/əˈnjuːʒuːəl/
+unusual(2)	AH0 N Y UW1 ZH W AH0 L	/əˈnjuːʒwəl/
+upgrade	AH0 P G R EY1 D	/əpɡˈɹeɪd/
+upgrade(2)	AH1 P G R EY1 D	/ˈʌpɡˈɹeɪd/
+upper	AH1 P ER0	/ˈʌpɚ/
+urban	ER1 B AH0 N	/ˈɝbən/
+urge	ER1 JH	/ɝdʒ/
+urgent	ER1 JH AH0 N T	/ˈɝdʒənt/
+usage	Y UW1 S AH0 JH	/ˈjuːsədʒ/
+usage(2)	Y UW1 S IH0 JH	/ˈjuːsɪdʒ/
+used	Y UW1 Z D	/juːzd/
+user	Y UW1 Z ER0	/ˈjuːzɚ/
+utility	Y UW0 T IH1 L AH0 T IY0	/juˈtɪləti/
+valuable	V AE1 L Y AH0 B AH0 L	/ˈvæljəbəl/
+valuable(2)	V AE1 L Y UW0 B AH0 L	/ˈvæljubəl/
+vanish	V AE1 N IH0 SH	/ˈvænɪʃ/
+variable	V EH1 R IY0 AH0 B AH0 L	/ˈvɛɹiəbəl/
+variation	V EH2 R IY0 EY1 SH AH0 N	/vɛɹiˈeɪʃən/
+variety	V ER0 AY1 AH0 T IY0	/vɚˈaɪəti/
+vary	V EH1 R IY0	/ˈvɛɹi/
+vast	V AE1 S T	/væst/
+venture	V EH1 N CH ER0	/ˈvɛntʃɚ/
+vessel	V EH1 S AH0 L	/ˈvɛsəl/
+veteran	V EH1 T ER0 AH0 N	/ˈvɛtɚən/
+veteran(2)	V EH1 T R AH0 N	/ˈvɛtɹən/
+via	V AY1 AH0	/ˈvaɪə/
+via(2)	V IY1 AH0	/ˈviːə/
+victim	V IH1 K T AH0 M	/ˈvɪktəm/
+victim(2)	V IH1 K T IH0 M	/ˈvɪktɪm/
+victory	V IH1 K T ER0 IY0	/ˈvɪktɚi/
+victory(2)	V IH1 K T R IY0	/ˈvɪktɹi/
+viewer	V Y UW1 ER0	/ˈvjuːɚ/
+violence	V AY1 AH0 L AH0 N S	/ˈvaɪələns/
+violent	V AY1 AH0 L AH0 N T	/ˈvaɪələnt/
+violent(2)	V AY1 L AH0 N T	/ˈvaɪlənt/
+virtual	V ER1 CH UW0 AH0 L	/ˈvɝtʃuəl/
+virtue	V ER1 CH UW0	/ˈvɝtʃu/
+virus	V AY1 R AH0 S	/ˈvaɪɹəs/
+visible	V IH1 Z AH0 B AH0 L	/ˈvɪzəbəl/
+vision	V IH1 ZH AH0 N	/ˈvɪʒən/
+visual	V IH1 ZH AH0 W AH0 L	/ˈvɪʒəwəl/
+vital	V AY1 T AH0 L	/ˈvaɪtəl/
+voluntary	V AA1 L AH0 N T EH0 R IY0	/ˈvɑləntɛɹi/
+volunteer	V AA2 L AH0 N T IH1 R	/vɑlənˈtɪɹ/
+voter	V OW1 T ER0	/ˈvoʊtɚ/
+wage	W EY1 JH	/weɪdʒ/
+wander	W AA1 N D ER0	/ˈwɑndɚ/
+warn	W AO1 R N	/wɔɹn/
+warning	W AO1 R N IH0 NG	/ˈwɔɹnɪŋ/
+wealth	W EH1 L TH	/wɛlθ/
+weapon	W EH1 P AH0 N	/ˈwɛpən/
+website	W EH1 B S AY2 T	/ˈwɛbsaɪt/
+wedding	W EH1 D IH0 NG	/ˈwɛdɪŋ/
+weigh	W EY1	/weɪ/
+welfare	W EH1 L F EH2 R	/ˈwɛlfɛɹ/
+whatever	W AH2 T EH1 V ER0	/wʌˈtɛvɚ/
+whatever(2)	HH W AH2 T EH1 V ER0	/hwʌˈtɛvɚ/
+whenever	W EH0 N EH1 V ER0	/wɛˈnɛvɚ/
+whenever(2)	HH W EH0 N EH1 V ER0	/hwɛˈnɛvɚ/
+whereas	W EH0 R AE1 Z	/wɛˈɹæz/
+whereas(2)	HH W EH0 R AE1 Z	/hwɛˈɹæz/
+wherever	W EH0 R EH1 V ER0	/wɛˈɹɛvɚ/
+wherever(2)	HH W EH0 R EH1 V ER0	/hwɛˈɹɛvɚ/
+whisper	W IH1 S P ER0	/ˈwɪspɚ/
+whisper(2)	HH W IH1 S P ER0	/ˈhwɪspɚ/
+whom	HH UW1 M	/huːm/
+whose	HH UW1 Z	/huːz/
+widely	W AY1 D L IY0	/ˈwaɪdli/
+willing	W IH1 L IH0 NG	/ˈwɪlɪŋ/
+wing	W IH1 NG	/wɪŋ/
+winner	W IH1 N ER0	/ˈwɪnɚ/
+wipe	W AY1 P	/waɪp/
+wire	W AY1 ER0	/ˈwaɪɚ/
+wire(2)	W AY1 R	/waɪɹ/
+wisdom	W IH1 Z D AH0 M	/ˈwɪzdəm/
+withdraw	W IH0 DH D R AO1	/wɪðdˈɹɔ/
+withdraw(2)	W IH0 TH D R AO1	/wɪθdˈɹɔ/
+witness	W IH1 T N AH0 S	/ˈwɪtnəs/
+wooden	W UH1 D AH0 N	/ˈwʊdən/
+wool	W UH1 L	/wʊl/
+workforce	W ER1 K F AO2 R S	/ˈwɝkfɔɹs/
+working	W ER1 K IH0 NG	/ˈwɝkɪŋ/
+workshop	W ER1 K SH AA2 P	/ˈwɝkʃɑp/
+worship	W ER1 SH AH0 P	/ˈwɝʃəp/
+worship(2)	W ER1 SH IH0 P	/ˈwɝʃɪp/
+writer	R AY1 T ER0	/ˈɹaɪtɚ/
+writing	R AY1 T IH0 NG	/ˈɹaɪtɪŋ/
+yeah	Y AE1	/jæ/
+yield	Y IY1 L D	/jiːld/
+youth	Y UW1 TH	/juːθ/
+zone	Z OW1 N	/zoʊn/
+baggage	B AE1 G AH0 JH	/ˈbæɡədʒ/
+baggage(2)	B AE1 G IH0 JH	/ˈbæɡɪdʒ/
+behavior	B IH0 HH EY1 V Y ER0	/bɪˈheɪvjɚ/
+catalog	K AE1 T AH0 L AO0 G	/ˈkætəlɔɡ/
+centre	S EH1 N T ER0	/ˈsɛntɚ/
+color	K AH1 L ER0	/ˈkʌlɚ/
+color(2)	K AO1 L ER0	/ˈkɔlɚ/
+defence	D IH0 F EH1 N S	/dɪˈfɛns/
+defense	D IH0 F EH1 N S	/dɪˈfɛns/
+developer	D IH0 V EH1 L AH0 P ER0	/dɪˈvɛləpɚ/
+favor	F EY1 V ER0	/ˈfeɪvɚ/
+gray	G R EY1	/ɡɹeɪ/
+invoice	IH1 N V OY0 S	/ˈɪnvɔɪs/
+knight	N AY1 T	/naɪt/
+license	L AY1 S AH0 N S	/ˈlaɪsəns/
+luggage	L AH1 G AH0 JH	/ˈlʌɡədʒ/
+luggage(2)	L AH1 G IH0 JH	/ˈlʌɡɪdʒ/
+organise		/ˈɔɹɡənaɪz/	; model
+practise	P R AE1 K T IH0 S	/pˈɹæktɪs/
+program	P R OW1 G R AE2 M	/pˈɹoʊɡɹæm/
+realise	R IY1 AH0 L AY2 Z	/ˈɹiːəlaɪz/
+supplier	S AH0 P L AY1 ER0	/səˈplaɪɚ/
+theater	TH IY1 AH0 T ER0	/ˈθiːətɚ/
+travelling	T R AE1 V AH0 L IH0 NG	/tˈɹævəlɪŋ/
+travelling(2)	T R AE1 V L IH0 NG	/tˈɹævlɪŋ/
+traveling	T R AE1 V AH0 L IH0 NG	/tˈɹævəlɪŋ/
+traveling(2)	T R AE1 V L IH0 NG	/tˈɹævlɪŋ/
+vendor	V EH1 N D ER0	/ˈvɛndɚ/
+witch	W IH1 CH	/wɪtʃ/
+abide	AH0 B AY1 D	/əˈbaɪd/
+abolish	AH0 B AA1 L IH0 SH	/əˈbɑlɪʃ/
+abrupt	AH0 B R AH1 P T	/əbˈɹʌpt/
+absurd	AH0 B S ER1 D	/əbˈsɝd/
+abundant	AH0 B AH1 N D AH0 N T	/əˈbʌndənt/
+acclaim	AH0 K L EY1 M	/əˈkleɪm/
+accord	AH0 K AO1 R D	/əˈkɔɹd/
+accountable	AH0 K AW1 N T AH0 B AH0 L	/əˈkaʊntəbəl/
+accountable(2)	AH0 K AW1 N AH0 B AH0 L	/əˈkaʊnəbəl/
+accumulation	AH0 K Y UW2 M Y AH0 L EY1 SH AH0 N	/əkjuːmjəˈleɪʃən/
+acute	AH0 K Y UW1 T	/əˈkjuːt/
+adhere	AH0 D HH IH1 R	/ədˈhɪɹ/
+adjacent	AH0 JH EY1 S AH0 N T	/əˈdʒeɪsənt/
+administer	AH0 D M IH1 N AH0 S T ER0	/ədˈmɪnəstɚ/
+admonish	AE0 D M AA1 N IH0 SH	/ædˈmɑnɪʃ/
+adverse	AE0 D V ER1 S	/ædˈvɝs/
+adverse(2)	AE1 D V ER2 S	/ˈædvɝs/
+adverse(3)	AH0 D V ER1 S	/ədˈvɝs/
+aesthetic	EH0 S TH EH1 T IH0 K	/ɛsˈθɛtɪk/
+affinity	AH0 F IH1 N AH0 T IY0	/əˈfɪnəti/
+affinity(2)	AH0 F IH1 N IH0 T IY0	/əˈfɪnɪti/
+affluent	AE1 F L UW0 AH0 N T	/ˈæfluənt/
+aggregate	AE1 G R AH0 G AH0 T	/ˈæɡɹəɡət/
+aggregate(2)	AE1 G R AH0 G IH0 T	/ˈæɡɹəɡɪt/
+aggregate(3)	AE1 G R AH0 G EY0 T	/ˈæɡɹəɡeɪt/
+agitate	AE1 JH AH0 T EY2 T	/ˈædʒəteɪt/
+alleviate	AH0 L IY1 V IY0 EY2 T	/əˈliːvieɪt/
+alliance	AH0 L AY1 AH0 N S	/əˈlaɪəns/
+allude	AH0 L UW1 D	/əˈluːd/
+ally	AE1 L AY0	/ˈælaɪ/
+ally(2)	AH0 L AY1	/əˈlaɪ/
+ambiguity	AE2 M B IH0 G Y UW1 AH0 T IY0	/æmbɪɡˈjuːəti/
+ambiguous	AE0 M B IH1 G Y UW0 AH0 S	/æmˈbɪɡjuəs/
+analogy	AH0 N AE1 L AH0 JH IY0	/əˈnælədʒi/
+anonymous	AH0 N AA1 N AH0 M AH0 S	/əˈnɑnəməs/
+apparatus	AE2 P ER0 AE1 T AH0 S	/æpɚˈætəs/
+apprehensive	AE2 P R IH0 HH EH1 N S IH0 V	/æpɹɪˈhɛnsɪv/
+apprehensive(2)	AE2 P R IY0 HH EH1 N S IH0 V	/æpɹiˈhɛnsɪv/
+arbitrary	AA1 R B AH0 T R EH2 R IY0	/ˈɑɹbətɹɛɹi/
+arbitrary(2)	AA1 R B IH0 T R EH2 R IY0	/ˈɑɹbɪtɹɛɹi/
+articulate	AA0 R T IH1 K Y AH0 L EY2 T	/ɑɹˈtɪkjəleɪt/
+articulate(2)	AA0 R T IH1 K Y AH0 L AH0 T	/ɑɹˈtɪkjələt/
+ascend	AH0 S EH1 N D	/əˈsɛnd/
+ascertain	AE2 S ER0 T EY1 N	/æsɚˈteɪn/
+aspiration	AE2 S P ER0 EY1 SH AH0 N	/æspɚˈeɪʃən/
+assertive	AH0 S ER1 T IH0 V	/əˈsɝtɪv/
+asymmetry	EY2 S IH1 M AH0 T R IY0	/eɪˈsɪmətɹi/
+audit	AO1 D IH0 T	/ˈɔdɪt/
+authentic	AH0 TH EH1 N T IH0 K	/əˈθɛntɪk/
+authentic(2)	AO0 TH EH1 N T IH0 K	/ɔˈθɛntɪk/
+authentic(3)	AO0 TH EH1 N IH0 K	/ɔˈθɛnɪk/
+authentic(4)	AH0 TH EH1 N IH0 K	/əˈθɛnɪk/
+autonomy	AO0 T AA1 N AH0 M IY0	/ɔˈtɑnəmi/
+autonomy(2)	AH0 T AA1 N AH0 M IY0	/əˈtɑnəmi/
+auxiliary	AA0 G Z IH1 L Y ER0 IY0	/ɑɡˈzɪljɚi/
+auxiliary(2)	AA0 G Z IH1 L IY0 EH0 R IY0	/ɑɡˈzɪliɛɹi/
+avert	AH0 V ER1 T	/əˈvɝt/
+bolster	B OW1 L S T ER0	/ˈboʊlstɚ/
+breakthrough	B R EY1 K TH R UW2	/bˈɹeɪkθɹuː/
+bureaucracy	B Y UH0 R AA1 K R AH0 S IY0	/bjʊˈɹɑkɹəsi/
+cautious	K AO1 SH AH0 S	/ˈkɔʃəs/
+cement	S AH0 M EH1 N T	/səˈmɛnt/
+cement(2)	S IH0 M EH1 N T	/sɪˈmɛnt/
+centralize	S EH1 N T R AH0 L AY2 Z	/ˈsɛntɹəlaɪz/
+circumvent	S ER2 K AH0 M V EH1 N T	/sɝkəmˈvɛnt/
+coalition	K OW2 AH0 L IH1 SH AH0 N	/koʊəˈlɪʃən/
+coerce	K OW0 ER1 S	/koʊˈɝs/
+cognition	K AA0 G N IH1 SH AH0 N	/kɑɡˈnɪʃən/
+coherence	K OW0 HH IH1 R AH0 N S	/koʊˈhɪɹəns/
+coincide	K OW2 IH0 N S AY1 D	/koʊɪnˈsaɪd/
+collaborate	K AH0 L AE1 B ER0 EY2 T	/kəˈlæbɚeɪt/
+commence	K AH0 M EH1 N S	/kəˈmɛns/
+communal	K AH0 M Y UW1 N AH0 L	/kəˈmjuːnəl/
+compelling	K AH0 M P EH1 L IH0 NG	/kəmˈpɛlɪŋ/
+competence	K AA1 M P AH0 T IH0 N S	/ˈkɑmpətɪns/
+compile	K AH0 M P AY1 L	/kəmˈpaɪl/
+complement	K AA1 M P L AH0 M AH0 N T	/ˈkɑmpləmənt/
+compliment	K AA1 M P L AH0 M EH0 N T	/ˈkɑmpləmɛnt/
+comply	K AH0 M P L AY1	/kəmˈplaɪ/
+compulsory	K AH0 M P AH1 L S ER0 IY0	/kəmˈpʌlsɚi/
+conceive	K AH0 N S IY1 V	/kənˈsiːv/
+conceptual	K AH0 N S EH1 P CH UW0 AH0 L	/kənˈsɛptʃuəl/
+concise	K AH0 N S AY1 S	/kənˈsaɪs/
+condense	K AH0 N D EH1 N S	/kənˈdɛns/
+confer	K AH0 N F ER1	/kənˈfɝ/
+conform	K AH0 N F AO1 R M	/kənˈfɔɹm/
+congruent	K AO1 N G R UW0 EH2 N T	/ˈkɔnɡɹuɛnt/
+conjecture	K AH0 N JH EH1 K CH ER0	/kənˈdʒɛktʃɚ/
+conjecture(2)	K AH0 N JH EH1 K SH ER0	/kənˈdʒɛkʃɚ/
+consent	K AH0 N S EH1 N T	/kənˈsɛnt/
+conserve	K AH0 N S ER1 V	/kənˈsɝv/
+consolidate	K AH0 N S AA1 L IH0 D EY2 T	/kənˈsɑlɪdeɪt/
+conspicuous	K AH0 N S P IH1 K Y UW0 AH0 S	/kənˈspɪkjuəs/
+constrain	K AH0 N S T R EY1 N	/kənstˈɹeɪn/
+contemplate	K AA1 N T AH0 M P L EY2 T	/ˈkɑntəmpleɪt/
+contingent	K AH0 N T IH1 N JH AH0 N T	/kənˈtɪndʒənt/
+contradict	K AA2 N T R AH0 D IH1 K T	/kɑntɹəˈdɪkt/
+contrary	K AA1 N T R EH0 R IY0	/ˈkɑntɹɛɹi/
+contrary(2)	K AH0 N T R EH1 R IY0	/kəntˈɹɛɹi/
+convene	K AH0 N V IY1 N	/kənˈviːn/
+converge	K AH0 N V ER1 JH	/kənˈvɝdʒ/
+conversion	K AH0 N V ER1 ZH AH0 N	/kənˈvɝʒən/
+cordial	K AO1 R JH AH0 L	/ˈkɔɹdʒəl/
+correlate	K AO1 R AH0 L EY2 T	/ˈkɔɹəleɪt/
+correlate(2)	K AO1 R AH0 L AH0 T	/ˈkɔɹələt/
+credible	K R EH1 D AH0 B AH0 L	/kˈɹɛdəbəl/
+criteria	K R AY0 T IH1 R IY0 AH0	/kɹaɪˈtɪɹiə/
+curtail	K ER0 T EY1 L	/kɚˈteɪl/
+cynical	S IH1 N IH0 K AH0 L	/ˈsɪnɪkəl/
+daunting	D AO1 N T IH0 NG	/ˈdɔntɪŋ/
+decisive	D IH0 S AY1 S IH0 V	/dɪˈsaɪsɪv/
+deduce	D IH0 D UW1 S	/dɪˈduːs/
+defect	D IY1 F EH0 K T	/ˈdiːfɛkt/
+defect(2)	D IH0 F EH1 K T	/dɪˈfɛkt/
+defer	D IH0 F ER1	/dɪˈfɝ/
+deficient	D IH0 F IH1 SH AH0 N T	/dɪˈfɪʃənt/
+definitive	D IH0 F IH1 N IH0 T IH0 V	/dɪˈfɪnɪtɪv/
+deflect	D IH0 F L EH1 K T	/dɪˈflɛkt/
+degrade	D IH0 G R EY1 D	/dɪɡˈɹeɪd/
+delineate	D IH0 L IH1 N IY0 EY2 T	/dɪˈlɪnieɪt/
+denote	D IH0 N OW1 T	/dɪˈnoʊt/
+denounce	D IH0 N AW1 N S	/dɪˈnaʊns/
+deplete	D IH0 P L IY1 T	/dɪˈpliːt/
+deploy	D IH0 P L OY1	/dɪˈplɔɪ/
+designate	D EH1 Z AH0 G N EY2 T	/ˈdɛzəɡneɪt/
+designate(2)	D EH1 Z IH0 G N EY2 T	/ˈdɛzɪɡneɪt/
+deteriorate	D IH0 T IH1 R IY0 ER0 EY2 T	/dɪˈtɪɹiɚeɪt/
+deviate	D IY1 V IY0 EY2 T	/ˈdiːvieɪt/
+dictate	D IH0 K T EY1 T	/dɪkˈteɪt/
+dictate(2)	D IH1 K T EY2 T	/ˈdɪkteɪt/
+differentiate	D IH2 F ER0 EH1 N SH IY0 EY2 T	/dɪfɚˈɛnʃieɪt/
+differentiate(2)	D IH2 F ER0 EH1 N CH IY0 EY2 T	/dɪfɚˈɛntʃieɪt/
+diffuse	D IH0 F Y UW1 S	/dɪˈfjuːs/
+diffuse(2)	D IH0 F Y UW1 Z	/dɪˈfjuːz/
+dilemma	D IH0 L EH1 M AH0	/dɪˈlɛmə/
+discard	D IH0 S K AA1 R D	/dɪˈskɑɹd/
+discern	D IH0 S ER1 N	/dɪˈsɝn/
+discharge	D IH0 S CH AA1 R JH	/dɪsˈtʃɑɹdʒ/
+discharge(2)	D IH1 S CH AA2 R JH	/ˈdɪstʃɑɹdʒ/
+discrete	D IH0 S K R IY1 T	/dɪskˈɹiːt/
+disparity	D IH0 S P EH1 R AH0 T IY0	/dɪˈspɛɹəti/
+dispatch	D IH0 S P AE1 CH	/dɪˈspætʃ/
+dispel	D IH0 S P EH1 L	/dɪˈspɛl/
+disproportionate	D IH2 S P R AH0 P AO1 R SH AH0 N IH0 T	/dɪspɹəˈpɔɹʃənɪt/
+disrupt	D IH0 S R AH1 P T	/dɪsˈɹʌpt/
+dissolve	D IH0 Z AA1 L V	/dɪˈzɑlv/
+distort	D IH0 S T AO1 R T	/dɪˈstɔɹt/
+doctrine	D AA1 K T R AH0 N	/ˈdɑktɹən/
+doctrine(2)	D AO1 K T ER0 IH0 N	/ˈdɔktɚɪn/
+domain	D OW0 M EY1 N	/doʊˈmeɪn/
+dubious	D UW1 B IY0 AH0 S	/ˈduːbiəs/
+elaborate	IH0 L AE1 B R AH0 T	/ɪˈlæbɹət/
+elaborate(2)	IH0 L AE1 B ER0 EY2 T	/ɪˈlæbɚeɪt/
+elevate	EH1 L AH0 V EY2 T	/ˈɛləveɪt/
+elicit	IH0 L IH1 S IH0 T	/ɪˈlɪsɪt/
+eligible	EH1 L AH0 JH AH0 B AH0 L	/ˈɛlədʒəbəl/
+eligible(2)	EH1 L IH0 JH AH0 B AH0 L	/ˈɛlɪdʒəbəl/
+elusive	IH0 L UW1 S IH0 V	/ɪˈluːsɪv/
+embark	EH0 M B AA1 R K	/ɛmˈbɑɹk/
+embark(2)	IH0 M B AA1 R K	/ɪmˈbɑɹk/
+embody	IH0 M B AA1 D IY0	/ɪmˈbɑdi/
+empirical	EH2 M P IH1 R IH0 K AH0 L	/ɛmˈpɪɹɪkəl/
+emulate	EH1 M Y AH0 L EY2 T	/ˈɛmjəleɪt/
+enact	IH0 N AE1 K T	/ɪˈnækt/
+encompass	EH0 N K AH1 M P AH0 S	/ɛnˈkʌmpəs/
+entail	EH0 N T EY1 L	/ɛnˈteɪl/
+enthusiastic	IH0 N TH UW2 Z IY0 AE1 S T IH0 K	/ɪnθuːziˈæstɪk/
+entity	EH1 N T AH0 T IY0	/ˈɛntəti/
+entity(2)	EH1 N T IH0 T IY0	/ˈɛntɪti/
+enumerate	IH0 N UW1 M ER0 EY2 T	/ɪˈnuːmɚeɪt/
+envisage	EH0 N V IH1 Z IH0 JH	/ɛnˈvɪzɪdʒ/
+equilibrium	IY2 K W AH0 L IH1 B R IY0 AH0 M	/iːkwəˈlɪbɹiəm/
+equate	IH0 K W EY1 T	/ɪˈkweɪt/
+erode	IH0 R OW1 D	/ɪˈɹoʊd/
+erode(2)	IY1 R OW0 D	/ˈiːɹoʊd/
+erratic	IH0 R AE1 T IH0 K	/ɪˈɹætɪk/
+escalate	EH1 S K AH0 L EY2 T	/ˈɛskəleɪt/
+essence	EH1 S AH0 N S	/ˈɛsəns/
+esteem	AH0 S T IY1 M	/əˈstiːm/
+evict	IH0 V IH1 K T	/ɪˈvɪkt/
+evoke	IH0 V OW1 K	/ɪˈvoʊk/
+evoke(2)	IY0 V OW1 K	/iˈvoʊk/
+exaggerate	IH0 G Z AE1 JH ER0 EY2 T	/ɪɡˈzædʒɚeɪt/
+excerpt	EH1 K S ER0 P T	/ˈɛksɚpt/
+excerpt(2)	EH0 K S ER1 P T	/ɛkˈsɝpt/
+exempt	IH0 G Z EH1 M P T	/ɪɡˈzɛmpt/
+exert	IH0 G Z ER1 T	/ɪɡˈzɝt/
+expedite	EH1 K S P IH0 D AY2 T	/ˈɛkspɪdaɪt/
+facilitate	F AH0 S IH1 L AH0 T EY2 T	/fəˈsɪləteɪt/
+faction	F AE1 K SH AH0 N	/ˈfækʃən/
+feasible	F IY1 Z AH0 B AH0 L	/ˈfiːzəbəl/
+ferment	F ER0 M EH1 N T	/fɚˈmɛnt/
+ferment(2)	F ER1 M EH0 N T	/ˈfɝmɛnt/
+flourish	F L ER1 IH0 SH	/ˈflɝɪʃ/
+formulate	F AO1 R M Y AH0 L EY2 T	/ˈfɔɹmjəleɪt/
+fortify	F AO1 R T IH0 F AY2	/ˈfɔɹtɪfaɪ/
+gauge	G EY1 JH	/ɡeɪdʒ/
+grievance	G R IY1 V AH0 N S	/ɡˈɹiːvəns/
+hamper	HH AE1 M P ER0	/ˈhæmpɚ/
+harness	HH AA1 R N AH0 S	/ˈhɑɹnəs/
+harness(2)	HH AA1 R N IH0 S	/ˈhɑɹnɪs/
+hinder	HH IH1 N D ER0	/ˈhɪndɚ/
+identical	AY0 D EH1 N T IH0 K AH0 L	/aɪˈdɛntɪkəl/
+illicit	IH2 L IH1 S AH0 T	/ɪˈlɪsət/
+illuminate	IH2 L UW1 M IH0 N IH0 T	/ɪˈluːmɪnɪt/
+illusion	IH2 L UW1 ZH AH0 N	/ɪˈluːʒən/
+imminent	IH1 M AH0 N AH0 N T	/ˈɪmənənt/
+immune	IH2 M Y UW1 N	/ɪˈmjuːn/
+impair	IH2 M P EH1 R	/ɪmˈpɛɹ/
+impartial	IH2 M P AA1 R SH AH0 L	/ɪmˈpɑɹʃəl/
+imperative	IH2 M P EH1 R AH0 T IH0 V	/ɪmˈpɛɹətɪv/
+implicit	IH2 M P L IH1 S AH0 T	/ɪmˈplɪsət/
+incidence	IH1 N S AH0 D AH0 N S	/ˈɪnsədəns/
+incidence(2)	IH1 N S IH0 D AH0 N S	/ˈɪnsɪdəns/
+indefinite	IH2 N D EH1 F AH0 N AH0 T	/ɪnˈdɛfənət/
+indigenous	IH2 N D IH1 JH AH0 N AH0 S	/ɪnˈdɪdʒənəs/
+indulge	IH2 N D AH1 L JH	/ɪnˈdʌldʒ/
+infer	IH2 N F ER1	/ɪnˈfɝ/
+inherent	IH0 N HH IH1 R AH0 N T	/ɪnˈhɪɹənt/
+inherent(2)	IH0 N HH EH1 R AH0 N T	/ɪnˈhɛɹənt/
+inhibit	IH2 N HH IH1 B AH0 T	/ɪnˈhɪbət/
+initiate	IH2 N IH1 SH IY0 EY2 T	/ɪˈnɪʃieɪt/
+innovative	IH1 N AH0 V EY2 T IH0 V	/ˈɪnəveɪtɪv/
+innovative(2)	IH1 N OW0 V EY2 T IH0 V	/ˈɪnoʊveɪtɪv/
+interim	IH1 N T ER0 AH0 M	/ˈɪntɚəm/
+interim(2)	IH1 N T R AH0 M	/ˈɪntɹəm/
+interim(3)	IH1 N ER0 AH0 M	/ˈɪnɚəm/
+intrinsic	IH2 N T R IH1 N S IH0 K	/ɪntˈɹɪnsɪk/
+invoke	IH2 N V OW1 K	/ɪnˈvoʊk/
+jeopardize	JH EH1 P ER0 D AY2 Z	/ˈdʒɛpɚdaɪz/
+jurisdiction	JH UH2 R AH0 S D IH1 K SH AH0 N	/dʒʊɹəsˈdɪkʃən/
+jurisdiction(2)	JH UH2 R IH0 S D IH1 K SH AH0 N	/dʒʊɹɪsˈdɪkʃən/
+leverage	L EH1 V ER0 IH0 JH	/ˈlɛvɚɪdʒ/
+leverage(2)	L EH1 V R AH0 JH	/ˈlɛvɹədʒ/
+leverage(3)	L IY1 V ER0 IH0 JH	/ˈliːvɚɪdʒ/
+magnitude	M AE1 G N AH0 T UW2 D	/ˈmæɡnətuːd/
+manifest	M AE1 N AH0 F EH2 S T	/ˈmænəfɛst/
+manipulate	M AH0 N IH1 P Y AH0 L EY2 T	/məˈnɪpjəleɪt/
+marginal	M AA1 R JH AH0 N AH0 L	/ˈmɑɹdʒənəl/
+maximize	M AE1 K S AH0 M AY2 Z	/ˈmæksəmaɪz/
+mediate	M IY1 D IY0 EY2 T	/ˈmiːdieɪt/
+methodology	M EH2 TH AH0 D AA1 L AH0 JH IY0	/mɛθəˈdɑlədʒi/
+mitigate	M IH1 T AH0 G EY2 T	/ˈmɪtəɡeɪt/
+mobilize	M OW1 B AH0 L AY2 Z	/ˈmoʊbəlaɪz/
+momentum	M OW0 M EH1 N T AH0 M	/moʊˈmɛntəm/
+monopoly	M AH0 N AA1 P AH0 L IY0	/məˈnɑpəli/
+nuance	N UW1 AA0 N S	/ˈnuːɑns/
+obscure	AH0 B S K Y UH1 R	/əbˈskjʊɹ/
+offset	AO0 F S EH1 T	/ɔfˈsɛt/
+offset(2)	AO1 F S EH2 T	/ˈɔfsɛt/
+optimal	AA1 P T AH0 M AH0 L	/ˈɑptəməl/
+paradigm	P EH1 R AH0 D AY2 M	/ˈpɛɹədaɪm/
+paradox	P EH1 R AH0 D AA2 K S	/ˈpɛɹədɑks/
+parameter	P ER0 AE1 M AH0 T ER0	/pɚˈæmətɚ/
+periphery	P ER0 IH1 F ER0 IY0	/pɚˈɪfɚi/
+persistent	P ER0 S IH1 S T AH0 N T	/pɚˈsɪstənt/
+pertinent	P ER1 T IH0 N IH0 N T	/ˈpɝtɪnɪnt/
+plausible	P L AO1 Z AH0 B AH0 L	/ˈplɔzəbəl/
+ponder	P AA1 N D ER0	/ˈpɑndɚ/
+postulate	P AA1 S CH AH0 L EY2 T	/ˈpɑstʃəleɪt/
+postulate(2)	P AA1 S CH AH0 L AH0 T	/ˈpɑstʃələt/
+pragmatic	P R AE0 G M AE1 T IH0 K	/pɹæɡˈmætɪk/
+precedent	P R EH1 S IH0 D AH0 N T	/pˈɹɛsɪdənt/
+predominant	P R IH0 D AA1 M AH0 N AH0 N T	/pɹɪˈdɑmənənt/
+prevail	P R IH0 V EY1 L	/pɹɪˈveɪl/
+prevail(2)	P R IY0 V EY1 L	/pɹiˈveɪl/
+prevalent	P R EH1 V AH0 L AH0 N T	/pˈɹɛvələnt/
+prioritize	P R AY0 AO1 R AH0 T AY2 Z	/pɹaɪˈɔɹətaɪz/
+profound	P R OW0 F AW1 N D	/pɹoʊˈfaʊnd/
+prohibit	P R OW0 HH IH1 B AH0 T	/pɹoʊˈhɪbət/
+prone	P R OW1 N	/pɹoʊn/
+protocol	P R OW1 T AH0 K AA2 L	/pˈɹoʊtəkɑl/
+protocol(2)	P R OW1 T AH0 K AO2 L	/pˈɹoʊtəkɔl/
+provisional	P R AH0 V IH1 ZH AH0 N AH0 L	/pɹəˈvɪʒənəl/
+qualitative	K W AA1 L AH0 T EY2 T IH0 V	/ˈkwɑləteɪtɪv/
+quantitative	K W AA1 N T IH0 T EY2 T IH0 V	/ˈkwɑntɪteɪtɪv/
+quota	K W OW1 T AH0	/ˈkwoʊtə/
+rational	R AE1 SH AH0 N AH0 L	/ˈɹæʃənəl/
+rational(2)	R AE1 SH N AH0 L	/ˈɹæʃnəl/
+reciprocal	R IH0 S IH1 P R AH0 K AH0 L	/ɹɪˈsɪpɹəkəl/
+reconcile	R EH1 K AH0 N S AY2 L	/ˈɹɛkənsaɪl/
+refine	R AH0 F AY1 N	/ɹəˈfaɪn/
+refine(2)	R IH0 F AY1 N	/ɹɪˈfaɪn/
+replicate	R EH1 P L AH0 K EY2 T	/ˈɹɛpləkeɪt/
+resilient	R IH0 Z IH1 L Y AH0 N T	/ɹɪˈzɪljənt/
+respective	R IH0 S P EH1 K T IH0 V	/ɹɪˈspɛktɪv/
+respective(2)	R IY0 S P EH1 K T IH0 V	/ɹiˈspɛktɪv/
+restrain	R IY0 S T R EY1 N	/ɹistˈɹeɪn/
+retrieve	R IH0 T R IY1 V	/ɹɪtˈɹiːv/
+retrieve(2)	R IY0 T R IY1 V	/ɹitˈɹiːv/
+robust	R OW0 B AH1 S T	/ɹoʊˈbʌst/
+scenario	S IH0 N EH1 R IY0 OW0	/sɪˈnɛɹioʊ/
+scrutiny	S K R UW1 T AH0 N IY0	/skˈɹuːtəni/
+simulate	S IH1 M Y AH0 L AH0 T	/ˈsɪmjələt/
+simulate(2)	S IH1 M Y AH0 L EY2 T	/ˈsɪmjəleɪt/
+speculate	S P EH1 K Y AH0 L EY2 T	/ˈspɛkjəleɪt/
+stagnant	S T AE1 G N AH0 N T	/ˈstæɡnənt/
+stimulus	S T IH1 M Y AH0 L AH0 S	/ˈstɪmjələs/
+subordinate	S AH0 B AO1 R D AH0 N EY2 T	/səˈbɔɹdəneɪt/
+subordinate(2)	S AH0 B AO1 R D AH0 N AH0 T	/səˈbɔɹdənət/
+subsidy	S AH1 B S IH0 D IY0	/ˈsʌbsɪdi/
+subtle	S AH1 T AH0 L	/ˈsʌtəl/
+supplement	S AH1 P L AH0 M AH0 N T	/ˈsʌpləmənt/
+supplement(2)	S AH2 P L AH0 M EH1 N T	/sʌpləˈmɛnt/
+suppress	S AH0 P R EH1 S	/səpˈɹɛs/
+surplus	S ER1 P L AH0 S	/ˈsɝpləs/
+susceptible	S AH0 S EH1 P T AH0 B AH0 L	/səˈsɛptəbəl/
+synthesize	S IH1 N TH AH0 S AY2 Z	/ˈsɪnθəsaɪz/
+tangible	T AE1 N JH AH0 B AH0 L	/ˈtændʒəbəl/
+tedious	T IY1 D IY0 AH0 S	/ˈtiːdiəs/
+tentative	T EH1 N T AH0 T IH0 V	/ˈtɛntətɪv/
+tentative(2)	T EH1 N AH0 T IH0 V	/ˈtɛnətɪv/
+terminate	T ER1 M AH0 N EY2 T	/ˈtɝməneɪt/
+tolerate	T AA1 L ER0 EY2 T	/ˈtɑlɚeɪt/
+trajectory	T R AH0 JH EH1 K T ER0 IY0	/tɹəˈdʒɛktɚi/
+transcribe	T R AE0 N S K R AY1 B	/tɹænskˈɹaɪb/
+transient	T R AE1 N ZH AH0 N T	/tˈɹænʒənt/
+transparent	T R AE0 N S P EH1 R AH0 N T	/tɹænˈspɛɹənt/
+undermine	AH1 N D ER0 M AY2 N	/ˈʌndɚmaɪn/
+unify	Y UW1 N AH0 F AY2	/ˈjuːnəfaɪ/
+unprecedented	AH0 N P R EH1 S IH0 D EH2 N T IH0 D	/ənpˈɹɛsɪdɛntɪd/
+utilize	Y UW1 T AH0 L AY2 Z	/ˈjuːtəlaɪz/
+validate	V AE1 L AH0 D EY0 T	/ˈvælədeɪt/
+verify	V EH1 R AH0 F AY2	/ˈvɛɹəfaɪ/
+viable	V AY1 AH0 B AH0 L	/ˈvaɪəbəl/
+vibrant	V AY1 B R AH0 N T	/ˈvaɪbɹənt/
+vigorous	V IH1 G ER0 AH0 S	/ˈvɪɡɚəs/
+violate	V AY1 AH0 L EY0 T	/ˈvaɪəleɪt/
+warrant	W AO1 R AH0 N T	/ˈwɔɹənt/
+widespread	W AY1 D S P R EH1 D	/ˈwaɪdspˈɹɛd/
+adjudicate	AH0 JH UW1 D IH0 K EY2 T	/əˈdʒuːdɪkeɪt/
+amalgamate	AH0 M AE1 L G AH0 M EY2 T	/əˈmælɡəmeɪt/
+auspicious	AA0 S P IH1 SH AH0 S	/ɑˈspɪʃəs/
+candour		/ˈkændəɹ/	; model
+coalesce	K OW2 AH0 L EH1 S	/koʊəˈlɛs/
+cognizant	K AA1 G N AH0 Z AH0 N T	/ˈkɑɡnəzənt/
+commensurate	K AH0 M EH1 N S ER0 AH0 T	/kəˈmɛnsɚət/
+commensurate(2)	K AH0 M EH1 N S ER0 IH0 T	/kəˈmɛnsɚɪt/
+conundrum	K AH0 N AH1 N D R AH0 M	/kəˈnʌndɹəm/
+corroborate	K ER0 AA1 B ER0 EY2 T	/kɚˈɑbɚeɪt/
+dichotomy	D AY0 K AA1 T AH0 M IY0	/daɪˈkɑtəmi/
+diligent	D IH1 L IH0 JH AH0 N T	/ˈdɪlɪdʒənt/
+elucidate	IH0 L UW1 S AH0 D EY2 T	/ɪˈluːsədeɪt/
+emanate	EH1 M AH0 N EY2 T	/ˈɛməneɪt/
+enigmatic	EH2 N IH0 G M AE1 T IH0 K	/ɛnɪɡˈmætɪk/
+exorbitant	IH0 G Z AO1 R B IH0 T AH0 N T	/ɪɡˈzɔɹbɪtənt/
+facet	F AE1 S AH0 T	/ˈfæsət/
+gregarious	G R AH0 G EH1 R IY0 AH0 S	/ɡɹəɡˈɛɹiəs/
+haphazard	HH AE0 P HH AE1 Z ER0 D	/hæpˈhæzɚd/
+heterogeneous	HH EH2 T ER0 AH0 JH IY1 N Y AH0 S	/hɛtɚəˈdʒiːnjəs/
+idiosyncratic	IH2 D IY0 OW0 S IH2 N K R AE1 T IH0 K	/ɪdioʊsɪnkˈɹætɪk/
+impetus	IH1 M P AH0 T AH0 S	/ˈɪmpətəs/
+inception	IH2 N S EH1 P SH AH0 N	/ɪnˈsɛpʃən/
+incongruous	IH2 NG K AO1 NG R UW0 AH0 S	/ɪŋˈkɔŋɹuəs/
+indispensable	IH2 N D IH0 S P EH1 N S AH0 B AH0 L	/ɪndɪˈspɛnsəbəl/
+inexplicable	IH2 N AH0 K S P L IH1 S AH0 B AH0 L	/ɪnəkˈsplɪsəbəl/
+juxtapose	JH AH2 K S T AH0 P OW1 Z	/dʒʌkstəˈpoʊz/
+labyrinth	L AE1 B ER0 IH2 N TH	/ˈlæbɚɪnθ/
+meticulous	M AH0 T IH1 K Y AH0 L AH0 S	/məˈtɪkjələs/
+myriad	M IH1 R IY0 AH0 D	/ˈmɪɹiəd/
+nebulous	N EH1 B Y AH0 L AH0 S	/ˈnɛbjələs/
+nocturnal	N AA0 K T ER1 N AH0 L	/nɑkˈtɝnəl/
+obsolete	AA1 B S AH0 L IY2 T	/ˈɑbsəliːt/
+obsolete(2)	AA2 B S AH0 L IY1 T	/ɑbsəˈliːt/
+ominous	AA1 M AH0 N AH0 S	/ˈɑmənəs/
+onerous	OW1 N ER0 AH0 S	/ˈoʊnɚəs/
+opaque	OW0 P EY1 K	/oʊˈpeɪk/
+ostensible	AA0 S T EH1 N S AH0 B AH0 L	/ɑˈstɛnsəbəl/
+paradoxical	P EH2 R AH0 D AA1 K S IH0 K AH0 L	/pɛɹəˈdɑksɪkəl/
+pivotal	P IH1 V AH0 T AH0 L	/ˈpɪvətəl/
+plethora	P L EH1 TH ER0 AH0	/ˈplɛθɚə/
+plethora(2)	P L AH0 TH AO1 R AH0	/pləˈθɔɹə/
+poignant	P OY1 N Y AH0 N T	/ˈpɔɪnjənt/
+precarious	P R IY0 K EH1 R IY0 AH0 S	/pɹiˈkɛɹiəs/
+proclivity	P R OW0 K L IH1 V AH0 T IY0	/pɹoʊˈklɪvəti/
+proliferation	P R OW2 L IH0 F ER0 EY1 SH AH0 N	/pɹoʊlɪfɚˈeɪʃən/
+quintessential	K W IH2 N T IH0 S EH1 N SH AH0 L	/kwɪntɪˈsɛnʃəl/
+redundant	R IH0 D AH1 N D AH0 N T	/ɹɪˈdʌndənt/
+reminiscent	R EH2 M AH0 N IH1 S AH0 N T	/ɹɛməˈnɪsənt/
+rigorous	R IH1 G ER0 AH0 S	/ˈɹɪɡɚəs/
+salient	S EY1 L IY0 AH0 N T	/ˈseɪliənt/
+salient(2)	S EY1 L Y AH0 N T	/ˈseɪljənt/
+scrupulous	S K R UW1 P Y AH0 L AH0 S	/skˈɹuːpjələs/
+serendipity	S EH2 R AH0 N D IH1 P IH0 T IY0	/sɛɹənˈdɪpɪti/
+sporadic	S P ER0 AE1 D IH0 K	/spɚˈædɪk/
+stringent	S T R IH1 N JH AH0 N T	/stˈɹɪndʒənt/
+succinct	S AH0 K S IH1 NG K T	/səkˈsɪŋkt/
+superfluous	S UW1 P ER0 F L W AH2 S	/ˈsuːpɚflwʌs/
+tenacious	T AH0 N EY1 SH AH0 S	/təˈneɪʃəs/
+ubiquitous	Y UW0 B IH1 K W IH0 T AH0 S	/juˈbɪkwɪtəs/
+unequivocal	AH2 N IH0 K W IH1 V AH0 K AH0 L	/ʌnɪˈkwɪvəkəl/
+unequivocal(2)	AH2 N IY0 K W IH1 V AH0 K AH0 L	/ʌniˈkwɪvəkəl/
+unilateral	Y UW2 N AH0 L AE1 T ER0 AH0 L	/juːnəˈlætɚəl/
+untenable	AH0 N T EH1 N AH0 B AH0 L	/ənˈtɛnəbəl/
+vehement	V IY1 AH0 M AH0 N T	/ˈviːəmənt/
+vehement(2)	V AH0 HH IY1 M AH0 N T	/vəˈhiːmənt/
+versatile	V ER1 S AH0 T AH0 L	/ˈvɝsətəl/
+versatile(2)	V ER0 S AH0 T AY1 L	/vɚsəˈtaɪl/
+vicissitude	V IH2 S IH1 S IH0 T UW0 D	/vɪˈsɪsɪtud/
+vindicate	V IH1 N D AH0 K EY0 T	/ˈvɪndəkeɪt/
+whimsical	W IH1 M Z IH0 K AH0 L	/ˈwɪmzɪkəl/
+whimsical(2)	HH W IH1 M Z IH0 K AH0 L	/ˈhwɪmzɪkəl/
+zealous	Z EH1 L AH0 S	/ˈzɛləs/
+berry	B EH1 R IY0	/ˈbɛɹi/
+knew	N UW1	/nuː/
+knew(2)	N Y UW1	/njuː/
+brake	B R EY1 K	/bɹeɪk/
+cents	S EH1 N T S	/sɛnts/
+cents(2)	S EH1 N S	/sɛns/
+scent	S EH1 N T	/sɛnt/
+sent	S EH1 N T	/sɛnt/
+mane	M EY1 N	/meɪn/
+reign	R EY1 N	/ɹeɪn/
+rein	R EY1 N	/ɹeɪn/
+rode	R OW1 D	/ɹoʊd/
+rowed	R OW1 D	/ɹoʊd/
+seen	S IY1 N	/siːn/
+sow	S AW1	/saʊ/
+sow(2)	S OW1	/soʊ/
+steak	S T EY1 K	/steɪk/
+tow	T OW1	/toʊ/
+wore	W AO1 R	/wɔɹ/
+luke	L UW1 K	/luːk/
+cooed	K UW1 D	/kuːd/
+stewed	S T UW1 D	/stuːd/
+who'd	HH UW1 D	/huːd/
+hood	HH UH1 D	/hʊd/
+wooed	W UW1 D	/wuːd/
+shooed	SH UW1 D	/ʃuːd/
+sprint	S P R IH1 N T	/spɹɪnt/
+worked	W ER1 K T	/wɝkt/
+asked	AE1 S K T	/æskt/
+asked(2)	AE1 S T	/æst/
+fixed	F IH1 K S T	/fɪkst/
+texts	T EH1 K S T S	/tɛksts/

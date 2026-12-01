@@ -1,0 +1,86 @@
+# LiveKit Cloud Agent deployment of the voice-engine (ROADMAP T3.3, §2.4, §3.3).
+#
+# This file is the declarative record of *what* is deployed and *where*; the
+# commands that apply it live in deploy.steps.yaml (no README by design, §3.8).
+# The values are the ones the T3.3 acceptance criteria depend on:
+#
+# - the agent runs in a documented agent-compute region (only us-east and
+#   eu-central exist, §R1), while the learner enters through the São Paulo edge;
+# - the agent name here is the one the backend puts in LIVEKIT_AGENT_NAME and in
+#   the AgentDispatchService/CreateDispatch call of POST /api/ext/sessions.
+#
+# NOT VERIFIED on this machine (no LiveKit credential, no network): the "+235 ms"
+# cost of a worker placed elsewhere is an estimate without a primary source
+# (§R1). Treat the region as an open measurement for §R4.1, not as a latency fact.
+
+apiVersion: ep.voice-engine/v1
+kind: LiveKitAgent
+
+metadata:
+  name: ep-voice-engine
+  task: T3.3
+  roadmap: "§2.4, §3.2, §3.3"
+
+spec:
+  agent_name: ep-voice-engine
+  framework: pipecat            # LiveKitTransport + the cascade of §3.4
+  entrypoint: "python -m voice_engine.app start"
+  region: us-east               # documented agent-compute region (§R1)
+  livekit_cloud:
+    edge_for_learners: br       # São Paulo edge; the voice path never crosses the VPS
+    dispatch: explicit          # POST /api/ext/sessions → AgentDispatchService/CreateDispatch
+    # Automatic dispatch is the fallback when LIVEKIT_AGENT_NAME is empty; in that
+    # case every room the worker can see gets an agent, which is only acceptable
+    # while developing locally.
+    fallback_dispatch: automatic
+  image:
+    dockerfile: infra/livekit/Dockerfile
+    context: .                  # repository root: the image needs config/providers.yaml
+    platform: linux/amd64
+  resources:
+    cpu: "2"
+    memory: 2Gi
+    # Pipecat keeps Silero VAD + Smart Turn v3.2 ONNX models in memory; 2 GiB is
+    # comfortable for one conversation per worker process.
+  concurrency:
+    rooms_per_process: 1        # one pipeline per process: predictable latency
+  session:
+    room_prefix: "ep-"          # room = ep-<session_id> (§3.4 step 1)
+    metadata_keys: [session_id, engine, kind]
+    max_duration_minutes: 60
+  mode_a:
+    vad: silero                 # local, before any paid STT (T3.3)
+    stt_profile: stt_stream     # Deepgram Flux, id comes from GET /internal/.../context
+    llm_profile_from_context: true
+    tts_profile: tts_reference  # Cartesia Sonic, idem
+    turn_detection:
+      semantic: smart_turn_v3_2
+      endpoint_min_silence_ms: 350     # EP_ENDPOINT_MIN_SILENCE_MS
+      hesitation_ms: 2000              # EP_HESITATION_MS: pauses never end a turn
+      hard_endpoint_ms: 3500           # EP_HARD_ENDPOINT_MS (> hesitation)
+  env:
+    # Names only — values come from the LiveKit Cloud agent secrets / .env, never
+    # from this file (§3.1 rule 6). See worker.env.example.yaml.
+    required:
+      - EP_BACKEND_INTERNAL_URL
+      - EP_SERVICE_TOKEN
+      - LIVEKIT_URL
+      - LIVEKIT_API_KEY
+      - LIVEKIT_API_SECRET
+      - DEEPGRAM_API_KEY
+      - CARTESIA_API_KEY
+      - OPENROUTER_API_KEY
+    optional:
+      - EP_PROVIDERS_CONFIG
+      - EP_VAD_THRESHOLD
+      - EP_VAD_PREROLL_FRAMES
+      - EP_VAD_MIN_SPEECH_FRAMES
+      - EP_ENDPOINT_MIN_SILENCE_MS
+      - EP_HESITATION_MS
+      - EP_HARD_ENDPOINT_MS
+      - EP_SEMANTIC_TURN_THRESHOLD
+      - EP_MAX_TURNS
+      - EP_LOG_LEVEL
+  health:
+    internal_probe: "GET /internal/health"   # with X-Service-Token
+    expected: "200 {status: ok}"

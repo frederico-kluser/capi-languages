@@ -1,0 +1,103 @@
+# Portuguese false friends used as distractors in the vocabulary game
+# (ROADMAP §4.5, step 2 of a round; T3.6).
+#
+# Provenance
+#   Curated for this repository by T3.6 from the PB→EN interference map of
+#   K1 §2 and the examples of ROADMAP §4.5 (*actually* ≠ "atualmente",
+#   *pretend* ≠ "pretender", *push* ≠ "puxar"). Every entry is a Portuguese word
+#   that a Brazilian learner is likely to choose for the English term **because
+#   of the form**, and that is *not* a correct translation of it.
+#   Licence: part of `content/`, AGPL-3.0.
+#
+# Format
+#   term:    the English word in the learner's bank (lowercase).
+#   pt_trap: the wrong Portuguese translation a Brazilian speaker tends to pick.
+#   note_pt: one line explaining the trap (shown as feedback, never as praise).
+#   A `pt_trap` must never be an accepted translation of `term`: the validator
+#   (`backend/app/ext/words/distractors.py`) rejects the candidate when it is.
+
+version: 1
+id: false_friends_pt
+title: "Falsos cognatos PT→EN usados como distratores de tradução"
+items:
+  - term: actually
+    pt_trap: atualmente
+    note_pt: "actually = na verdade; 'atualmente' é currently/nowadays."
+  - term: actual
+    pt_trap: atual
+    note_pt: "actual = real/verdadeiro; 'atual' é current."
+  - term: pretend
+    pt_trap: pretender
+    note_pt: "pretend = fingir; 'pretender' é intend."
+  - term: push
+    pt_trap: puxar
+    note_pt: "push = empurrar; 'puxar' é pull."
+  - term: parents
+    pt_trap: parentes
+    note_pt: "parents = pais; 'parentes' é relatives."
+  - term: sensible
+    pt_trap: sensível
+    note_pt: "sensible = sensato; 'sensível' é sensitive."
+  - term: eventually
+    pt_trap: eventualmente
+    note_pt: "eventually = finalmente/um dia; 'eventualmente' é possibly."
+  - term: library
+    pt_trap: livraria
+    note_pt: "library = biblioteca; 'livraria' é bookshop."
+  - term: college
+    pt_trap: colégio
+    note_pt: "college = faculdade; 'colégio' é school."
+  - term: fabric
+    pt_trap: fábrica
+    note_pt: "fabric = tecido; 'fábrica' é factory."
+  - term: cigar
+    pt_trap: cigarro
+    note_pt: "cigar = charuto; 'cigarro' é cigarette."
+  - term: lecture
+    pt_trap: leitura
+    note_pt: "lecture = palestra/aula; 'leitura' é reading."
+  - term: comprehensive
+    pt_trap: compreensivo
+    note_pt: "comprehensive = abrangente; 'compreensivo' é understanding."
+  - term: exquisite
+    pt_trap: esquisito
+    note_pt: "exquisite = requintado; 'esquisito' é weird."
+  - term: notice
+    pt_trap: notícia
+    note_pt: "notice = aviso/notar; 'notícia' é news."
+  - term: idiom
+    pt_trap: idioma
+    note_pt: "idiom = expressão idiomática; 'idioma' é language."
+  - term: resume
+    pt_trap: resumir
+    note_pt: "resume = retomar/currículo; 'resumir' é summarise."
+  - term: exit
+    pt_trap: êxito
+    note_pt: "exit = saída; 'êxito' é success."
+  - term: costume
+    pt_trap: costume
+    note_pt: "costume = fantasia; 'costume' é habit."
+  - term: stranger
+    pt_trap: estrangeiro
+    note_pt: "stranger = desconhecido; 'estrangeiro' é foreigner."
+  - term: familiar
+    pt_trap: familiar
+    note_pt: "familiar = conhecido; 'familiar' (parente) é relative."
+  - term: assist
+    pt_trap: assistir
+    note_pt: "assist = ajudar; 'assistir' é watch."
+  - term: attend
+    pt_trap: atender
+    note_pt: "attend = comparecer; 'atender' é answer/serve."
+  - term: sentence
+    pt_trap: sentença
+    note_pt: "sentence (gramática) = frase; 'sentença' é court ruling."
+  - term: realise
+    pt_trap: realizar
+    note_pt: "realise = perceber; 'realizar' é carry out."
+  - term: realize
+    pt_trap: realizar
+    note_pt: "realize = perceber; 'realizar' é carry out."
+  - term: pushy
+    pt_trap: puxado
+    note_pt: "pushy = insistente/agressivo; 'puxado' é tough/heavy."

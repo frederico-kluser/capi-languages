@@ -8,6 +8,8 @@ from app.ext.events.bus import (
     Handler,
     MemoryBackend,
     RedisStreamsBackend,
+    get_bus,
+    set_bus,
 )
 
 __all__ = [
@@ -18,4 +20,6 @@ __all__ = [
     "Handler",
     "MemoryBackend",
     "RedisStreamsBackend",
+    "get_bus",
+    "set_bus",
 ]

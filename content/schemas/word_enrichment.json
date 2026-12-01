@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-project.dev/schemas/word_enrichment.json",
+  "title": "WordEnrichment",
+  "description": "Output of the word-enrichment prompt (ROADMAP §4.5, Appendix A.8, T3.6). One English vocabulary item for a Brazilian Portuguese speaker at CEFR B2. `status: needs_review` means the term looks misspelled or is not English; the model must then propose a suggestion and never invent a word.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "term_norm",
+    "part_of_speech",
+    "ipa",
+    "ipa_source",
+    "translation_main",
+    "translations_accepted",
+    "homophones",
+    "example_en",
+    "example_pt",
+    "false_friend_note",
+    "status"
+  ],
+  "properties": {
+    "term_norm": {
+      "description": "The term as it should be stored in ep.words.term_norm: lowercase, trimmed, single spaces, no trailing punctuation.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[a-z][a-z' -]*$"
+    },
+    "part_of_speech": {
+      "description": "Grammatical class of the sense being taught.",
+      "type": "string",
+      "enum": [
+        "noun",
+        "verb",
+        "adjective",
+        "adverb",
+        "preposition",
+        "conjunction",
+        "pronoun",
+        "determiner",
+        "interjection",
+        "phrase",
+        "proper_noun"
+      ]
+    },
+    "ipa": {
+      "description": "General American broad transcription between slashes. Null only when the item is a phrase with no single pronunciation.",
+      "anyOf": [
+        { "type": "string", "minLength": 2, "maxLength": 100 },
+        { "type": "null" }
+      ]
+    },
+    "ipa_source": {
+      "description": "Where the IPA came from: the CMUdict subset (content/lexicon/cmudict_subset.dict) or the model.",
+      "type": "string",
+      "enum": ["cmudict", "model", "none"]
+    },
+    "translation_main": {
+      "description": "Brazilian Portuguese translation of the target sense, without articles or explanations.",
+      "anyOf": [
+        { "type": "string", "minLength": 1, "maxLength": 120 },
+        { "type": "null" }
+      ]
+    },
+    "translations_accepted": {
+      "description": "Other correct Brazilian Portuguese translations of the same sense. They are accepted answers and therefore never become distractors.",
+      "type": "array",
+      "maxItems": 6,
+      "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+    },
+    "homophones": {
+      "description": "English words pronounced exactly like the target (A.8 example: \"see\" for \"sea\"). They are banned from the listen step.",
+      "type": "array",
+      "maxItems": 8,
+      "items": { "type": "string", "minLength": 1, "maxLength": 80 }
+    },
+    "example_en": {
+      "description": "A natural English sentence, work-related when possible, at most 14 words.",
+      "anyOf": [
+        { "type": "string", "minLength": 1, "maxLength": 220 },
+        { "type": "null" }
+      ]
+    },
+    "example_pt": {
+      "description": "Brazilian Portuguese translation of example_en.",
+      "anyOf": [
+        { "type": "string", "minLength": 1, "maxLength": 240 },
+        { "type": "null" }
+      ]
+    },
+    "false_friend_note": {
+      "description": "The Portuguese trap for this item (e.g. \"actually ≠ atualmente\"), or null when there is none.",
+      "anyOf": [
+        { "type": "string", "minLength": 1, "maxLength": 240 },
+        { "type": "null" }
+      ]
+    },
+    "status": {
+      "description": "ready = the item is a real English word/expression; needs_review = it looks misspelled or is not English.",
+      "type": "string",
+      "enum": ["ready", "needs_review"]
+    },
+    "suggestion": {
+      "description": "When status is needs_review: the English word the learner probably meant, taken from the lexicon. Null otherwise.",
+      "anyOf": [
+        { "type": "string", "minLength": 1, "maxLength": 80 },
+        { "type": "null" }
+      ]
+    },
+    "reason": {
+      "description": "When status is needs_review: one short line explaining why the term needs review.",
+      "anyOf": [
+        { "type": "string", "minLength": 1, "maxLength": 240 },
+        { "type": "null" }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "description": "A ready item always carries a translation and an example pair.",
+      "if": { "properties": { "status": { "const": "ready" } }, "required": ["status"] },
+      "then": {
+        "required": ["translation_main", "example_en", "example_pt"],
+        "properties": {
+          "translation_main": { "type": "string", "minLength": 1 },
+          "example_en": { "type": "string", "minLength": 1 },
+          "example_pt": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    {
+      "description": "An item under review must say what it should probably be and why.",
+      "if": {
+        "properties": { "status": { "const": "needs_review" } },
+        "required": ["status"]
+      },
+      "then": {
+        "required": ["suggestion", "reason"],
+        "properties": {
+          "suggestion": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  ]
+}
