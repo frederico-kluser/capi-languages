@@ -1600,17 +1600,24 @@ async def create_user(connection: AsyncConnection) -> int:
                      ORDER BY a.attnum
                     """))).all())
     values: dict[str, Any] = {}
+
+    # ``DateTime`` without time zone uses naive datetimes; asyncpg refuses an aware
+    # value for a naive column (and the reverse), so the probe follows the column type.
+    def probe_value(data_type: str) -> Any:
+        if data_type in {"integer", "bigint", "smallint", "numeric"}:
+            return 1
+        if data_type == "boolean":
+            return False
+        if data_type == "timestamp with time zone":
+            return utcnow()
+        if data_type == "timestamp without time zone":
+            return utcnow().replace(tzinfo=None)
+        return "test"
+
     for name, data_type, default, not_null in rows:
         if name == "id" or not not_null or default is not None:
             continue
-        if data_type in {"integer", "bigint", "smallint", "numeric"}:
-            values[name] = 1
-        elif data_type == "boolean":
-            values[name] = False
-        elif data_type in {"timestamp with time zone", "timestamp without time zone"}:
-            values[name] = utcnow()
-        else:
-            values[name] = "test"
+        values[name] = probe_value(data_type)
     values.update(
         {
             "username": f"t22-{uuid.uuid4().hex[:12]}",
@@ -1630,14 +1637,7 @@ async def create_user(connection: AsyncConnection) -> int:
             continue
         if not re.fullmatch(r"NULL(?:::[\w. \"\\[\\]]+)?", default.strip(), re.IGNORECASE):
             continue
-        if data_type in {"integer", "bigint", "smallint", "numeric"}:
-            values[name] = 1
-        elif data_type == "boolean":
-            values[name] = False
-        elif data_type in {"timestamp with time zone", "timestamp without time zone"}:
-            values[name] = utcnow()
-        else:
-            values[name] = "test"
+        values[name] = probe_value(data_type)
     if "is_active" in {row[0] for row in rows}:
         values["is_active"] = True
     columns = ", ".join(values)
@@ -2046,6 +2046,7 @@ def normalise_pg_dump(dump: str) -> DumpSchema:
 def _qualify_target(target: str) -> str | None:
     """Normalise a dump reference: ``None`` for the external ``users.id`` key."""
     table, _, column = target.rpartition(".")
+    table = re.sub(r"^(?:public|pg_catalog)\.", "", table)
     if table == "users":
         return None
     if "." not in table:
