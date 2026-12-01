@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 _now: Callable[[], datetime] = lambda: datetime.now(UTC)  # noqa: E731
 
@@ -24,7 +24,7 @@ def utcnow_iso() -> str:
     return utcnow().isoformat().replace("+00:00", "Z")
 
 
-def today_utc():
+def today_utc() -> date:
     """Current UTC date (used by daily plans and snapshots)."""
     return utcnow().date()
 

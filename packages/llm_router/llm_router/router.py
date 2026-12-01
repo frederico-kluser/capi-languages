@@ -149,7 +149,6 @@ def build_router() -> LLMRouter:
         return FakeRouter()
 
     from app.ext.core.config import providers  # local import: avoid hard dependency
-
     from llm_router.openai_adapter import OpenAIAdapter
     from llm_router.openrouter_adapter import OpenRouterAdapter
 
