@@ -62,8 +62,9 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r backend/requirements-ext.txt -r backend/requirements-ext-dev.txt
       - name: Ruff
-        run: ruff check backend/app/ext backend/tests_ext scripts packages/llm_router
-          --config backend/pyproject.toml
+        run: |
+          ruff check --config packages/ruff-ext.toml \
+            backend/app/ext backend/tests_ext packages/llm_router scripts
       - name: Mypy (extension packages only)
         run: mypy backend/app/ext packages/llm_router --ignore-missing-imports --no-error-summary
       - name: Pytest (offline suite)

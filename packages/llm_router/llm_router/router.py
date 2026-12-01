@@ -7,6 +7,7 @@ from typing import Any, Protocol, runtime_checkable
 
 from llm_router.types import (
     Completion,
+    LLMConfigurationError,
     Message,
     StructuredResult,
     Usage,
@@ -73,7 +74,7 @@ class Router:
 
     def __init__(self, adapters: dict[str, LLMRouter], catalog: dict[str, Any]) -> None:
         self._adapters = adapters
-        self._catalog = catalog
+        self._catalog = catalog or {}
 
     def adapter_for(self, profile: str) -> LLMRouter:
         spec = (self._catalog.get("profiles") or {}).get(profile)
@@ -87,7 +88,24 @@ class Router:
                 f"no adapter for provider {provider!r} (profile {profile!r})"
             ) from error
 
-    async def complete(self, profile: str, messages: Sequence[Message], **kwargs: Any) -> Completion:
+    def profiles(self) -> dict[str, str]:
+        """``profile -> provider`` from the catalog.
+
+        The per-session engine selector (T2.1, "alterna OpenRouter ↔ OpenAI sem
+        reiniciar") only has to pick a profile name: ``voice_fast`` and
+        ``voice_nuance`` go to OpenRouter, ``voice_openai`` to OpenAI direct, and
+        the router resolves the adapter on every call.
+        """
+        profiles = self._catalog.get("profiles") or {}
+        return {
+            str(name): str(spec.get("provider", "")).lower()
+            for name, spec in profiles.items()
+            if isinstance(spec, dict)
+        }
+
+    async def complete(
+        self, profile: str, messages: Sequence[Message], **kwargs: Any
+    ) -> Completion:
         return await self.adapter_for(profile).complete(profile, messages, **kwargs)
 
     async def structured(
@@ -113,10 +131,6 @@ class Router:
             await adapter.aclose()
 
 
-class LLMConfigurationError(RuntimeError):
-    """The router cannot route a profile with the configured adapters."""
-
-
 _router: LLMRouter | None = None
 
 
@@ -135,6 +149,7 @@ def build_router() -> LLMRouter:
         return FakeRouter()
 
     from app.ext.core.config import providers  # local import: avoid hard dependency
+
     from llm_router.openai_adapter import OpenAIAdapter
     from llm_router.openrouter_adapter import OpenRouterAdapter
 
