@@ -118,23 +118,33 @@ jobs:
         with:
           fetch-depth: 0
       - name: Conventional commits (last 25)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           python3 - <<'PY'
-          import re, subprocess, sys
+          import os, re, subprocess, sys
           header = re.compile(r'^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^)]*\))?!?: .+')
           skip = re.compile(r'^(Merge |Revert "|Reapply "|fixup!|squash!)')
-          out = subprocess.run(['git', 'log', '--pretty=tformat:%s', '-n', '25', 'HEAD'],
+          # Only the commits this branch adds are ours to police: the fork inherits
+          # 1.3k upstream commits that predate the convention.
+          base = os.environ.get('BASE_SHA') or ''
+          rev_range = f'{base}..HEAD' if base else 'HEAD~25..HEAD'
+          out = subprocess.run(['git', 'log', '--pretty=tformat:%s', rev_range],
                                capture_output=True, text=True).stdout
           bad = 0
+          total = 0
           for line in out.splitlines():
               subject = line.strip()
               if not subject or skip.match(subject):
                   continue
+              total += 1
               normalised = re.sub(r'\s+\(#\d+\)$', '', subject)
               if not header.match(normalised) or len(normalised) > 72:
                   print('ERRO: mensagem fora de Conventional Commits:', subject)
                   bad = 1
               else:
                   print('OK  :', subject)
+          if total == 0:
+              print('AVISO: nenhum commit novo para validar')
           sys.exit(bad)
           PY
