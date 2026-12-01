@@ -1,0 +1,133 @@
+# CI — english-project
+#
+# The repository is a fork of artcc/freelingo. The upstream workflows keep running
+# the upstream checks; this workflow is the gate of the *extension* (ROADMAP §3.9):
+# single-source-of-truth sync, contracts, pedagogical content, the `app.ext` suite
+# and the frontend feature suite.
+#
+# The `build` job is the aggregator required by the main ruleset — do not rename it.
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts:
+    name: Contracts & single source of truth
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: "3.12"
+      - name: Install contract tooling
+        run: python -m pip install --upgrade pip jsonschema pyyaml
+      - name: ROADMAP is the single source of truth
+        run: python scripts/roadmap_sync.py --check
+      - name: JSON Schemas and examples
+        run: python scripts/validate_schemas.py
+      - name: Pedagogical content lint
+        run: python scripts/lint_content.py
+
+  backend:
+    name: Extension backend (tests, lint, types)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements-ext.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r backend/requirements-ext.txt -r backend/requirements-ext-dev.txt
+      - name: Ruff
+        run: ruff check backend/app/ext backend/tests_ext scripts packages/llm_router
+          --config backend/pyproject.toml
+      - name: Mypy (extension packages only)
+        run: mypy backend/app/ext packages/llm_router --ignore-missing-imports --no-error-summary
+      - name: Pytest (offline suite)
+        working-directory: backend
+        run: python -m pytest tests_ext -o addopts="" -q --strict-markers
+
+  frontend:
+    name: Frontend features (lint, types, unit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+      - name: Lint
+        working-directory: frontend
+        run: npm run lint
+      - name: Type check
+        working-directory: frontend
+        run: npx tsc --noEmit
+      - name: Unit tests
+        working-directory: frontend
+        run: npm test -- --run
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_SUMMARY: "false"
+
+  build:
+    name: build
+    needs: [contracts, backend, secrets]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Conventional commits (last 25)
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, sys
+          header = re.compile(r'^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^)]*\))?!?: .+')
+          skip = re.compile(r'^(Merge |Revert "|Reapply "|fixup!|squash!)')
+          out = subprocess.run(['git', 'log', '--pretty=tformat:%s', '-n', '25', 'HEAD'],
+                               capture_output=True, text=True).stdout
+          bad = 0
+          for line in out.splitlines():
+              subject = line.strip()
+              if not subject or skip.match(subject):
+                  continue
+              normalised = re.sub(r'\s+\(#\d+\)$', '', subject)
+              if not header.match(normalised) or len(normalised) > 72:
+                  print('ERRO: mensagem fora de Conventional Commits:', subject)
+                  bad = 1
+              else:
+                  print('OK  :', subject)
+          sys.exit(bad)
+          PY

@@ -1,0 +1,15 @@
+# CODEOWNERS — english-project
+#
+# This is a personal research fork (see ROADMAP §2 and ADR-017): the maintainer owns
+# every path, so the list stays intentionally short. Add teams only if the project
+# gains external maintainers; the ruleset requires a code-owner review only when
+# this file is present and the repository plan allows it.
+
+*       @frederico-kluser
+
+# Contracts, generated configuration and the ROADMAP are the project's law.
+/ROADMAP.md          @frederico-kluser
+/.github/            @frederico-kluser
+/scripts/            @frederico-kluser
+/packages/contracts/ @frederico-kluser
+/config/             @frederico-kluser
