@@ -48,6 +48,24 @@ class ExtSettings(BaseSettings):
     EP_TUTOR_PRAISE_BLOCKLIST: str = ""
     #: The learner's goal, rendered in the session tail.
     EP_LEARNER_GOAL: str = "Speak English confidently at work (meetings, negotiation, interviews)."
+    #: Anki bridge (T7.3): off by default, opt in with EP_ANKI_ENABLED=true.
+    EP_ANKI_ENABLED: bool = False
+    #: Full request URL of AnkiConnect (or of the headless server's ``/api``).
+    EP_ANKI_BASE_URL: str = "http://127.0.0.1:8765"
+    #: Optional API key of the headless anki-connect-server.
+    EP_ANKI_API_KEY: str = ""
+    EP_ANKI_TIMEOUT_S: float = Field(default=10.0, gt=0)
+    EP_ANKI_MAX_RETRIES: int = Field(default=2, ge=0, le=5)
+    #: Dedicated mirror note type and deck of the exported spoken cards.
+    EP_ANKI_NOTE_TYPE: str = "EP Spoken Card"
+    EP_ANKI_DECK: str = "English::Spoken"
+    #: Decks mined by asbplayer/Yomitan: sentences and word notes.
+    EP_ANKI_MINING_DECK: str = "English::Mining"
+    EP_ANKI_VOCAB_DECK: str = "English::Vocabulary"
+    #: Mirror a card as soon as it becomes active (worker ``anki_export``).
+    EP_ANKI_EXPORT_ON_CREATE: bool = True
+    #: Import the Anki mobile reviews as ``anki_mobile`` logs (ADR-005).
+    EP_ANKI_IMPORT_REVIEWS: bool = True
 
     # --- Data stores --------------------------------------------------------
     EP_DATABASE_URL: str = ""
