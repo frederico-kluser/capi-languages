@@ -66,3 +66,78 @@ anki:
   timeout_s: 10
   max_retries: 2
 audio_retention_days: 90
+# rationale: T7.2 — snapshot semanal CEFR e mastery gates. `cefr.gates.enabled` fica false até
+#            ativação explícita; desligado, os seams upstream são no-op. As bandas/limiares são
+#            heurísticas pedagógicas com fallback documentado no código e o perfil é o mesmo
+#            `diagnostic_frontier` do A.3/A.6. `interference_weights` é opcional: omitido, vale a
+#            classe `detect` de `content/taxonomy/keys.yaml`.
+cefr:
+  snapshot:
+    assessment_profile: diagnostic_frontier
+    max_utterances: 12
+    max_quote_chars: 240
+    min_quote_chars: 4
+    pron_score_weights: {accuracy_score: 0.4, pron_score: 0.3, prosody_score: 0.2, fluency_score: 0.1}
+    pron_bands:  {C2: 92, C1: 85, B2: 75, B1: 65, A2: 50, A1: 35}
+    wpm_bands:   {C2: 170, C1: 150, B2: 120, B1: 100, A2: 70, A1: 40}
+    mlr_bands:   {C2: 15, C1: 12, B2: 9, B1: 7, A2: 5, A1: 3}
+    filler_bands: {C2: 1.0, C1: 2.5, B2: 4.5, B1: 7.0, A2: 10.0, A1: 15.0}
+    fluency_weights: {wpm: 0.5, mean_length_run: 0.3, filler_rate_per_100w: 0.2}
+  interference_weights:
+    pb_epenthesis: 1.0
+    pb_palatalization: 1.0
+    vowel_collapse: 1.0
+    stress_timing: 0.9
+    pro_drop_syntax: 0.8
+    passive_overlap: 0.8
+    collocation_gap: 0.8
+    pragmatic_hedging: 0.6
+  gates:
+    enabled: false                     # kill switch; desligado os seams upstream são no-op
+    unit:  {min_demonstrations: 3, threshold: 0.80}
+    level: {min_demonstrations: 3, threshold: 0.75}
+  audit:
+    enabled: true
+    require_provider: true             # sem chave LLM o job sai SKIP honesto (`no_provider_key`)
+    panel_profiles: [diagnostic_frontier]
+    judge_profile: diagnostic_frontier
+    target_sessions: 3                 # A.6: as 3 gravações do mês
+    max_utterances_per_session: 8
+    max_quote_chars: 240
+    min_quote_chars: 4
+    min_sessions: 1
+    min_spoken_words: 60
+# rationale: T7.4 — kill switch e custo do episódio matinal; o código lê este bloco e as EP_EPISODE_*
+#            têm precedência. O MP3 é a concatenação dos clipes do T3.4 + quadros MPEG silenciosos
+#            (sem ffmpeg); `utc_offset_h` fixa o dia local do job de 05:00 (BRT, sem DST desde 2019).
+episode:
+  enabled: true
+  due_cards: 10
+  target_seconds: 300
+  pause_ms: 3000
+  script_profile: voice_fast
+  tts_profile: tts_reference
+  voices: 2
+  daily_cost_limit_usd: 0.75
+  notes_max_chars: 1200
+  notes_lookback_days: 3
+  max_attempts: 2
+  utc_offset_h: -3
+# rationale: T7.5 — o dossiê é determinístico por período e cacheado em dossiers/{user}/{period_key}.json;
+#            uma cache corrompida é miss. O código lê este bloco e as EP_DOSSIER_* têm precedência;
+#            `suggestions` é a faixa [min, max] de sugestões de treino.
+dossier:
+  top_errors: 5
+  clips: 3
+  quotes_per_pattern: 3
+  pronunciation_findings: 5
+  suggestions: [3, 5]
+  trend_weeks: 8
+  quote_max_chars: 400
+# rationale: T8.2 — a comparação H1 × H6 do painel usa os uploads humanos da T7.5 etiquetados no
+#            `source`/`context` do manifesto; sem tabela nova. As etiquetas de re-gravação são testadas
+#            antes de `baseline` para "re-gravação do baseline" não virar H1.
+progress:
+  baseline:
+    tokens: [baseline, h1]
+    recheck_tokens: [recheck, h6, regrav, re-grav, retake]

@@ -242,6 +242,8 @@ english-project/                         repo privado · upstream = artcc/freeli
 ├── backend/                             (upstream) FastAPI
 │   └── app/ext/                         NOSSO backend, registrado no app por 1 router
 │       ├── api/                         routers públicos (/api/ext/*) e internos (/internal/*)
+│       │   ├── plan.py                  plano do dia + aderência dos Quatro Pilares              T7.1
+│       │   └── progress.py              painel de evolução + CSV dos snapshots                   T8.2
 │       ├── db/                          modelos SQLAlchemy do schema `ep` + repositórios         T2.2
 │       ├── events/                      Redis Streams: publish/consume, idempotência, DLQ       T1.1
 │       ├── telemetry/                   uso, custo, latência, teto mensal                        T2.3
@@ -256,7 +258,7 @@ english-project/                         repo privado · upstream = artcc/freeli
 │       ├── reinjection/                 seleção de alvos + detector de uso espontâneo            T4.5
 │       ├── planner/                     plano diário (Quatro Pilares)                            T7.1
 │       ├── cefr/                        snapshots, índice PB→EN, gates, auditoria mensal        T7.2 T8.2
-│       ├── integrations/                anki/ · episode/ · dossier/                              T7.3 T7.4 T7.5
+│       ├── integrations/                anki/ · episode/ · dossier/ · human/                     T7.3 T7.4 T7.5
 │       ├── words/                       banco, enriquecimento, distratores, jogo, nota, ranking  T3.6 T4.6 T6.5
 │       └── workers/                     entrypoint: `python -m app.ext.workers --groups ...`
 ├── packages/
@@ -377,9 +379,32 @@ POST /answers (opção, tempo de reação, repetições) → feedback
 **Diário e semanal:**
 
 ```text
-daily.tick (05:00 America/Sao_Paulo) → planner (plano dos Quatro Pilares) + episode (áudio de ~5 min)
-weekly.tick (seg 04:00)              → cefr_snapshot + fsrs_optimizer (se ≥ 512 revisões inter-dias)
-monthly (1º dia)                     → auditoria CEFR multimodelo (A.6)
+daily.tick (05:00 America/Sao_Paulo) → planner (plano dos Quatro Pilares) + episode (áudio de ~5 min:
+  roteiro grounded nos 10 cards vencidos + "notas do dia" + 1 chunk pragmático; 2 vozes e pausas de
+  repetição; MP3 em episodes/{user}/{day}/episode.mp3 e proveniência em ep.voice_sessions kind='episode')
+weekly.tick (seg 04:00)              → cefr_snapshot (5 bandas CEFR + índice PB→EN + métricas + CSV) +
+  fsrs_optimizer (só a partir de 512 revisões inter-dias; depois a cada +20 % de revisões novas)
+cefr.audit (1º dia, 04:00)           → auditoria CEFR mensal: painel de N examinadores + juiz separado
+  (A.6), citação verbatim obrigatória por banda, veredito fundido em cefr_snapshots.fusion_audit_md
+SEM publicador de tick: o repositório ainda não tem scheduler/cron. Até a T9.2 (deploy), os jobs rodam
+  pela CLI (`python -m app.ext.cefr snapshot|export`, `python -m app.ext.cefr.audit run|show`,
+  `python -m app.ext.srs.optimizer run|status|rollback`) ou pelo callable `generate_for_day()`; o plano
+  do dia nasce no primeiro `GET /plan/today` do dia (imutável depois) e os grupos `cefr_snapshot`/
+  `fsrs_optimizer`/`cefr_audit`/`episode` só correm quando alguém publica o tick (ver §R6).
+```
+
+**Conversa humana no ciclo (T7.5):**
+
+```text
+POST /api/ext/human-sessions (multipart; consent=true)
+  ├─ form/transcrição: backend grava voice_sessions(kind='human_upload') + um turno `learner` e publica
+  │    session.audit_complete(complete) — o worker insights_v2 sintetiza cards e atividades
+  └─ áudio WAV PCM16 16 kHz: backend guarda o ficheiro + turno-sentinela e publica session.ended
+       → worker human_ingest diariza (AssemblyAI speaker_labels), escolhe a voz do aluno, fatia os
+         segmentos do aluno em WAVs próprios, grava verbatim+palavras+métricas e publica utterance.recorded
+       → verbatim re-anuncia (sem pagar STT outra vez) → CAPT → audit_tracker → session.audit_complete
+       → insights_v2 → ep.insights.ready
+  → spoken_cards(source='human_session') e, por período, POST /dossier (cache dossiers/{user}/{period_key}.json)
 ```
 
 ### 3.5 Contrato de dados: schema `ep` (canônico)
@@ -831,6 +856,81 @@ anki:
   timeout_s: 10
   max_retries: 2
 audio_retention_days: 90
+# rationale: T7.2 — snapshot semanal CEFR e mastery gates. `cefr.gates.enabled` fica false até
+#            ativação explícita; desligado, os seams upstream são no-op. As bandas/limiares são
+#            heurísticas pedagógicas com fallback documentado no código e o perfil é o mesmo
+#            `diagnostic_frontier` do A.3/A.6. `interference_weights` é opcional: omitido, vale a
+#            classe `detect` de `content/taxonomy/keys.yaml`.
+cefr:
+  snapshot:
+    assessment_profile: diagnostic_frontier
+    max_utterances: 12
+    max_quote_chars: 240
+    min_quote_chars: 4
+    pron_score_weights: {accuracy_score: 0.4, pron_score: 0.3, prosody_score: 0.2, fluency_score: 0.1}
+    pron_bands:  {C2: 92, C1: 85, B2: 75, B1: 65, A2: 50, A1: 35}
+    wpm_bands:   {C2: 170, C1: 150, B2: 120, B1: 100, A2: 70, A1: 40}
+    mlr_bands:   {C2: 15, C1: 12, B2: 9, B1: 7, A2: 5, A1: 3}
+    filler_bands: {C2: 1.0, C1: 2.5, B2: 4.5, B1: 7.0, A2: 10.0, A1: 15.0}
+    fluency_weights: {wpm: 0.5, mean_length_run: 0.3, filler_rate_per_100w: 0.2}
+  interference_weights:
+    pb_epenthesis: 1.0
+    pb_palatalization: 1.0
+    vowel_collapse: 1.0
+    stress_timing: 0.9
+    pro_drop_syntax: 0.8
+    passive_overlap: 0.8
+    collocation_gap: 0.8
+    pragmatic_hedging: 0.6
+  gates:
+    enabled: false                     # kill switch; desligado os seams upstream são no-op
+    unit:  {min_demonstrations: 3, threshold: 0.80}
+    level: {min_demonstrations: 3, threshold: 0.75}
+  audit:
+    enabled: true
+    require_provider: true             # sem chave LLM o job sai SKIP honesto (`no_provider_key`)
+    panel_profiles: [diagnostic_frontier]
+    judge_profile: diagnostic_frontier
+    target_sessions: 3                 # A.6: as 3 gravações do mês
+    max_utterances_per_session: 8
+    max_quote_chars: 240
+    min_quote_chars: 4
+    min_sessions: 1
+    min_spoken_words: 60
+# rationale: T7.4 — kill switch e custo do episódio matinal; o código lê este bloco e as EP_EPISODE_*
+#            têm precedência. O MP3 é a concatenação dos clipes do T3.4 + quadros MPEG silenciosos
+#            (sem ffmpeg); `utc_offset_h` fixa o dia local do job de 05:00 (BRT, sem DST desde 2019).
+episode:
+  enabled: true
+  due_cards: 10
+  target_seconds: 300
+  pause_ms: 3000
+  script_profile: voice_fast
+  tts_profile: tts_reference
+  voices: 2
+  daily_cost_limit_usd: 0.75
+  notes_max_chars: 1200
+  notes_lookback_days: 3
+  max_attempts: 2
+  utc_offset_h: -3
+# rationale: T7.5 — o dossiê é determinístico por período e cacheado em dossiers/{user}/{period_key}.json;
+#            uma cache corrompida é miss. O código lê este bloco e as EP_DOSSIER_* têm precedência;
+#            `suggestions` é a faixa [min, max] de sugestões de treino.
+dossier:
+  top_errors: 5
+  clips: 3
+  quotes_per_pattern: 3
+  pronunciation_findings: 5
+  suggestions: [3, 5]
+  trend_weeks: 8
+  quote_max_chars: 400
+# rationale: T8.2 — a comparação H1 × H6 do painel usa os uploads humanos da T7.5 etiquetados no
+#            `source`/`context` do manifesto; sem tabela nova. As etiquetas de re-gravação são testadas
+#            antes de `baseline` para "re-gravação do baseline" não virar H1.
+progress:
+  baseline:
+    tokens: [baseline, h1]
+    recheck_tokens: [recheck, h6, regrav, re-grav, retake]
 ```
 
 <!-- canonical: content/rubrics/review_rubric.yaml -->
@@ -900,13 +1000,13 @@ transport: redis_streams          # reaproveitar o mecanismo do upstream se §R2
 prefix: "ep:"
 retry: {max_attempts: 3, backoff_s: [2, 10, 60], dead_letter: "ep:dlq"}
 events:
-  utterance.recorded:       {producer: backend /internal/utterances, consumers: [verbatim], key: utterance_id,
+  utterance.recorded:       {producer: [backend /internal/utterances, human_ingest], consumers: [verbatim], key: utterance_id,
                              payload: [utterance_id, session_id, speaker, audio_s3_uri]}
   utterance.verbatim_ready: {producer: verbatim, consumers: [capt, reinjection, sse], key: utterance_id,
                              payload: [utterance_id, session_id]}
   utterance.capt_ready:     {producer: capt, consumers: [sse, tail_push], key: "utterance_id:engine",
                              payload: [utterance_id, session_id, engine]}
-  session.ended:            {producer: backend, consumers: [insights_v1, audit_tracker], key: session_id,
+  session.ended:            {producer: backend, consumers: [insights_v1, audit_tracker, human_ingest], key: session_id,
                              payload: [session_id, kind]}
   session.audit_complete:   {producer: audit_tracker, consumers: [insights_v2], key: session_id,
                              payload: [session_id, status]}
@@ -923,6 +1023,10 @@ events:
                              payload: [date]}
   weekly.tick:              {producer: "scheduler seg 04:00", consumers: [cefr_snapshot, fsrs_optimizer], key: week_start,
                              payload: [week_start]}
+  # T8.2 — consumido pelo grupo `cefr_audit`; o produtor (scheduler do 1.º dia, 04:00 America/Sao_Paulo)
+  #        ainda NÃO existe neste checkout: a linha declara o contrato e o job roda por CLI até à T9.2.
+  cefr.audit:               {producer: "scheduler (pending)", consumers: [cefr_audit], key: month,
+                             payload: [month]}
 ```
 
 **Semântica do `session.audit_complete` (T6.4b):** `status` ∈ `complete` | `partial` | `timeout`. O produtor
@@ -931,6 +1035,17 @@ events:
 perdido custa latência, nunca correção. A transição de `audit_status` (`pending → terminal`) é atómica e o
 evento sai só depois do commit; `partial`/`timeout` também disparam a v2, que sintetiza a evidência que
 existir. A reentrega re-anuncia o status persistido e o barramento deduplica `(session_id, payload)`.
+Os modos `form`/`transcript` da conversa humana (T7.5) são síncronos e publicam este evento diretamente do
+backend, que fecha a auditoria em `complete`; o campo `producer` mantém `audit_tracker` porque é ele o
+produtor das sessões de voz (exceção documentada para os modos síncronos).
+
+**Grupos de workers** (seam append-only de `backend/app/ext/workers/__main__.py`, `--groups ...`):
+`verbatim` (`utterance.recorded`), `capt` (`utterance.verbatim_ready`), `insights` (`session.ended`),
+`insights_v2` (`session.audit_complete`), `audit_tracker` (`session.ended`), `human_ingest` (`session.ended`),
+`word_enrichment` (`word.created`), `word_distractors`/`words_audio` (`word.enriched`), `anki_export`
+(`card.created`), `cefr_snapshot` e `fsrs_optimizer` (`weekly.tick`), `cefr_audit` (`cefr.audit`) e `episode`
+(`daily.tick`). O `cefr.audit` é o único evento cujo produtor ainda não existe: o disparo mensal é manual/CLI
+até o scheduler da T9.2 (ver §R6), e o grupo faz `SKIP` honesto sem chave de provedor.
 
 **Tópicos de dados da sala (LiveKit, não são rotas):** `ep.432` (T5.3) — métricas por rodada, correções de
 autorreparo, sinais, autoavaliação e sumário do 4/3/2 (payload snake_case, contrato em
@@ -956,12 +1071,21 @@ autorreparo, sinais, autoavaliação e sumário do 4/3/2 (payload snake_case, co
 | `POST /drills/shadowing/evaluate` | Grava a última tentativa e devolve ProsodyScore/contorno da T5.1 | T6.4 |
 | `GET /drills/minimal-pairs` | Página ABX priorizada pelos `error_nodes` mais fracos (≥4 vozes/sotaques) | T6.4 |
 | `POST /drills/minimal-pairs/{pair_id}/production` | Produção do par → nota indicativa do CAPT (não altera FSRS/placar) | T6.4 |
-| `GET /plan/today` | Plano do dia | T7.1 |
-| `POST /activities/{id}/complete` | Conclui uma atividade | T7.1 |
-| `GET /progress` | Dados do painel de evolução | T8.2 |
+| `GET /plan/today` | Plano do dia: itens por pilar com "porquê" e origem, aderência semanal, fila/atividades e sequência; imutável depois do primeiro pedido do dia | T7.1 |
+| `GET /plan/adherence` | Aderência semanal dos Quatro Pilares: minutos reais vs. meta, ±`tolerance_pp` e ritmo vs. dias decorridos (`?week_start=` normaliza para a segunda) | T7.1 |
+| `POST /activities/{id}/complete` | Conclui uma atividade do plano (`{minutes_spent?, result?}`); os minutos reais alimentam a aderência e a chamada é idempotente | T7.1 |
+| `GET /progress` | Painel de evolução: séries semanais (WPM/MLR/fillers), índice PB→EN, 5 bandas CEFR, retenção FSRS real × alvo, tempo por pilar, custo R$/h, Confidence Trend, baseline H1 × H6, faixas do banco de palavras e auditoria mensal | T8.2 |
+| `GET /progress/cefr.csv` | Série histórica dos snapshots semanais em CSV (cabeçalho canónico) | T7.2, T8.2 |
 | `GET /usage` | Custos e uso por provedor | T2.3 |
-| `POST /dossier` | Gera o dossiê para o tutor humano | T7.5 |
-| `POST /human-sessions` | Formulário ou upload de conversa humana | T7.5 |
+| `POST /dossier` | Gera o dossiê do período para o tutor humano (idempotente por `period_key`; `refresh=true` regera) | T7.5 |
+| `GET /dossier/{period_key}` | Lê o dossiê já gerado para o período | T7.5 |
+| `GET /dossier/{period_key}/export?format=` | Exporta o dossiê em Markdown, texto ou JSON | T7.5 |
+| `POST /human-sessions` | Formulário, transcrição ou gravação WAV de uma conversa humana (consentimento obrigatório) → mesmo pipeline do insights v2 | T7.5 |
+| `GET /human-sessions/{id}` | Progresso da ingestão: `queued`/`processing`/`transcribing`/`analyzing`/`ready`/`failed` + contadores comprometidos | T7.5 |
+| `GET /episode/today` | Episódio de áudio do dia: status, roteiro, URLs assinadas, custo e motivo de skip | T7.4 |
+| `GET /episode/today/download` | MP3 do episódio (anexo) para ouvir no trânsito | T7.4 |
+| `POST /episode/generate` | Gera (ou regenera, idempotente) o episódio de hoje sob o limite diário de custo | T7.4 |
+| `GET /episode/notes` · `PUT /episode/notes` | Campo "notas do dia" (JSON aditivo no object store, sem coluna no schema `ep`) | T7.4 |
 | `GET /anki/status` | Saúde da ponte: configuração, AnkiConnect e contadores do espelho | T7.3 |
 | `POST /anki/export` | Espelha os cards ativos sem `anki_note_id` no note type `EP Spoken Card` | T7.3 |
 | `POST /anki/export/{card_id}` | Espelha um card (idempotente) | T7.3 |
@@ -1035,10 +1159,20 @@ autorreparo, sinais, autoavaliação e sumário do 4/3/2 (payload snake_case, co
     `EP_ANKI_ENABLED`, `EP_ANKI_BASE_URL`, `EP_ANKI_API_KEY`, `EP_ANKI_NOTE_TYPE`, `EP_ANKI_DECK`,
     `EP_ANKI_MINING_DECK`, `EP_ANKI_VOCAB_DECK`, `EP_ANKI_TIMEOUT_S`, `EP_ANKI_MAX_RETRIES`,
     `EP_ANKI_EXPORT_ON_CREATE`, `EP_ANKI_IMPORT_REVIEWS` (T7.3).
+  - Onda 7 (já em `.env.example`): `EP_EPISODE_ENABLED`, `EP_EPISODE_DUE_CARDS`,
+    `EP_EPISODE_TARGET_SECONDS`, `EP_EPISODE_PAUSE_MS`, `EP_EPISODE_SCRIPT_PROFILE`,
+    `EP_EPISODE_TTS_PROFILE`, `EP_EPISODE_VOICES`, `EP_EPISODE_DAILY_COST_LIMIT_USD`,
+    `EP_EPISODE_NOTES_MAX_CHARS`, `EP_EPISODE_NOTES_LOOKBACK_DAYS`, `EP_EPISODE_MAX_ATTEMPTS`,
+    `EP_EPISODE_UTC_OFFSET_H` (T7.4); `EP_DOSSIER_TOP_ERRORS`, `EP_DOSSIER_CLIPS`,
+    `EP_DOSSIER_TREND_WEEKS`, `EP_HUMAN_MAX_TURNS`, `EP_HUMAN_MAX_TEXT_CHARS` (T7.5). A onda 8 (T8.1/T8.2) não
+    acrescentou variáveis: o otimizador é opcional por import (`fsrs[optimizer]`, não instalado) e o
+    painel reusa `EP_FX_BRL_PER_USD`/`EP_SIGNED_URL_TTL_S` já existentes.
 - **Áudio** (ADR-006):
   - Auditoria: WAV PCM16, 16 kHz, mono.
   - Anki e iOS: MP3.
-  - Chaves no MinIO: `utterances/{user}/{session}/{utterance}.wav`, `cards/{card}/{variant}_{speed}.mp3`, `takes/{card}/{take}.wav`.
+  - Chaves no MinIO: `utterances/{user}/{session}/{utterance}.wav`, `cards/{card}/{variant}_{speed}.mp3`, `takes/{card}/{take}.wav`,
+    `scripts/lines/{sha256}.mp3` (linhas do episódio), `episodes/{user}/{day}/episode.mp3`,
+    `episodes/{user}/notes/{day}.json`, `dossiers/{user}/{period_key}.json`, `human/{user}/{session}/manifest.json`.
 
 ---
 
@@ -1433,13 +1567,13 @@ Esforço: **P** ≤ 1 dia · **M** 2–3 dias · **G** 4–5 dias. Status: ⬜ a
 | T6.4 | Drills: shadowing + pares mínimos HVPT | 6 | T5.1, T3.4, T0.4 | frontend + voz | G | ✅ |
 | T6.4b | Gap-filler: produtor de `session.audit_complete` (`audit_tracker`) | 6 | T6.3 | backend | P | ✅ |
 | T6.5 | Upgrade opcional: pronúncia da palavra no minigame | 6 | T4.6, T5.1 | fonetica + frontend | M | ✅ |
-| T7.1 | Planejador de atividades (Quatro Pilares) | 7 | T6.3, T6.4, T5.3, T4.4, T4.6 | backend + pedagogo | G | ⬜ |
-| T7.2 | Evolução CEFR: snapshots + *mastery gates* | 7 | T6.3 | backend | M | ⬜ |
+| T7.1 | Planejador de atividades (Quatro Pilares) | 7 | T6.3, T6.4, T5.3, T4.4, T4.6 | backend + pedagogo | G | ✅ |
+| T7.2 | Evolução CEFR: snapshots + *mastery gates* | 7 | T6.3 | backend | M | ✅ |
 | T7.3 | Ponte Anki + asbplayer *(por prioridade; o DAG permitiria a Onda 4)* | 7 | T3.2, T3.4, T3.6 | backend | M | ✅ |
-| T7.4 | Episódio diário em áudio | 7 | T3.2, T3.4, T6.3 | voz + backend | M | ⬜ |
-| T7.5 | Dossiê para tutor humano + conversas humanas no ciclo | 7 | T6.3, T4.2 | backend + frontend | M | ⬜ |
-| T8.1 | Otimizador FSRS pessoal | 8 | T6.2, T4.6 | backend | M | ⬜ |
-| T8.2 | Painel de evolução + auditoria mensal | 8 | T7.2, T2.3, T4.6 | frontend + backend | G | ⬜ |
+| T7.4 | Episódio diário em áudio | 7 | T3.2, T3.4, T6.3 | voz + backend | M | ✅ |
+| T7.5 | Dossiê para tutor humano + conversas humanas no ciclo | 7 | T6.3, T4.2 | backend + frontend | M | ✅ |
+| T8.1 | Otimizador FSRS pessoal | 8 | T6.2, T4.6 | backend | M | ✅ |
+| T8.2 | Painel de evolução + auditoria mensal | 8 | T7.2, T2.3, T4.6 | frontend + backend | G | ✅ |
 | T9.1 | E2E do ciclo fechado + checklist de armadilhas | 9 | T4.1, T4.5, T4.6, T6.1, T7.1–T7.5, T8.1, T8.2 | qa | G | ⬜ |
 | T9.2 | Operação: backup, privacidade, custos, runbook | 9 | T8.2, T7.3 | infra | M | ⬜ |
 | H1 | 👤 Baseline + metas | 0 | — | você | P | ⬜ |
@@ -1466,12 +1600,22 @@ declarados para a §5.2 não parecer mais verde do que é.
   sua; nenhum agente fala no seu lugar.
 - **Chaves de provedor:** não existem `AZURE_SPEECH_KEY`, `ASSEMBLYAI_API_KEY`, `SPEECHACE_API_KEY`,
   `OPENAI_API_KEY` nem `OPENROUTER_API_KEY` no host; todas as medições live (verbatim, CAPT, Speechace, v2,
-  latência, custo) estão pendentes até você as fornecer por `.env`/secret.
+  latência, custo) estão pendentes até você as fornecer por `.env`/secret. Isso inclui a **auditoria CEFR
+  mensal** (T8.2: sem perfil LLM o job sai `no_provider_key`/`SKIP`, nunca fabrica veredito), o **áudio real
+  do episódio** (T7.4: sem `CARTESIA_API_KEY` o roteiro e a montagem foram exercitados só com provedores
+  falsos e a naturalidade das 2 vozes não foi ouvida) e o **fit real do FSRS** (T8.1).
+- **FSRS real (T8.1):** o extra opcional `fsrs[optimizer]` (torch/pandas/tqdm) não está instalado; o job
+  reporta `optimizer_unavailable`, mantém os pesos padrão da biblioteca e não ativa nada. O primeiro ajuste
+  real exige ≥ 640 revisões inter-dias do aluno — nenhuma promoção/rollback com dados reais foi exercitada.
+- **Scheduler/cron (ondas 7–8):** nenhum publicador de `daily.tick`, `weekly.tick` ou `cefr.audit` existe no
+  repositório. Planner, episódio, snapshots CEFR, otimizador e auditoria mensal rodam por CLI/callable até a
+  T9.2 decidir o deploy; `cefr.audit` é o único evento cujo produtor está declarado como `scheduler (pending)`.
 - **Anki/asbplayer:** a verificação manual com Anki real (AnkiConnect no desktop, revisão no celular,
   asbplayer no vídeo) não foi feita — a máquina não tem Anki nem Docker; o passo a passo está na §R6.
 - **O que um agente NÃO pode fazer:** instalar Docker/WSL ou dependências de sistema; gravar áudio humano;
   decidir custo/licença de provedor; validar comportamento real de provedor sem chave. **O que você deve
-  fornecer:** as gravações H1/H6, as chaves acima e (se quiser) Docker Desktop + WSL 2 para o runtime da T0.3.
+  fornecer:** as gravações H1/H6 (incluindo as etiquetadas para a comparação baseline H1 × H6 do painel), as
+  chaves acima e (se quiser) Docker Desktop + WSL 2 para o runtime da T0.3.
 
 ### 5.3 Calendário e marcos
 
@@ -3215,6 +3359,16 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 | ADR-036 | A importação de revisões do Anki conta cada revisão **uma vez**: só revisões posteriores à última registada, só *revlog* `type` 0/1/2 com `ease` 1–4, só o deck espelho (nunca o de mineração) | **aceito** (T7.3, 01/12/2026) | Implementa a ADR-005 sem dupla contagem: o app continua a fonte do agendamento e as revisões mobile são factos reais da memória do aluno. O *revlog* viaja em `semantic_json` (a tabela não tem coluna de proveniência) e a dedupe usa o instante epoch-ms. |
 | ADR-037 | O sintetizador mantém **duas versões coexistentes**: v1 (`session.ended`, grupo `insights`, só texto) e v2 (`session.audit_complete`, grupo `insights_v2`, verbatim + acústica + mastery), com linhas `(session_id, version)` e `insights.ready` chaveado `session_id:version`; o prompt v2 é A.3 + `MULTIMODAL_ADDENDUM` em código até à revisão humana do Apêndice A.3 | **aceito** (T6.3, 01/12/2026) | A v2 depende do CAPT assíncrono e não pode atrasar o fim da sessão; a v1 fica para rollback e para sessões sem áudio auditado. Mudar o bloco canónico do prompt exige revisão humana + `roadmap_sync --write` (daí o addendum); `flags.insights.version` continua 1 até essa revisão. |
 | ADR-038 | `ep.error_nodes.ewma_mastery` move-se **nos dois sentidos** por revisões e uso espontâneo (pesos: `spontaneous_live` 1,0 · drill/shadowing 0,8 · anki 0,6), aplicado na síntese v2 sobre as revisões posteriores ao último `ep.session_insights.created_at` do aluno; "dominado" usa `reinjection.mastered_threshold` com `>` | **aceito** (T6.3, 01/12/2026) | Sem movimento descendente o nó nunca sai da reinjeção e o tutor cobra para sempre o que já foi aprendido. O watermark usa `session_insights.created_at` (sem schema novo); duas sínteses v2 concorrentes do mesmo aluno podem ler o mesmo watermark — mitigação futura com lock por `user_id`. |
+| ADR-039 | O plano diário é **determinístico no orçamento** (minutos por pilar, fila FSRS, palavras vencidas/novas, calendário humano da §8 e rotação) e o LLM do A.5 só escolhe uma opção pré-calculada e escreve o "porquê" em PT; resposta inválida/fora do schema/falha de provedor cai para o plano do código, e o plano do dia é imutável depois do primeiro `GET /plan/today` | **aceito** (T7.1, 01/12/2026) | O orçamento e a regra 25/25/25/25 são pedagógicos e não podem depender da latência/variação do modelo; validar a escolha contra as opções computadas torna "o LLM só escolhe e explica" verificável por construção (51 testes). A imutabilidade evita duplicar `ep.activities` e invalidar o histórico de rotação; só `adherence_json` é regravado. Sem scheduler, o plano nasce no primeiro pedido do dia e o A.5 usa o perfil existente `voice_fast` (sem perfil `planner` novo). |
+| ADR-040 | O snapshot semanal CEFR tem **duas fontes fechadas**: `source='speechace'` quando o perfil liga `capt_cefr` e a semana tem `cefr_score` persistido (banda modal, empate para baixo), senão `source='rubric'`; na rubrica, `cefr_pron` vem do Azure validado e `cefr_fluency` das métricas medidas, e as bandas de gramática/vocabulário/coerência vêm de **uma** avaliação estruturada do A.6 em que cada banda precisa citar um trecho verbatim de um turno real da semana (citação não ancorada derruba a banda; semana sem as cinco âncoras não grava linha); medida vence opinião (P3) | **aceito** (T7.2, 01/12/2026) | O `cefr_score` do Speechace é o único eixo CEFR verificado por terceiro (e continua bloqueado, ADR-020); a rubrica própria nunca inventa score — citação obrigatória e recusa explícita (`insufficient_evidence`) — e mantém a série histórica comparável. Bandas e limiares ficam em `flags.yaml['cefr']['snapshot']` com fallback no código. |
+| ADR-041 | O índice de interferência PB→EN é `I = 100·Σ_t w_t·R_t/W`, com `R_t = Σ_n recurrence_count(n)·(1 − clamp(ewma_mastery(n)))` sobre os `error_nodes` da taxonomia `t` observados na semana (`last_seen_at` na janela), `w_t` pela classe `detect` de `keys.yaml` (`acoustic` 1,0 · `acoustic_prosody` 0,9 · `text` 0,8 · `text_context` 0,6; override em `flags.yaml['cefr']['interference_weights']`) e `W` = palavras do aluno na semana; `W=0` devolve `null` em vez de zero inventado | **aceito** (T7.2, 01/12/2026) | Fórmula única, auditável e normalizada por palavras faladas, para o índice não subir só porque o aluno fala mais; `ewma_mastery` tira do índice o padrão dominado sem apagar a história. `recurrence_count` é cumulativo e só `last_seen_at` recorta a semana — a série de ocorrências por semana ficou proposta, não implementada. O teto 99,9999 é o `NUMERIC(6,4)` da §3.5. |
+| ADR-042 | *Mastery gates*: dominar uma unidade/nível exige N demonstrações **consistentes** (as N últimas performances pontuadas todas ≥ limiar; falha recente zera a sequência; menos de N é `insufficient_demonstrations`), config em `flags.yaml['cefr']['gates']` (fallback 3/0,80 unidade e 3/0,75 nível) com **`enabled: false` por defeito**; os seams em `progress_service.upsert_unit_competency` (retira `mastered`) e `assessment.submit_level_test` (rebaixa `advance` para `extend`) são aditivos e no-op com a flag desligada | **aceito** (T7.2, 01/12/2026) | Conceito do Sotto, implementação própria (sem código PolyForm-NC, §7.2). O FreeLingo marcava `mastered` com um único EWMA ≥ 0,80 e avançava com uma nota ≥ 0,75; o gate acrescenta a consistência pedida sem tabela nem migração. OFF por defeito preserva os merges do upstream e deixa a ativação como decisão explícita. |
+| ADR-043 | **Episódio diário**: roteiro LLM *grounded* nos 10 cards vencidos + "notas do dia" + 1 chunk pragmático (validador de grounding; 1 tentativa de reparo; fallback determinístico só com factos de entrada), 2 vozes com pausas de repetição **dentro** do MP3, MP3 montado por concatenação dos clipes T3.4 + quadros MPEG silenciosos (**sem ffmpeg**), custo pré-checado contra um limite diário próprio (US$ 0,75) e "notas do dia" aditivas como JSON em `episodes/{user}/notes/{day}.json` | **aceito** (T7.4, 01/12/2026) | A manhã não pode gastar sem teto nem publicar conteúdo que o aluno não escreveu: o validador prova o grounding e o fallback só repete factos de entrada. Sem coluna canónica para as notas, o sidecar no object store evita migração `ep_*` fora da T2.2. O MP3 concatenado funciona em players padrão, mas não foi validado em hardware/iOS; reencode com ffmpeg fica para o deploy se a T9.1 exigir. |
+| ADR-044 | O **dossiê do tutor humano** é um documento derivado e determinístico do período: erros fósseis = recorrência × tempo sobre `error_nodes` abaixo do `mastered_threshold`; toda citação é re-verificada contra o verbatim e descartada se não for substring; pronúncia só aparece medida; 3 trechos de áudio reais com URL assinada; cache JSON por `period_key` em `dossiers/{user}/{period_key}.json` no object store e `refresh=true` como única forma de regerar | **aceito** (T7.5, 01/12/2026) | Um tutor humano não pode receber inferência como facto: o documento projeta o que o app mediu/validou, com sessão/turno em cada claim, e por isso é idempotente e auditável. Sem tabela nova (schema §3.5 congelado) o cache reusa o store T3.4; PDF não entrou nesta iteração — o Markdown impresso cobre o uso humano. |
+| ADR-045 | Uma **conversa humana** é uma `voice_sessions(kind='human_upload')` normal: `form`/`transcript` entram síncronos e publicam `session.audit_complete`; a gravação WAV PCM16 16 kHz passa por `session.ended` e o grupo `human_ingest` diariza (AssemblyAI `speaker_labels`) e grava **só os turnos do aluno** como `utterances` com áudio/verbatim/métricas; consentimento, modo e proveniência ficam num sidecar JSON (`human/.../manifest.json`) e os cards saem com `source='human_session'`; a v1 ignora `human_upload` (a síntese é da v2) | **aceito** (T7.5, 01/12/2026) | Reutiliza integralmente verbatim → CAPT → audit → `insights_v2` e o contrato `utterance.recorded`, evitando tabela/coluna de consentimento que o schema congelado não tem. A label do falante é a declarada ou a dominante e não identifica a pessoa; só WAV é aceito (m4a/mp3 exigem conversão futura). O backend também publica `session.audit_complete` nestes modos, além do produtor canónico `audit_tracker`. |
+| ADR-046 | O **otimizador FSRS pessoal** só promove novos pesos quando o log-loss em validação temporal (últimos 20 % das revisões inter-dias, treino só no passado) é **estritamente menor** que o do preset ativo; empate/regressão rejeita e a tentativa fica no histórico inativo (`ep.fsrs_parameters` imutável: `params`/`log_loss`/`n_reviews`; só `is_active` muda); abaixo de 512 revisões inter-dias não há otimização e, sem o extra `fsrs[optimizer]`, o status é `optimizer_unavailable` com os pesos padrão mantidos | **aceito** (T8.1, 01/12/2026) | Um ajuste de 21 pesos pode piorar a predição em amostras pequenas; comparar candidato e ativo no mesmo held-out temporal com `<` estrito impede que ruído de otimização vire agendamento pior. O histórico append-only torna o rollback um comando (desativar o preset volta aos padrões; `activate` reativa qualquer versão). O limiar efetivo é **640** (512 de treino + 20 % de validação) porque a lib exige 512 no seu lote; entre 512 e 640 o status é `insufficient_training_data`. Reagendar os cards existentes ao ativar **não** foi feito (decisão de produto). |
+| ADR-047 | A **auditoria CEFR mensal** é um painel de N examinadores + uma chamada de **juiz separada** (A.6 + addenda), com citação verbatim obrigatória por banda; o veredito fundido (bandas finais com citações, concordância, divergências > 1 banda, plano das 4 semanas e resumo PT) é gravado em `ep.cefr_snapshots.fusion_audit_md` com o marcador `<!-- cefr-audit: YYYY-MM -->` — idempotente por mês, `--force` regera | **aceito** (T8.2, 01/12/2026) | A fusão é o "segundo passo" do A.6 e cabe numa coluna existente da §3.5 (sem migração): o texto ancora no snapshot semanal mais recente do mês e a ausência de snapshot recusa (`no_snapshot_to_attach`) em vez de inventar linha mensal. O painel default é 1 examinador + juiz porque só `diagnostic_frontier` garante `json_schema`; `panel_profiles` aceita N sem código novo. Sem chave, o job sai `SKIP` honesto (`no_provider_key`); o disparo é CLI/cron até existir scheduler. |
+| ADR-048 | A **Confidence Trend** do painel é a média móvel de **5 frases** da confiança por palavra medida pelo ASR e persistida no `words_json` (T4.2), com atribuição MIT do EchoWise; sem medida o bloco fica `available: false` e nunca estima um valor | **aceito** (T8.2, 01/12/2026) | É a única confiança **medida** de que o sistema dispõe; uma nota de LLM sobre confiança seria opinião e violaria P3. O estado vazio explícito e a janela constante (`CONFIDENCE_WINDOW = 5`) evitam o painel de vaidade e o número inventado; o painel mostra melhoras e pioras com o mesmo peso. |
 <!-- END:R3 -->
 
 ## R4. Medições e avaliações
@@ -3230,6 +3384,17 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 **Medições de suporte (01/12/2026):** a bifurcação do áudio da T4.2 custa **0,43 ms de `push` + 0,54 ms com o `cut`** por turno de 5 s (250 frames; pior frame 28,6 µs), e 1 000 frames custam 1,78 ms — bem abaixo do orçamento de 20 ms, com o upload fora do caminho do diálogo. A alternância A↔B é decidida pelo `engine` do contexto, sem recarregar a página, e cai para a cascata **com motivo** quando falta `OPENAI_API_KEY` ou o perfil de orçamento não liga `realtime` (§2.5); falha de *handshake* com a chave presente encerra a sessão em vez de degradar em silêncio. O Modo B mede `realtime_connect`, `first_audio_delta` e `total`, mas o campo `measured_from` fica vazio (`MEASURED_FROM_TODO`) até uma execução real de São Paulo — por isso as linhas de p50/p95 continuam **a medir**.
 
 **Modo 4/3/2 (T5.3, 01/12/2026) — factos offline apenas.** As rodadas vêm do YAML canónico (`content/protocols/four_three_two.yaml`): 4/3/2 = **240/180/120 s** e 3/2/1 = **180/120/60 s**; 2–3 correções entre as rodadas 1 e 2, sinais de **60/30/10 s** e tutor mudo durante a entrega. O motor é decidido por `EP_FOUR_THREE_TWO_ENGINE` (`auto|cascade|realtime`): `auto` pede realtime quando o perfil liga `realtime` **e** existe `OPENAI_API_KEY`, caindo para a cascata com motivo registado; uma sala criada como cascade continua cascade e o custo de latência não é pago. `pytest services/voice-engine` → **189 passed** (inclui 52 testes do protocolo, medidos offline). As latências do protocolo (sinal, feedback entre rodadas, ida-e-volta) continuam **a medir** — sem chaves e sem worker em us-east.
+
+**Planejador diário (T7.1, 01/12/2026) — factos offline, sem latência live.** O plano é determinístico no orçamento
+(60 min, 25/25/25/25 com ±5 pp semanais; fila FSRS, palavras vencidas/novas, últimos 4/3/2 e calendário humano da
+§8) e o A.5 (`voice_fast`, `structured`) só escolhe opções pré-calculadas e reescreve o "porquê" (15–400 chars);
+resposta inválida/falha de provedor cai para o plano do código. `GET /plan/today` gera-o no primeiro pedido do dia e
+persiste em `ep.daily_plans`; a aderência semanal soma minutos reais por pilar de `voice_sessions`,
+`word_game_sessions` e `activities` concluídas. Custo do A.5: **1 chamada/dia** no `voice_fast`, registada em
+`ep.provider_usage` com `meta.day` + `prompt_sha256`; o valor medido fica **a medir** na primeira semana de uso e não
+entra no p50/p95 da voz (não é caminho de diálogo). A latência e o custo live dos Modos A/B continuam **a medir**
+(sem chaves e sem worker em us-east); o episódio diário tem o seu próprio teto de custo (US$ 0,75/dia, §3.6) e
+também não entra nesta tabela.
 <!-- END:R4.1 -->
 
 <!-- BEGIN:R4.2 -->
@@ -3387,12 +3552,40 @@ módulo** — a proposta de `flags.yaml['capt']` não foi aplicada (ver §R5 T5.
 | 01/12/2026 | A.4 · `review_semantic.txt` (avaliador semântico da revisão oral) | Reescrito: input explicitado como JSON (`card.prompt_cue_pt`, `card.target_sentence`, `answer.verbatim`, `answer.speech_onset_ms`, `answer.fillers`); paráfrase natural conta quando preserva a estrutura/colocação; `deviations` ≤ 6 com `type` do enum do schema, `quote` literal e `expected` mínima; `suggested_rating_without_capt` é só dica; `reason_pt` factual; proibição explícita de julgar pronúncia/acento/fluência/áudio. | Sem eval de prompts nesta tarefa; validação pelo schema, pela rubrica e por 201 testes offline. |
 | 01/12/2026 | A.10 · `reinjection_detector.txt` (novo; detector de uso espontâneo) | Prompt próprio do detector pós-turno: input fixo (`learner_turn`, `tutor_turn`, `targets`, `transcript_source`); `tutor_turn` nunca é evidência; `evidence_quote` literal (≤ 40 palavras); `fluent` só sem auto-reparo/hesitação; pontuação ignorada quando a fonte é o diálogo; uma resposta por alvo e só o JSON. | Sem eval de prompts; 60 testes offline com `FakeRouter`; recall e precisão do detector não medidos. |
 | 01/12/2026 | A.3 · `synthesizer.txt` (v2 multimodal) | Bloco canónico **inalterado**: a v2 usa o A.3 + `MULTIMODAL_ADDENDUM` (regras 16–20) em `app/ext/insights/synthesizer.py`, com `prompt_sha256_v2` no relatório; a revisão completa do A.3 está proposta e aguarda decisão humana + `roadmap_sync --write`. | Gates v2 *offline* com fixtures *hand-authored*: recall sintático 1,00 · precisão fonética 1,00 · controle nativo 0 achados; sem eval do modelo (live pendente). |
+| 01/12/2026 | A.5 · `planner.txt` (planejador diário, T7.1) | Bloco canónico **inalterado**; o planejador passou a usá-lo com um payload JSON fechado (slots e opções fixados pelo código, `why_pt` 15–400 chars, proibição de criar atividade/alterar minutos/pilar) e fallback determinístico. O prompt v2 proposto em §7 T7.1 não foi aplicado (exigiria decisão humana + `roadmap_sync --write`). | Sem eval de prompt; 6 testes offline do caminho A.5 com `FakeRouter` + fallback determinístico (51 testes da T7.1); A.5 live não medido. |
+| 01/12/2026 | A.6 · `cefr_auditor.txt` (T7.2/T8.2) | Bloco canónico **inalterado**; passou a ser usado com dois addenda em código — semanal (snapshot: 5 bandas ancoradas em citações verbatim, `insufficient` quando a semana não sustenta veredito) e mensal (painel de N examinadores + chamada de juiz separada, plano das 4 semanas). A revisão canónica do A.6 (T8.2, 6.3) fica proposta. | Sem eval de prompt live; harness offline: 100 testes do snapshot + 47 da auditoria (gate de citação/estrutura, recusas). Concordância examinador humano × painel: **não medida** (§R4.8/§R4.9). |
 
-Nenhum outro prompt canónico mudou nas ondas 5–6: `git log --oneline 5da24a8a..origin/main -- content/prompts/` só mostra os prompts da onda 4 já registados acima.
+Nenhum prompt canónico mudou nas ondas 7–8 (os blocos `content/prompts/*.txt` ficaram byte-idênticos: `git log --oneline 0d411831..origin/main -- content/prompts/` não devolve commits e a onda 8 não tocou `content/`); as mudanças efetivas são de **uso** — A.5 no planejador diário e A.6 no snapshot semanal e na auditoria mensal, ambas com payload/addenda em código. Ficaram fora do Apêndice A: o roteiro do episódio (A.11 proposto, constante em `integrations/episode/script.py`), o dossiê (determinístico, sem LLM) e o prompt de juiz (addendum do A.6). O prefixo/cauda do tutor e o A.3 continuam como estavam.
 <!-- END:R4.5 -->
 
 <!-- BEGIN:R4.6 -->
 **R4.6 · Checklist das armadilhas e calibração do FSRS** *(T8.1, T9.1)*
+
+**Medições determinísticas (01/12/2026, offline, sem dados de aluno):**
+
+- **Limiar efetivo de otimização:** o job dispara em **512** revisões inter-dias
+  (`flags.yaml['srs'].optimizer_min_reviews`), mas o `Optimizer` do py-fsrs exige 512 no seu lote de
+  treino; com a validação temporal a reservar os últimos 20 %, o primeiro ajuste real só é possível com
+  **640** revisões inter-dias (512 de treino + 128 de validação). Entre 512 e 640 o status é
+  `insufficient_training_data` ("não medido", nada é gravado) — dentro da faixa 512–1 000 do K2. Depois
+  da primeira versão, o gate é `ceil(n_anterior × 1,2)` (`optimizer_reoptimize_growth`).
+- **Split e custo:** 512 inter-dias → 410 treino + 102 validação; 640 → 512 + 128; 768 → 614 + 154. A
+  avaliação (dois replays: candidato e ativo) custa ~4–9 ms para 512–800 revisões.
+- **Log-loss de validação dos pesos padrão** (conjuntos sintéticos, padrão de notas `(3,3,2,3,1)` e
+  revisões em 0/2/5/9/14 dias): **3,747103**; conjunto todo-`Good`: **0,018475** — a escala da BCE
+  depende da calibração real do aluno.
+- **Guarda de ativação (BCE só em revisões inter-dias, `<` estrito):** candidato com peso[2] = 12,0
+  (estabilidade inicial do Good; padrão 2,3065) mede **3,989822** contra 3,747103 dos padrões →
+  rejeitado, sem ativação; toda tentativa medida fica no histórico (`is_active=false`).
+- **Fallback no venv:** o extra `fsrs[optimizer]` (torch/pandas/tqdm) **não está instalado**; o caminho
+  de ajuste real da lib não foi exercitado e o status é `optimizer_unavailable` (pesos padrão mantidos,
+  `measured=false`, nada persistido). O grep das armadilhas do K2 §5 e a calibração com dados reais ficam
+  para a T9.1.
+
+**A medir com dados reais (primeira versão ativa):** log-loss do ajuste real da lib vs. padrões no
+held-out do aluno; taxa de promoções/rejeições por preset (`spoken` e `words`); retenção real vs. alvo no
+painel da T8.2; efeito no volume de revisões; e a decisão de reagendar os cards existentes sob os pesos
+novos (`Scheduler.reschedule_card`, hoje **não** feito).
 <!-- END:R4.6 -->
 
 <!-- BEGIN:R4.7 -->
@@ -3414,7 +3607,42 @@ concordância reportados; gate = `word_game.pronunciation.min_word_precision_to_
 gravações são bloqueio humano, como na H1) e `--live` não arranca sem `AZURE_SPEECH_KEY`. `affects_rating`
 continua `false` e a ADR-012 continua proposto; o `rt_ms` da etapa não entra nas estatísticas do jogo nem
 no ranking. A tela da etapa 3 só aparece com as duas flags ligadas e após a tradução certa (T6.5).
+
+**Ondas 7–8 (01/12/2026): nenhuma mudança nesta medição.** O minigame e a etapa 3 não foram tocados;
+`affects_rating` continua `false`, a ADR-012 continua `proposto` e a precisão por palavra continua **não
+medida** (0 amostras; `eval/eval_word_pron.py --dry-run` → `SKIP`/"not measured"). O replay das faixas do
+banco de palavras no painel (T8.2) é leitura de `ep.word_review_logs` com o scheduler FSRS-6 e não altera
+esta medição nem o ranking.
 <!-- END:R4.7 -->
+
+<!-- BEGIN:R4.8 -->
+**R4.8 · Rubrica CEFR semanal: concordância com o examinador humano** *(T7.2, T8.2)*
+
+**Estado (01/12/2026): não medido.** O *harness* está testado offline (100 testes da T7.2), mas a
+concordância banda a banda depende das gravações da H1 e de um perfil LLM com chave; o Speechace segue
+bloqueado (ADR-020) e sem ele o `source='speechace'` só foi exercitado com payloads persistidos. O que os
+testes provam é o gate de citação (banda sem âncora é descartada e a semana não grava) e as recusas
+honestas (`no_learner_evidence`/`insufficient_evidence`) — nunca uma banda inventada.
+
+**Quando houver áudio:** rodar `python -m app.ext.cefr snapshot --user-id <você>` por 3 semanas e comparar
+as bandas com a auditoria mensal da T8.2 (painel A.6 + juiz). Gate proposto: nenhuma banda divergindo mais
+de 1 nível do juiz e **100 %** das bandas com citação ancorada.
+<!-- END:R4.8 -->
+
+<!-- BEGIN:R4.9 -->
+**R4.9 · Auditoria CEFR mensal: concordância examinador humano × painel A.6** *(T8.2)*
+
+**Estado (01/12/2026): não medido.** O *harness* está testado offline (47 testes da auditoria + 31 do
+painel): evidência de até 3 gravações, painel + juiz, citação ancorada obrigatória, recusa explícita e
+idempotência mensal (`<!-- cefr-audit: YYYY-MM -->`). Faltam as gravações da H1/H6 e um perfil LLM com
+chave; sem chave o job sai `SKIP` honesto (`no_provider_key`) e o `FakeRouter` nunca gera auditoria
+fabricada.
+
+**Gate proposto quando houver áudio:** nenhuma banda final divergindo mais de 1 banda do examinador humano
+e **100 %** das bandas finais com citação ancorada; rodar `python -m app.ext.cefr.audit run --month
+AAAA-MM` por 3 meses e comparar com a sessão com tutor CELTA/DELTA (H4). O painel default é 1 examinador +
+juiz; `panel_profiles` aceita N perfis sem mudança de código.
+<!-- END:R4.9 -->
 
 ## R5. Registro de execução
 
@@ -3447,6 +3675,12 @@ no ranking. A tela da etapa 3 só aparece com as duas flags ligadas e após a tr
 | T6.4b | #12 | 01/12/2026 | `app/ext/audit/tracker.py` (grupo `audit_tracker` no seam de `workers/__main__.py`) consome `session.ended`, lê os turnos `learner` de `ep.utterances` e espera `transcript_verbatim` de todos (+ `azure_capt_json` quando o perfil paga `capt_primary`) relendo as linhas a cada `EP_SESSION_AUDIT_POLL_S` (2 s), ou fecha ao fim de `EP_SESSION_AUDIT_TIMEOUT_S` (90 s ancorados em `ended_at`); grava `ep.voice_sessions.audit_status` (`complete`/`partial`/`timeout`) com update condicional a `pending` e publica `session.audit_complete` `{session_id, status}` **depois do commit** — único produtor do gatilho da v2 (ADR-030); zero turnos de aluno fecha `complete` imediato; reentrega re-anuncia o status persistido e o barramento deduplica. **25 testes** em `tests_ext/test_audit_tracker.py`, incluindo tracker→bus→`insights_v2` persistindo `version=2`. | Sem migração (`audit_status` já existia na §3.5) e sem contrato novo. O grupo consome **só** `session.ended` (lê as linhas commitadas, não os eventos de prontidão) — os consumers de `events.yaml` foram corrigidos nesta PR. Pendências de deployment: ponte Redis→bus local (ADR-027), incluir `audit_tracker` no `--groups`, mover o publish de `session.ended` para depois do commit (T3.3) e documentar as 2 env vars no `.env.example` (hoje só em `settings.py` e na §3.9). |
 | T6.5 | #12 | 01/12/2026 | Etapa 3 opcional atrás de `word_game.pronunciation.enabled`: `backend/app/ext/words/pronounce.py` (bloco canónico com *fallbacks*; motor CAPT **plugável** por perfil — hoje `capt_primary`, o caminho `scripted` de `sync_takes.evaluate_take` com `ReferenceText` = a palavra, granularidade de fonema e IPA; resultado com IPA **esperado × ouvido** e dica PB→EN de `pb_en.yaml`; nota **indicativa** com `RATING_WRITE_ENABLED=False` a bloquear qualquer escrita FSRS mesmo com `affects_rating: true`; áudio content-addressed em `utterances/{user}/{session}/{sha}.wav` e resultado em `ep.word_game_answers` etapa `pronounce`; erro recorrente de 2 falhas propõe **uma** atividade `minimal_pairs`/`shadowing` pelo caminho `ep.activities`, deduplicada), rota `POST /api/ext/word-game/pronounce` (multipart, auth, idempotência por conteúdo, erros 403/404/409/413/422/429/502/503/504), tela `frontend/src/features/words/game/pronounce/` (WAV PCM16 16 kHz no cliente, feedback factual, integrada só após tradução certa e com as duas flags), avaliador `eval/eval_word_pron.py`. **88 testes backend** + **32 vitest**; suíte 1214 passed / 6 skipped. | **Não medido** (honesto): precisão por palavra do golden set não existe — zero gravações de palavra e `eval_word_pron.py --dry-run` → `SKIP`/"not measured"; `affects_rating` continua `false` e ADR-012 fica `proposto` (condição de viragem na ADR-035). Sem Azure real (`AZURE_SPEECH_KEY` ausente): o motor foi testado no contrato/seam. `engine` entrou no bloco canónico; `language` ficou fora de propósito (o locale canónico do plano é en-GB e duplicá-lo no YAML criaria segunda fonte de verdade). `recurrent_error_attempts=2` e `max_attempt_bytes=2 MiB` são constantes de módulo. A tela não tem E2E com JWT real (a dependência da T3.3 responde 501). |
 | T7.3 | #11 | 01/12/2026 | Ponte bidirecional Anki/asbplayer em `backend/app/ext/integrations/anki/` (config, client, notes, asbplayer, service, worker) + `api/anki.py` com 6 rotas: cliente AnkiConnect v6 (httpx, handshake `version`, retry só em transporte/5xx, erros acionáveis); note type próprio `EP Spoken Card` (frente: pista em PT; verso: frase + 3 registos + IPA + dica PB + MP3 via `storeMediaFile`; campo oculto `CardId`; tags `ep::spoken`, `ep::card::<uuid>`, `ep::taxonomy::…`, `ep::pattern::…`); exportação idempotente por `ep.spoken_cards.anki_note_id` e só `status=active` (recria nota apagada, adota duplicata recusada); importação de mineração (`findNotes`+`notesInfo`) → `spoken_cards(source=mining, status=proposed)` e banco de palavras T3.6 (`source=mining`, dedup `term_norm`); revisões do Anki (`getReviewsOfCards`) → `spoken_review_logs(mode=anki_mobile)` append-only em UTC, com as 3 guardas anti-dupla-contagem (ADR-036); adapter asbplayer JSON/TSV + aliases de campo Yomitan; worker `anki_export` no `card.created`; flags `EP_ANKI_*` com fallback em `flags.yaml['anki']` (novo bloco canónico). **93 testes novos** (offline com `respx` + SQLite); suíte 1136 passed / 6 skipped; ruff/mypy/roadmap_sync/validate_schemas verdes. | Teste manual com Anki real **pendente do 👤** (máquina sem Anki nem Docker; passo a passo na §R6). A mineração entra como card `proposed` e só vira alvo escondido da T4.5 depois de ligada a um `error_node` — a extensão do seletor fica registada. `ep.spoken_cards` não tem coluna de proveniência (a nota minerada usa `anki_note_id`) e `ep.spoken_review_logs` guarda o *revlog* em `semantic_json`. Edição posterior (`PATCH /cards`) não reescreve campos da nota já exportada (proposta `updateNoteFields`). |
+| T7.1 | #13 | 01/12/2026 | Planejador diário determinístico em `backend/app/ext/planner/` (config, balance, selection, llm, inputs, adherence, service): orçamento de 60 min lido de `flags.yaml['daily_plan']`, 25/25/25/25 com ±5 pp semanais e rebalanceamento dentro da tolerância, nós mais fracos por `ewma_mastery`, cards vencidos, atividades pendentes, últimos 4/3/2 (tema intercalado), calendário humano da §8 e minigame nos dias com palavras; o A.5 (`structured`, perfil `voice_fast`) só escolhe opções pré-calculadas e reescreve o "porquê" (15–400 chars), com fallback determinístico; persiste `ep.daily_plans` (`plan_json` + `adherence_json`), cria uma atividade `pending` por item e expõe `GET /plan/today`, `GET /plan/adherence` e `POST /activities/{id}/complete`; "Hoje" v2 com plano, aderência e concluir, mantendo a v1 sem plano. **51 testes backend + 10 vitest**; ruff/mypy/roadmap_sync/validate_schemas verdes. | Sem scheduler/`daily.tick`: o plano nasce no primeiro `GET /plan/today` do dia e fica imutável; dia UTC (vira às 21:00 de São Paulo); perfil `voice_fast` emprestado (não há perfil `planner`); calendário humano classificado por marcadores de prosa; rotação aplicada à chave concreta (tipo+alvo) e ao tipo quando há alternativa; itens `pending` (não `scheduled`) para a v1 continuar a mostrá-los; sem correlação sessão↔item na BD (tempo real é por pilar); A.5 live não medido (`FakeRouter`); `current_user` 501 até a costura JWT. |
+| T7.2 | #13 | 01/12/2026 | `backend/app/ext/cefr/` (novo): `snapshot.py` com o job semanal `cefr_snapshot` (grupo do seam, consumidor de `weekly.tick`) que grava todas as colunas de `ep.cefr_snapshots` (5 bandas, `pb_interference_index`, `filler_rate_per_100w`, `wpm`, `mean_length_run`), idempotente por `UNIQUE (user_id, week_start)`; fonte Speechace (banda modal) quando `capt_cefr` está ligado, senão rubrica própria (Azure validado + métricas medidas + uma chamada estruturada A.6 com addendum semanal, cada banda ancorada em citação verbatim; semana sem âncoras não grava); CSV (`export_snapshots_csv`/`export_user_csv` + CLI `python -m app.ext.cefr`); `index.py` com o índice PB→EN `I = 100·Σ w_t·R_t/W` (`w_t` pela classe `detect` de `keys.yaml`, `W` = palavras da semana); `gates.py` com *mastery gates* (N demonstrações consistentes; seams no-op em `progress_service` e `routers/assessment`; `enabled=false`). **100 testes novos**; suíte 1913 passed/6 skipped; ruff/mypy/roadmap_sync/validate_schemas verdes. | Sem scheduler (callable + grupo + CLI); gates desligados por defeito; CSV por CLI nesta tarefa (`/progress/cefr.csv` na T8.2); Speechace inverificável (só payloads persistidos); medição live do LLM não executada (sem chaves/H1) — §R4.8 "não medido"; semana em UTC; `R_t` usa `recurrence_count` cumulativo e `last_seen_at` na janela (série por ocorrência semanal proposta); limiares em constantes com override em flags; import dinâmico dos modelos upstream no `gates.py`. |
+| T7.4 | #13 | 01/12/2026 | Episódio diário em `backend/app/ext/integrations/episode/` (calendar, config, contracts, notes, selection, script, audio, service, worker) + `api/episode.py`: roteiro LLM *grounded* nos 10 cards vencidos + "notas do dia" (lookback 3 dias) + 1 chunk pragmático de `pragmatics.yaml`, validador de grounding com 1 reparo e fallback determinístico; 2 vozes via T3.4 e MP3 final = clipes + quadros MPEG silenciosos (pausas de repetição dentro do ficheiro, **sem ffmpeg**); custo pré-checado contra limite diário US$ 0,75 e registado (LLM em `provider_usage`); idempotente por usuário/dia pelo manifesto, proveniência em `ep.voice_sessions(kind='episode')`; worker `episode` (`daily.tick`) + `GET /episode/today`, `/download`, `POST /generate`, `GET /episode/notes` · `PUT /episode/notes`; player no "Hoje" (2 linhas, v1 intocada). **80 testes backend + 12 vitest**; suíte 1893 passed/6 skipped; ruff/mypy/roadmap_sync/validate_schemas verdes. | Sem chaves de LLM/TTS: roteiro com `FakeRouter` e áudio com `FakeTTSAdapter` — naturalidade das 2 vozes não ouvida; sem publicador de `daily.tick` (callable `generate_for_day()`/CLI); "notas do dia" aditivas em JSON no object store (sem coluna canónica; proposta de tabela registada); MP3 sem ffmpeg não validado em hardware/iOS; custo do fallback determinístico é maior (mais clipes TTS) e o batch SSML fica pendente; exige catálogo ≥ 2 vozes no perfil `tts_reference`; configuração agora canónica (§3.6) sem mudar código; `GET /episode/today` e `/download` não abrem transação. |
+| T7.5 | #13 | 01/12/2026 | Dossiê para tutor humano em `backend/app/ext/integrations/dossier/` + `api/dossier.py`: 5 erros fósseis por recorrência × tempo (nós acima do `mastered_threshold` excluídos), citações literais re-verificadas contra o verbatim (inválida é descartada), até 3 trechos de áudio reais assinados, pronúncia só medida, métricas da semana, tendência de 8 semanas de `cefr_snapshots`, alvos pragmáticos, 3–5 sugestões de treino, 3 perguntas, roteiro Toastmasters 5–7 min e 5 tópicos Episoden de 7 min, privacidade explícita e export Markdown/texto/JSON; idempotente por período (cache JSON em `dossiers/{user}/{period_key}.json`, `refresh` regera) com `POST /dossier`, `GET /dossier/{period_key}` e `/export`. Conversas humanas em `backend/app/ext/integrations/human/` + `api/human.py`: `POST /human-sessions` (form/transcript/WAV, consentimento obrigatório, 422 sem ele), worker `human_ingest` (`session.ended`) com diarização AssemblyAI `speaker_labels`, fatia só a voz do aluno em WAVs, verbatim+métricas, `utterance.recorded` → CAPT → `audit_tracker` → `insights_v2`; cartões `source='human_session'` e a v1 ignora `human_upload`. **91 testes backend** (38+53) + **38 vitest**; suíte 1904 passed/6 skipped; ruff/mypy/roadmap_sync/validate_schemas verdes. | PDF não entregue (Markdown/texto/JSON; a impressão cobre o uso); sem eventos canónicos novos — reutiliza `session.ended` e `session.audit_complete` e o backend publica este último nos modos síncronos (o canonical mantém `audit_tracker` como produtor); só WAV PCM16 16 kHz no upload (m4a/mp3 exigem conversão); diarização identifica falantes, não pessoas (label declarada ou dominante; corrigir exige re-upload); schema `ep` congelado: consentimento/proveniência no sidecar JSON e dossiê no object store; tendência degrada para `insufficient_data` até haver 2 snapshots; roteiros determinísticos (sem LLM); teste manual com AssemblyAI/Azure/professor não executado; sem entrada de navegação/i18n. |
+| T8.1 | #15 | 01/12/2026 | `backend/app/ext/srs/optimizer.py` (novo): otimizador FSRS-6 **pessoal** a partir dos logs append-only (`spoken` e `words`), revisões inter-dias, gate de 512 revisões (`srs.optimizer_min_reviews`) e depois +20 % (`optimizer_reoptimize_growth`); separa validação temporal (últimos 20 %) e ajusta o candidato só com o treino (`Optimizer` do extra, import preguiçoso); log-loss BCE de validação para candidato e ativo, promoção só com `<` estrito; histórico imutável em `ep.fsrs_parameters` (`params`/`log_loss`/`n_reviews`; só `is_active` muda), rollback em 1 comando (CLI `run/status/activate/rollback`), worker `fsrs_optimizer` (`weekly.tick`) e leitura do painel (`parameters_status`). **67 testes novos**; suíte 1880 passed/6 skipped; ruff/mypy/roadmap_sync/validate_schemas verdes. | Extra `fsrs[optimizer]` (torch/pandas/tqdm) **não instalado**: status `optimizer_unavailable`, pesos padrão mantidos, nenhum ajuste real/promoção/rollback com dados reais; limiar efetivo **640** (512 treino + 128 validação) e entre 512–640 o status é `insufficient_training_data`; sem rotas HTTP (§3.7 dá `api/progress.py` à T8.2; o read model fica pronto); reagendar os cards existentes ao ativar não implementado; `repo.save_fsrs_parameters` incompatível com o array canónico (proposta para a linha T2.2); sem evento publicado. |
+| T8.2 | #15 | 01/12/2026 | `backend/app/ext/cefr/audit.py` (novo): auditoria CEFR mensal A.6 — evidência do mês de até 3 gravações (verbatim filtrado + métricas + CAPT medida + snapshots semanais), painel N examinadores + juiz separado, citação verbatim obrigatória por banda, veredito fundido com plano das 4 semanas gravado em `ep.cefr_snapshots.fusion_audit_md` (marcador `<!-- cefr-audit: YYYY-MM -->`, idempotente, `--force`), recusas tipadas (`disabled`/`no_provider_key`/`month_in_progress`/`no_learner_evidence`/`insufficient_sessions`/`insufficient_evidence`/`no_snapshot_to_attach`), telemetria por chamada, worker `cefr_audit` e CLI `python -m app.ext.cefr.audit {run,show}`. `backend/app/ext/api/progress.py` (novo): `GET /progress` com séries semanais (WPM/MLR/fillers, índice PB→EN, 5 bandas), retenção FSRS real × alvo, tempo por pilar, custo R$/h, Confidence Trend (média móvel de 5 frases da confiança medida, atribuição MIT EchoWise), baseline H1 × H6 por uploads etiquetados, replay das faixas de palavras e "o que mudou" com melhoras e pioras; `GET /progress/cefr.csv`; tela aditiva `/progress/evolution` em SVG puro. **78 testes backend** (47+31) + **38 vitest**; suíte 2213 passed/6 skipped; ruff/mypy/roadmap_sync/validate_schemas verdes. | Sem scheduler: `cefr.audit` não tem produtor — a linha canónica declara `producer: "scheduler (pending)"` e o disparo é por CLI/cron externo, único evento nessa condição; painel default = 1 examinador + juiz porque só `diagnostic_frontier` garante `json_schema` (`panel_profiles` aceita N); baseline H1/H6 sem tabela canónica (etiquetas no `source`/`context` do manifesto da T7.5; sem rota de escrita); fusão só no snapshot semanal mais recente do mês (mês sem snapshot recusa); Confidence Trend depende da confiança medida no `words_json` (sem ela `available:false`); replay das faixas não reaplica o histórico de parâmetros da T8.1; medição live do painel/auditoria não executada (sem chaves/H1) — §R4.9 "não medido"; página aditiva e item de navegação são costura do orquestrador; sem dependências novas. |
 <!-- END:R5 -->
 
 ## R6. Operação
@@ -3506,6 +3740,41 @@ o próximo SemVer a partir dos commits.
    endpoint aceita `{"payload": "<JSON ou TSV>", "format": "auto"}` (formato em `.work/roadmap/T7.3.md`).
 6. `GET /api/ext/anki/status` mostra `enabled`, `reachable`, `api_version`, `deck_ready`, `model_ready`,
    `pending_export` e `exported`.
+
+**Onda 7–8: jobs, painel e CEFR (01/12/2026, sem scheduler no repositório).**
+
+- **Nenhum publicador de tick existe:** `daily.tick`, `weekly.tick` e `cefr.audit` não têm scheduler/cron no
+  repositório. Até a T9.2 decidir o deploy, os grupos de workers correm contínuos mas só reagem a eventos
+  publicados; os jobs podem ser disparados pelas CLI/callables:
+
+  ```powershell
+  cd backend
+  .\.venv\Scripts\python.exe -m app.ext.cefr snapshot --week-start 2026-12-01 --user-id 1  # snapshot semanal (T7.2)
+  .\.venv\Scripts\python.exe -m app.ext.cefr export --user-id 1 --out .local\cefr-1.csv     # série histórica (CSV)
+  .\.venv\Scripts\python.exe -m app.ext.cefr.audit run --month 2026-11 --user-id 1          # auditoria mensal A.6 (T8.2)
+  .\.venv\Scripts\python.exe -m app.ext.cefr.audit show --month 2026-11 --user-id 1
+  .\.venv\Scripts\python.exe -m app.ext.srs.optimizer status --user-id 1 --preset spoken    # "dados insuficientes"/versões (T8.1)
+  .\.venv\Scripts\python.exe -m app.ext.srs.optimizer run --all-users                       # job semanal do FSRS
+  .\.venv\Scripts\python.exe -m app.ext.srs.optimizer rollback --user-id 1 --preset spoken  # rollback em 1 comando
+  .\.venv\Scripts\python.exe -c "import asyncio; from app.ext.integrations.episode.worker import generate_for_day; asyncio.run(generate_for_day())"
+  ```
+
+  Publicação manual dos ticks: `XADD ep:daily.tick * payload '{"date":"AAAA-MM-DD"}'` (idem `ep:weekly.tick`
+  com `week_start` e `ep:cefr.audit` com `month`; nomes/chaves no bloco canónico da §3.7). O scheduler é a T9.2.
+- **Grupos de workers:** a lista e os eventos de cada um estão na §3.7; no container,
+  `--groups verbatim,capt,insights,insights_v2,audit_tracker,human_ingest,word_enrichment,word_distractors,words_audio,anki_export,cefr_snapshot,fsrs_optimizer,cefr_audit,episode`.
+- **Painel de evolução:** a rota upstream `/progress` não foi tocada; a tela nova vive em **`/progress/evolution`**
+  e consome `GET /api/ext/progress?weeks=12` + `GET /api/ext/progress/cefr.csv`. Sem dados, os blocos dizem
+  "sem dado" (nunca zero inventado).
+- **Baseline H1 × H6:** comparação lado a lado dos uploads humanos da T7.5 etiquetados `baseline`/`h1` e
+  `recheck`/`h6`/`regrav` (manifesto `source`/`context`); sem etiqueta o bloco explica o caminho do upload.
+- **Dossiê e conversa humana:** `POST /api/ext/dossier {"reference_date":"2026-12-02"}` devolve
+  `dossier`+`markdown`+`text` (repetir dá `cache_hit`; `refresh=true` regera);
+  `GET /api/ext/dossier/2026-W49/export?format=markdown`; `POST /api/ext/human-sessions` (multipart,
+  `consent=true`, WAV PCM16 16 kHz) e `GET /api/ext/human-sessions/{id}` para o progresso. Passo a passo em
+  `.work/roadmap/T7.5.md` (git-ignored).
+- **Episódio diário:** `GET /api/ext/episode/today` (status/roteiro/custo), `/download` (MP3), `POST /generate`,
+  `GET`/`PUT /episode/notes`; a audição real das 2 vozes está condicionada a `CARTESIA_API_KEY`.
 <!-- END:R6 -->
 
 ## R7. Metas e baseline (você)

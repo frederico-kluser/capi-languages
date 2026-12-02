@@ -4,13 +4,13 @@ transport: redis_streams          # reaproveitar o mecanismo do upstream se §R2
 prefix: "ep:"
 retry: {max_attempts: 3, backoff_s: [2, 10, 60], dead_letter: "ep:dlq"}
 events:
-  utterance.recorded:       {producer: backend /internal/utterances, consumers: [verbatim], key: utterance_id,
+  utterance.recorded:       {producer: [backend /internal/utterances, human_ingest], consumers: [verbatim], key: utterance_id,
                              payload: [utterance_id, session_id, speaker, audio_s3_uri]}
   utterance.verbatim_ready: {producer: verbatim, consumers: [capt, reinjection, sse], key: utterance_id,
                              payload: [utterance_id, session_id]}
   utterance.capt_ready:     {producer: capt, consumers: [sse, tail_push], key: "utterance_id:engine",
                              payload: [utterance_id, session_id, engine]}
-  session.ended:            {producer: backend, consumers: [insights_v1, audit_tracker], key: session_id,
+  session.ended:            {producer: backend, consumers: [insights_v1, audit_tracker, human_ingest], key: session_id,
                              payload: [session_id, kind]}
   session.audit_complete:   {producer: audit_tracker, consumers: [insights_v2], key: session_id,
                              payload: [session_id, status]}
@@ -27,3 +27,7 @@ events:
                              payload: [date]}
   weekly.tick:              {producer: "scheduler seg 04:00", consumers: [cefr_snapshot, fsrs_optimizer], key: week_start,
                              payload: [week_start]}
+  # T8.2 — consumido pelo grupo `cefr_audit`; o produtor (scheduler do 1.º dia, 04:00 America/Sao_Paulo)
+  #        ainda NÃO existe neste checkout: a linha declara o contrato e o job roda por CLI até à T9.2.
+  cefr.audit:               {producer: "scheduler (pending)", consumers: [cefr_audit], key: month,
+                             payload: [month]}
