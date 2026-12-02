@@ -8,6 +8,8 @@ import {
   type WordGameController,
   type WordGamePorts,
 } from './useWordGame'
+import { PronounceStep } from './game/pronounce'
+import type { PronouncePort, RecorderFactory } from './game/pronounce'
 import type { GameMode, GameStep, Round } from './api'
 
 /**
@@ -23,9 +25,11 @@ import type { GameMode, GameStep, Round } from './api'
  * answer with its IPA/translation/example and how many words the error waits for.
  * No generic praise.
  *
- * The pronunciation step of §4.5 step 3 is the optional upgrade of T6.5 and stays
- * behind `pronunciationEnabled` (false): the screen announces it instead of
- * pretending to score it.
+ * The pronunciation step of §4.5 step 3 is the optional upgrade of T6.5 and only
+ * exists when both the screen flag (`pronunciationEnabled`, the canonical
+ * `word_game.pronunciation.enabled`) and the round payload announce it. It comes
+ * **after** the translation step, is always skippable, and its note is
+ * indicative (ADR-012): the rest of the game is untouched when the flag is off.
  */
 
 export const DEFAULT_MODES: GameMode[] = [
@@ -63,8 +67,11 @@ export interface WordGameScreenProps {
   ports?: WordGamePorts
   controller?: WordGameController
   modes?: GameMode[]
-  /** §4.5 step 3 — T6.5 owns it; the screen only announces it. */
+  /** §4.5 step 3 — T6.5 owns it; false removes the step entirely. */
   pronunciationEnabled?: boolean
+  /** Test seam of the optional pronunciation step (mic, upload and result). */
+  pronouncePort?: PronouncePort
+  recorderFactory?: RecorderFactory
 }
 
 export function WordGameScreen({
@@ -72,6 +79,8 @@ export function WordGameScreen({
   controller,
   modes = DEFAULT_MODES,
   pronunciationEnabled = false,
+  pronouncePort,
+  recorderFactory,
 }: WordGameScreenProps) {
   const local = useWordGame(ports)
   const game = controller ?? local
@@ -87,6 +96,12 @@ export function WordGameScreen({
   )
   const playing = state.status === 'listen' || state.status === 'translate'
   const showingFeedback = state.status === 'feedback'
+  const showPronounce =
+    pronunciationEnabled &&
+    showingFeedback &&
+    round?.pronunciation.enabled === true &&
+    state.feedback?.step === 'translate' &&
+    state.feedback.isCorrect
   const duration = modeDurationS(state.mode)
 
   const choose = useCallback(
@@ -115,6 +130,9 @@ export function WordGameScreen({
         return
       }
       if (event.key === 'Enter') {
+        // While the optional pronunciation step is on screen, "enter" belongs to
+        // it (continue only after the result): the screen must not advance twice.
+        if (showPronounce) return
         event.preventDefault()
         advance()
         return
@@ -127,7 +145,7 @@ export function WordGameScreen({
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [advance, choose, playing, replay, round, showingFeedback])
+  }, [advance, choose, playing, replay, round, showingFeedback, showPronounce])
 
   return (
     <section
@@ -336,16 +354,6 @@ export function WordGameScreen({
             ))}
           </ul>
 
-          {pronunciationEnabled ? (
-            <button
-              type="button"
-              className="border-fl-border px-4 py-2 font-mono text-xs tracking-widest uppercase"
-              disabled
-            >
-              Falar a palavra (T6.5)
-            </button>
-          ) : null}
-
           {showingFeedback && state.feedback ? (
             <div
               className="border-fl-border space-y-2 border-t pt-4"
@@ -408,13 +416,25 @@ export function WordGameScreen({
                     : `${state.feedback.review.stability.toFixed(1)} d`}
                 </p>
               ) : null}
-              <button
-                type="button"
-                className="border-fl-border bg-fl-surface-2 px-4 py-2 font-mono text-xs tracking-widest uppercase"
-                onClick={() => void next()}
-              >
-                Continuar
-              </button>
+              {showPronounce && round ? (
+                <PronounceStep
+                  sessionId={state.session?.sessionId ?? ''}
+                  wordId={round.wordId}
+                  term={state.feedback.word?.term ?? state.word?.term ?? ''}
+                  port={pronouncePort}
+                  recorderFactory={recorderFactory}
+                  onSkip={() => void next()}
+                  onDone={() => void next()}
+                />
+              ) : (
+                <button
+                  type="button"
+                  className="border-fl-border bg-fl-surface-2 px-4 py-2 font-mono text-xs tracking-widest uppercase"
+                  onClick={() => void next()}
+                >
+                  Continuar
+                </button>
+              )}
             </div>
           ) : null}
         </div>
