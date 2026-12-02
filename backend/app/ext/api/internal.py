@@ -880,7 +880,9 @@ def _turn_metrics(timeline: Sequence[Word], duration_ms: int | None) -> Verbatim
         wpm=computed.wpm,
         articulation_rate=computed.articulation_rate,
         mean_length_run=computed.mean_length_run,
-        long_pause_count=computed.long_pause_count,
+        # The timeline exists here, so the count was measured; the coalesce only
+        # satisfies the type of the unmeasured (``None``) branch of the metrics.
+        long_pause_count=int(computed.long_pause_count or 0),
     )
 
 

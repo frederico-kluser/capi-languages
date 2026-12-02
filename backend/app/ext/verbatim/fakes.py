@@ -33,17 +33,27 @@ def transcript_from_text(
     transcript_id: str = "tr_fake",
     language_code: str | None = "en",
     confidence: float | None = 0.95,
+    with_words: bool = True,
 ) -> TranscriptResult:
-    """Build a transcript whose words sit on a deterministic 200 ms grid."""
+    """Build a transcript whose words sit on a deterministic 200 ms grid.
+
+    ``with_words=False`` scripts the OpenAI path after the ``whisper-1`` window
+    (or a failed timing pass): the text is unchanged and ``words`` is ``None``,
+    so the metrics exercise the *not measured* timeline branch.
+    """
     tokens = tokenize(text)
-    words = tuple(
-        Word(
-            text=token,
-            start_ms=index * WORD_STEP_MS,
-            end_ms=index * WORD_STEP_MS + WORD_SPOKEN_MS,
-            confidence=confidence,
+    words: tuple[Word, ...] | None = (
+        tuple(
+            Word(
+                text=token,
+                start_ms=index * WORD_STEP_MS,
+                end_ms=index * WORD_STEP_MS + WORD_SPOKEN_MS,
+                confidence=confidence,
+            )
+            for index, token in enumerate(tokens)
         )
-        for index, token in enumerate(tokens)
+        if with_words
+        else None
     )
     span = words[-1].end_ms if words else 0.0
     return TranscriptResult(
@@ -67,6 +77,7 @@ class FakeTranscriber:
         results: Sequence[TranscriptResult] | TranscriptResult | None = None,
         *,
         model: str = "assemblyai-stt-3-7",
+        provider: str = "assemblyai",
     ) -> None:
         if results is None:
             self._results: list[TranscriptResult] = []
@@ -75,6 +86,7 @@ class FakeTranscriber:
         else:
             self._results = list(results)
         self.model = model
+        self.provider = provider
         self.calls: list[bytes] = []
         self.closed = 0
 
