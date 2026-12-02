@@ -38,6 +38,8 @@ GROUPS: dict[str, tuple[tuple[str, ...], str]] = {
     "cefr_snapshot": (("weekly.tick",), "app.ext.cefr.snapshot:handle"),
     # T7.4 — the morning episode: daily.tick → script + two-voice MP3 (§3.4).
     "episode": (("daily.tick",), "app.ext.integrations.episode.worker:handle"),
+    # T7.5 — diarise an uploaded human conversation on the session.ended trigger.
+    "human_ingest": (("session.ended",), "app.ext.integrations.human.worker:handle"),
 }
 
 
