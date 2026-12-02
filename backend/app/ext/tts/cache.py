@@ -31,6 +31,7 @@ import re
 import uuid
 from collections.abc import Mapping
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Protocol, runtime_checkable
 
@@ -57,6 +58,20 @@ class StoredObject:
     cache_key: str | None
 
 
+@dataclass(frozen=True, slots=True)
+class StoredRef:
+    """One object returned by ``list_objects``: its key, size and age.
+
+    ``last_modified`` is ``None`` when the backend cannot tell the age of an
+    object (the in-memory store), which the retention policy of T9.2 treats as
+    "age unknown, never expire automatically".
+    """
+
+    key: str
+    size_bytes: int
+    last_modified: datetime | None = None
+
+
 @runtime_checkable
 class TTSStore(Protocol):
     """Object store contract used by the service (MinIO, filesystem or memory)."""
@@ -76,6 +91,10 @@ class TTSStore(Protocol):
     async def get(self, key: str) -> bytes: ...
 
     async def signed_url(self, key: str, *, ttl_s: int | None = None) -> str: ...
+
+    async def list_objects(self, prefix: str = "") -> list[StoredRef]: ...
+
+    async def delete(self, key: str) -> bool: ...
 
     async def aclose(self) -> None: ...
 
@@ -198,6 +217,18 @@ class MemoryTTSStore:
         self.signed.append((key, ttl))
         return f"memory://{self.bucket}/{key}?expires={ttl}"
 
+    async def list_objects(self, prefix: str = "") -> list[StoredRef]:
+        return [
+            StoredRef(key=key, size_bytes=len(data))
+            for key, data in sorted(self.objects.items())
+            if key.startswith(prefix)
+        ]
+
+    async def delete(self, key: str) -> bool:
+        existed = self.objects.pop(key, None) is not None
+        self.metadata.pop(key, None)
+        return existed
+
     async def aclose(self) -> None:
         return None
 
@@ -282,6 +313,39 @@ class LocalTTSStore:
         ttl = ttl_s if ttl_s is not None else (self.default_ttl_s or 0)
         self.signed.append((key, int(ttl)))
         return self._path(key).as_uri()
+
+    async def list_objects(self, prefix: str = "") -> list[StoredRef]:
+        root = self.root.resolve()
+        refs: list[StoredRef] = []
+        if not root.is_dir():
+            return refs
+        for path in sorted(root.rglob("*")):
+            if not path.is_file():
+                continue
+            relative = path.relative_to(root).as_posix()
+            if relative.startswith(".meta/"):
+                continue
+            if not relative.startswith(prefix):
+                continue
+            stat = path.stat()
+            refs.append(
+                StoredRef(
+                    key=relative,
+                    size_bytes=stat.st_size,
+                    last_modified=datetime.fromtimestamp(stat.st_mtime, UTC),
+                )
+            )
+        return refs
+
+    async def delete(self, key: str) -> bool:
+        path = self._path(key)
+        existed = path.is_file()
+        if existed:
+            path.unlink()
+        meta_path = self._meta_path(key)
+        if meta_path.is_file():
+            meta_path.unlink()
+        return existed
 
     async def aclose(self) -> None:
         return None
@@ -408,6 +472,46 @@ class S3TTSStore:
         except Exception as error:
             raise TTSStorageError(f"presign failed for {key!r}: {error}") from error
 
+    async def list_objects(self, prefix: str = "") -> list[StoredRef]:
+        try:
+            return await asyncio.to_thread(self._list_sync, prefix)
+        except TTSStorageError:
+            raise
+        except Exception as error:  # botocore is imported lazily, so duck-type it
+            raise TTSStorageError(f"list_objects failed for {prefix!r}: {error}") from error
+
+    def _list_sync(self, prefix: str) -> list[StoredRef]:
+        client = self._s3()
+        paginator = client.get_paginator("list_objects_v2")
+        refs: list[StoredRef] = []
+        for page in paginator.paginate(Bucket=self.bucket, Prefix=self._full_prefix(prefix)):
+            for item in page.get("Contents") or ():
+                full = str(item.get("Key") or "")
+                key = self._strip_prefix(full)
+                if key is None:
+                    continue
+                refs.append(
+                    StoredRef(
+                        key=key,
+                        size_bytes=int(item.get("Size") or 0),
+                        last_modified=item.get("LastModified"),
+                    )
+                )
+        return refs
+
+    async def delete(self, key: str) -> bool:
+        client = self._s3()
+        try:
+            await asyncio.to_thread(
+                client.delete_object, Bucket=self.bucket, Key=self._full_key(key)
+            )
+        except Exception as error:
+            raise TTSStorageError(f"delete_object failed for {key!r}: {error}") from error
+        # S3's delete is idempotent and does not report whether the key existed;
+        # the retention job only counts what it actually removed through the
+        # list before the delete (``head`` would double the calls of a purge).
+        return True
+
     async def aclose(self) -> None:
         self._client = None
 
@@ -417,6 +521,25 @@ class S3TTSStore:
         if self.default_ttl_s is not None:
             return int(self.default_ttl_s)
         return int(get_settings().EP_SIGNED_URL_TTL_S)
+
+    def _full_prefix(self, prefix: str) -> str:
+        """Full S3 prefix of an object-key prefix (honours the store prefix)."""
+        stripped = self.prefix.strip("/")
+        if not prefix:
+            return f"{stripped}/" if stripped else ""
+        return self._full_key(prefix)
+
+    def _strip_prefix(self, full_key: str) -> str | None:
+        """Object key of a listed S3 key; ``None`` when it escapes the store prefix."""
+        stripped = self.prefix.strip("/")
+        if not stripped:
+            return full_key
+        if full_key == stripped:
+            return None
+        marker = f"{stripped}/"
+        if not full_key.startswith(marker):
+            return None
+        return full_key[len(marker) :]
 
 
 def store_mode(settings: ExtSettings | None = None) -> str:
@@ -479,6 +602,7 @@ __all__ = [
     "LocalTTSStore",
     "MemoryTTSStore",
     "S3TTSStore",
+    "StoredRef",
     "StoredObject",
     "TTSStorageError",
     "TTSStore",

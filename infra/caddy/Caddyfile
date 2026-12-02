@@ -1,0 +1,53 @@
+# Caddy front door of english-project (ROADMAP §3.3, §7 T9.2).
+#
+# One origin for the browser: HTTPS terminates here and the paths are routed to
+# the two upstream services.  The voice path (LiveKit) never passes through this
+# host: the browser talks to the LiveKit edge directly.
+#
+# The site address comes from EP_SITE_ADDRESS (compose environment):
+#
+#   EP_SITE_ADDRESS=localhost                -> local use; Caddy's internal CA
+#   EP_SITE_ADDRESS=english.example.com      -> public domain; ACME/Let's Encrypt
+#   EP_SITE_ADDRESS=minim1.tailnet.ts.net    -> Tailscale name; ACME needs the
+#                                               DNS-01 challenge (see the note)
+#
+# When the address is `localhost`, open https://localhost:<EP_HTTPS_PORT> and
+# accept the local certificate once (it is not a public CA).  For a phone on the
+# same Tailscale tailnet, point it at the machine's tailnet name and use
+# `tailscale cert` + the `tls` directive below if ACME cannot reach the host.
+{
+	email {$EP_ACME_EMAIL}
+	# No admin API: nothing outside the container needs to reconfigure Caddy.
+	admin off
+}
+
+{$EP_SITE_ADDRESS} {
+	encode zstd gzip
+
+	# Security headers.  The upstream backend sets its own headers too; these are
+	# the transport-level ones the browser only accepts from HTTPS.
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# The backend owns the API, the SSE stream and the internal contract; the
+	# internal path is only reachable from the compose network in production,
+	# but routing it here keeps the voice-engine able to use the public origin.
+	@backend path /api/* /internal/* /health /docs /openapi.json
+	handle @backend {
+		reverse_proxy backend:8000
+	}
+
+	# Everything else is the Next.js frontend.
+	handle {
+		reverse_proxy frontend:3000
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

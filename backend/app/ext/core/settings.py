@@ -138,6 +138,10 @@ class ExtSettings(BaseSettings):
     EP_ALERT_THRESHOLD: float = Field(default=0.8, ge=0, le=1)
     EP_FX_BRL_PER_USD: float = Field(default=5.57, gt=0)
     EP_AUDIO_RETENTION_DAYS: int = Field(default=90, ge=1)
+    #: Kill switch of the daily raw-audio sweep (T9.2).  False keeps every
+    #: recording, including the over-90-day ones; the "erase my audios" route is
+    #: the learner's own action and is never blocked by this flag.
+    EP_AUDIO_RETENTION_ENABLED: bool = True
     EP_CAPT_ARCHIVE_HOURS: int = Field(default=5, ge=0)
 
     # --- Operational limits -------------------------------------------------

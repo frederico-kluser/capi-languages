@@ -1,0 +1,23 @@
+# Daily backup, audio-retention and restore-drill schedule of english-project
+# (ROADMAP §7 T9.2).  Install as /etc/cron.d/english-project, root, mode 0600.
+#
+# Times are UTC; the VPS clock runs UTC (the app stores UTC too).  The backup
+# runs before the 05:00 daily tick so the dump of a day is the pre-tick state.
+# The PATH must contain docker/pg_dump/mc/psql when the host tools are used.
+SHELL=/bin/sh
+PATH=/usr/local/bin:/usr/bin:/bin
+MAILTO=""
+
+# 04:30 — PostgreSQL custom dump + audio store + audio manifest + retention.
+# The script verifies the dump header (and `pg_restore --list` when installed)
+# before it keeps the day directory.
+30 4 * * * root /usr/bin/python3 /opt/english-project/infra/backup/backup.py run --config /etc/english-project/backup.env >> /var/log/english-project-backup.log 2>&1
+
+# 05:10 — raw-audio retention sweep, the same callable of the `audio_retention`
+# worker group (`daily.tick`).  The container name is the compose one.
+10 5 * * * root docker exec freelingo-backend python -m app.ext.privacy purge >> /var/log/english-project-retention.log 2>&1
+
+# Sunday 06:00 — restore drill into the disposable database `ep_restore_drill`.
+# It never touches the production database; the log is the evidence the backup
+# is restorable.
+0 6 * * 0 root /usr/bin/python3 /opt/english-project/infra/backup/restore.py drill --execute --config /etc/english-project/backup.env >> /var/log/english-project-restore-drill.log 2>&1

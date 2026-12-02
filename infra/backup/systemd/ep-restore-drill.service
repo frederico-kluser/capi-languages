@@ -1,0 +1,27 @@
+# Weekly restore drill (ROADMAP §7 T9.2): prove the newest backup restores.
+#
+# Install with the backup unit:
+#   install -m 0644 ep-restore-drill.service /etc/systemd/system/
+#   install -m 0644 ep-restore-drill.timer   /etc/systemd/system/
+#   systemctl daemon-reload && systemctl enable --now ep-restore-drill.timer
+#
+# The drill restores into the disposable database named by EP_RESTORE_DATABASE
+# (default ep_restore_drill); it never restores over POSTGRES_DB.  The journal is
+# the evidence: `journalctl -u ep-restore-drill.service -n 50`.
+[Unit]
+Description=english-project weekly restore drill (disposable database)
+Documentation=file:/opt/english-project/ROADMAP.md
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/english-project/backup.env
+ExecStart=/usr/bin/python3 /opt/english-project/infra/backup/restore.py drill --execute
+Nice=10
+TimeoutStartSec=3600
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

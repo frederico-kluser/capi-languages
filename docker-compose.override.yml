@@ -1,13 +1,21 @@
-# english-project override (ROADMAP §3.2, §3.3).
+# english-project override (ROADMAP §3.2, §3.3, §7 T9.2).
 #
-# Adds the pieces the fork needs on top of the upstream compose file:
-# PostgreSQL 16 with pgvector, MinIO for audio, the event workers and the
-# voice-engine agent worker.  Every service is opt-in through a compose profile
-# so the upstream stack keeps working unchanged.
+# Adds the pieces the fork needs on top of the upstream compose file: the
+# PostgreSQL 16 + pgvector image, MinIO for audio, the event workers, the Caddy
+# HTTPS front door, the voice-engine worker and the optional local CAPT service.
+# Every service is opt-in through a compose profile so the upstream stack keeps
+# working unchanged:
 #
-#   docker compose up -d                     # upstream services only
-#   docker compose --profile ext up -d       # + postgres(pgvector), minio, workers
-#   docker compose --profile voice up -d     # + voice-engine (needs LIVEKIT_*)
+#   docker compose up -d                          # upstream services only
+#   docker compose --profile ext up -d            # + pgvector, minio, workers, caddy
+#   docker compose --profile ext --profile voice up -d   # + voice-engine (LIVEKIT_*)
+#   docker compose --profile ext --profile capt up -d    # + capt-local (heavy image)
+#
+# Daily use: `docker compose --profile ext up -d` on a VPS with
+# EP_SITE_ADDRESS=<domain> in `.env` (Caddy gets a Let's Encrypt certificate) or
+# on a machine reached over Tailscale with EP_SITE_ADDRESS=<tailnet name>.
+# No credential is written in this file: the values come from `.env` (never in
+# git) and the MinIO ones are required (`${VAR:?...}`) instead of defaulted.
 services:
   postgres:
     # T2.2 verified: same major 16 as the upstream service, with pgvector 0.8+
@@ -20,17 +28,20 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
+      start_period: 30s
 
   minio:
     image: minio/minio:RELEASE.2026-11-01T00-00-00Z
     command: server /data --console-address ":9001"
     profiles: ["ext"]
+    restart: unless-stopped
     environment:
-      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
-      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+      # Required, not defaulted: a deployment must choose its own credentials.
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:?set MINIO_ACCESS_KEY in .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:?set MINIO_SECRET_KEY in .env}
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "${MINIO_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
     volumes:
       - ${DATA_PATH:-/opt/docker/freelingo}/minio:/data
     healthcheck:
@@ -38,40 +49,152 @@ services:
       interval: 15s
       timeout: 5s
       retries: 10
+      start_period: 20s
 
-  workers:
+  backend:
+    # The upstream image does not carry the extension dependencies; the fork
+    # builds its own image from the repository root (infra/docker/backend.Dockerfile)
+    # so the `ep` routers, workers and Alembic revision are in the deployment.
     build:
-      context: ./backend
-    command: python -m app.ext.workers --groups verbatim,capt,insights,tts,words
-    profiles: ["ext"]
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    pull_policy: build
+    env_file:
+      - .env
+    environment:
+      # `app.ext.core.settings.repo_root` resolves the generated trees at /;
+      # they are mounted read-only from the checkout (below).
+      EP_REPO_ROOT: /
+      MINIO_ENDPOINT: minio:9000
+      MINIO_SECURE: "false"
+      MINIO_BUCKET: ${MINIO_BUCKET:-english-project}
+      # The extension uses the same database as upstream, in the `ep` schema
+      # (ADR-007); DATABASE_URL comes from the upstream service definition and
+      # the extension falls back to it.
+      EP_ACTIVE_PROFILE: ${EP_ACTIVE_PROFILE:-elite}
+      EP_SERVICE_TOKEN: ${EP_SERVICE_TOKEN:?set EP_SERVICE_TOKEN in .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      CORS_ORIGINS: ${CORS_ORIGINS:-["http://localhost:3000"]}
+    volumes:
+      - ./config:/config:ro
+      - ./content:/content:ro
+      - ${DATA_PATH:-/opt/docker/freelingo}/avatars:/app/avatars
+      - ${DATA_PATH:-/opt/docker/freelingo}/audio:${AUDIO_STORAGE_PATH:-/data/audio}
+      - ${DATA_PATH:-/opt/docker/freelingo}/tts_previews:/app/tts_previews
     depends_on:
-      # The workers write to `ep`; they must wait for the pgvector build (§7 T2.2).
       postgres:
+        condition: service_healthy
+      redis:
         condition: service_healthy
       minio:
         condition: service_started
+
+  workers:
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    pull_policy: build
+    command: >-
+      python -m app.ext.workers --groups
+      verbatim,capt,insights,insights_v2,audit_tracker,word_enrichment,
+      word_distractors,words_audio,anki_export,cefr_snapshot,cefr_audit,
+      episode,human_ingest,fsrs_optimizer,audio_retention
+    profiles: ["ext"]
+    restart: unless-stopped
     env_file:
       - .env
-    restart: unless-stopped
+    environment:
+      EP_REPO_ROOT: /
+      EP_EVENT_TRANSPORT: redis_streams
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      MINIO_ENDPOINT: minio:9000
+      MINIO_SECURE: "false"
+      MINIO_BUCKET: ${MINIO_BUCKET:-english-project}
+      EP_SERVICE_TOKEN: ${EP_SERVICE_TOKEN:?set EP_SERVICE_TOKEN in .env}
+      EP_ACTIVE_PROFILE: ${EP_ACTIVE_PROFILE:-elite}
+      EP_AUDIO_RETENTION_ENABLED: ${EP_AUDIO_RETENTION_ENABLED:-true}
+    volumes:
+      - ./config:/config:ro
+      - ./content:/content:ro
+      - ${DATA_PATH:-/opt/docker/freelingo}/audio:${AUDIO_STORAGE_PATH:-/data/audio}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_started
 
   voice-engine:
+    # Production runs the worker as a LiveKit Cloud agent in us-east
+    # (`infra/livekit/deploy.steps.yaml`).  This profile is the local/self-hosted
+    # alternative: the same image, started as a LiveKit agent worker.
     build:
-      context: ./services/voice-engine
+      context: .
+      dockerfile: infra/livekit/Dockerfile
     profiles: ["voice"]
+    restart: unless-stopped
     env_file:
       - .env
+    environment:
+      EP_BACKEND_INTERNAL_URL: http://backend:8000
+      EP_PROVIDERS_CONFIG: /app/config/providers.yaml
     depends_on:
-      workers:
+      backend:
         condition: service_started
+
+  capt-local:
+    # Optional offline CAPT (T6.4): CPU-only wav2vec2 + CTC + GOP.  The image is
+    # large (~3 GB) and downloads the weights on the first real request, so it
+    # is a separate profile.  The backend reaches it over the compose network.
+    build:
+      context: ./services/capt-local
+    profiles: ["capt"]
     restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      EP_CAPT_LOCAL_HOST: 0.0.0.0
+      EP_CAPT_LOCAL_PORT: "8100"
+      EP_CAPT_LOCAL_SERVICE_TOKEN: ${EP_CAPT_LOCAL_SERVICE_TOKEN:-}
+    volumes:
+      # One ~1.2 GB download per restart without this cache.
+      - ${DATA_PATH:-/opt/docker/freelingo}/models/huggingface:/root/.cache/huggingface
+    ports:
+      - "127.0.0.1:${EP_CAPT_LOCAL_PORT:-8100}:8100"
 
   caddy:
     image: caddy:2
     profiles: ["ext"]
+    restart: unless-stopped
     ports:
-      - "8080:80"
-      - "8443:443"
+      # Production: EP_HTTP_PORT=80 and EP_HTTPS_PORT=443 in `.env` (ACME needs
+      # both).  Local development defaults to 8080/8443.
+      - "${EP_HTTP_PORT:-8080}:80"
+      - "${EP_HTTPS_PORT:-8443}:443"
+      - "${EP_HTTPS_PORT:-8443}:443/udp"
+    environment:
+      EP_SITE_ADDRESS: ${EP_SITE_ADDRESS:-localhost}
+      EP_ACME_EMAIL: ${EP_ACME_EMAIL:-}
     volumes:
       - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${DATA_PATH:-/opt/docker/freelingo}/caddy/data:/data
+      - ${DATA_PATH:-/opt/docker/freelingo}/caddy/config:/config
     depends_on:
-      - backend
+      backend:
+        condition: service_started
+      frontend:
+        condition: service_started
+
+  frontend:
+    # The fork's UI lives in frontend/src/features; the upstream image does not
+    # have it, so the deployment builds the checked-out frontend.
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    pull_policy: build
+    env_file:
+      - .env
+    environment:
+      BACKEND_URL: http://backend:8000

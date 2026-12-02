@@ -66,3 +66,6 @@ htmlcov/
 /content/lexicon/*.raw
 *.wav
 *.mp3
+
+# Backup/restore credentials (T9.2): copy infra/backup/backup.env.example
+infra/backup/backup.env

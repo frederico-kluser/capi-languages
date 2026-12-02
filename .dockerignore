@@ -1,0 +1,23 @@
+# Docker build context of the english-project images (ROADMAP §7 T9.2).
+#
+# The backend/frontend build from the repository root, so without this file the
+# context would carry the virtualenv, the git history and any local `.env` into
+# the daemon.  Nothing here is a secret; every credential reaches the containers
+# through the compose environment, never through the image.
+.git
+.github
+.work
+.venv
+.local
+sandbox
+eval/reports
+node_modules
+frontend/node_modules
+frontend/.next
+frontend/coverage
+**/__pycache__
+**/*.pyc
+infra/backup/backup.env
+.env
+.env.*
+!.env.example
