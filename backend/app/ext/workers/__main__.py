@@ -45,6 +45,9 @@ GROUPS: dict[str, tuple[tuple[str, ...], str]] = {
     # T8.1 — weekly personal FSRS-6 optimization (the ``fsrs_optimizer`` consumer
     # of ``weekly.tick`` in ``packages/contracts/events.yaml``, §3.7).
     "fsrs_optimizer": (("weekly.tick",), "app.ext.srs.optimizer:handle"),
+    # T9.2 — daily raw-audio retention sweep (callable + CLI in the same module);
+    # proposed ``audio_retention`` consumer of ``daily.tick`` (§3.7, T9.2 note).
+    "audio_retention": (("daily.tick",), "app.ext.privacy.worker:handle"),
 }
 
 
