@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { useToday, type TodayPorts } from './useToday'
 import { StrandBar } from './StrandBar'
+import { EpisodePlayer } from './episode'
 import {
   STRAND_LABEL,
   formatDay,
@@ -224,6 +225,9 @@ export function TodayScreen({ ports }: TodayScreenProps) {
               <Unavailable block="Quatro Pilares" />
             </Block>
           )}
+
+          {/* T7.4: the daily audio episode has its own block and route. */}
+          <EpisodePlayer />
 
           <Block title="Atividades pendentes" hint={`${pending.length}`}>
             <ActivitiesBlock activities={pending} />

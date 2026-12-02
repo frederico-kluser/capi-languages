@@ -10,6 +10,11 @@ synthesizer of T3.5 and by the drills of T6.4:
 * :func:`generate_hvpt_audio` — at least four voices with different accents for
   the HVPT drills (profile ``tts_hvpt``); this list is what
   ``ep.words.audio_json`` stores.
+* :meth:`TTSService.synthesize_lines` — arbitrary script lines read by N voices
+  for the daily episode (ROADMAP T7.4).  The lines are *not* card texts, so they
+  are cached under the content-addressed ``scripts/lines/`` layout: rebuilding an
+  episode (or a script that repeats a sentence) never pays for the same clip
+  twice.
 
 Every clip is returned as ``{"voice", "accent", "speed", "url", "format",
 "bytes", "key", "register"}`` (``register`` is ``"word"`` for HVPT clips).
@@ -50,6 +55,7 @@ from app.ext.tts.cache import (
     cache_key,
     card_audio_key,
     draft_id,
+    line_audio_key,
     word_audio_key,
 )
 from app.ext.tts.formats import AudioFormat, content_type, pcm16_to_wav
@@ -83,6 +89,9 @@ CARD_VARIANTS: tuple[tuple[str, str], ...] = (
 
 #: ``register`` of a word-bank clip (``ep.words.audio_json``).
 WORD_REGISTER = "word"
+
+#: ``register`` of an arbitrary dialogue line (daily episode, ROADMAP T7.4).
+LINE_REGISTER = "line"
 
 #: Provider calls in flight per card/term; keeps latency low without hammering.
 MAX_PARALLEL_SYNTHESIS = 4
@@ -213,6 +222,16 @@ class CardScript:
 
 
 @dataclass(frozen=True, slots=True)
+class ScriptLine:
+    """One line of a dialogue script (ROADMAP T7.4 daily episode)."""
+
+    index: int
+    text: str
+    voice_index: int = 0
+    speed: float = 1.0
+
+
+@dataclass(frozen=True, slots=True)
 class _Job:
     """One clip to produce: a variant, a speed and a container."""
 
@@ -260,7 +279,7 @@ class TTSService:
         )
         self._store: TTSStore = store if store is not None else build_store(self._settings)
         self._usage_sink = usage_sink
-        self._voice_cache: dict[tuple[str, str], list[Voice]] = {}
+        self._voice_cache: dict[tuple[str, str, int | None], list[Voice]] = {}
 
     # -- lifecycle ---------------------------------------------------------
     async def aclose(self) -> None:
@@ -280,8 +299,10 @@ class TTSService:
             )
         return adapter
 
-    async def _voices(self, adapter: TTSAdapter, *, profile: str) -> list[Voice]:
-        cached = self._voice_cache.get((adapter.name, profile))
+    async def _voices(
+        self, adapter: TTSAdapter, *, profile: str, minimum: int | None = None
+    ) -> list[Voice]:
+        cached = self._voice_cache.get((adapter.name, profile, minimum))
         if cached is not None:
             return cached
         configured = pinned_voices(profile)
@@ -290,10 +311,12 @@ class TTSService:
         else:
             params = profile_params(profile)
             accents = [str(accent).lower() for accent in (params.get("accents") or [])]
-            minimum = int(params.get("min_voices") or 1)
-            voices = await adapter.voices(accents=accents, minimum=minimum)
-        self._voice_cache[(adapter.name, profile)] = list(voices)
-        return self._voice_cache[(adapter.name, profile)]
+            required = int(params.get("min_voices") or 1)
+            if minimum is not None:
+                required = max(required, int(minimum))
+            voices = await adapter.voices(accents=accents, minimum=required)
+        self._voice_cache[(adapter.name, profile, minimum)] = list(voices)
+        return self._voice_cache[(adapter.name, profile, minimum)]
 
     async def _reference_voice(self, adapter: TTSAdapter, *, profile: str) -> Voice:
         """The single voice that reads a card (optionally pinned by config)."""
@@ -342,6 +365,29 @@ class TTSService:
     # -- cache/store helpers ----------------------------------------------
     async def _signed_url(self, key: str) -> str:
         return await self._store.signed_url(key, ttl_s=self._settings.EP_SIGNED_URL_TTL_S)
+
+    # -- public store helpers (episode assembly, T7.4) ---------------------
+    async def signed_url_for(self, key: str) -> str:
+        """Signed URL of an object of this service's store (T3.4 layout rules)."""
+        return await self._signed_url(key)
+
+    async def load_bytes(self, key: str) -> bytes:
+        """Read one stored clip (the daily episode concatenates them, T7.4)."""
+        return await self._store.get(key)
+
+    async def store_bytes(
+        self,
+        key: str,
+        data: bytes,
+        *,
+        cache_key: str,
+        content_type: str,
+        metadata: Mapping[str, str] | None = None,
+    ) -> None:
+        """Store an assembled artifact in the same bucket with its identity."""
+        await self._store.put(
+            key, data, cache_key=cache_key, content_type=content_type, metadata=metadata
+        )
 
     def _entry(
         self,
@@ -627,6 +673,180 @@ class TTSService:
             "model": pinned.model,
         }
 
+    # -- dialogue script lines (ROADMAP T7.4) ------------------------------
+    async def synthesize_lines(
+        self,
+        lines: Sequence[Mapping[str, Any] | object],
+        *,
+        profile: str = "tts_reference",
+        voices_required: int = 2,
+    ) -> dict[str, Any]:
+        """Read arbitrary script lines with up to ``voices_required`` voices.
+
+        Each line is ``{"text", "voice_index", "speed"}``.  The voice is the
+        ``voice_index``-th voice of the profile (clamped to the voices the
+        provider offers), the provider is pinned for the whole script — a
+        dialogue never changes timbre mid-conversation — and every clip is cached
+        under :func:`app.ext.tts.cache.line_audio_key`, so re-synthesising a
+        script only pays for the lines whose text/voice/speed changed.
+
+        Returns the clips in input order plus the counters the caller persists
+        (``generated``, ``cache_hits``, ``cost_usd``, ``provider``, ``model``,
+        ``voices``).  Raises :class:`TTSAllProvidersFailed` when every provider
+        of the chain fails (the episode job must not store a silent script).
+        """
+        script = tuple(_script_line(line, position) for position, line in enumerate(lines))
+        needed = max(1, int(voices_required))
+        if not script:
+            return {
+                "entries": [],
+                "voices": [],
+                "generated": 0,
+                "cache_hits": 0,
+                "characters": 0,
+                "generated_characters": 0,
+                "cost_usd": 0.0,
+                "latency_ms": 0,
+                "provider": "",
+                "model": "",
+            }
+        started = time.perf_counter()
+        failures: list[Exception] = []
+        for target in provider_chain(profile):
+            adapter = self._adapter(target.provider)
+            if adapter is None:
+                failures.append(
+                    TTSConfigurationError(f"no adapter for provider {target.provider!r}")
+                )
+                continue
+            try:
+                available = await self._voices(adapter, profile=profile, minimum=needed)
+            except TTSError as error:
+                failures.append(error)
+                continue
+            if len(available) < min(needed, 2):
+                failures.append(
+                    TTSConfigurationError(
+                        f"provider {target.provider!r} offered {len(available)} voices; "
+                        f"the dialogue needs {min(needed, 2)}"
+                    )
+                )
+                continue
+            picked = list(available[:needed])
+            try:
+                clips = await self._line_clips(
+                    script,
+                    voices=picked,
+                    target=target,
+                    adapter=adapter,
+                    profile=profile,
+                )
+            except TTSProviderError as error:
+                logger.warning(
+                    "TTS provider %s failed mid-script; trying the next of %r: %s",
+                    target.provider,
+                    profile,
+                    error,
+                )
+                failures.append(error)
+                continue
+            return {
+                "entries": clips["entries"],
+                "voices": [
+                    {"id": voice.id, "accent": voice.accent, "label": voice.label}
+                    for voice in picked
+                ],
+                "generated": clips["generated"],
+                "cache_hits": clips["cache_hits"],
+                "characters": clips["characters"],
+                "generated_characters": clips["generated_characters"],
+                "cost_usd": clips["cost_usd"],
+                "latency_ms": round((time.perf_counter() - started) * 1000),
+                "provider": target.provider,
+                "model": target.model,
+            }
+        raise TTSAllProvidersFailed(profile, failures)
+
+    async def _line_clips(
+        self,
+        script: Sequence[ScriptLine],
+        *,
+        voices: Sequence[Voice],
+        target: ProviderTarget,
+        adapter: TTSAdapter,
+        profile: str,
+    ) -> dict[str, Any]:
+        """One content-addressed clip per line, all from the same provider."""
+        stats = _Stats()
+        entries: dict[int, AudioEntry] = {}
+        pending: list[tuple[ScriptLine, Voice, _Job]] = []
+        for line in script:
+            voice = voices[min(max(line.voice_index, 0), len(voices) - 1)]
+            identity = cache_key(line.text, voice.id, line.speed, target.model)
+            job = _Job(
+                index=line.index,
+                variant=LINE_REGISTER,
+                text=line.text,
+                speed=line.speed,
+                fmt="mp3",
+                key=line_audio_key(identity),
+            )
+            hit = await self._cached(
+                job, voice=voice, target=target, register=LINE_REGISTER, stats=stats
+            )
+            if hit is None:
+                pending.append((line, voice, job))
+            else:
+                entries[job.index] = hit
+
+        if pending:
+            semaphore = asyncio.Semaphore(MAX_PARALLEL_SYNTHESIS)
+
+            async def run(line: ScriptLine, voice: Voice, job: _Job) -> AudioEntry:
+                async with semaphore:
+                    result = await adapter.synthesize(
+                        job.text,
+                        voice=voice.id,
+                        speed=job.speed,
+                        model=target.model,
+                        fmt=job.fmt,
+                    )
+                    return await self._store_clip(
+                        job,
+                        result=result,
+                        voice=voice,
+                        target=target,
+                        profile=profile,
+                        register=LINE_REGISTER,
+                        stats=stats,
+                    )
+
+            try:
+                done = await asyncio.gather(
+                    *(run(line, voice, job) for line, voice, job in pending)
+                )
+            finally:
+                # Whatever was stored is already cached: record its cost even when a
+                # later line failed and the caller walks to the next provider.
+                await self._flush_usage(stats)
+            for (_line, _voice, job), entry in zip(pending, done, strict=True):
+                entries[job.index] = entry
+        else:
+            await self._flush_usage(stats)
+        generated_characters = sum(
+            len(line.text)
+            for line, _voice, job in pending
+            if job.index in entries
+        )
+        return {
+            "entries": [entries[position] for position in range(len(script))],
+            "generated": stats.generated,
+            "cache_hits": stats.cache_hits,
+            "characters": sum(len(line.text) for line in script),
+            "generated_characters": generated_characters,
+            "cost_usd": stats.cost_usd,
+        }
+
     # -- HVPT word audio ---------------------------------------------------
     async def generate_hvpt_audio(
         self,
@@ -818,6 +1038,18 @@ def _term_text(term: str | Mapping[str, Any] | object) -> str:
     return text
 
 
+def _script_line(line: Mapping[str, Any] | object, position: int) -> ScriptLine:
+    """Normalise one dialogue line (``text``, ``voice_index``, ``speed``)."""
+    text = str(_card_field(line, "text") or "").strip()
+    if not text:
+        raise TTSConfigurationError(f"script line {position} has no text to synthesize")
+    raw_voice = _card_field(line, "voice_index")
+    voice_index = int(raw_voice) if isinstance(raw_voice, (int, float)) else 0
+    raw_speed = _card_field(line, "speed")
+    speed = float(raw_speed) if isinstance(raw_speed, (int, float)) else 1.0
+    return ScriptLine(index=position, text=text, voice_index=max(0, voice_index), speed=speed)
+
+
 def _segment_or_draft(word_id: str | None, text: str) -> str:
     """``{word}`` of the ``words/`` layout (draft id before the word is saved)."""
     return str(word_id) if word_id else draft_id(text)
@@ -825,10 +1057,12 @@ def _segment_or_draft(word_id: str | None, text: str) -> str:
 
 __all__ = [
     "CARD_VARIANTS",
+    "LINE_REGISTER",
     "MAX_PARALLEL_SYNTHESIS",
     "WORD_REGISTER",
     "AudioEntry",
     "CardScript",
+    "ScriptLine",
     "TTSService",
     "UsageRecord",
     "UsageSink",
