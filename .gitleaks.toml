@@ -14,18 +14,28 @@ title = "english-project — secret scan (ROADMAP §7 T9.2)"
 [extend]
 useDefault = true
 
-[[allowlists]]
-description = "Documented placeholders of .env.example, settings defaults and CI fixtures"
+# Gitleaks 8.x reads the *global* allowlist from the singular `[allowlist]` table
+# (the default config in this same release defines it exactly that way).  An array
+# `[[allowlists]]` is silently ignored, which is how the synthetic fixtures below
+# reached the scan.  Every regex here is anchored to a documented placeholder or a
+# fake test value; paths are deliberately NOT allowlisted.
+[allowlist]
+description = "Documented placeholders, settings defaults and synthetic test credentials"
 regexes = [
   '''CHANGE_ME_[A-Z0-9_]+''',
   '''dev-service-token''',
   '''ci-only-secret-key-long-enough-for-validation''',
   '''minioadmin''',
-]
-
-[[allowlists]]
-description = "Synthetic credentials of the offline test suite (fake provider keys)"
-regexes = [
   '''sk-test-[A-Za-z0-9_-]+''',
   '''sk-or-v1-test-[A-Za-z0-9_-]+''',
+  '''sk-db-[A-Za-z0-9_-]+''',
+  '''sk-env-[A-Za-z0-9_-]+''',
+  '''ep-byok-test-master-key-[A-Za-z0-9_-]+''',
+  '''another-master-key-[A-Za-z0-9_-]+''',
+]
+# One historical commit of the feat/byok-core branch still carries the fake
+# OpenRouter fixture before it was renamed; the branch is squash-merged, so the
+# commit never reaches main.  Keyed by full SHA (never by path).
+commits = [
+  '''fa64b05e0a3c7caf563a9fceac48169718768dc7''',
 ]
