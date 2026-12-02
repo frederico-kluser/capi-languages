@@ -1,6 +1,6 @@
-"""Client of the backend ``/internal`` API (ROADMAP T3.3, T4.2, §3.7).
+"""Client of the backend ``/internal`` API (ROADMAP T3.3, T4.2, T5.3, §3.7).
 
-Five calls, all authenticated with ``X-Service-Token``:
+Six calls, all authenticated with ``X-Service-Token``:
 
 * ``GET  /internal/sessions/{id}/context``  → :class:`SessionContext`
 * ``POST /internal/sessions/{id}/turns``    → dialogue text + timings
@@ -8,6 +8,9 @@ Five calls, all authenticated with ``X-Service-Token``:
 * ``POST /internal/usage``                  → T2.3 ledger + spans
 * ``POST /internal/utterances``             → one learner turn's WAV (T4.2, the
   audio fork): multipart, idempotent on ``(session, turn_index, speaker)``
+* ``GET  /internal/sessions/{id}/utterances/{turn_index}`` → the T4.2 verbatim of
+  one recorded turn (literal transcript + word timestamps): what the 4/3/2
+  protocol reads back to compute its per-round metrics (T5.3)
 
 The HTTP client is injected (``transport=``), so the suite asserts the wire
 contract with ``httpx.MockTransport`` and never opens a socket.  Errors are
@@ -34,7 +37,7 @@ from voice_engine.telemetry import TurnSpans, UsageRecord
 
 
 class VoiceBackend(Protocol):
-    """The four calls the pipeline needs; fakes implement this in tests."""
+    """The calls the pipeline needs; fakes implement this in tests."""
 
     async def get_context(self, session_id: str) -> SessionContext: ...
 
@@ -63,6 +66,10 @@ class VoiceBackend(Protocol):
         wav: bytes,
         duration_ms: float | None = None,
         content_type: str = "audio/wav",
+    ) -> Mapping[str, Any]: ...
+
+    async def get_utterance_verbatim(
+        self, session_id: str, turn_index: int, *, speaker: str = "learner"
     ) -> Mapping[str, Any]: ...
 
     async def aclose(self) -> None: ...
@@ -118,10 +125,13 @@ class BackendClient:
         json: Mapping[str, Any] | None = None,
         data: Mapping[str, str] | None = None,
         files: Mapping[str, tuple[str, bytes, str]] | None = None,
+        params: Mapping[str, str] | None = None,
     ) -> Mapping[str, Any]:
         client = self._http()
         try:
-            response = await client.request(method, path, json=json, data=data, files=files)
+            response = await client.request(
+                method, path, json=json, data=data, files=files, params=params
+            )
         except httpx.HTTPError as error:
             raise BackendError(f"{method} {path} failed: {error}") from error
         if response.status_code == 401:
@@ -211,6 +221,23 @@ class BackendClient:
                 "speaker": speaker,
             },
             files={"file": (f"turn-{int(turn_index)}.wav", wav, content_type)},
+        )
+
+    async def get_utterance_verbatim(
+        self, session_id: str, turn_index: int, *, speaker: str = "learner"
+    ) -> Mapping[str, Any]:
+        """Read the T4.2 verbatim of one recorded turn back (T5.3 round metrics).
+
+        The route answers **404** while the turn does not exist yet (the fork cut
+        is asynchronous) and ``verbatim_pending: true`` while the verbatim worker
+        has not transcribed it: both are translated by
+        :class:`voice_engine.flows.verbatim.BackendRoundVerbatim` into "pending",
+        never into an invented metric.
+        """
+        return await self._request(
+            "GET",
+            f"/internal/sessions/{session_id}/utterances/{int(turn_index)}",
+            params={"speaker": speaker},
         )
 
     async def aclose(self) -> None:

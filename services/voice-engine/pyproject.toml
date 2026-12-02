@@ -36,7 +36,7 @@ dev = [
 voice-engine = "voice_engine.app:main"
 
 [tool.setuptools]
-packages = ["voice_engine", "voice_engine.pipelines"]
+packages = ["voice_engine", "voice_engine.pipelines", "voice_engine.flows"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

@@ -20,12 +20,16 @@ logger = logging.getLogger("app.ext.workers")
 GROUPS: dict[str, tuple[tuple[str, ...], str]] = {
     # T4.2 — literal transcript + fluency metrics, off the dialogue path.
     "verbatim": (("utterance.recorded",), "app.ext.verbatim.worker:handle"),
+    # T5.1 — Azure pronunciation assessment of every verbatim turn (§3.4 step 6).
+    "capt": (("utterance.verbatim_ready",), "app.ext.capt.worker:handle"),
     "insights": (("session.ended",), "app.ext.insights.worker:handle"),
     # T3.6 — vocabulary bank: enrich on creation, then build the distractor pools.
     "word_enrichment": (("word.created",), "app.ext.words.enrichment:handle_word_created"),
     "word_distractors": (("word.enriched",), "app.ext.words.distractors:handle_word_enriched"),
     # T4.6 — HVPT audio of every word, from the same event as the pools.
     "words_audio": (("word.enriched",), "app.ext.words.audio:handle_word_enriched"),
+    # T7.3 — mirror a new active spoken card to Anki (best effort; §3.7 events).
+    "anki_export": (("card.created",), "app.ext.integrations.anki.worker:handle"),
 }
 
 
