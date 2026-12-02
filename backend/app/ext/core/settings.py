@@ -115,7 +115,13 @@ class ExtSettings(BaseSettings):
     EP_CAPT_ARCHIVE_HOURS: int = Field(default=5, ge=0)
 
     # --- Operational limits -------------------------------------------------
+    #: Audit window of §3.4 step 8: how long the ``audit_tracker`` waits, counted
+    #: from ``ep.voice_sessions.ended_at``, before it closes the session with
+    #: ``partial``/``timeout`` instead of waiting for the missing evidence.
     EP_SESSION_AUDIT_TIMEOUT_S: int = Field(default=90, ge=1)
+    #: How often the ``audit_tracker`` re-reads the learner turns while it waits
+    #: inside that window (latency only: the evidence is read from the rows).
+    EP_SESSION_AUDIT_POLL_S: float = Field(default=2.0, gt=0)
     EP_HTTP_TIMEOUT_S: float = Field(default=60.0, gt=0)
 
     @computed_field  # type: ignore[prop-decorator]
