@@ -1370,6 +1370,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
 
+if __name__ == "__main__":  # pragma: no cover - the console entrypoint
+    raise SystemExit(main())
+
+
 # --------------------------------------------------------------------------- #
 # Small validators and helpers
 # --------------------------------------------------------------------------- #
