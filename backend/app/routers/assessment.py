@@ -695,6 +695,23 @@ async def submit_level_test(
     else:
         recommendation = "repeat"
 
+    # T7.2 seam (ROADMAP §7 T7.2): advancing a level requires N consistent
+    # demonstrations. The gate lives in the optional extension and is off by
+    # default (flags.yaml['cefr']['gates']); when it is off, or the extension is
+    # absent, the score-based recommendation above is final.
+    try:
+        from app.ext.cefr.gates import apply_level_mastery_gate  # noqa: PLC0415
+    except ImportError:
+        pass
+    else:
+        recommendation = await apply_level_mastery_gate(
+            db,
+            study_plan_id=plan.id,
+            cefr_level=plan.cefr_level,
+            recommendation=recommendation,
+            test_score=score,
+        )
+
     next_level = next_cefr_level(plan.cefr_level)
 
     plan.completion_test_taken = True

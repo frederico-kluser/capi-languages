@@ -19,6 +19,11 @@ import {
 export const EXT_PLAN_TODAY_PATH = '/api/ext/plan/today'
 export const EXT_REVIEWS_DUE_PATH = '/api/ext/reviews/due'
 
+/** `POST /api/ext/activities/{id}/complete` (T7.1). */
+export function EXT_ACTIVITY_COMPLETE_PATH(activityId: string): string {
+  return `/api/ext/activities/${activityId}/complete`
+}
+
 /** Minimal `fetch`-compatible surface (the app's authorized `apiFetch` fits). */
 export type Fetcher = (url: string, init?: RequestInit) => Promise<Response>
 
@@ -80,6 +85,30 @@ export async function loadToday(fetcher: Fetcher = apiFetch): Promise<TodaySnaps
     activities: plan.value?.activities ?? null,
     strands: plan.value?.strands ?? null,
     streak: plan.value?.streak ?? null,
+    plan: plan.value?.plan ?? null,
+    adherence: plan.value?.adherence ?? null,
     unavailable,
+  }
+}
+
+/**
+ * Complete one activity of the plan (T7.1 acceptance: the day is a to-do, not a
+ * report). Real minutes are optional: when reported they feed the adherence
+ * instead of the plan's estimate.
+ */
+export async function completeActivity(
+  activityId: string,
+  minutesSpent?: number,
+  fetcher: Fetcher = apiFetch
+): Promise<void> {
+  const body = minutesSpent === undefined ? {} : { minutes_spent: minutesSpent }
+  const response = await fetcher(EXT_ACTIVITY_COMPLETE_PATH(activityId), {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!response.ok) {
+    throw new TodayError(await readError(response), response.status)
   }
 }

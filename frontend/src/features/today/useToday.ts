@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { loadToday, TodayError } from './api'
+import { completeActivity as completeActivityRequest, loadToday, TodayError } from './api'
 import { hasTodayData, type TodaySnapshot } from './contract'
 
 /**
@@ -22,11 +22,14 @@ export interface TodayState {
 
 export interface TodayPorts {
   load?: () => Promise<TodaySnapshot>
+  /** Complete one activity of the plan (T7.1); the screen reloads afterwards. */
+  complete?: (activityId: string, minutesSpent?: number) => Promise<void>
 }
 
 export interface TodayController {
   state: TodayState
   reload: () => Promise<void>
+  complete: (activityId: string, minutesSpent?: number) => Promise<void>
 }
 
 const INITIAL_STATE: TodayState = { status: 'idle', snapshot: null, error: null }
@@ -75,5 +78,23 @@ export function useToday(ports: TodayPorts = {}): TodayController {
     void reload()
   }, [reload])
 
-  return { state, reload }
+  const complete = useCallback(
+    async (activityId: string, minutesSpent?: number) => {
+      try {
+        const run = portsRef.current.complete ?? completeActivityRequest
+        await run(activityId, minutesSpent)
+        await reload()
+      } catch (error) {
+        if (disposedRef.current) return
+        setState({
+          status: 'error',
+          snapshot: null,
+          error: messageOf(error),
+        })
+      }
+    },
+    [reload]
+  )
+
+  return { state, reload, complete }
 }
