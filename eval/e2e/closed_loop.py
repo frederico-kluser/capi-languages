@@ -65,6 +65,7 @@ from app.ext.reinjection import detector as reinjection_detector
 from app.ext.reinjection import inject as reinjection_inject
 from app.ext.reinjection import selector as reinjection_selector
 from app.ext.srs import service as srs_service
+from app.ext.srs import queue as srs_queue
 from app.ext.tutor import personas as tutor_personas
 from app.ext.tutor import prompting as tutor_prompting
 from app.ext.tutor import service as tutor_service
@@ -943,6 +944,7 @@ async def _step_review(
         evidence=capt,
     )
     semantic_json = grading.as_semantic_json()
+    outcome: Any = None
     async with session_scope() as db:
         outcome = await srs_service.log_review(
             db,
@@ -964,6 +966,8 @@ async def _step_review(
         assert card is not None
         due_after = card.due_at
         state.review_log_id = outcome.log_id
+    # Publish the append-only log event after the transaction committed (§3.7).
+    await srs_queue.publish_review_logged(outcome)
     if grading.table != "capt":
         report.errors.append(f"the review did not use the CAPT rubric table ({grading.table})")
     if grading.rating != 3:
@@ -985,6 +989,7 @@ async def _step_review(
                 "reason_pt": grading.decision.reason_pt,
                 "scores": grading.scores.as_dict(),
                 "fsrs": grading.fsrs,
+                "review_logged_event_published": True,
                 "utterance_id": str(_review_utterance(state, turn_texts)),
                 "due_at_after_review": _as_utc(due_after).isoformat() if due_after else None,
             },
