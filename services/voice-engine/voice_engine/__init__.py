@@ -14,6 +14,10 @@ Layout:
 * :mod:`voice_engine.context` — prefix + tail, and the prefix-hash check;
 * :mod:`voice_engine.turn` — VAD gate, end-of-turn policy, barge-in buffer;
 * :mod:`voice_engine.pipelines.mode_a_cascade` — the cascade itself;
+* :mod:`voice_engine.pipelines.mode_b_realtime` — ``gpt-realtime-2.1`` bridge and
+  the engine selection (``cascade`` / ``realtime`` / ``live``);
+* :mod:`voice_engine.pipelines.live` — ``gpt-live-1.1`` bridge on
+  ``v1/live/sessions`` (the preferred full-duplex engine of the BYOK release);
 * :mod:`voice_engine.app` — the LiveKit Agents worker entrypoint.
 """
 

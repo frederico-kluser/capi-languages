@@ -22,13 +22,19 @@ import json
 import logging
 import time
 from collections.abc import AsyncIterator, Callable, Mapping, Sequence
+from dataclasses import replace
 from typing import Any
 
 from voice_engine.adapters import STT, TTS, VAD, Transport, TurnDetector
 from voice_engine.backend_client import BackendClient, VoiceBackend
 from voice_engine.config import Settings
 from voice_engine.context import SessionContext
-from voice_engine.errors import EngineDependencyError, PipelineError, VoiceEngineError
+from voice_engine.errors import (
+    BackendError,
+    EngineDependencyError,
+    PipelineError,
+    VoiceEngineError,
+)
 from voice_engine.flows.corrections import LLMCorrections
 from voice_engine.flows.four_three_two import KIND as FOUR_THREE_TWO_KIND
 from voice_engine.flows.runtime import FourThreeTwoSession, ProtocolPlan
@@ -41,11 +47,18 @@ from voice_engine.pipecat_adapters import (
     build_detector,
 )
 from voice_engine.pipelines.fork import AudioFork, ForkSettings, build_fork
+from voice_engine.pipelines.live import (
+    LiveFallback,
+    LiveVoicePipeline,
+    build_live_pipeline,
+    realtime_fallback_profile,
+)
 from voice_engine.pipelines.mode_a_cascade import ModeACascadePipeline, PipelineResult
 from voice_engine.pipelines.mode_b_realtime import (
     Engine,
     ModeBRealtimePipeline,
     build_realtime_pipeline,
+    profile_api,
     select_engine,
 )
 from voice_engine.turn import SpeechOutput, TurnPolicy
@@ -156,6 +169,44 @@ def _build_protocol_session(
     return protocol, output
 
 
+def _realtime_fallback_factory(
+    *,
+    context: SessionContext,
+    transport: Transport,
+    settings: Settings,
+    backend: VoiceBackend,
+    vad: VAD | None,
+    fork: AudioFork | None,
+    clock: Callable[[], float] | None,
+) -> Callable[[], LiveFallback]:
+    """Lazy builder of the ``gpt-realtime-2.1`` engine (GPT-Live handshake fallback).
+
+    Built as a closure on purpose: the profile and the adapters are only resolved
+    when the Live handshake has actually failed, so a healthy deployment never
+    reads the fallback model nor imports the Realtime path's dependencies.
+    """
+
+    def build() -> LiveFallback:
+        profile = realtime_fallback_profile(settings)
+        logger.warning(
+            "session %s: running the gpt-realtime-2.1 fallback (model=%s)",
+            context.session_id,
+            profile.model,
+        )
+        return build_realtime_pipeline(
+            context=context,
+            transport=transport,
+            settings=settings,
+            backend=backend,
+            profile=profile,
+            vad=vad,
+            fork=fork,
+            clock=clock,
+        )
+
+    return build
+
+
 def build_pipeline(
     *,
     context: SessionContext,
@@ -174,16 +225,21 @@ def build_pipeline(
     clock: Callable[[], float] | None = None,
     protocol: FourThreeTwoSession | None = None,
     protocol_plan: ProtocolPlan | None = None,
-) -> ModeACascadePipeline | ModeBRealtimePipeline:
+    realtime_api: str | None = None,
+) -> ModeACascadePipeline | ModeBRealtimePipeline | LiveVoicePipeline:
     """Wire the engine the session asked for (A or B) — one builder, no reload.
 
     Every injected argument is an override for the tests; production passes only
     ``context``/``transport``/``settings``/``backend`` and the adapters are built
     here.  The engine comes from the session context (``engine`` →
-    ``mode_b_realtime.select_engine``): Mode B is a *server-side* session with
-    ``{OPENAI_BASE_URL}/realtime`` (ADR-009), and when its key or its budget
-    profile is missing the worker degrades to the cascade of Mode A instead of
-    failing a learner who is already in the room.
+    ``mode_b_realtime.select_engine``): Mode B is a *server-side* session, either
+    the GPT-Live bridge (``{OPENAI_BASE_URL}/live/sessions``, preferred when the
+    ``realtime`` profile declares ``api: live``) or the ``gpt-realtime-2.1``
+    bridge of ``{OPENAI_BASE_URL}/realtime`` (ADR-009); the cascade (Mode A) is
+    the legacy/fallback engine.  When the key or the budget profile is missing the
+    worker degrades to the cascade instead of failing a learner who is already in
+    the room, and a GPT-Live handshake that never completes falls back to the
+    Realtime bridge with the reason logged.
 
     T5.3: a ``four_three_two`` session gets the protocol wired into the cascade —
     ``FourThreeTwoSession`` over the same fork, backend, TTS, room data channel
@@ -192,6 +248,10 @@ def build_pipeline(
     session is built here, the topic plan comes from ``protocol_plan``; while no
     plan has reached the worker the pipeline keeps the standard tutor (the plan
     transport is the remaining deployment item of ``.work/roadmap/T5.3.md``).
+
+    ``realtime_api`` is the test seam of the engine preference: production leaves
+    it ``None`` so :func:`select_engine` reads ``realtime.api`` from
+    ``config/providers.yaml``.
     """
     # T4.2: one audio fork for the session, whichever engine runs it.  Mode A
     # pushes frames through it; Mode B hands it the assembled turn.
@@ -200,8 +260,44 @@ def build_pipeline(
         resolved_fork = build_fork(
             session_id=context.session_id, sink=backend, settings=ForkSettings.from_env()
         )
-    selection = select_engine(context, settings=settings)
+    selection = select_engine(context, settings=settings, api=realtime_api)
+    if selection.engine is Engine.LIVE:
+        if context.kind == FOUR_THREE_TWO_KIND:
+            logger.warning(
+                "4/3/2 session %s runs on the GPT-Live engine; the protocol drives the "
+                "cascade only, so the standard full-duplex tutor handles this room",
+                context.session_id,
+            )
+        logger.info(
+            "session %s: engine live (%s)",
+            context.session_id,
+            selection.reason or "providers.yaml realtime profile",
+        )
+        return build_live_pipeline(
+            context=context,
+            transport=transport,
+            settings=settings,
+            backend=backend,
+            vad=vad,
+            fork=resolved_fork,
+            fallback=_realtime_fallback_factory(
+                context=context,
+                transport=transport,
+                settings=settings,
+                backend=backend,
+                vad=vad,
+                fork=resolved_fork,
+                clock=clock,
+            ),
+            clock=clock,
+        )
     if selection.engine is Engine.REALTIME:
+        # With a BYOK profile (`api: live`) the `realtime` profile no longer
+        # carries the Realtime model/turn detection: forcing the Realtime bridge
+        # with `EP_VOICE_ENGINE=realtime` must read its `alt` entry instead.
+        realtime_profile = (
+            realtime_fallback_profile(settings) if profile_api(settings) == "live" else None
+        )
         if context.kind == FOUR_THREE_TWO_KIND:
             logger.warning(
                 "4/3/2 session %s runs on Mode B; the protocol drives the cascade only, "
@@ -213,11 +309,12 @@ def build_pipeline(
             transport=transport,
             settings=settings,
             backend=backend,
+            profile=realtime_profile,
             vad=vad,
             fork=resolved_fork,
             clock=clock,
         )
-    if selection.fallback:
+    if selection.degraded:
         logger.warning(
             "session %s asked for engine %s but runs %s: %s",
             context.session_id,
@@ -293,6 +390,52 @@ def build_pipeline(
     )
 
 
+async def resolve_provider_settings(settings: Settings, backend: VoiceBackend) -> Settings:
+    """Fill the empty provider keys from the backend BYOK store (plan §1/§4).
+
+    The backend owns the effective keys (database > environment, §0 decision 7) and
+    exposes them to the worker through ``GET /internal/providers/keys``.  The worker
+    only asks when its own environment cannot run the session, and the answer is
+    cached per process by :class:`~voice_engine.backend_client.BackendClient`.
+    Values are never logged: the log line names which providers became available.
+    A backend that does not implement the route (older deployment) or is
+    unreachable leaves the placeholder settings untouched — the same graceful
+    degradation the engine selection already applies.
+    """
+    if settings.openai_api_key and settings.openrouter_api_key:
+        return settings
+    fetch = getattr(backend, "fetch_provider_keys", None)
+    if fetch is None:
+        logger.debug("the backend client does not expose provider keys: using the environment")
+        return settings
+    try:
+        keys = await fetch()
+    except BackendError as error:
+        logger.warning("could not read the provider keys from the backend: %s", error)
+        return settings
+    if not isinstance(keys, Mapping):
+        return settings
+    openai_key = str(keys.get("openai") or "").strip()
+    openrouter_key = str(keys.get("openrouter") or "").strip()
+    resolved_openai = settings.openai_api_key or openai_key
+    resolved_openrouter = settings.openrouter_api_key or openrouter_key
+    if (
+        resolved_openai == settings.openai_api_key
+        and resolved_openrouter == settings.openrouter_api_key
+    ):
+        return settings
+    logger.info(
+        "provider keys resolved from the backend: openai=%s openrouter=%s",
+        "backend" if resolved_openai != settings.openai_api_key else "worker",
+        "backend" if resolved_openrouter != settings.openrouter_api_key else "worker",
+    )
+    return replace(
+        settings,
+        openai_api_key=resolved_openai,
+        openrouter_api_key=resolved_openrouter,
+    )
+
+
 async def run_session(
     session_id: str,
     *,
@@ -301,7 +444,13 @@ async def run_session(
     backend: VoiceBackend,
     **overrides: Any,
 ) -> PipelineResult:
-    """Fetch the context, verify the prefix and run one session to its end."""
+    """Fetch the context, verify the prefix and run one session to its end.
+
+    The provider keys are resolved first (environment or backend BYOK store), so
+    the engine selection already sees a key a BYOK deployment never put in the
+    worker's environment.
+    """
+    settings = await resolve_provider_settings(settings, backend)
     context = await backend.get_context(session_id)
     context.verify_prefix()
     logger.info(
