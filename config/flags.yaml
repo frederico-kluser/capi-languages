@@ -19,7 +19,17 @@ srs:
 #            (uma chamada por turno no perfil barato: ~US$ 0,008 por sessão de 20 turnos com `voice_fast`
 #            contra ~US$ 0,25 com `diagnostic_frontier`). Sem as chaves o código usa `true`/`voice_fast`.
 reinjection: {targets_per_session: [3, 5], mastered_threshold: 0.85, include_words: false, words_per_session: 2, detector_profile: voice_fast, enabled: true}
-insights: {version: 1, dedup_similarity: 0.88, max_patterns: 3, max_collocations: 3, cards: [3, 6], activities: [2, 4]}
+insights:
+  version: 1                        # v1 (texto) é o default; a v2 multimodal corre pelo evento
+                                    # session.audit_complete e pelo worker insights_v2 (prompt A.3 +
+                                    # addendum em código até à revisão do Apêndice A, T6.3)
+  dedup_similarity: 0.88
+  max_patterns: 3
+  max_collocations: 3
+  cards: [3, 6]
+  activities: [2, 4]
+  ewma_alpha: 0.3                   # T6.3: suavização do ewma_mastery (revisões + uso espontâneo)
+  max_pronunciation_findings: 8     # T6.3: teto de achados fonéticos (o schema não tem maxItems)
 search:
   vector_weight: 0.7
   fts_weight: 0.3
@@ -40,5 +50,19 @@ word_game:
   slow_replay_speed: 0.75
   tiers_stability_days: {learning: 3, mastered: 21}   # < 3 aprendendo · 3–21 consolidando · ≥ 21 dominada
   distractors: {pool_size: 8, listen_max_ipa_edit: 2, prefer_user_bank: true, exclude_homophones: true, drop_after_ambiguous_reports: 2}
-  pronunciation: {enabled: false, affects_rating: false, min_word_precision_to_affect: 0.80}   # upgrade T6.5
+  pronunciation: {enabled: false, affects_rating: false, min_word_precision_to_affect: 0.80,
+                  engine: capt_primary}   # passo 3 opcional (T6.5); nota indicativa (ADR-012/ADR-035)
+# rationale: T7.3 — a ponte é opt-in; o código lê este bloco e as EP_ANKI_* (env) têm precedência.
+#            `api_key` só existe no ambiente (segredo), nunca no YAML.
+anki:
+  enabled: false
+  base_url: http://127.0.0.1:8765   # headless: http://127.0.0.1:8766/api
+  note_type: "EP Spoken Card"
+  deck: "English::Spoken"
+  mining_deck: "English::Mining"
+  vocab_deck: "English::Vocabulary"
+  export_on_create: true
+  import_reviews: true
+  timeout_s: 10
+  max_retries: 2
 audio_retention_days: 90
