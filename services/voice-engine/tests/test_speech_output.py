@@ -8,8 +8,8 @@ from collections.abc import AsyncIterator
 import pytest
 
 from tests.fakes import (
-    BlockingTTS,
     BlockingTransport,
+    BlockingTTS,
     FakeTransport,
     FakeTTS,
     wait_until,
