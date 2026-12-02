@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+
 from capt_local.align import align
 from capt_local.gop import PhonemeScore, _softscore, score_phonemes, softscore
 from capt_local.model import PhonemeInference

@@ -5,6 +5,7 @@ from __future__ import annotations
 import uuid
 
 import pytest
+
 from capt_local.assess import LocalCaptAssessor
 from capt_local.config import Settings
 from capt_local.errors import AssessmentError

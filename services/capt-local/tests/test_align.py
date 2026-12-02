@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+
 from capt_local.align import align, token_ids_for
 from tests.fakes import BLANK_ID, VOCAB, frames, log_probs_matrix, vocab_index
 

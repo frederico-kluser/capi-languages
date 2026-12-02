@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+
 from capt_local.config import (
     DEFAULT_MAX_AUDIO_BYTES,
     DEFAULT_MISPRONUNCIATION_BELOW,

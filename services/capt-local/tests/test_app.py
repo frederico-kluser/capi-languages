@@ -6,6 +6,8 @@ from collections.abc import Callable
 
 import httpx
 import pytest
+from fastapi import FastAPI
+
 from capt_local.app import Readiness, create_app
 from capt_local.config import Settings
 from capt_local.errors import (
@@ -14,7 +16,6 @@ from capt_local.errors import (
     G2PUnavailableError,
     ModelUnavailableError,
 )
-from fastapi import FastAPI
 from tests.fakes import FailingAssessor, FakeAssessor, canonical_evidence, tone_wav
 
 

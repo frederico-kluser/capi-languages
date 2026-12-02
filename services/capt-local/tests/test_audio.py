@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+
 from capt_local.audio import decode_wav, duration_ms
 from capt_local.errors import AudioFormatError
 from tests.fakes import tone_wav, wav_with

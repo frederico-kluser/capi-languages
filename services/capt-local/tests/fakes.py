@@ -14,6 +14,7 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 import numpy as np
+
 from capt_local.config import DEFAULT_MODEL_ID, DEFAULT_SAMPLE_RATE
 from capt_local.g2p import tokenize_words
 from capt_local.model import PhonemeInference
