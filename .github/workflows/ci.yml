@@ -108,15 +108,40 @@ jobs:
   secrets:
     name: Secret scan
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          # The full-history scan below reads every commit of the branch.
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+      - name: Secret scan (event range; comments the pull request)
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: ${{ github.workspace }}/.gitleaks.toml
+          GITLEAKS_VERSION: "8.24.3"
           GITLEAKS_ENABLE_SUMMARY: "false"
+      # gitleaks-action only reads the range of the triggering event (one commit
+      # on a squash push, the PR commits on a pull request).  This second pass
+      # reads the whole history, which is what "secrets out of git" means: a key
+      # added and removed between two runs still fails the gate.
+      # The release is pinned by version *and* SHA-256 so a tampered asset never
+      # executes; update both together.
+      - name: Secret scan (whole history)
+        env:
+          GITLEAKS_VERSION: "8.24.3"
+          GITLEAKS_SHA256: "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c"
+        run: |
+          set -euo pipefail
+          asset="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLO "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${asset}"
+          echo "${GITLEAKS_SHA256}  ${asset}" | sha256sum -c -
+          tar -xzf "${asset}" gitleaks
+          ./gitleaks git --config "${GITHUB_WORKSPACE}/.gitleaks.toml" \
+            --redact --verbose --no-banner --log-opts="--all" "${GITHUB_WORKSPACE}"
 
   postgres:
     name: PostgreSQL (migration, hybrid search, triggers)

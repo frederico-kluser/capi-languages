@@ -1,0 +1,31 @@
+# Gitleaks configuration of english-project (ROADMAP §7 T9.2).
+#
+# The CI `secrets` job scans twice with this file: the event range through
+# gitleaks-action (so a pull request gets the comment) and the **whole history**
+# through the pinned gitleaks binary (`gitleaks git --log-opts=--all`), because
+# the action only reads the range the triggering event hands it.
+#
+# Policy: extend the upstream default rules — do not replace them — and allowlist
+# only documented placeholders and local-development defaults that are not
+# credentials.  Never allowlist a whole path (a test file is not a reason to stop
+# looking): a real key pasted into a test must still fail the scan.
+title = "english-project — secret scan (ROADMAP §7 T9.2)"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Documented placeholders of .env.example, settings defaults and CI fixtures"
+regexes = [
+  '''CHANGE_ME_[A-Z0-9_]+''',
+  '''dev-service-token''',
+  '''ci-only-secret-key-long-enough-for-validation''',
+  '''minioadmin''',
+]
+
+[[allowlists]]
+description = "Synthetic credentials of the offline test suite (fake provider keys)"
+regexes = [
+  '''sk-test-[A-Za-z0-9_-]+''',
+  '''sk-or-v1-test-[A-Za-z0-9_-]+''',
+]

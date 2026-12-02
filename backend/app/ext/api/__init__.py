@@ -35,6 +35,7 @@ PUBLIC_MODULES: tuple[str, ...] = (
     "anki",  # T7.3
     "drills",  # T6.4
     "episode",  # T7.4
+    "privacy",  # T9.2 · retention policy and erase-my-audios
 )
 
 #: ``/internal/*`` routers, authenticated with ``EP_SERVICE_TOKEN``.

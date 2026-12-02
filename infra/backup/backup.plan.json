@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "task": "T9.2",
+  "reviewed_at": "2026-12-02",
+  "description": "Daily backup of the english-project deployment: PostgreSQL custom dump plus the audio object store, with retention and an offline restore-verification drill.",
+  "sources": {
+    "postgres": {
+      "format": "custom",
+      "command_direct": "pg_dump --format=custom --no-owner --no-privileges --username={POSTGRES_USER} --host={PGHOST} --port={PGPORT} --dbname={POSTGRES_DB}",
+      "command_docker": "docker exec -i {EP_PG_CONTAINER} pg_dump --format=custom --no-owner --no-privileges --username={POSTGRES_USER} --dbname={POSTGRES_DB}",
+      "restore_command": "pg_restore --format=custom --clean --if-exists --no-owner --no-privileges --username={POSTGRES_USER} --host={PGHOST} --port={PGPORT} --dbname={target_db} {dump}",
+      "verify": ["PGDMP header", "pg_restore --list when the client is installed"]
+    },
+    "audio": {
+      "modes": ["mirror", "tar"],
+      "command_mirror": "mc mirror --quiet epbackup/{MINIO_BUCKET} {dest}/minio",
+      "command_tar": "tar -C {EP_MINIO_DATA_PARENT} -czf {dest}/audio.tar.gz {EP_MINIO_DATA_NAME}",
+      "restore_mirror": "mc mirror --quiet {backup}/minio epbackup/{MINIO_BUCKET}",
+      "restore_tar": "tar -C {EP_MINIO_DATA_PARENT} -xzf {backup}/audio.tar.gz",
+      "manifest": "audio-manifest.json",
+      "preserved_families": [
+        "cards/",
+        "words/",
+        "scripts/",
+        "episodes/",
+        "dossiers/",
+        "human/"
+      ]
+    }
+  },
+  "retention": {
+    "daily_keep": 14,
+    "weekly_keep": 8
+  },
+  "restore": {
+    "drill_database": "ep_restore_drill",
+    "drop_command": "psql --dbname=postgres --username={POSTGRES_USER} --host={PGHOST} --port={PGPORT} --no-psqlrc --command='DROP DATABASE IF EXISTS {target_db}'",
+    "create_command": "psql --dbname=postgres --username={POSTGRES_USER} --host={PGHOST} --port={PGPORT} --no-psqlrc --command='CREATE DATABASE {target_db}'",
+    "count_command": "psql --dbname={target_db} --username={POSTGRES_USER} --host={PGHOST} --port={PGPORT} --no-psqlrc --tuples-only --no-align --command='{sql}'"
+  },
+  "required_env": ["BACKUP_DIR", "POSTGRES_DB", "POSTGRES_USER"],
+  "verification": [
+    "sqlite ep fixture roundtrip",
+    "audio manifest sha256 roundtrip with tamper detection",
+    "PGDMP header of the produced dump",
+    "pg_restore --list when the client is installed",
+    "retention keeps today and one copy per ISO week"
+  ]
+}

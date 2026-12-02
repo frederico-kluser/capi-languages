@@ -385,6 +385,17 @@ def shadowing_segment(excerpt: Excerpt) -> str:
     return f"drill-shadowing-{digest}"
 
 
+def shadowing_take_segment(excerpt: Excerpt, user_id: int) -> str:
+    """``{card}`` of a drill take, scoped to the learner who recorded it (T9.2).
+
+    The T9.2 "apagar meus áudios" call erases the raw recordings of one learner;
+    a take key without the owner would be unattributable, so the drill take
+    carries ``-u<user_id>`` while the reference audio of the excerpt keeps the
+    original content-addressed segment (it is paid TTS, not a recording).
+    """
+    return f"{shadowing_segment(excerpt)}-u{int(user_id)}"
+
+
 # --------------------------------------------------------------------------- #
 # Minimal-pair content
 # --------------------------------------------------------------------------- #
@@ -773,10 +784,21 @@ def capt_http_error(error: CaptError) -> HTTPException:
     return HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(error))
 
 
-async def record_take(excerpt: Excerpt, data: bytes, content_type: str) -> tuple[str, str]:
+async def record_take(
+    excerpt: Excerpt,
+    data: bytes,
+    content_type: str,
+    *,
+    user_id: int | None = None,
+) -> tuple[str, str]:
     """Store the learner's last take under the §3.9 layout; return (key, URL)."""
     store = get_audio_store()
-    key = take_key(shadowing_segment(excerpt), str(uuid.uuid4()))
+    segment = (
+        shadowing_take_segment(excerpt, user_id)
+        if user_id is not None
+        else shadowing_segment(excerpt)
+    )
+    key = take_key(segment, str(uuid.uuid4()))
     await store.put(
         key,
         data,
@@ -1341,7 +1363,6 @@ async def evaluate_shadowing(
     takes: Annotated[int, Form(ge=1, le=12)] = 1,
 ) -> ShadowingEvaluationOut:
     """Record the last take and compare it through the T5.1 CAPT path."""
-    del user  # the drill take is not tied to a persisted session/card
     if audio is None:
         raise HTTPException(status_code=HTTP_422_UNPROCESSABLE, detail="audio is required")
     if audio.size is not None and audio.size > MAX_AUDIO_BYTES:
@@ -1372,7 +1393,7 @@ async def evaluate_shadowing(
             ),
         )
     take_key_value, take_url = await record_take(
-        excerpt, data, audio.content_type or "audio/wav"
+        excerpt, data, audio.content_type or "audio/wav", user_id=user.id
     )
     try:
         client = get_capt_client()
@@ -1543,6 +1564,7 @@ __all__ = [
     "set_tts_service",
     "shadowing_protocol",
     "shadowing_segment",
+    "shadowing_take_segment",
     "shadowing_window",
     "split_sentences",
     "target_word_evidence",
