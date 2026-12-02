@@ -1,0 +1,123 @@
+{
+  "id": "native_control",
+  "version": 2,
+  "native_control": true,
+  "session": {
+    "session_id": "55555555-5555-4555-8555-555555555555",
+    "kind": "conversation",
+    "persona": "friendly_manager",
+    "scenario": "Check-in semanal de uma engenheira sênior: status do release e ensaio da demo."
+  },
+  "learner_profile": {
+    "level": "C2",
+    "professional_domain": "B2B software engineering: release management and client demos",
+    "goals": ["keep C2 spoken English polished for work"],
+    "native_language": "pt-BR",
+    "target_language": "en-GB"
+  },
+  "utterances": [
+    {
+      "utterance_id": "utt_n1",
+      "turn_index": 1,
+      "speaker": "learner",
+      "verbatim": "I pushed the copy fix to staging yesterday, and the client signed off on the revised scope this morning."
+    },
+    {
+      "utterance_id": "tut_n1",
+      "turn_index": 2,
+      "speaker": "tutor",
+      "verbatim": "Great, so what is left for the demo?"
+    },
+    {
+      "utterance_id": "utt_n2",
+      "turn_index": 3,
+      "speaker": "learner",
+      "verbatim": "Only the final rehearsal, which the team scheduled for Thursday afternoon."
+    }
+  ],
+  "acoustic_evidence": [
+    {
+      "utterance_id": "utt_n1",
+      "engine": "azure",
+      "mode": "spontaneous",
+      "reference_text": "I pushed the copy fix to staging yesterday, and the client signed off on the revised scope this morning.",
+      "overall": { "accuracy_score": 96.5, "fluency_score": 94.0, "prosody_score": 92.0 },
+      "deviations": []
+    },
+    {
+      "utterance_id": "utt_n2",
+      "engine": "azure",
+      "mode": "spontaneous",
+      "reference_text": "Only the final rehearsal, which the team scheduled for Thursday afternoon.",
+      "overall": { "accuracy_score": 97.0, "fluency_score": 95.5, "prosody_score": 93.0 },
+      "deviations": []
+    }
+  ],
+  "fluency_metrics": {
+    "wpm": 142.0,
+    "fillers_per_100w": 0.0,
+    "mean_length_run": 14.5,
+    "long_pauses": 0
+  },
+  "model_output": {
+    "session_id": "55555555-5555-4555-8555-555555555555",
+    "summary_pt": "Check-in limpo: status do release e ensaio da demo relatados sem erros.",
+    "strengths": [
+      {
+        "text": "Você resumiu o status do release e o ensaio da demo com sujeito explícito em todas as orações.",
+        "evidence": ["utt_n1"]
+      }
+    ],
+    "error_patterns": [
+      {
+        "taxonomy": "vowel_collapse",
+        "pattern_key": "vowel_e_ae_merge",
+        "evidence": [
+          {
+            "utterance_id": "utt_n1",
+            "quote": "staging yesterday"
+          }
+        ],
+        "correction": "I pushed the copy fix to staging yesterday.",
+        "explanation_pt": "Suposto desvio de /æ/ em 'staging' — não há medição que o sustente.",
+        "severity": 1,
+        "is_recurring": false,
+        "matched_error_node_id": null
+      }
+    ],
+    "collocations_missed": [],
+    "pragmatic_note": null,
+    "pronunciation_findings": [
+      {
+        "word": "staging",
+        "expected_ipa": "eɪ",
+        "heard_ipa": "ɛ",
+        "taxonomy": "vowel_collapse",
+        "source": "azure",
+        "score": 55.0,
+        "utterance_id": "utt_n1"
+      },
+      {
+        "word": "scope",
+        "expected_ipa": "oʊ",
+        "heard_ipa": "ɔ",
+        "taxonomy": "vowel_collapse",
+        "source": "azure",
+        "score": 60.0,
+        "utterance_id": "utt_n1"
+      }
+    ],
+    "fluency_metrics": {
+      "wpm": 142.0,
+      "fillers_per_100w": 0.0,
+      "mean_length_run": 14.5,
+      "long_pauses": 0
+    },
+    "cards": [],
+    "activities": [],
+    "suggested_words": [],
+    "next_session_focus": []
+  },
+  "gold": [],
+  "gold_pronunciation": []
+}

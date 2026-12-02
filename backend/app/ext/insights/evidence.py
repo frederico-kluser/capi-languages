@@ -43,9 +43,19 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.ext.core import config as ext_config
 from app.ext.db.models import ErrorNode, Utterance, VoiceSession
 from app.ext.db.search import find_similar_error_nodes
+from app.ext.insights import acoustic as acoustic_evidence
 from app.ext.insights.contracts import insight_limits, insights_schema
-from app.ext.insights.errors import InsightsConfigError, InsightsEvidenceError
+from app.ext.insights.errors import (
+    InsightsConfigError,
+    InsightsEvidenceError,
+)
 from app.ext.insights.llm import default_router
+from app.ext.insights.mastery import (
+    MasteryChange,
+)
+from app.ext.insights.mastery import (
+    mastered_threshold as read_mastered_threshold,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -206,6 +216,10 @@ class EvidenceBundle:
     activity_map: Mapping[str, Any] = field(default_factory=dict)
     fluency_metrics: Mapping[str, Any] = field(default_factory=dict)
     limits: Mapping[str, Any] = field(default_factory=dict)
+    version: int = 1
+    acoustic: tuple[acoustic_evidence.AcousticUtterance, ...] = ()
+    mastery_changes: tuple[MasteryChange, ...] = ()
+    mastered_threshold: float | None = None
 
     # -- views -------------------------------------------------------------
     def learner_utterances(self) -> tuple[UtteranceEvidence, ...]:
@@ -228,10 +242,37 @@ class EvidenceBundle:
                 return item
         return None
 
+    def acoustic_index(self) -> acoustic_evidence.AcousticIndex:
+        """Measured acoustic evidence indexed by ``utterance_id`` (v2, P3)."""
+        return acoustic_evidence.AcousticIndex.from_utterances(self.acoustic)
+
+    def mastery_ceiling(self) -> float:
+        """The configured "mastered" ceiling of the error graph (T6.3).
+
+        Resolved lazily: the canonical ``flags.yaml`` value is read on use, never
+        frozen into the class definition at import time.
+        """
+        if self.mastered_threshold is None:
+            return read_mastered_threshold()
+        return float(self.mastered_threshold)
+
+    def _movement(self) -> dict[str, MasteryChange]:
+        return {change.node_id: change for change in self.mastery_changes}
+
+    def node_payload(self, node: ErrorNodeEvidence) -> dict[str, Any]:
+        """One error node as the prompt sees it (v2 adds the mastery movement)."""
+        payload = node.as_dict()
+        if self.version >= 2:
+            change = self._movement().get(node.id)
+            payload["mastered"] = node.ewma_mastery > self.mastery_ceiling()
+            payload["mastery_movement"] = None if change is None else change.as_dict()
+        return payload
+
     # -- contract for the prompt -------------------------------------------
-    def prompt_payload(self) -> dict[str, Any]:
+    def prompt_payload(self, *, version: int | None = None) -> dict[str, Any]:
         """The single JSON document handed to the model after the system prompt."""
-        return {
+        resolved = self.version if version is None else int(version)
+        payload: dict[str, Any] = {
             "session": {
                 "session_id": self.session_id,
                 "kind": self.kind,
@@ -240,15 +281,30 @@ class EvidenceBundle:
             },
             "learner_profile": self.learner_profile.as_dict(),
             "utterances": [item.as_dict() for item in self.utterances],
-            "existing_error_nodes": [node.as_dict() for node in self.similar_error_nodes],
+            "existing_error_nodes": [
+                self.node_payload(node) for node in self.similar_error_nodes
+            ],
             "taxonomy": dict(self.taxonomy),
             "activity_map": dict(self.activity_map),
             "fluency_metrics": dict(self.fluency_metrics),
             "limits": dict(self.limits),
         }
+        if resolved >= 2:
+            payload["version"] = 2
+            keep = int(self.limits.get("acoustic_max_deviations", 0) or 0) or None
+            payload["acoustic_evidence"] = acoustic_evidence.prompt_payload(
+                self.acoustic, max_deviations=keep
+            )
+            payload["mastery"] = {
+                "threshold": round(self.mastery_ceiling(), 3),
+                "changes": [change.as_dict() for change in self.mastery_changes],
+            }
+        return payload
 
-    def prompt_json(self) -> str:
-        return json.dumps(self.prompt_payload(), ensure_ascii=False, indent=2)
+    def prompt_json(self, *, version: int | None = None) -> str:
+        return json.dumps(
+            self.prompt_payload(version=version), ensure_ascii=False, indent=2
+        )
 
     # -- database-free constructor (eval harness, tests) --------------------
     @classmethod
@@ -299,6 +355,21 @@ class EvidenceBundle:
         )
         keys = ext_config.taxonomy_keys()
         metrics = payload.get("fluency_metrics") or compute_fluency_metrics(())
+        version = int(payload.get("version") or 1)
+        if version not in {1, 2}:
+            raise InsightsEvidenceError(f"evidence fixture version {version} is not supported")
+        acoustic = tuple(
+            acoustic_evidence.AcousticUtterance.from_mapping(item)
+            for item in (payload.get("acoustic_evidence") or ())
+            if isinstance(item, Mapping)
+        )
+        mastery = payload.get("mastery") or {}
+        mastery_changes = tuple(
+            MasteryChange.from_mapping(item)
+            for item in (mastery.get("changes") or ())
+            if isinstance(item, Mapping)
+        )
+        threshold = mastery.get("threshold")
         return cls(
             session_id=session_id,
             user_id=int(payload.get("user_id") or 0),
@@ -312,6 +383,10 @@ class EvidenceBundle:
             activity_map=dict(keys.get("activities") or {}),
             fluency_metrics=dict(metrics),
             limits=insight_limits(),
+            version=version,
+            acoustic=acoustic,
+            mastery_changes=mastery_changes,
+            mastered_threshold=None if threshold is None else float(threshold),
         )
 
 
@@ -475,6 +550,27 @@ async def _load_session(session: AsyncSession, session_id: uuid.UUID | str) -> V
     return row
 
 
+async def session_has_learner_evidence(
+    session: AsyncSession, session_id: uuid.UUID | str
+) -> bool:
+    """True when the session has at least one citable learner turn (v2 pre-check).
+
+    The v2 worker checks this *before* applying the review-driven mastery movement:
+    a session with nothing to synthesize must not commit a mastery update that no
+    persisted insight will ever mark as applied. Raises
+    :class:`InsightsEvidenceError` for a session that does not exist, exactly like
+    :func:`build_evidence`.
+    """
+    row = await _load_session(session, session_id)
+    statement = select(Utterance.transcript_verbatim).where(
+        Utterance.session_id == row.id,
+        Utterance.speaker == "learner",
+        Utterance.transcript_verbatim.is_not(None),
+    )
+    texts = (await session.execute(statement)).scalars().all()
+    return any(str(text or "").strip() for text in texts)
+
+
 async def build_evidence(
     session: AsyncSession,
     session_id: uuid.UUID | str,
@@ -482,14 +578,23 @@ async def build_evidence(
     learner_profile: LearnerProfile | Mapping[str, Any] | None = None,
     router: Any | None = None,
     similar_limit: int = SIMILAR_NODES,
+    version: int = 1,
+    mastery_changes: Sequence[MasteryChange] = (),
+    mastered_threshold: float | None = None,
 ) -> EvidenceBundle:
     """Assemble the evidence payload of one session (ROADMAP §7 T3.5, criterion 1).
+
+    ``version=2`` adds the multimodal evidence of T6.3: the persisted acoustic
+    evidence of every turn (enabled engines only) and the mastery movement applied
+    by this synthesis. v1 stays byte-for-byte the text-only bundle.
 
     Raises :class:`InsightsEvidenceError` when the session does not exist; a session
     with no verbatim learner turn yields a bundle with an empty
     :meth:`EvidenceBundle.learner_utterances`, which the worker treats as "nothing
     to synthesize" instead of an error.
     """
+    if version not in {1, 2}:
+        raise InsightsConfigError(f"insights evidence version {version} is not supported")
     row = await _load_session(session, session_id)
     statement = (
         select(Utterance)
@@ -527,6 +632,20 @@ async def build_evidence(
         raise InsightsConfigError(
             "content/taxonomy/keys.yaml must define 'taxonomy' and 'activities' maps"
         )
+    acoustic: tuple[acoustic_evidence.AcousticUtterance, ...] = ()
+    threshold = None if mastered_threshold is None else float(mastered_threshold)
+    if version >= 2:
+        # Pronunciation is a property of the learner's own speech: never load an
+        # acoustic payload from a tutor/other turn into the citable evidence.
+        measured = acoustic_evidence.load_acoustic_evidence(
+            [turn for turn in turns if turn.speaker == "learner"]
+        )
+        # A turn without a verbatim transcript is not citable, so its measurement
+        # cannot anchor anything (P3 + the quote rule): keep the payload honest.
+        citable = {item.utterance_id for item in utterances}
+        acoustic = tuple(
+            item for item in measured if item.utterance_id in citable
+        )
     return EvidenceBundle(
         session_id=str(row.id),
         user_id=row.user_id,
@@ -540,6 +659,10 @@ async def build_evidence(
         activity_map=dict(activities),
         fluency_metrics=compute_fluency_metrics(turns),
         limits=insight_limits(),
+        version=version,
+        acoustic=acoustic,
+        mastery_changes=tuple(mastery_changes),
+        mastered_threshold=threshold,
     )
 
 
@@ -556,5 +679,6 @@ __all__ = [
     "cosine_similarity",
     "normalise_text",
     "rank_error_nodes",
+    "session_has_learner_evidence",
     "tokens",
 ]

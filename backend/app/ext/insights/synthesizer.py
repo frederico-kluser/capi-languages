@@ -1,11 +1,14 @@
-"""Structured call to the diagnostic profile (ROADMAP §4.1, §7 T3.5, Appendix A.3).
+"""Structured call to the diagnostic profile (ROADMAP §4.1, §7 T3.5/T6.3, A.3).
 
 The synthesizer is a single ``structured()`` call:
 
 * **system message** — the canonical prompt ``content/prompts/synthesizer.txt``,
   generated from ROADMAP Appendix A.3 by ``scripts/roadmap_sync.py``. The prompt is
   read on every call (never cached in code) so a ``--write`` regeneration is
-  picked up without a restart;
+  picked up without a restart. The v2 (multimodal) call appends
+  :data:`MULTIMODAL_ADDENDUM` to that same canonical text: the A.3 revision that
+  folds it into the block is proposed in ``.work/roadmap/T6.3.md``, and until it is
+  accepted no canonical file is edited. v1 sends the canonical text byte-for-byte;
 * **user message** — the evidence document of :class:`EvidenceBundle`, one JSON
   object, no prose. That is the only session content the model sees;
 * **schema** — ``content/schemas/session_insights.json``, passed verbatim as
@@ -46,6 +49,48 @@ SYNTHESIZER_PROMPT = "synthesizer.txt"
 #: ``schema_name`` sent to the provider (stable across versions of the prompt).
 SCHEMA_NAME = "session_insights"
 
+#: Addendum that turns Appendix A.3 into the multimodal v2 prompt (ROADMAP §7 T6.3).
+#:
+#: Appendix A.3 is a canonical block owned by ``content/prompts/synthesizer.txt``
+#: and this task does not edit canonical files, so the v2 instructions travel as a
+#: documented addendum appended to the canonical text. The paste-ready A.3 revision
+#: (same rules, folded into the block) is in ``.work/roadmap/T6.3.md``.
+MULTIMODAL_ADDENDUM = """
+V2 ADDENDUM — MULTIMODAL EVIDENCE (ROADMAP T6.3; this addendum supersedes every
+statement above that acoustic evidence does not exist).
+
+The input also has:
+(i) "acoustic_evidence": the CAPT measurement of the learner turns, per engine. Each
+    entry is {utterance_id, engine, mode, reference_text, overall, deviations};
+    every deviation is {taxonomy, word, expected_ipa, heard_ipa, score, rule} and
+    its "rule" starts with the canonical pattern_key of its "taxonomy". "overall"
+    has the measured scores.
+(ii) "mastery": {"threshold", "changes"}; a node above "threshold" is mastered.
+
+RULES FOR PRONUNCIATION (they override rules 5 and 7 above):
+16. "pronunciation_findings" may only describe a deviation that is present in
+    "acoustic_evidence" for that exact "utterance_id". Copy "word", "expected_ipa",
+    "heard_ipa", "taxonomy" and "score" from the measured deviation exactly and set
+    "source" to the entry's "engine". Never paraphrase the IPA, never round or
+    recompute the score and never cite an utterance that has no acoustic evidence.
+    A finding without this anchor is invalid and will be dropped. Prefer the lowest
+    scores; three findings are already a rich session.
+17. "error_patterns" may now use pb_epenthesis, pb_palatalization, vowel_collapse
+    and stress_timing, but only from a measured deviation: reuse its canonical
+    pattern_key (the text of "rule" before ":") and cite the utterance_id with a
+    quote copied from the utterance verbatim. The text-detectable taxonomies keep
+    the same rules as before.
+18. A card that repairs an acoustic pattern keeps the measured IPA in "target_ipa"
+    and must be trained by an activity of type "minimal_pairs" or "shadowing" whose
+    "error_pattern_ref" is the same index as the card's. Never attach a phonetic
+    activity to a card that repairs a text pattern.
+19. A mastered node (above "mastery.threshold") is not a weakness any more: do not
+    put it in "next_session_focus" and do not build a card around it.
+20. Never invent a deviation, a score or a phoneme pair; the measurement is the only
+    authority on pronunciation (P3). If "acoustic_evidence" is empty, return
+    "pronunciation_findings": [] and no acoustic error pattern.
+""".strip()
+
 
 @dataclass(frozen=True, slots=True)
 class SynthesisOutcome:
@@ -68,19 +113,45 @@ def default_prompt() -> str:
     return ext_config.read_prompt(SYNTHESIZER_PROMPT)
 
 
+def v2_prompt() -> str:
+    """Appendix A.3 plus :data:`MULTIMODAL_ADDENDUM` (the v2 system prompt)."""
+    canonical = default_prompt().rstrip()
+    if not canonical:
+        raise InsightsSynthesisError("the synthesizer prompt is empty")
+    return f"{canonical}\n\n{MULTIMODAL_ADDENDUM}\n"
+
+
+def default_system_prompt(version: int) -> str:
+    """The system prompt of the requested synthesizer version."""
+    if version >= 2:
+        return v2_prompt()
+    return default_prompt()
+
+
+def _user_content(evidence: EvidenceBundle) -> str:
+    """The user turn: the evidence document plus one line naming its scope."""
+    if evidence.version >= 2:
+        header = (
+            "EVIDENCE (JSON). ``utterances`` is the literal verbatim transcript of the "
+            "session; ``acoustic_evidence`` is the CAPT measurement of the learner's "
+            "turns; ``mastery`` shows how the error graph moved before this synthesis.\n"
+        )
+    else:
+        header = (
+            "EVIDENCE (JSON). ``utterances`` is the verbatim transcript of the session; "
+            "there is no acoustic evidence.\n"
+        )
+    return header + evidence.prompt_json()
+
+
 def build_messages(evidence: EvidenceBundle, *, prompt: str | None = None) -> list[Any]:
     """System prompt (Appendix A.3) plus the evidence document as the user turn."""
-    system = default_prompt() if prompt is None else prompt
+    system = default_system_prompt(evidence.version) if prompt is None else prompt
     if not system.strip():
         raise InsightsSynthesisError("the synthesizer prompt is empty")
     # Fail before spending money when the canonical profile disappeared (§3.6).
     ext_config.profile(DIAGNOSTIC_PROFILE)
-    content = (
-        "EVIDENCE (JSON). ``utterances`` is the verbatim transcript of the session; "
-        "there is no acoustic evidence.\n"
-        f"{evidence.prompt_json()}"
-    )
-    return [message("system", system), message("user", content)]
+    return [message("system", system), message("user", _user_content(evidence))]
 
 
 def prompt_fingerprint(messages: list[Any]) -> str:
@@ -179,11 +250,14 @@ async def synthesize(
 
 __all__ = [
     "DIAGNOSTIC_PROFILE",
+    "MULTIMODAL_ADDENDUM",
     "SCHEMA_NAME",
     "SYNTHESIZER_PROMPT",
     "SynthesisOutcome",
     "build_messages",
+    "default_system_prompt",
     "default_prompt",
     "prompt_fingerprint",
     "synthesize",
+    "v2_prompt",
 ]
