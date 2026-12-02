@@ -199,6 +199,23 @@ async def upsert_unit_competency(
 
     await db.flush()
 
+    # T7.2 seam (ROADMAP §7 T7.2): a unit competency only stays mastered when the
+    # mastery gate holds — N consistent lesson demonstrations. The gate lives in
+    # the optional extension and is off by default (flags.yaml['cefr']['gates']);
+    # when it is off, or the extension is absent, the EWMA rule above is final.
+    if study_plan_id is not None:
+        try:
+            from app.ext.cefr.gates import apply_unit_mastery_gate  # noqa: PLC0415
+        except ImportError:
+            pass
+        else:
+            await apply_unit_mastery_gate(
+                db,
+                user_id=user_id,
+                study_plan_id=study_plan_id,
+                unit_id=unit_id,
+            )
+
 
 async def get_unit_competencies(
     db: AsyncSession,
