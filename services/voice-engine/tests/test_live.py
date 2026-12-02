@@ -682,9 +682,11 @@ def test_the_realtime_fallback_profile_survives_the_byok_block(tmp_path: Any) ->
     assert profile.model == "gpt-realtime-2.1"
     assert profile.turn_detection == {"type": "semantic_vad", "eagerness": "auto"}
 
-    # The pre-BYOK block is itself the Realtime fallback, unchanged.
+    # The repository catalogue is now the BYOK live block as well: its fallback must
+    # resolve to the ``alt`` Realtime profile, never to the live model itself.
     legacy = realtime_fallback_profile(_settings())
-    assert legacy.model == _live_model(settings=_settings())
+    assert legacy.model == "gpt-realtime-2.1"
+    assert _live_model(settings=_settings()) == "gpt-live-1.1"
 
 
 def test_the_live_fallback_factory_builds_the_realtime_engine(tmp_path: Any) -> None:
