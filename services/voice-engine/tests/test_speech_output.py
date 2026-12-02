@@ -8,6 +8,7 @@ from collections.abc import AsyncIterator
 import pytest
 
 from tests.fakes import (
+    BlockingTTS,
     BlockingTransport,
     FakeTransport,
     FakeTTS,
@@ -73,14 +74,19 @@ async def test_interrupt_without_playback_is_a_noop() -> None:
 
 
 async def test_a_second_answer_after_a_barge_in_plays_normally() -> None:
-    tts = FakeTTS(chunk_chars=20)
+    # The barge-in window has to be deterministic: with a fast fake the whole first
+    # answer can finish before ``wait_until`` observes ``speaking`` (a real race on
+    # the faster CI runner).  ``BlockingTTS`` blocks before the first audio chunk,
+    # so the interrupt below always lands mid-speech.
+    tts = BlockingTTS(chunk_chars=20)
     transport = FakeTransport()
     output = SpeechOutput(tts, transport, buffer_chunks=8, sentence_max_chars=200)
 
     first = asyncio.create_task(output.speak(_deltas("One two three.")))
-    await wait_until(lambda: output.speaking)
+    await asyncio.wait_for(tts.started.wait(), timeout=10.0)
     await output.interrupt()
-    await asyncio.wait_for(first, timeout=2)
+    tts.release.set()
+    await asyncio.wait_for(first, timeout=10.0)
 
     stats = await output.speak(_deltas("Four five six."))
 
