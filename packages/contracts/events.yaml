@@ -23,11 +23,12 @@ events:
   word.enriched:            {producer: word_enrichment, consumers: [words_audio, word_distractors], key: word_id,
                              payload: [word_id]}
   word.ready:               {producer: [words_audio, word_distractors], consumers: [sse], key: word_id, payload: [word_id]}
-  daily.tick:               {producer: "scheduler 05:00 America/Sao_Paulo", consumers: [planner, episode], key: date,
+  daily.tick:               {producer: "scheduler 05:00 America/Sao_Paulo", consumers: [planner, episode, audio_retention], key: date,
                              payload: [date]}
   weekly.tick:              {producer: "scheduler seg 04:00", consumers: [cefr_snapshot, fsrs_optimizer], key: week_start,
                              payload: [week_start]}
   # T8.2 — consumido pelo grupo `cefr_audit`; o produtor (scheduler do 1.º dia, 04:00 America/Sao_Paulo)
-  #        ainda NÃO existe neste checkout: a linha declara o contrato e o job roda por CLI até à T9.2.
+  #        ainda NÃO existe neste checkout: a linha declara o contrato e o job roda por CLI até existir
+  #        um scheduler (issue #18; a T9.2 só agenda backup/retention, ver §R6).
   cefr.audit:               {producer: "scheduler (pending)", consumers: [cefr_audit], key: month,
                              payload: [month]}

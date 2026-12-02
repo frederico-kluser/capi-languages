@@ -65,6 +65,11 @@ anki:
   import_reviews: true
   timeout_s: 10
   max_retries: 2
+# rationale: T9.2 — janela de retenção dos áudios BRUTOS do aluno (`utterances/` e o áudio de `takes/`);
+#            o código lê esta chave, `EP_AUDIO_RETENTION_DAYS` (env) tem precedência e o kill switch
+#            `EP_AUDIO_RETENTION_ENABLED` vive só no ambiente. O "apagar meus áudios" não depende da
+#            janela nem do kill switch. O áudio pago/gerado e os documentos derivados são preservados
+#            (ADR-051, §R6).
 audio_retention_days: 90
 # rationale: T7.2 — snapshot semanal CEFR e mastery gates. `cefr.gates.enabled` fica false até
 #            ativação explícita; desligado, os seams upstream são no-op. As bandas/limiares são
