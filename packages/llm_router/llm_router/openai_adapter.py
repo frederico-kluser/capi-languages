@@ -21,7 +21,7 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 from llm_router._base import ProviderAdapter, elapsed_ms, token_counts
-from llm_router.types import Message, ProviderError, RealtimeToken
+from llm_router.types import LLMConfigurationError, Message, ProviderError, RealtimeToken
 
 #: Mirrors ``OPENAI_BASE_URL`` in ``app.ext.core.settings``.
 DEFAULT_BASE_URL = "https://api.openai.com/v1"
@@ -31,6 +31,31 @@ class OpenAIAdapter(ProviderAdapter):
     """``/responses`` for text, ``/embeddings`` for vectors, ``/realtime`` tokens."""
 
     provider = "openai"
+
+    # -- construction ------------------------------------------------------
+    @classmethod
+    def from_effective_key(
+        cls,
+        *,
+        base_url: str = DEFAULT_BASE_URL,
+        catalog: Mapping[str, Any] | None = None,
+        **kwargs: Any,
+    ) -> OpenAIAdapter:
+        """Build the adapter with the effective key (BYOK database > environment).
+
+        :func:`llm_router.router.build_router` and any worker that needs the
+        adapter directly go through here so a key saved in the site is honoured
+        without a redeploy (plan §2).  The key never leaves the process.
+        """
+        from llm_router._keys import effective_key
+
+        api_key = effective_key("openai")
+        if not api_key:
+            raise LLMConfigurationError(
+                "OPENAI_API_KEY is not configured: save the key in the BYOK screen "
+                "or set the environment fallback (§3.9)"
+            )
+        return cls(api_key=api_key, base_url=base_url, catalog=catalog, **kwargs)
 
     # -- payload -----------------------------------------------------------
     def _completion_path(self, profile: str) -> str:
@@ -123,14 +148,24 @@ class OpenAIAdapter(ProviderAdapter):
     async def embed(
         self, texts: Sequence[str], *, profile: str = "embeddings"
     ) -> list[list[float]]:
-        """Embed ``texts`` in one request, preserving the caller's order."""
+        """Embed ``texts`` in one request, preserving the caller's order.
+
+        When the profile pins ``params.dimensions`` (ADR-010: ``1536`` for the
+        pgvector column) it travels in the body, so ``text-embedding-3-large``
+        (default 3072) is truncated to the index width instead of being
+        silently rejected at insert time.
+        """
         started = time.perf_counter()
         spec = self.spec(profile)
+        params = spec.get("params") or {}
         payload: dict[str, Any] = {
             "model": spec.get("model"),
             "input": list(texts),
             "encoding_format": "float",
         }
+        dimensions = params.get("dimensions")
+        if dimensions is not None:
+            payload["dimensions"] = int(dimensions)
         data = await self._post_json("embeddings", payload, profile=profile)
         rows = data.get("data")
         if not isinstance(rows, list) or len(rows) != len(texts):
