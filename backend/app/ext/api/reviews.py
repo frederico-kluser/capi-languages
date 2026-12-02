@@ -41,7 +41,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import uuid
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Annotated, Any, Final, Literal
@@ -62,6 +62,7 @@ from app.ext.db.models import (
     VoiceSession,
 )
 from app.ext.db.session import session_scope
+from app.ext.grading import rubric as review_rubric
 from app.ext.grading import semantic
 from app.ext.srs import service as srs_service
 from app.ext.srs.cards import as_utc
@@ -141,6 +142,71 @@ def set_transcriber(transcriber: Transcriber | None) -> None:
 def get_transcriber() -> Transcriber | None:
     """The installed transcriber, or ``None`` when the audio cannot be transcribed."""
     return _transcriber
+
+
+# --------------------------------------------------------------------------- #
+# Injected seam of the CAPT→FSRS rubric (ROADMAP §7 T6.2)
+# --------------------------------------------------------------------------- #
+#: A CAPT assessor turns (audio bytes, content type, reference text) into the
+#: canonical ``acoustic_evidence`` of T5.1 for that take.
+CaptAssessor = Callable[[bytes, str, str], Awaitable[Mapping[str, Any]]]
+
+_capt_assessor: CaptAssessor | None = None
+
+
+def set_capt_assessor(assessor: CaptAssessor | None) -> None:
+    """Install the CAPT assessor of the review path (T6.2 integration seam).
+
+    The production wiring is one line at startup::
+
+        set_capt_assessor(rubric.sync_takes_assessor())
+
+    Without an assessor the route keeps the T4.3 behaviour exactly: the semantic
+    grader plus ``fallback_without_capt``, with no acoustic call and no extra
+    latency.  With one installed, a failure (provider, budget, malformed payload)
+    is recorded and the same fallback table applies — the review is never lost.
+    """
+    global _capt_assessor
+    _capt_assessor = assessor
+
+
+def get_capt_assessor() -> CaptAssessor | None:
+    """The installed CAPT assessor, or ``None`` for the T4.3-only path."""
+    return _capt_assessor
+
+
+@dataclass(frozen=True, slots=True)
+class CaptAssessment:
+    """One CAPT attempt of a review: its evidence, or why it could not happen."""
+
+    evidence: dict[str, Any] | None = None
+    failure: review_rubric.CaptFailure | None = None
+
+
+async def assess_capt(
+    data: bytes, content_type: str, reference_text: str
+) -> CaptAssessment | None:
+    """Assess the recording with the installed CAPT; never fails the review.
+
+    Returns ``None`` when no assessor is installed (the T4.3 path).  A provider,
+    budget or contract failure becomes a typed :class:`CaptFailure` so the rubric
+    falls back to ``fallback_without_capt`` *and records why* (T6.2 criterion 2).
+    """
+    assessor = get_capt_assessor()
+    if assessor is None:
+        return None
+    try:
+        evidence = await assessor(data, content_type, reference_text)
+    except Exception as error:  # noqa: BLE001 - a provider fault must not 500 the review
+        logger.warning("the CAPT assessment of a review failed: %s", error)
+        return CaptAssessment(failure=review_rubric.capt_failure(error))
+    if not isinstance(evidence, Mapping):
+        detail = f"assessor returned {type(evidence).__name__}, not an object"
+        logger.warning("the CAPT assessment of a review failed: %s", detail)
+        return CaptAssessment(
+            failure=review_rubric.CaptFailure(code="capt_invalid_evidence", detail=detail)
+        )
+    return CaptAssessment(evidence=dict(evidence))
 
 
 # --------------------------------------------------------------------------- #
@@ -241,6 +307,14 @@ class ReviewLoggedOut(BaseModel):
     interval_seconds: float
     matched: str | None = Field(default=None, description="Rubric rule that decided the rating")
     reason_pt: str
+    rubric_table: str | None = Field(
+        default=None,
+        description="Table that decided the rating: 'capt' or 'fallback_without_capt'",
+    )
+    open_studio: bool = Field(
+        default=False,
+        description="True when the rubric asks the Take Studio to open (Again/Hard)",
+    )
     semantic: SemanticOut | None = None
     reveal: RevealOut
 
@@ -540,8 +614,31 @@ async def submit_review(
         )
 
     grading = await _grade(card, answer, onset_latency_ms=onset_latency_ms, now=now)
+    # T6.2 seam: when a CAPT assessor is installed the take is rated by the full
+    # CAPT→FSRS table; a failure is recorded and the T4.3 fallback applies.
+    capt = await assess_capt(data, content_type, card.target_sentence)
+    review: review_rubric.ReviewGrading | None = None
+    if capt is not None:
+        review = review_rubric.evaluate_review(
+            review_result=grading.result,
+            transcript=answer,
+            onset_latency_ms=onset_latency_ms,
+            evidence=capt.evidence,
+            capt_failure=capt.failure,
+        )
     take_object_key, take_url = await store_answer(card_id, data, content_type)
-    semantic_json: dict[str, Any] = dict(grading.as_semantic_json())
+    if review is not None:
+        decision: review_rubric.RubricDecision | semantic.RatingDecision = review.decision
+        semantic_json: dict[str, Any] = dict(review.as_semantic_json())
+        scores: review_rubric.ReviewScores | None = review.scores
+        open_studio = review.open_studio
+        rubric_table = review.table
+    else:
+        decision = grading.decision
+        semantic_json = dict(grading.as_semantic_json())
+        scores = None
+        open_studio = review_rubric.studio_plan(decision.rating)["open_studio"]
+        rubric_table = review_rubric.FALLBACK_TABLE
     semantic_json.update(
         {
             "transcript": answer,
@@ -552,10 +649,10 @@ async def submit_review(
     return await _log_and_answer(
         card,
         user_id=user.id,
-        rating=grading.decision.rating,
+        rating=decision.rating,
         semantic_json=semantic_json,
-        reason_pt=grading.decision.reason_pt,
-        matched=grading.decision.key,
+        reason_pt=decision.reason_pt,
+        matched=decision.key,
         semantic=SemanticOut(
             target_structure_present=bool(grading.result["target_structure_present"]),
             meaning_ok=bool(grading.result["meaning_ok"]),
@@ -572,7 +669,7 @@ async def submit_review(
             ),
             reason_pt=str(grading.result["reason_pt"]),
         ),
-        suggested_rating=grading.decision.rating,
+        suggested_rating=decision.rating,
         latency_ms=onset_latency_ms,
         is_override=False,
         now=now,
@@ -580,6 +677,9 @@ async def submit_review(
         answer_audio_url=take_url,
         audio_bytes=len(data),
         content_type=content_type,
+        scores=scores,
+        open_studio=bool(open_studio),
+        rubric_table=rubric_table,
     )
 
 
@@ -621,6 +721,9 @@ async def _log_and_answer(
     answer_audio_url: str | None = None,
     audio_bytes: int | None = None,
     content_type: str | None = None,
+    scores: review_rubric.ReviewScores | None = None,
+    open_studio: bool = False,
+    rubric_table: str | None = None,
 ) -> ReviewLoggedOut:
     """Append the review, publish ``review.logged`` and build the reveal."""
     outcome = await _append_review(
@@ -631,6 +734,7 @@ async def _log_and_answer(
         latency_ms=latency_ms,
         is_override=is_override,
         now=now,
+        scores=scores,
     )
     await publish_review_logged(outcome)
     logger.info(
@@ -668,6 +772,8 @@ async def _log_and_answer(
         interval_seconds=outcome.interval_seconds,
         matched=matched,
         reason_pt=reason_pt,
+        rubric_table=rubric_table,
+        open_studio=open_studio,
         semantic=semantic,
         reveal=reveal,
     )
@@ -682,6 +788,7 @@ async def _append_review(
     latency_ms: int | None,
     is_override: bool,
     now: datetime,
+    scores: review_rubric.ReviewScores | None = None,
 ) -> ReviewOutcome:
     """The only write path: :func:`app.ext.srs.service.log_review` (T3.2)."""
     try:
@@ -692,7 +799,11 @@ async def _append_review(
                 rating,
                 REVIEW_MODE,
                 user_id=user_id,
+                pron_score=scores.pron if scores is not None else None,
+                prosody_score=scores.prosody if scores is not None else None,
+                fluency_score=scores.fluency if scores is not None else None,
                 recall_latency_ms=latency_ms,
+                heard_ipa=scores.heard_ipa if scores is not None else None,
                 semantic_json=semantic_json,
                 is_override=is_override,
                 now=now,
@@ -1397,4 +1508,14 @@ __all__ += [
     "object_key",
     "referenced_utterance_ids",
     "sign_utterance_audio",
+]
+
+
+#: Names added by the T6.2 CAPT→FSRS seam; appended so the lists above stay untouched.
+__all__ += [
+    "CaptAssessment",
+    "CaptAssessor",
+    "assess_capt",
+    "get_capt_assessor",
+    "set_capt_assessor",
 ]

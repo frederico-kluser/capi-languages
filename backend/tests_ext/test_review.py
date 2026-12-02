@@ -48,9 +48,17 @@ from sqlalchemy import select  # noqa: E402
 from app.ext.api import PUBLIC_PREFIX, build_router  # noqa: E402
 from app.ext.api import reviews as reviews_api  # noqa: E402
 from app.ext.api.deps import CurrentUser, current_user  # noqa: E402
+from app.ext.capt.azure import (  # noqa: E402
+    CaptAuthError,
+    CaptBudgetError,
+    CaptConfigurationError,
+    CaptProviderError,
+    CaptTimeoutError,
+)
 from app.ext.core import config as ext_config  # noqa: E402
 from app.ext.core.clock import frozen_time  # noqa: E402
 from app.ext.db.models import SpokenCard, SpokenReviewLog  # noqa: E402
+from app.ext.grading import rubric as review_rubric  # noqa: E402
 from app.ext.grading import semantic  # noqa: E402
 from app.ext.srs import service as srs_service  # noqa: E402
 from app.ext.tts.cache import MemoryTTSStore, card_audio_key  # noqa: E402
@@ -100,6 +108,14 @@ def no_transcriber() -> Iterator[None]:
     reviews_api.set_transcriber(None)
     yield
     reviews_api.set_transcriber(None)
+
+
+@pytest.fixture(autouse=True)
+def no_capt_assessor() -> Iterator[None]:
+    """Every test starts on the T4.3 path; T6.2 tests install their own assessor."""
+    reviews_api.set_capt_assessor(None)
+    yield
+    reviews_api.set_capt_assessor(None)
 
 
 @pytest.fixture
@@ -195,6 +211,72 @@ def graded_answer(
         "suggested_rating_without_capt": rating,
         "reason_pt": reason,
     }
+
+
+def capt_words() -> list[dict[str, Any]]:
+    """Two words of T5.1 evidence: one heard as expected, one with an NBest candidate."""
+    return [
+        {
+            "word": "I",
+            "accuracy_score": 95.0,
+            "error_type": "none",
+            "offset_ms": 0,
+            "duration_ms": 200,
+            "phonemes": [{"phoneme": "aɪ", "score": 95.0, "expected": True, "heard": None}],
+        },
+        {
+            "word": "would",
+            "accuracy_score": 92.0,
+            "error_type": "none",
+            "offset_ms": 260,
+            "duration_ms": 320,
+            "phonemes": [{"phoneme": "wʊd", "score": 92.0, "expected": True, "heard": "wud"}],
+        },
+    ]
+
+
+def capt_evidence(**overrides: Any) -> dict[str, Any]:
+    """A canonical ``acoustic_evidence`` of T5.1, shaped like the normaliser output."""
+    payload: dict[str, Any] = {
+        "engine": "azure",
+        "utterance_id": str(uuid.uuid4()),
+        "mode": "scripted",
+        "reference_text": TARGET,
+        "overall": {
+            "accuracy_score": 95.0,
+            "prosody_score": 90.0,
+            "pron_score": 95.0,
+            "fluency_score": 88.0,
+        },
+        "prosody": {"unexpected_break": False, "missing_break": False, "monotone": False},
+        "words": capt_words(),
+        "deviations": [],
+    }
+    payload.update(overrides)
+    return payload
+
+
+class CaptStub:
+    """Offline CAPT assessor: returns the queued evidence or raises the queued error."""
+
+    def __init__(
+        self, *, evidence: Any = None, error: BaseException | None = None
+    ) -> None:
+        self.evidence = evidence
+        self.error = error
+        self.calls: list[tuple[bytes, str, str]] = []
+
+    async def __call__(self, audio: bytes, content_type: str, reference_text: str) -> Any:
+        self.calls.append((audio, content_type, reference_text))
+        if self.error is not None:
+            raise self.error
+        return self.evidence
+
+
+def install_capt(assessor: CaptStub) -> CaptStub:
+    """Install the T6.2 assessor of the review route and return it for assertions."""
+    reviews_api.set_capt_assessor(assessor)
+    return assessor
 
 
 def answer_form(**overrides: Any) -> tuple[dict[str, str], dict[str, tuple[str, bytes, str]]]:
@@ -1126,3 +1208,311 @@ async def test_the_review_route_requires_the_upstream_jwt() -> None:
         )
 
     assert response.status_code == 401
+
+
+# --------------------------------------------------------------------------- #
+# T6.2 — the route grades with the full CAPT table (ROADMAP §7 T6.2)
+# --------------------------------------------------------------------------- #
+async def test_capt_evidence_grades_with_the_full_table(
+    patched_scope: None, session, router: FakeRouter, store: MemoryTTSStore
+) -> None:
+    """Accuracy + prosody + onset + fillers decide the rating and reach the log."""
+    card = await make_card(session)
+    await session.commit()
+    router.queue_structured(
+        PROFILE,
+        graded_answer(
+            deviations=[
+                {"type": "wrong_preposition", "quote": "push back in", "expected": "push back on"}
+            ]
+        ),
+    )
+    stub = install_capt(CaptStub(evidence=capt_evidence()))
+
+    with frozen_time(NOW):
+        response = await post_answer(build_app(), card.id, onset_latency_ms=2000)
+
+    assert response.status_code == 200, response.text
+    payload = response.json()
+    assert payload["rubric_table"] == "capt"
+    assert (payload["matched"], payload["rating"]) == ("good", 3)
+    assert payload["open_studio"] is False
+    assert payload["suggested_rating"] == 3
+    assert "acurácia 95" in payload["reason_pt"]
+    assert "prosódia 90" in payload["reason_pt"]
+    assert "preposição: 'push back in' → 'push back on'" in payload["reason_pt"]
+    assert "acurácia 95" in payload["reason_pt"]
+    assert stub.calls == [(AUDIO_BYTES, AUDIO_TYPE, TARGET)], "scripted with the card target"
+    assert len(store.puts) == 1
+
+    rows = await log_rows(session)
+    assert len(rows) == 1
+    log = rows[0]
+    assert int(log.rating) == 3
+    assert float(log.pron_score) == 95.0
+    assert float(log.prosody_score) == 90.0
+    assert float(log.fluency_score) == 88.0
+    assert int(log.recall_latency_ms) == 2000
+    assert log.heard_ipa == "aɪ wud"
+    assert log.is_override is False
+    assert log.review_datetime_utc.replace(tzinfo=UTC) == NOW, "the log is UTC (ADR-006)"
+    semantic_json = log.semantic_json
+    assert semantic_json["rubric"]["table"] == "capt"
+    assert semantic_json["rubric"]["facts"]["accuracy"] == 95.0
+    assert semantic_json["rubric"]["facts"]["prosody"] == 90.0
+    assert semantic_json["acoustic_evidence"]["overall"]["prosody_score"] == 90.0
+    assert semantic_json["scores"] == {
+        "pron_score": 95.0,
+        "prosody_score": 90.0,
+        "fluency_score": 88.0,
+        "heard_ipa": "aɪ wud",
+    }
+    assert semantic_json["studio"]["guide_speeds"] == [0.75, 1.0]
+    assert "capt_error" not in semantic_json
+
+
+async def test_a_capt_again_opens_the_take_studio(
+    patched_scope: None, session, router: FakeRouter
+) -> None:
+    """Again/Hard from the CAPT table is the trigger the Take Studio reads (T6.1)."""
+    card = await make_card(session)
+    await session.commit()
+    router.queue_structured(PROFILE, graded_answer())
+    install_capt(
+        CaptStub(
+            evidence=capt_evidence(
+                overall={
+                    "accuracy_score": 60.0,
+                    "prosody_score": 70.0,
+                    "pron_score": 60.0,
+                    "fluency_score": 70.0,
+                }
+            )
+        )
+    )
+
+    with frozen_time(NOW):
+        response = await post_answer(build_app(), card.id, onset_latency_ms=2000)
+
+    payload = response.json()
+    assert payload["rubric_table"] == "capt"
+    assert (payload["matched"], payload["rating"]) == ("again", 1)
+    assert payload["open_studio"] is True
+    assert "Acurácia 60" in payload["reason_pt"]
+
+    log = (await log_rows(session))[0]
+    assert int(log.rating) == 1
+    assert log.semantic_json["rubric"]["matched"] == "again"
+    assert log.semantic_json["studio"]["open_studio"] is True
+    assert log.semantic_json["studio"]["max_reps_per_passage"] == 8
+
+
+@pytest.mark.parametrize(
+    ("error", "code"),
+    [
+        (CaptProviderError("HTTP 503", status_code=503), "capt_provider_error"),
+        (CaptAuthError("HTTP 401", status_code=401), "capt_auth_error"),
+        (CaptTimeoutError("timeout"), "capt_timeout_error"),
+        (CaptBudgetError("free tier exhausted"), "capt_budget_error"),
+        (CaptConfigurationError("no AZURE_SPEECH_KEY"), "capt_configuration_error"),
+        (RuntimeError("unexpected"), "capt_error"),
+    ],
+)
+async def test_a_capt_failure_falls_back_with_the_reason_recorded(
+    patched_scope: None,
+    session,
+    router: FakeRouter,
+    store: MemoryTTSStore,
+    error: BaseException,
+    code: str,
+) -> None:
+    """Azure fails: the review is still rated by T4.3 and says why (criterion 2)."""
+    card = await make_card(session)
+    await session.commit()
+    router.queue_structured(PROFILE, graded_answer())
+    install_capt(CaptStub(error=error))
+
+    with frozen_time(NOW):
+        response = await post_answer(build_app(), card.id, onset_latency_ms=1200)
+
+    assert response.status_code == 200, "a provider fault never loses the review"
+    payload = response.json()
+    assert payload["rubric_table"] == "fallback_without_capt"
+    assert (payload["matched"], payload["rating"]) == ("good", 3)
+    assert payload["open_studio"] is False
+    assert "Avaliação sem CAPT" in payload["reason_pt"]
+    assert len(store.puts) == 1, "the recording is still stored"
+
+    rows = await log_rows(session)
+    assert len(rows) == 1
+    log = rows[0]
+    assert int(log.recall_latency_ms) == 1200
+    for column in (log.pron_score, log.prosody_score, log.fluency_score):
+        assert column is None
+    assert log.heard_ipa is None
+    semantic_json = log.semantic_json
+    assert semantic_json["capt_error"]["code"] == code
+    assert semantic_json["rubric"]["fallback_reason"] == code
+    assert semantic_json["rubric"]["table"] == "fallback_without_capt"
+    assert "acoustic_evidence" not in semantic_json
+
+
+async def test_evidence_without_prosody_falls_back_but_keeps_the_pron_score(
+    patched_scope: None, session, router: FakeRouter
+) -> None:
+    """ADR-019: an en-GB take has accuracy but no prosody — never a guessed score."""
+    card = await make_card(session)
+    await session.commit()
+    router.queue_structured(PROFILE, graded_answer())
+    install_capt(
+        CaptStub(
+            evidence=capt_evidence(
+                overall={
+                    "accuracy_score": 88.0,
+                    "prosody_score": None,
+                    "pron_score": 88.0,
+                    "fluency_score": 80.0,
+                },
+                prosody=None,
+            )
+        )
+    )
+
+    with frozen_time(NOW):
+        response = await post_answer(build_app(), card.id, onset_latency_ms=1200)
+
+    payload = response.json()
+    assert payload["rubric_table"] == "fallback_without_capt"
+    assert (payload["matched"], payload["rating"]) == ("good", 3)
+    assert "prosódia indisponível no CAPT" in payload["reason_pt"]
+
+    log = (await log_rows(session))[0]
+    assert float(log.pron_score) == 88.0
+    assert log.prosody_score is None
+    assert float(log.fluency_score) == 80.0
+    assert log.heard_ipa == "aɪ wud"
+    assert log.semantic_json["capt_error"]["code"] == "capt_missing_prosody"
+    assert log.semantic_json["acoustic_evidence"]["overall"]["accuracy_score"] == 88.0
+
+
+@pytest.mark.parametrize(
+    "evidence",
+    [
+        {"overall": {}},
+        ["not", "an", "object"],
+        {"overall": {"accuracy_score": "high"}},
+    ],
+)
+async def test_an_assessment_outside_the_contract_falls_back(
+    patched_scope: None, session, router: FakeRouter, evidence: Any
+) -> None:
+    card = await make_card(session)
+    await session.commit()
+    router.queue_structured(PROFILE, graded_answer())
+    install_capt(CaptStub(evidence=evidence))
+
+    with frozen_time(NOW):
+        response = await post_answer(build_app(), card.id)
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["rubric_table"] == "fallback_without_capt"
+    assert payload["rating"] == 3
+    assert "evidência acústica inválida" in payload["reason_pt"]
+    log = (await log_rows(session))[0]
+    assert log.semantic_json["capt_error"]["code"] == "capt_invalid_evidence"
+    assert log.pron_score is None
+
+
+async def test_without_an_assessor_the_t4_3_path_is_unchanged(
+    patched_scope: None, session, router: FakeRouter
+) -> None:
+    """No CAPT installed: the payload and the log columns are exactly T4.3's."""
+    card = await make_card(session)
+    await session.commit()
+    router.queue_structured(PROFILE, graded_answer())
+    assert reviews_api.get_capt_assessor() is None
+
+    with frozen_time(NOW):
+        response = await post_answer(build_app(), card.id)
+
+    payload = response.json()
+    assert payload["rubric_table"] == review_rubric.FALLBACK_TABLE
+    assert (payload["matched"], payload["rating"]) == ("good", 3)
+    assert payload["open_studio"] is False
+
+    log = (await log_rows(session))[0]
+    assert log.pron_score is None
+    assert log.prosody_score is None
+    assert log.fluency_score is None
+    assert log.heard_ipa is None
+    assert int(log.recall_latency_ms) == 1200
+    assert set(log.semantic_json) == {
+        "review_result",
+        "rubric",
+        "reason_pt",
+        "transcript",
+        "take_key",
+        "onset_latency_ms",
+    }
+    assert log.semantic_json["rubric"]["facts"] == {
+        "target_structure_present": True,
+        "meaning_ok": True,
+        "fillers": 1,
+        "speech_onset_s": 1.2,
+    }
+
+
+async def test_the_manual_override_is_preserved_with_capt_installed(
+    patched_scope: None, session, router: FakeRouter
+) -> None:
+    """The override stays an appended row and does not re-run the CAPT (criterion 3)."""
+    card = await make_card(session)
+    card_id = card.id
+    await session.commit()
+    router.queue_structured(PROFILE, graded_answer())
+    stub = install_capt(
+        CaptStub(
+            evidence=capt_evidence(
+                overall={
+                    "accuracy_score": 60.0,
+                    "prosody_score": 70.0,
+                    "pron_score": 60.0,
+                    "fluency_score": 70.0,
+                }
+            )
+        )
+    )
+
+    with frozen_time(NOW):
+        graded = await post_answer(build_app(), card_id, onset_latency_ms=2000)
+        assert graded.status_code == 200, graded.text
+        async with client(build_app()) as http:
+            overridden = await http.post(
+                f"/api/ext/reviews/{card_id}", data={"override_rating": "3"}
+            )
+
+    assert graded.json()["rating"] == 1
+    payload = overridden.json()
+    assert overridden.status_code == 200, overridden.text
+    assert payload["rating"] == 3
+    assert payload["is_override"] is True
+    assert payload["suggested_rating"] is None
+    assert payload["semantic"] is None
+    assert payload["rubric_table"] is None
+    assert payload["open_studio"] is False
+    assert len(stub.calls) == 1, "an override is the learner's correction, not a new take"
+
+    rows = await log_rows(session)
+    assert len(rows) == 2, "the append-only log keeps both ratings"
+    assert int(rows[0].rating) == 1
+    assert float(rows[0].pron_score) == 60.0
+    assert int(rows[1].rating) == 3
+    assert rows[1].is_override is True
+    assert rows[1].pron_score is None
+    assert rows[1].semantic_json["override"]["rating"] == 3
+
+    with frozen_time(NOW):
+        async with client(build_app()) as http:
+            queue = (await http.get("/api/ext/reviews/due")).json()
+    assert queue["done_today"] == 1
