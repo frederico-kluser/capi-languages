@@ -1,0 +1,16 @@
+# Optional runtime of the offline CAPT service (ROADMAP §7 T6.4, §7 T5.1).
+#
+# NOT installed by the offline suite: align.py, gop.py, audio.py, assess.py and
+# the HTTP app are pure numpy/stdlib, and the tests use synthetic frames.  Install
+# this file only to assess REAL audio:
+#
+#   .venv\Scripts\python.exe -m pip install -r services/capt-local/requirements.txt
+#   .venv\Scripts\python.exe -m pip install -e services/capt-local
+#
+# The model weights are NOT versioned: the first real request downloads
+# facebook/wav2vec2-lv-60-espeak-cv-ft (Apache-2.0, ~1.2 GB) into the HF cache.
+torch>=2.2
+transformers>=4.44
+phonemizer>=3.2
+# espeak-ng is a SYSTEM package (GPLv3+), not a wheel.  The G2P wrapper looks for
+# `espeak-ng`/`espeak` on PATH and raises G2PUnavailableError with the install hint.
