@@ -209,7 +209,11 @@ jobs:
           fetch-depth: 0
       - name: Conventional commits (last 25)
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          # On a pull request the base is the target branch tip; on a push to main
+          # (a squash merge or the release commit) it is the tip before the push, so
+          # the gate only ever polices this repository's own commits — never the 1.3k
+          # inherited upstream commits, whose messages predate the convention.
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           python3 - <<'PY'
           import os, re, subprocess, sys
@@ -218,6 +222,9 @@ jobs:
           # Only the commits this branch adds are ours to police: the fork inherits
           # 1.3k upstream commits that predate the convention.
           base = os.environ.get('BASE_SHA') or ''
+          # A brand-new branch reports an all-zero "before": fall back to the tail.
+          if set(base) == {'0'}:
+              base = ''
           rev_range = f'{base}..HEAD' if base else 'HEAD~25..HEAD'
           out = subprocess.run(['git', 'log', '--pretty=tformat:%s', rev_range],
                                capture_output=True, text=True).stdout
