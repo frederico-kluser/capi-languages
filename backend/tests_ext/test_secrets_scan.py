@@ -114,7 +114,14 @@ def test_the_config_extends_the_default_rules() -> None:
 
 def test_the_config_allowlists_only_documented_placeholders() -> None:
     payload = tomllib.loads(CONFIG.read_text(encoding="utf-8"))
+    # Gitleaks 8 reads the global allowlist from the singular ``[allowlist]`` table;
+    # an array of ``[[allowlists]]`` is silently ignored (that bug let the synthetic
+    # fixtures through the scan once).  Accept the legacy array only for older
+    # configs, and always require an explicit allowlist to exist.
     allowlists = list(payload.get("allowlists") or [])
+    global_allowlist = payload.get("allowlist")
+    if isinstance(global_allowlist, dict):
+        allowlists.append(global_allowlist)
     assert allowlists, "at least one explicit allowlist is expected"
     for entry in allowlists:
         assert str(entry.get("description") or "").strip()
@@ -122,6 +129,10 @@ def test_the_config_allowlists_only_documented_placeholders() -> None:
         assert "paths" not in entry
         for pattern in entry.get("regexes") or []:
             re.compile(pattern)  # a broken regex is a broken gate
+        for commit in entry.get("commits") or []:
+            assert re.fullmatch(r"[0-9a-f]{40}", str(commit)), (
+                "allowlist a historical commit only by its full SHA, never by path"
+            )
 
 
 def test_the_workflow_scans_with_the_repository_config() -> None:

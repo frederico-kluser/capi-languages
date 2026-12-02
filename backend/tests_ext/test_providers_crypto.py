@@ -21,7 +21,7 @@ from app.ext.providers import crypto
 MASTER_SECRET = "ep-byok-test-master-key-0123456789"  # noqa: S105 - fake test key
 FALLBACK_SECRET_KEY = "x" * 48  # noqa: S105 - fake test key
 PROVIDER_SECRET = "sk-test-0123456789abcdef"  # noqa: S105 - fake test key
-OTHER_PROVIDER_SECRET = "sk-or-v1-0123456789abcdef"
+OTHER_PROVIDER_SECRET = "sk-or-v1-test-0123456789abcdef"
 
 
 @pytest.fixture
