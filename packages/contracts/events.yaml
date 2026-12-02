@@ -6,9 +6,9 @@ retry: {max_attempts: 3, backoff_s: [2, 10, 60], dead_letter: "ep:dlq"}
 events:
   utterance.recorded:       {producer: backend /internal/utterances, consumers: [verbatim], key: utterance_id,
                              payload: [utterance_id, session_id, speaker, audio_s3_uri]}
-  utterance.verbatim_ready: {producer: verbatim, consumers: [capt, reinjection, sse, audit_tracker], key: utterance_id,
+  utterance.verbatim_ready: {producer: verbatim, consumers: [capt, reinjection, sse], key: utterance_id,
                              payload: [utterance_id, session_id]}
-  utterance.capt_ready:     {producer: capt, consumers: [sse, tail_push, audit_tracker], key: "utterance_id:engine",
+  utterance.capt_ready:     {producer: capt, consumers: [sse, tail_push], key: "utterance_id:engine",
                              payload: [utterance_id, session_id, engine]}
   session.ended:            {producer: backend, consumers: [insights_v1, audit_tracker], key: session_id,
                              payload: [session_id, kind]}
