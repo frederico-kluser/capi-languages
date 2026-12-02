@@ -3,8 +3,8 @@
 The routes stay thin: normalisation, the status machine, the idempotent insert and
 the ``word.created`` event live in :mod:`app.ext.words.bank`, which is unit-tested
 without HTTP. Authentication is the upstream JWT through
-:func:`app.ext.api.deps.current_user`; until T3.3 lands it answers ``501``, which
-is why the acceptance tests exercise the service layer.
+:func:`app.ext.api.deps.current_user`; a missing or invalid bearer token answers
+``401`` (T3.3/issue #16), which is why the acceptance tests exercise the layer.
 
 Endpoints (ROADMAP §3.7):
 

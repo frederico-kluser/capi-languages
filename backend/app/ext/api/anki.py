@@ -8,8 +8,8 @@ reports onto typed responses and maps the typed errors of the bridge onto HTTP
 statuses — the "erros acionáveis" contract of §6.3.
 
 Authentication is the upstream JWT through :func:`app.ext.api.deps.current_user`
-(the T3.3 seam; until it lands the dependency answers ``501``, which is why the
-acceptance tests drive the routes with ``dependency_overrides``).
+(T3.3/issue #16: a missing or invalid bearer token answers ``401``; the acceptance
+tests still drive the routes with ``dependency_overrides``).
 
 Routes:
 

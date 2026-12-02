@@ -61,6 +61,7 @@ from app.ext.core.clock import utcnow
 from app.ext.core.settings import ExtSettings, get_settings
 from app.ext.db.models import Utterance, VoiceSession
 from app.ext.db.session import session_scope
+from app.ext.providers.keys import keys_snapshot
 from app.ext.reinjection import (
     InjectionError,
     assert_targets_only_in_tail,
@@ -601,6 +602,20 @@ async def internal_health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+@router.get("/providers/keys")
+async def get_provider_keys() -> dict[str, dict[str, str]]:
+    """Effective BYOK keys of the configured providers (plan §1).
+
+    The voice-engine reads its provider keys here when its own environment has
+    none: the backend is the single owner of the encrypted store.  The body
+    travels over the authenticated ``/internal`` channel only and is never
+    exposed to the browser.
+    """
+    async with session_scope() as session:
+        snapshot = await keys_snapshot(session=session)
+    return {"keys": snapshot}
+
+
 @router.get("/sessions/{session_id}/context", response_model=SessionContextResponse)
 async def get_session_context(session_id: uuid.UUID) -> SessionContextResponse:
     """Prefix + tail + provider profile + flags (§3.4 step 2).
@@ -1075,6 +1090,7 @@ __all__ = [
     "VerbatimMetrics",
     "VerbatimWord",
     "build_session_context",
+    "get_provider_keys",
     "get_turn_verbatim",
     "learner_goal",
     "post_turns",

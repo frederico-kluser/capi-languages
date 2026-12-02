@@ -677,12 +677,23 @@ CREATE TABLE ep.provider_usage (
   meta        jsonb
 );
 CREATE INDEX provider_usage_ts ON ep.provider_usage (ts);
+
+CREATE TABLE ep.provider_credentials (                -- BYOK: ciphertext AEAD, master key fora do banco
+  provider      text PRIMARY KEY,                     -- openai | openrouter
+  ciphertext    text NOT NULL,                        -- v1.<base64url(nonce12||ciphertext||tag16)>
+  last4         text NOT NULL,                        -- últimos 4 caracteres (só identificação na UI)
+  key_version   int  NOT NULL DEFAULT 1,              -- versão do envelope, para rotação com recifra
+  validated_at  timestamptz,                          -- última validação online bem-sucedida
+  updated_at    timestamptz NOT NULL DEFAULT now(),
+  metadata_json jsonb NOT NULL DEFAULT '{}'           -- metadados saneados da validação, nunca a chave
+);
 ```
 
-São **16 tabelas**:
+São **17 tabelas**:
 - as 5 do K2 §3.1: `utterances`, `error_nodes`, `spoken_cards`, `spoken_review_logs`, `cefr_snapshots`;
 - 6 de apoio ao ciclo: `voice_sessions`, `session_insights`, `activities`, `daily_plans`, `fsrs_parameters`, `provider_usage`;
-- 5 do banco de palavras e do minigame: `words`, `word_distractors`, `word_game_sessions`, `word_game_answers`, `word_review_logs`.
+- 5 do banco de palavras e do minigame: `words`, `word_distractors`, `word_game_sessions`, `word_game_answers`, `word_review_logs`;
+- 1 dos segredos BYOK: `provider_credentials` (chave cifrada com AES-256-GCM; a chave-mestra fica fora do banco).
 
 Palavras e cards nunca são apagados de fato: o status `archived` preserva os logs, que são *append-only*.
 

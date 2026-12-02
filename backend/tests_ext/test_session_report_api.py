@@ -594,7 +594,7 @@ def _app(*, override_user: bool = True) -> FastAPI:
 
 
 async def test_routes_keep_the_jwt_dependency_as_is() -> None:
-    """T3.3 owns the JWT: without it the routes answer 401/501, never user data."""
+    """The routes require the upstream JWT: 401, never user data."""
     transport = httpx.ASGITransport(app=_app(override_user=False))
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
         missing = await client.patch(
@@ -606,7 +606,7 @@ async def test_routes_keep_the_jwt_dependency_as_is() -> None:
         )
 
     assert missing.status_code == 401
-    assert unverified.status_code == 501
+    assert unverified.status_code == 401
 
 
 async def test_http_card_decisions(

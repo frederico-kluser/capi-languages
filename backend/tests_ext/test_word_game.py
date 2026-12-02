@@ -1341,14 +1341,14 @@ async def test_http_requires_the_bearer_token(api_session) -> None:
     assert response.status_code == 401
 
 
-async def test_http_reports_the_jwt_seam(api_session) -> None:
+async def test_http_rejects_an_unverifiable_jwt(api_session) -> None:
     async with _client(_api_app(authenticated=False)) as client:
         response = await client.post(
             "/api/ext/word-game/sessions",
             json={"mode": "endless"},
             headers={"Authorization": "Bearer token"},
         )
-    assert response.status_code == 501
+    assert response.status_code == 401
 
 
 async def test_http_rejects_an_unknown_mode(api_session) -> None:

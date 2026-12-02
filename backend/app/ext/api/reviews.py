@@ -32,8 +32,8 @@ What this module deliberately does **not** do:
   §3.9 layout, only re-signed here.
 
 Authentication is the upstream JWT through :func:`app.ext.api.deps.current_user`
-(until T3.3 lands the dependency answers ``501``, which is why the acceptance
-tests drive the routes with ``dependency_overrides``).
+(T3.3/issue #16: a missing or invalid bearer token answers ``401``; the acceptance
+tests still drive the routes with ``dependency_overrides``).
 """
 
 from __future__ import annotations

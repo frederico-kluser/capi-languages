@@ -684,11 +684,11 @@ async def test_report_rejects_an_empty_window(session) -> None:
 
 
 # --------------------------------------------------------------------------- #
-# HTTP seam: the route exists and waits for the upstream JWT (T3.3)
+# HTTP seam: the route requires the upstream JWT (T3.3/issue #16)
 # --------------------------------------------------------------------------- #
 
 
-async def test_usage_route_requires_the_jwt_seam() -> None:
+async def test_usage_route_requires_the_upstream_jwt() -> None:
     application = FastAPI()
     application.include_router(build_router(PUBLIC_PREFIX, ("usage",)))
     async with AsyncClient(
@@ -699,8 +699,7 @@ async def test_usage_route_requires_the_jwt_seam() -> None:
         pending_jwt = await client.get(
             "/api/ext/usage", headers={"Authorization": "Bearer test-token"}
         )
-        assert pending_jwt.status_code == 501
-        assert "T3.3" in pending_jwt.json()["detail"]
+        assert pending_jwt.status_code == 401
 
 
 async def test_usage_route_returns_the_report_once_the_user_is_known(session, monkeypatch) -> None:

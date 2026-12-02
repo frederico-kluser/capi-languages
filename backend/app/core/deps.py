@@ -29,7 +29,7 @@ async def get_access_token_subject(token: str = Depends(oauth2_scheme)) -> int:
     try:
         payload = decode_access_token(token)
         return int(payload["sub"])
-    except JWTError, KeyError, ValueError:
+    except (JWTError, KeyError, ValueError):
         raise HTTPException(status_code=401, detail="Invalid token") from None
 
 

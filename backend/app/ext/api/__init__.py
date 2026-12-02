@@ -36,6 +36,7 @@ PUBLIC_MODULES: tuple[str, ...] = (
     "drills",  # T6.4
     "episode",  # T7.4
     "privacy",  # T9.2 · retention policy and erase-my-audios
+    "providers",  # BYOK: encrypted provider keys, validated online (plan §1)
 )
 
 #: ``/internal/*`` routers, authenticated with ``EP_SERVICE_TOKEN``.
