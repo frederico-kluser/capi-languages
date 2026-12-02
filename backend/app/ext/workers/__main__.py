@@ -34,6 +34,8 @@ GROUPS: dict[str, tuple[tuple[str, ...], str]] = {
     "words_audio": (("word.enriched",), "app.ext.words.audio:handle_word_enriched"),
     # T7.3 — mirror a new active spoken card to Anki (best effort; §3.7 events).
     "anki_export": (("card.created",), "app.ext.integrations.anki.worker:handle"),
+    # T7.2 — weekly CEFR snapshots from the canonical weekly.tick (§3.7).
+    "cefr_snapshot": (("weekly.tick",), "app.ext.cefr.snapshot:handle"),
 }
 
 
