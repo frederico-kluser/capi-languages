@@ -104,6 +104,11 @@ async def stop() -> None:
 
 def install_offline() -> OfflineInstall:
     """Install the deterministic providers (idempotent, restores in :func:`uninstall`)."""
+    from eval.e2e import fixtures
+
+    # The E2E drives the fork CAPT path; the canonical catalogue disables CAPT.
+    fixtures.install_fork_capt_profile()
+
     from app.ext.events.bus import EventBus, set_bus
     from app.ext.tts import set_service
     from app.ext.tts.cache import MemoryTTSStore
@@ -125,8 +130,7 @@ def install_offline() -> OfflineInstall:
 
     tts = TTSService(
         adapters={
-            "cartesia": FakeTTSAdapter(name="cartesia"),
-            "elevenlabs": FakeTTSAdapter(name="elevenlabs"),
+            "openai": FakeTTSAdapter(name="openai"),
         },
         store=MemoryTTSStore(bucket="ep-e2e"),
         usage_sink=sink,

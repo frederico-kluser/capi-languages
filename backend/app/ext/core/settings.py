@@ -111,11 +111,24 @@ class ExtSettings(BaseSettings):
     EP_SERVICE_TOKEN: str = "dev-service-token"  # noqa: S105 - local dev default only
     EP_BACKEND_INTERNAL_URL: str = "http://backend:8000"
 
-    # --- LLM providers (RBOK) ----------------------------------------------
+    # --- LLM providers (BYOK) -----------------------------------------------
+    #: Environment fallback of the two supported providers (DB > env in
+    #: :mod:`app.ext.providers.keys`); the site stores validated keys encrypted.
     OPENROUTER_API_KEY: str = ""
     OPENROUTER_BASE_URL: str = "https://openrouter.ai/api/v1"
     OPENAI_API_KEY: str = ""
     OPENAI_BASE_URL: str = "https://api.openai.com/v1"
+    #: Master key of the BYOK envelope (>= 32 chars, base64url or UTF-8).  When
+    #: empty, :mod:`app.ext.providers.crypto` derives the key from ``SECRET_KEY``.
+    EP_BYOK_SECRET: str = ""
+    #: Timeout of one online key-validation call (metadata endpoints only).
+    EP_BYOK_VALIDATE_TIMEOUT_S: float = Field(default=10.0, gt=0)
+
+    # --- Upstream auth seam --------------------------------------------------
+    #: Signing secret of the upstream JWT (same ``SECRET_KEY`` of the image).
+    #: Read by the BYOK master-key fallback; the JWT verification itself lives in
+    #: ``app.core.security`` and is imported lazily by ``app.ext.api.deps``.
+    SECRET_KEY: str = ""
 
     # --- Speech providers ---------------------------------------------------
     DEEPGRAM_API_KEY: str = ""

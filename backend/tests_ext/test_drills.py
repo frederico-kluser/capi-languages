@@ -66,7 +66,12 @@ from app.ext.db.models import (
 from app.ext.tts import memory_service, set_service
 from app.ext.tts.cache import MemoryTTSStore
 from app.ext.tts.providers import TTSConfigurationError, TTSProviderError
-from tests_ext.test_capt import FakeAzureClient, _payload, _wav
+from tests_ext.test_capt import (
+    FakeAzureClient,
+    _payload,
+    _wav,
+    install_fork_capt_profiles,
+)
 
 USER = 7
 EXCERPT_ID = "excerpt_standup"
@@ -109,6 +114,12 @@ def tts_service() -> Iterator[None]:
 
 
 @pytest.fixture(autouse=True)
+def fork_capt_config(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The CAPT engine is kept for forks; the tests install its profile."""
+    install_fork_capt_profiles(monkeypatch)
+
+
+@pytest.fixture(autouse=True)
 def audio_store() -> Iterator[MemoryTTSStore]:
     """In-process object store for the recorded last takes (§3.9 layout)."""
     store = MemoryTTSStore(bucket="ep-test")
@@ -118,7 +129,7 @@ def audio_store() -> Iterator[MemoryTTSStore]:
 
 
 @pytest.fixture(autouse=True)
-def capt_client() -> Iterator[FakeAzureClient]:
+def capt_client(fork_capt_config: None) -> Iterator[FakeAzureClient]:
     """The real T5.1 pipeline with a scripted HTTP transport (golden payload)."""
     client = FakeAzureClient(_payload())
     drills.set_capt_client(client)
@@ -823,6 +834,9 @@ async def test_the_page_is_ordered_by_the_weakest_seeded_node(
 
 
 async def test_the_page_has_the_four_voice_abx_block(patched_scope: None) -> None:
+    from app.ext.tts.providers import pinned_voices
+
+    expected_voices = {voice.id for voice in pinned_voices("tts_hvpt")}
     async with client() as http:
         body = (await http.get("/api/ext/drills/minimal-pairs")).json()
     assert body["count"] == body["limit"] == drills.DEFAULT_PAIR_LIMIT
@@ -837,10 +851,7 @@ async def test_the_page_has_the_four_voice_abx_block(patched_scope: None) -> Non
             assert len(clips) >= 4
             assert {clip["accent"] for clip in clips} == HVPT_ACCENTS
             assert all(clip["url"] for clip in clips)
-            assert {clip["voice"] for clip in clips} == {
-                f"fake-voice-{clip['accent']}-{index + 1}"
-                for index, clip in enumerate(clips)
-            }
+            assert {clip["voice"] for clip in clips} == expected_voices
 
 
 async def test_the_production_only_pairs_come_after_the_perception_ones(

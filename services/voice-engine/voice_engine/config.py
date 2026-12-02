@@ -11,6 +11,13 @@ The tuning knobs (``EP_VAD_*``, ``EP_*_ENDPOINT_MS``, …) are the numbers the
 T3.3 acceptance criteria measure.  They live here, with the defaults the
 `ROADMAP` implies, and are proposed for ``config/flags.yaml`` in
 ``.work/roadmap/T3.3.md``.
+
+The BYOK release adds two seams: ``EP_VOICE_ENGINE`` (``auto``/``live``/
+``realtime``/``cascade``, §4 of ``.work/byok-implementation-plan.md``) chooses
+which full-duplex engine ``select_engine`` prefers, and an empty
+``OPENAI_API_KEY``/``OPENROUTER_API_KEY`` lets the worker resolve the keys from
+the backend BYOK store (``GET /internal/providers/keys``) instead of requiring
+them in this environment; neither value is ever logged.
 """
 
 from __future__ import annotations
@@ -118,6 +125,11 @@ class Settings:
     #: 0 disables the watchdog (the LiveKit job lifecycle ends the session).
     realtime_idle_timeout_s: float = 0.0
 
+    # -- engine selection (BYOK plan §4) -------------------------------------
+    #: `auto` follows the `realtime.api` field of providers.yaml; `live`,
+    #: `realtime` and `cascade` force one engine (operator escape hatch).
+    voice_engine: str = "auto"
+
     # -- run -----------------------------------------------------------------
     max_turns: int = 0
     log_level: str = "INFO"
@@ -179,6 +191,7 @@ class Settings:
             realtime_idle_timeout_s=float(
                 _number(source, "EP_REALTIME_IDLE_TIMEOUT_S", 0.0, minimum=0.0)
             ),
+            voice_engine=_text(source, "EP_VOICE_ENGINE", cls.voice_engine).lower(),
             max_turns=int(_number(source, "EP_MAX_TURNS", 0, minimum=0, integer=True)),
             log_level=_text(source, "EP_LOG_LEVEL", "INFO").upper(),
         )

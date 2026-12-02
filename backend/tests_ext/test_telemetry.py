@@ -283,15 +283,16 @@ def test_prices_come_from_providers_yaml() -> None:
     )
     stt_minute = ext_config.providers()["profiles"]["stt_stream"]["cost_usd_per_min"]
     assert float(estimate_cost_usd("stt_stream", "audio_seconds", 60)) == pytest.approx(stt_minute)
-    # Azure list price = base + prosody add-on (params.prosody is on)
-    capt = ext_config.providers()["profiles"]["capt_primary"]["cost_usd_per_hour"]
-    azure_hour = estimate_cost_usd("capt_primary", "audio_seconds", 3600)
-    assert float(azure_hour) == pytest.approx(capt["base"] + capt["prosody"])
     # a range resolves to its highest value: the cap must never be underestimated
     tts_range = ext_config.providers()["profiles"]["tts_reference"]["cost_usd_per_1m_chars"]
     assert float(estimate_cost_usd("tts_reference", "characters", 1_000_000)) == pytest.approx(
         max(tts_range)
     )
+    # The CAPT profiles are disabled (`provider: none`) and quote no price: the
+    # ledger must refuse instead of inventing a number (plan BYOK §0.5).
+    assert ext_config.providers()["profiles"]["capt_primary"]["provider"] == "none"
+    with pytest.raises(PriceNotFoundError):
+        estimate_cost_usd("capt_primary", "audio_seconds", 3600)
     with pytest.raises(PriceNotFoundError):
         estimate_cost_usd("capt_cefr", "units_15s", 10)
 
@@ -398,7 +399,7 @@ async def test_cap_blocks_optional_providers_but_lite_keeps_working(session) -> 
         blocked = await budget.budget_state(session=session)
     assert blocked.state == "blocked"
 
-    # optional providers are gated: realtime, nuance LLM, Speechace, local CAPT
+    # optional providers are gated: realtime, nuance LLM, Speechace
     assert budget.is_provider_allowed("realtime", "elite", state=blocked) is False
     assert budget.is_provider_allowed("capt_cefr", "ultra", state=blocked) is False
     assert budget.is_provider_allowed("voice_nuance", "elite", state=blocked) is False
@@ -406,7 +407,8 @@ async def test_cap_blocks_optional_providers_but_lite_keeps_working(session) -> 
     assert budget.is_provider_allowed("llm", "lite", state=blocked) is True
     assert budget.is_provider_allowed("stt", "lite", state=blocked) is True
     assert budget.is_provider_allowed("tts", "lite", state=blocked) is True
-    assert budget.is_provider_allowed("capt", "lite", state=blocked) is True
+    # CAPT is off by configuration (provider: none), for every budget profile.
+    assert budget.is_provider_allowed("capt", "lite", state=blocked) is False
     # an unknown kind is never silently blocked
     assert budget.is_provider_allowed("mystery-engine", "lite", state=blocked) is True
 
@@ -684,11 +686,11 @@ async def test_report_rejects_an_empty_window(session) -> None:
 
 
 # --------------------------------------------------------------------------- #
-# HTTP seam: the route exists and waits for the upstream JWT (T3.3)
+# HTTP seam: the route requires the upstream JWT (T3.3/issue #16)
 # --------------------------------------------------------------------------- #
 
 
-async def test_usage_route_requires_the_jwt_seam() -> None:
+async def test_usage_route_requires_the_upstream_jwt() -> None:
     application = FastAPI()
     application.include_router(build_router(PUBLIC_PREFIX, ("usage",)))
     async with AsyncClient(
@@ -699,8 +701,7 @@ async def test_usage_route_requires_the_jwt_seam() -> None:
         pending_jwt = await client.get(
             "/api/ext/usage", headers={"Authorization": "Bearer test-token"}
         )
-        assert pending_jwt.status_code == 501
-        assert "T3.3" in pending_jwt.json()["detail"]
+        assert pending_jwt.status_code == 401
 
 
 async def test_usage_route_returns_the_report_once_the_user_is_known(session, monkeypatch) -> None:

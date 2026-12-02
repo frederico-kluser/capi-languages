@@ -794,7 +794,7 @@ async def test_the_queue_requires_the_upstream_jwt() -> None:
         )
 
     assert anonymous.status_code == 401
-    assert with_header.status_code == 501, "the JWT seam lands with T3.3"
+    assert with_header.status_code == 401, "an unverifiable JWT is a 401"
 
 
 # --------------------------------------------------------------------------- #

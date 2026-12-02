@@ -663,7 +663,7 @@ async def test_http_plan_today_keeps_the_jwt_dependency() -> None:
         )
 
     assert missing.status_code == 401
-    assert unverified.status_code == 501
+    assert unverified.status_code == 401
 
 
 async def test_http_adherence_snaps_to_the_monday_of_the_week(

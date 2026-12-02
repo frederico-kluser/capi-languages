@@ -31,7 +31,7 @@ import uuid
 import wave
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -45,6 +45,7 @@ from app.ext.api import INTERNAL_PREFIX, PUBLIC_PREFIX, build_router
 from app.ext.api import internal as internal_api
 from app.ext.api import stream as stream_api
 from app.ext.api.deps import CurrentUser, current_user
+from app.ext.core import config as ext_config
 from app.ext.db.models import ProviderUsage, Utterance, VoiceSession
 from app.ext.events import Envelope, EventBus
 from app.ext.tts.cache import MemoryTTSStore
@@ -60,6 +61,11 @@ from app.ext.verbatim.metrics import (
     filler_counts,
     filler_f1,
     words_payload,
+)
+from app.ext.verbatim.openai_transcribe import (
+    TRANSCRIPTIONS_PATH,
+    OpenAITranscriber,
+    parse_words,
 )
 from app.ext.verbatim.storage import (
     UtteranceAudioStore,
@@ -647,7 +653,8 @@ async def test_the_worker_writes_the_verbatim_words_and_metrics(
     assert usage[0].profile == "stt_verbatim"
     assert usage[0].unit == "audio_seconds"
     assert float(usage[0].qty) == pytest.approx(3.0)
-    assert float(usage[0].cost_usd) == pytest.approx(3.0 * 0.21 / 3600.0, rel=1e-3)
+    price_per_minute = ext_config.profile("stt_verbatim")["cost_usd_per_min"]
+    assert float(usage[0].cost_usd) == pytest.approx(3.0 / 60.0 * price_per_minute, rel=1e-3)
 
 
 async def test_the_worker_updates_once_for_the_same_utterance(
@@ -1155,3 +1162,288 @@ def test_the_live_budget_is_estimated_from_the_wav_duration(tmp_path: Path) -> N
 def test_the_object_key_helper_accepts_both_uri_forms() -> None:
     assert object_key("utterances/1/s/u.wav") == "utterances/1/s/u.wav"
     assert object_key("s3://bucket/utterances/1/s/u.wav") == "utterances/1/s/u.wav"
+
+
+# --------------------------------------------------------------------------- #
+# OpenAI verbatim (gpt-transcribe + the time-boxed whisper-1 timing pass)
+# --------------------------------------------------------------------------- #
+def _openai_transcriber(handler: Any, *, today: Any = None) -> OpenAITranscriber:
+    """The canonical ``stt_verbatim`` profile over an offline transport."""
+    spec = ext_config.profile("stt_verbatim")
+    return OpenAITranscriber(
+        api_key="sk-openai-verbatim-test",
+        model=str(spec["model"]),
+        params=dict(spec["params"]),
+        base_url="https://openai.test/v1",
+        transport=httpx.MockTransport(handler),
+        today=today,
+    )
+
+
+async def test_the_openai_primary_pass_sends_the_verbatim_prompt() -> None:
+    requests: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(200, json={"text": "Um, I was like, uh, late."})
+
+    transcriber = _openai_transcriber(handler, today=lambda: date(2027, 3, 1))
+    try:
+        result = await transcriber.transcribe(_wav(1000))
+    finally:
+        await transcriber.aclose()
+
+    spec = ext_config.profile("stt_verbatim")
+    assert len(requests) == 1, "after the whisper-1 shutdown there is one pass only"
+    request = requests[0]
+    body = request.content
+    assert request.url.path == f"/v1/{TRANSCRIPTIONS_PATH}"
+    assert request.headers["authorization"] == "Bearer sk-openai-verbatim-test"
+    assert request.headers["content-type"].startswith("multipart/form-data")
+    assert b'name="model"' in body and spec["model"].encode() in body
+    assert b'name="response_format"' in body and b"json" in body
+    assert b'name="prompt"' in body
+    assert spec["params"]["prompt"].split(".")[0].encode() in body
+    assert b'name="file"; filename="turn.wav"' in body
+    assert b"RIFF" in body, "the WAV itself is the file part"
+
+    assert result.text == "Um, I was like, uh, late."
+    assert result.words is None, "gpt-transcribe has no word timings"
+    assert result.model == spec["model"]
+    assert transcriber.provider == "openai"
+
+
+async def test_the_timing_window_adds_the_whisper_pass_with_word_timestamps() -> None:
+    requests: list[httpx.Request] = []
+    timing_payload = {
+        "text": "Um, I was like, uh, late.",
+        "duration": 2.4,
+        "language": "en",
+        "words": [
+            {"word": "Um", "start": 0.0, "end": 0.12},
+            {"word": "late", "start": 2.0, "end": 2.2},
+        ],
+        "segments": [{"id": 0, "start": 0.0, "end": 2.2, "text": "Um, late."}],
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        if b'name="timestamp_granularities[]"' in request.content:
+            return httpx.Response(200, json=timing_payload)
+        return httpx.Response(200, json={"text": "Um, I was like, uh, late."})
+
+    transcriber = _openai_transcriber(handler, today=lambda: date(2026, 12, 2))
+    try:
+        result = await transcriber.transcribe(_wav(2400))
+    finally:
+        await transcriber.aclose()
+
+    spec = ext_config.profile("stt_verbatim")
+    assert len(requests) == 2
+    timing = requests[1].content
+    assert b'name="model"' in timing and spec["params"]["timing_model"].encode() in timing
+    assert b"verbose_json" in timing
+    assert timing.count(b'name="timestamp_granularities[]"') == 2
+    assert b"word" in timing and b"segment" in timing
+
+    assert result.words is not None
+    assert [word.text for word in result.words] == ["Um", "late"]
+    assert result.words[1].start_ms == pytest.approx(2000.0)
+    assert result.words[1].end_ms == pytest.approx(2200.0)
+    assert result.audio_duration_ms == pytest.approx(2400.0)
+    assert result.language_code == "en"
+    # With the timeline the full metric set is measurable again.
+    metrics = compute_metrics(result.words, duration_ms=result.audio_duration_ms)
+    assert metrics.timings_measured is True
+    assert metrics.mean_length_run is not None
+    assert metrics.long_pause_count == 1
+
+
+async def test_after_the_timing_deadline_the_timings_are_not_measured() -> None:
+    requests: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(200, json={"text": "Um, I think so."})
+
+    transcriber = _openai_transcriber(handler, today=lambda: date(2027, 3, 1))
+    try:
+        result = await transcriber.transcribe(_wav(3000))
+    finally:
+        await transcriber.aclose()
+
+    assert transcriber.timing_enabled() is False
+    assert len(requests) == 1
+    assert result.words is None
+    metrics = compute_metrics(None, duration_ms=3000, text=result.text)
+    assert metrics.words == 4
+    assert metrics.wpm == pytest.approx(80.0)
+    assert metrics.articulation_rate is None
+    assert metrics.mean_length_run is None
+    assert metrics.long_pause_count is None
+    assert metrics.timings_measured is False
+
+
+async def test_a_failed_timing_pass_keeps_the_verbatim_evidence() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if b'name="timestamp_granularities[]"' in request.content:
+            return httpx.Response(503, json={"error": "busy"})
+        return httpx.Response(200, json={"text": "Um, I think so."})
+
+    transcriber = _openai_transcriber(handler, today=lambda: date(2026, 12, 2))
+    try:
+        result = await transcriber.transcribe(_wav(3000))
+    finally:
+        await transcriber.aclose()
+
+    assert result.text == "Um, I think so."
+    assert result.words is None, "a failed timing pass never fabricates a timeline"
+
+
+@pytest.mark.parametrize(
+    ("status", "error"),
+    [
+        (401, "VerbatimAuthError"),
+        (403, "VerbatimAuthError"),
+        (429, "VerbatimRateLimitError"),
+        (500, "VerbatimProviderError"),
+    ],
+)
+async def test_the_openai_transcription_errors_are_typed(
+    status: int, error: str
+) -> None:
+    from app.ext.verbatim import errors as verbatim_errors
+
+    def handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(status, json={"error": "rejected"})
+
+    transcriber = _openai_transcriber(handler, today=lambda: date(2027, 3, 1))
+    expected = getattr(verbatim_errors, error)
+    try:
+        with pytest.raises(expected):
+            await transcriber.transcribe(_wav(100))
+    finally:
+        await transcriber.aclose()
+
+
+async def test_an_openai_timeout_is_a_typed_error() -> None:
+    from app.ext.verbatim.errors import VerbatimTimeoutError
+
+    def handler(_request: httpx.Request) -> httpx.Response:
+        raise httpx.ReadTimeout("slow")
+
+    transcriber = _openai_transcriber(handler, today=lambda: date(2027, 3, 1))
+    try:
+        with pytest.raises(VerbatimTimeoutError):
+            await transcriber.transcribe(_wav(100))
+    finally:
+        await transcriber.aclose()
+
+
+def test_parse_words_keeps_seconds_as_milliseconds() -> None:
+    words = parse_words(
+        {
+            "words": [
+                {"word": "Um", "start": 0.0, "end": 0.12},
+                {"word": "late", "start": 2.0, "end": 2.2},
+                {"word": "no-timing"},
+            ]
+        }
+    )
+    assert [(word.text, word.start_ms, word.end_ms) for word in words] == [
+        ("Um", 0.0, 120.0),
+        ("late", 2000.0, 2200.0),
+    ]
+
+
+def test_the_worker_selects_the_transcriber_by_profile(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from app.ext.verbatim import openai_transcribe as openai_module
+    from app.ext.verbatim.errors import VerbatimConfigurationError
+
+    spec = ext_config.profile("stt_verbatim")
+    monkeypatch.setattr(openai_module, "openai_effective_key", lambda settings=None: "sk-test")
+    transcriber = worker_module.build_transcriber()
+    assert isinstance(transcriber, OpenAITranscriber)
+    assert transcriber.model == spec["model"]
+
+    fork_spec = {"provider": "assemblyai", "model": "assemblyai-stt-3-7", "params": {}}
+    monkeypatch.setattr(ext_config, "profile", lambda name: dict(fork_spec))
+    from app.ext.core.settings import get_settings
+
+    monkeypatch.setenv("ASSEMBLYAI_API_KEY", "fork-key")
+    get_settings.cache_clear()
+    try:
+        fork = worker_module.build_transcriber()
+    finally:
+        get_settings.cache_clear()
+    assert isinstance(fork, AssemblyAIClient)
+
+    monkeypatch.setattr(ext_config, "profile", lambda name: {"provider": "none"})
+    with pytest.raises(VerbatimConfigurationError, match="provider"):
+        worker_module.build_transcriber()
+
+
+def test_without_word_timings_only_the_text_metrics_are_measured() -> None:
+    """Plan BYOK §0.3: WPM and fillers survive; MLR and pauses are not measured."""
+    text = "Um, I was like, uh, thinking about the deadline."
+    metrics = compute_metrics(None, duration_ms=6000, text=text)
+
+    assert metrics.words == 9
+    assert metrics.fillers == 3
+    assert metrics.fillers_per_100_words == pytest.approx(33.33, abs=0.01)
+    assert metrics.wpm == pytest.approx(90.0)
+    assert metrics.articulation_rate is None
+    assert metrics.mean_length_run is None
+    assert metrics.long_pause_count is None
+    assert metrics.timings_measured is False
+    # An empty timeline is a different fact from an unmeasured one.
+    assert compute_metrics([]).timings_measured is True
+
+    payload = words_payload(None, duration_ms=6000, metrics=metrics)
+    assert payload["words"] == []
+    assert payload["timings_measured"] is False
+    assert payload["metrics"]["mean_length_run"] is None
+
+
+async def test_a_turn_without_timings_writes_the_partial_metrics(
+    session, patched_scope, audio_store, bus: EventBus
+) -> None:
+    voice_session, row = await _transcribed_turn(session, audio_store, wav=_wav(3000))
+    text = "Um, I was like, uh, thinking about the deadline."
+    transcriber = FakeTranscriber(
+        transcript_from_text(
+            text, duration_ms=3000, with_words=False, model="gpt-transcribe"
+        ),
+        provider="openai",
+        model="gpt-transcribe",
+    )
+
+    outcome = await worker_module.handle(
+        _envelope(row.id, voice_session.id),
+        transcriber=transcriber,
+        store=UtteranceAudioStore(audio_store),
+    )
+
+    assert outcome.updated is True
+    stored = await _utterance(session, row.id)
+    assert stored.transcript_verbatim == text
+    assert stored.filler_count == 3
+    assert stored.wpm == pytest.approx(180.0), "9 words in 3 s of turn"
+    assert stored.articulation_rate is None, "not measured, never invented"
+    assert stored.mean_length_run is None
+    assert stored.long_pause_count is None
+    assert stored.words_json is not None
+    assert stored.words_json["words"] == []
+    assert stored.words_json["timings_measured"] is False
+    assert stored.words_json["metrics"]["long_pause_count"] is None
+
+    usage = (
+        await session.execute(
+            select(ProviderUsage).where(ProviderUsage.session_id == voice_session.id)
+        )
+    ).scalars().all()
+    assert len(usage) == 1
+    assert usage[0].provider == "openai"
+    assert usage[0].model == "gpt-transcribe"

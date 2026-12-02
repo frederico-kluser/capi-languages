@@ -87,6 +87,8 @@ describe('AppLayout session restoration after a full reload', () => {
         }
         if (url === '/api/feedback/unread-summary')
           return json({ unread_count: 0 })
+        if (url === '/api/ext/providers')
+          return json({ ready: true, providers: [] })
         throw new Error(`Unexpected request: ${String(url)}`)
       })
 
@@ -124,6 +126,8 @@ describe('AppLayout session restoration after a full reload', () => {
       }
       if (url === '/api/feedback/unread-summary')
         return json({ unread_count: 0 })
+      if (url === '/api/ext/providers')
+        return json({ ready: true, providers: [] })
       throw new Error(`Unexpected request: ${String(url)}`)
     })
 
@@ -184,6 +188,8 @@ describe('AppLayout session restoration after a full reload', () => {
       if (url === '/api/auth/me') return json(profile)
       if (url === '/api/feedback/unread-summary')
         return json({ unread_count: 0 })
+      if (url === '/api/ext/providers')
+        return json({ ready: true, providers: [] })
       throw new Error(`Unexpected request: ${String(url)}`)
     })
     const first = render(

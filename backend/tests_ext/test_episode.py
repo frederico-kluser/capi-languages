@@ -28,9 +28,11 @@ for path in (str(BACKEND_DIR), str(REPO_ROOT), str(ROUTER_PACKAGE)):
     if path not in sys.path:
         sys.path.insert(0, path)
 
+import app.ext.tts.service as tts_service_module  # noqa: E402
 from app.ext.api import PUBLIC_MODULES, PUBLIC_PREFIX, build_router  # noqa: E402
 from app.ext.api import episode as episode_api  # noqa: E402
 from app.ext.api.deps import CurrentUser, current_user  # noqa: E402
+from app.ext.core import config as ext_config  # noqa: E402
 from app.ext.db.models import (  # noqa: E402
     Activity,
     ProviderUsage,
@@ -101,6 +103,7 @@ from app.ext.integrations.episode.service import (  # noqa: E402
 from app.ext.tts.cache import MemoryTTSStore, line_audio_key  # noqa: E402
 from app.ext.tts.providers import (  # noqa: E402
     FakeTTSAdapter,
+    ProviderTarget,
     TTSProviderUnavailableError,
 )
 from app.ext.tts.service import TTSService, record_usage  # noqa: E402
@@ -155,6 +158,25 @@ def episode_runtime_reset() -> Iterator[None]:
     set_default_store(None)
 
 
+@pytest.fixture(autouse=True)
+def fork_tts_chain(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The episode tests run a two-provider chain (primary + fork fallback).
+
+    The canonical ``tts_reference`` chain is OpenAI-only with the Realtime engine
+    as ``alt``; the fallback handling is still tested with a second *provider*
+    (a fork reality), which is what this seam injects.
+    """
+
+    def chain(profile: str = "tts_reference") -> list[ProviderTarget]:
+        spec = ext_config.profile(profile)
+        return [
+            ProviderTarget(provider="openai", model=str(spec.get("model") or "")),
+            ProviderTarget(provider="fallback", model="fake-fallback-model"),
+        ]
+
+    monkeypatch.setattr(tts_service_module, "provider_chain", chain)
+
+
 def make_tts(
     *,
     session: Any | None = None,
@@ -162,19 +184,19 @@ def make_tts(
 ) -> tuple[TTSService, FakeTTSAdapter, FakeTTSAdapter, MemoryTTSStore]:
     """A T3.4 service with fake providers, a memory store and an optional sink."""
     resolved_store = store if store is not None else MemoryTTSStore()
-    cartesia = FakeTTSAdapter(name="cartesia")
-    elevenlabs = FakeTTSAdapter(name="elevenlabs")
+    primary = FakeTTSAdapter(name="openai")
+    fallback = FakeTTSAdapter(name="fallback")
 
     async def sink(record: Any) -> None:
         if session is not None:
             await record_usage(record, session=session)
 
     service = TTSService(
-        adapters={"cartesia": cartesia, "elevenlabs": elevenlabs},
+        adapters={"openai": primary, "fallback": fallback},
         store=resolved_store,
         usage_sink=sink,
     )
-    return service, cartesia, elevenlabs, resolved_store
+    return service, primary, fallback, resolved_store
 
 
 async def add_cards(
@@ -874,7 +896,7 @@ async def test_synthesize_episode_uses_two_voices_and_joins_the_clips(
     await add_cards(session, count=2)
     context = await make_context(session)
     script = fallback_script(context, pause_ms=CONFIG.pause_ms)
-    service, cartesia, _elevenlabs, store = make_tts()
+    service, primary, _elevenlabs, store = make_tts()
 
     bundle = await synthesize_episode(script, context, CONFIG, day=DAY, service=service)
 
@@ -888,7 +910,7 @@ async def test_synthesize_episode_uses_two_voices_and_joins_the_clips(
     assert bundle.episode_bytes == expected
     assert bundle.episode_key == "episodes/7/2026-12-02/episode.mp3"
     assert bundle.episode_url.startswith("memory://")
-    assert len(cartesia.calls) == len(script.segments)
+    assert len(primary.calls) == len(script.segments)
     assert bundle.cost_usd > 0
 
 
@@ -896,16 +918,16 @@ async def test_re_synthesising_the_same_script_pays_nothing(session: Any) -> Non
     await add_cards(session, count=2)
     context = await make_context(session)
     script = fallback_script(context, pause_ms=CONFIG.pause_ms)
-    service, cartesia, _, _ = make_tts()
+    service, primary, _, _ = make_tts()
 
     first = await synthesize_episode(script, context, CONFIG, day=DAY, service=service)
-    calls = len(cartesia.calls)
+    calls = len(primary.calls)
     second = await synthesize_episode(script, context, CONFIG, day=DAY, service=service)
 
     assert first.episode_cache_key == second.episode_cache_key
     assert second.generated == 0
     assert second.cache_hits == len(script.segments)
-    assert len(cartesia.calls) == calls, "no second paid call"
+    assert len(primary.calls) == calls, "no second paid call"
     assert second.cost_usd == 0.0
     assert second.episode_url == first.episode_url
 
@@ -914,10 +936,10 @@ async def test_a_line_seen_before_is_reused_across_days(session: Any) -> None:
     await add_cards(session, count=2)
     context = await make_context(session)
     script = fallback_script(context, pause_ms=CONFIG.pause_ms)
-    service, cartesia, _, _ = make_tts()
+    service, primary, _, _ = make_tts()
 
     await synthesize_episode(script, context, CONFIG, day=DAY, service=service)
-    calls = len(cartesia.calls)
+    calls = len(primary.calls)
     # A different day: the same target sentences are already in the cache, only
     # the day-specific title/cues are new.
     other = ScriptContext(
@@ -933,13 +955,13 @@ async def test_a_line_seen_before_is_reused_across_days(session: Any) -> None:
     second = await synthesize_episode(script, other, CONFIG, day=date(2026, 12, 3), service=service)
 
     assert second.cache_hits > 0
-    assert len(cartesia.calls) == calls, "shared lines come from the cache"
+    assert len(primary.calls) == calls, "shared lines come from the cache"
 
 
 async def test_line_keys_are_content_addressed() -> None:
     from app.ext.tts.cache import cache_key
 
-    identity = cache_key("same line", "voice-a", 1.0, "cartesia:sonic-3.6")
+    identity = cache_key("same line", "voice-a", 1.0, "primary:sonic-3.6")
     assert line_audio_key(identity) == f"scripts/lines/{identity}.mp3"
     assert line_audio_key(identity) == line_audio_key(identity)
 
@@ -948,9 +970,9 @@ async def test_all_providers_failing_raises_a_typed_audio_error(session: Any) ->
     await add_cards(session, count=1)
     context = await make_context(session)
     script = fallback_script(context, pause_ms=CONFIG.pause_ms)
-    service, cartesia, elevenlabs, _ = make_tts()
-    cartesia.queue_failure(TTSProviderUnavailableError("cartesia", "503"))
-    elevenlabs.queue_failure(TTSProviderUnavailableError("elevenlabs", "503"))
+    service, primary, fallback, _ = make_tts()
+    primary.queue_failure(TTSProviderUnavailableError("primary", "503"))
+    fallback.queue_failure(TTSProviderUnavailableError("fallback", "503"))
 
     with pytest.raises(episode_errors.EpisodeAudioError):
         await synthesize_episode(script, context, CONFIG, day=DAY, service=service)
@@ -981,7 +1003,7 @@ async def test_generate_episode_falls_back_and_persists_everything(
 ) -> None:
     await add_cards(session, count=12)
     notes = await make_notes()
-    service, cartesia, _, store = make_tts(session=session)
+    service, primary, _, store = make_tts(session=session)
 
     result = await run_episode(session, tts=service, notes=notes, router=FakeRouter())
 
@@ -998,7 +1020,7 @@ async def test_generate_episode_falls_back_and_persists_everything(
     assert manifest["audio"]["bytes"] > 0
     assert len({line["voice"] for line in manifest["script"]}) == 2
     assert manifest["session_id"]
-    assert len(cartesia.calls) == len(manifest["script"])
+    assert len(primary.calls) == len(manifest["script"])
     assert result.generated is True
     assert result.cost_usd == manifest["cost"]["total_usd"]
 
@@ -1006,25 +1028,25 @@ async def test_generate_episode_falls_back_and_persists_everything(
 async def test_the_morning_job_is_idempotent_per_user_and_day(session: Any) -> None:
     await add_cards(session, count=3)
     notes = await make_notes()
-    service, cartesia, _, _ = make_tts(session=session)
+    service, primary, _, _ = make_tts(session=session)
     router = router_with(llm_payload(await make_context(session, store=notes)))
 
     first = await run_episode(session, tts=service, notes=notes, router=router)
-    calls = len(cartesia.calls)
+    calls = len(primary.calls)
     prompts = len(router.prompts)
     second = await run_episode(session, tts=service, notes=notes, router=router)
 
     assert second.ready
     assert second.generated is False
     assert second.manifest == first.manifest
-    assert len(cartesia.calls) == calls, "a replay must not call TTS again"
+    assert len(primary.calls) == calls, "a replay must not call TTS again"
     assert len(router.prompts) == prompts, "a replay must not call the LLM again"
 
 
 async def test_generate_episode_uses_the_grounded_llm_script(session: Any) -> None:
     await add_cards(session, count=3)
     notes = await make_notes()
-    service, cartesia, _, _ = make_tts(session=session)
+    service, primary, _, _ = make_tts(session=session)
     context = await make_context(session, store=notes)
     router = router_with(llm_payload(context, title="Wednesday brief"))
 
@@ -1035,13 +1057,13 @@ async def test_generate_episode_uses_the_grounded_llm_script(session: Any) -> No
     assert result.manifest["title"] == "Wednesday brief"
     assert result.manifest["llm"]["fallback_reason"] is None
     assert result.manifest["llm"]["attempts"] == 1
-    assert len(cartesia.calls) == len(result.manifest["script"])
+    assert len(primary.calls) == len(result.manifest["script"])
 
 
 async def test_force_regenerates_the_day_and_keeps_the_cost_history(session: Any) -> None:
     await add_cards(session, count=3)
     notes = await make_notes()
-    service, cartesia, _, _ = make_tts(session=session)
+    service, primary, _, _ = make_tts(session=session)
     first_payload = llm_payload(await make_context(session, store=notes), title="First")
     second_payload = llm_payload(await make_context(session, store=notes), title="Second")
     router = FakeRouter()
@@ -1049,7 +1071,7 @@ async def test_force_regenerates_the_day_and_keeps_the_cost_history(session: Any
     router.queue_structured(SCRIPT_PROFILE, second_payload)
 
     first = await run_episode(session, tts=service, notes=notes, router=router)
-    calls = len(cartesia.calls)
+    calls = len(primary.calls)
     second = await run_episode(
         session, tts=service, notes=notes, router=router, force=True
     )
@@ -1057,12 +1079,12 @@ async def test_force_regenerates_the_day_and_keeps_the_cost_history(session: Any
     assert first.manifest["title"] == "First"
     assert second.manifest["title"] == "Second"
     assert second.generated is True
-    assert len(cartesia.calls) == calls, "the dialogue lines are all in the cache"
+    assert len(primary.calls) == calls, "the dialogue lines are all in the cache"
     assert second.manifest["cost"]["daily_usd"] >= first.manifest["cost"]["daily_usd"]
 
 
 async def test_empty_day_is_skipped_with_a_reason_and_no_paid_call(session: Any) -> None:
-    service, cartesia, _, _ = make_tts(session=session)
+    service, primary, _, _ = make_tts(session=session)
     router = FakeRouter()
 
     result = await run_episode(
@@ -1072,7 +1094,7 @@ async def test_empty_day_is_skipped_with_a_reason_and_no_paid_call(session: Any)
     assert result.status == "skipped"
     assert result.reason == REASON_NOTHING_TO_WEAVE
     assert result.generated is False
-    assert cartesia.calls == []
+    assert primary.calls == []
     assert router.prompts == []
     manifest = await load_manifest(USER, DAY, service=service)
     assert manifest is not None
@@ -1081,7 +1103,7 @@ async def test_empty_day_is_skipped_with_a_reason_and_no_paid_call(session: Any)
 
 
 async def test_only_pragmatic_chunk_produces_a_short_episode(session: Any) -> None:
-    service, cartesia, _, _ = make_tts(session=session)
+    service, primary, _, _ = make_tts(session=session)
 
     result = await run_episode(
         session,
@@ -1096,12 +1118,12 @@ async def test_only_pragmatic_chunk_produces_a_short_episode(session: Any) -> No
     assert manifest["cards_total"] == 0
     assert manifest["chunk"]["text"] == CHUNK.text
     assert manifest["short"] is True, "no cards means a shorter episode than the target"
-    assert cartesia.calls, "the chunk is still spoken"
+    assert primary.calls, "the chunk is still spoken"
 
 
 async def test_disabled_episode_is_skipped_before_any_call(session: Any) -> None:
     await add_cards(session, count=3)
-    service, cartesia, _, _ = make_tts(session=session)
+    service, primary, _, _ = make_tts(session=session)
     disabled = CONFIG.with_overrides(enabled=False)
 
     result = await run_episode(session, tts=service, notes=await make_notes(), config=disabled)
@@ -1110,14 +1132,14 @@ async def test_disabled_episode_is_skipped_before_any_call(session: Any) -> None
 
     assert result.status == "skipped"
     assert result.reason == REASON_DISABLED
-    assert cartesia.calls == []
+    assert primary.calls == []
     assert await load_manifest(USER, DAY, service=service) is None
 
 
 async def test_daily_cost_limit_skips_before_the_paid_calls(session: Any) -> None:
     await add_cards(session, count=3)
     notes = await make_notes()
-    service, cartesia, _, _ = make_tts(session=session)
+    service, primary, _, _ = make_tts(session=session)
     router = FakeRouter()
     limited = CONFIG.with_overrides(daily_cost_limit_usd=0.0)
 
@@ -1127,7 +1149,7 @@ async def test_daily_cost_limit_skips_before_the_paid_calls(session: Any) -> Non
 
     assert result.status == "skipped"
     assert result.reason == REASON_DAILY_COST_LIMIT
-    assert cartesia.calls == []
+    assert primary.calls == []
     assert router.prompts == []
     manifest = await load_manifest(USER, DAY, service=service)
     assert manifest is not None
@@ -1140,9 +1162,9 @@ async def test_a_good_episode_is_not_replaced_when_the_limit_blocks_a_force(
 ) -> None:
     await add_cards(session, count=3)
     notes = await make_notes()
-    service, cartesia, _, _ = make_tts(session=session)
+    service, primary, _, _ = make_tts(session=session)
     first = await run_episode(session, tts=service, notes=notes)
-    calls = len(cartesia.calls)
+    calls = len(primary.calls)
     limit = first.manifest["cost"]["total_usd"]
     limited = CONFIG.with_overrides(daily_cost_limit_usd=limit)
 
@@ -1152,15 +1174,15 @@ async def test_a_good_episode_is_not_replaced_when_the_limit_blocks_a_force(
 
     assert blocked.reason == REASON_DAILY_COST_LIMIT
     assert blocked.manifest["title"] == first.manifest["title"]
-    assert len(cartesia.calls) == calls
+    assert len(primary.calls) == calls
 
 
 async def test_tts_failure_leaves_no_half_episode(session: Any) -> None:
     await add_cards(session, count=3)
     notes = await make_notes()
-    service, cartesia, elevenlabs, _ = make_tts(session=session)
-    cartesia.queue_failure(TTSProviderUnavailableError("cartesia", "503"))
-    elevenlabs.queue_failure(TTSProviderUnavailableError("elevenlabs", "503"))
+    service, primary, fallback, _ = make_tts(session=session)
+    primary.queue_failure(TTSProviderUnavailableError("primary", "503"))
+    fallback.queue_failure(TTSProviderUnavailableError("fallback", "503"))
 
     with pytest.raises(episode_errors.EpisodeAudioError):
         await run_episode(session, tts=service, notes=notes)
@@ -1339,7 +1361,7 @@ async def test_worker_generates_for_every_active_learner(
     await add_cards(session, user_id=USER, count=2)
     await add_cards(session, user_id=OTHER_USER, count=2)
     await session.commit()
-    service, cartesia, _, _ = make_tts()
+    service, primary, _, _ = make_tts()
     from app.ext.integrations.episode.service import set_runtime
 
     set_runtime(
@@ -1354,7 +1376,7 @@ async def test_worker_generates_for_every_active_learner(
 
     assert await load_manifest(USER, DAY, service=service) is not None
     assert await load_manifest(OTHER_USER, DAY, service=service) is not None
-    assert cartesia.calls, "audio was synthesised for both learners"
+    assert primary.calls, "audio was synthesised for both learners"
 
 
 async def test_worker_does_nothing_when_the_episode_is_disabled(
@@ -1362,7 +1384,7 @@ async def test_worker_does_nothing_when_the_episode_is_disabled(
 ) -> None:
     await add_cards(session, count=2)
     await session.commit()
-    service, cartesia, _, _ = make_tts()
+    service, primary, _, _ = make_tts()
     from app.ext.integrations.episode.service import set_runtime
 
     set_runtime(
@@ -1378,7 +1400,7 @@ async def test_worker_does_nothing_when_the_episode_is_disabled(
 
     await episode_worker.handle(Envelope(id="1-0", event="daily.tick", key=DAY.isoformat(), payload={}))
 
-    assert cartesia.calls == []
+    assert primary.calls == []
 
 
 def test_invalid_daily_tick_day_falls_back_to_local_today() -> None:
@@ -1396,15 +1418,15 @@ async def test_one_learner_failing_does_not_stop_the_next(
     await add_cards(session, user_id=USER, count=2)
     await add_cards(session, user_id=OTHER_USER, count=2)
     await session.commit()
-    service, cartesia, elevenlabs, _ = make_tts()
+    service, primary, fallback, _ = make_tts()
     from app.ext.integrations.episode.service import set_runtime
 
     set_runtime(
         EpisodeRuntime(tts=service, notes_store=MemoryNotesStore(), chunk_loader=chunk_loader, config=CONFIG)
     )
     monkeypatch.setattr(episode_worker, "session_scope", scopes(session_factory(engine)))
-    cartesia.queue_failure(TTSProviderUnavailableError("cartesia", "503"))
-    elevenlabs.queue_failure(TTSProviderUnavailableError("elevenlabs", "503"))
+    primary.queue_failure(TTSProviderUnavailableError("primary", "503"))
+    fallback.queue_failure(TTSProviderUnavailableError("fallback", "503"))
 
     counters = await episode_worker.generate_for_day(DAY, config=CONFIG, user_ids=[USER, OTHER_USER])
 
@@ -1446,7 +1468,7 @@ async def test_routes_require_authentication() -> None:
         with_token = await client.get(
             "/api/ext/episode/today", headers={"Authorization": "Bearer token"}
         )
-        assert with_token.status_code == 501, "the T3.3 JWT seam"
+        assert with_token.status_code == 401, "an unverifiable JWT is a 401"
 
 
 @pytest.fixture
@@ -1456,7 +1478,7 @@ async def episode_http(
     """App + runtime with fake TTS/LLM/notes, seeded cards and a patched scope."""
     await add_cards(session, count=3)
     await session.commit()
-    service, cartesia, _, store = make_tts()
+    service, primary, _, store = make_tts()
     notes = await make_notes()
     runtime = EpisodeRuntime(
         tts=service, notes_store=notes, chunk_loader=chunk_loader, config=CONFIG
@@ -1468,7 +1490,7 @@ async def episode_http(
         yield {
             "client": client,
             "service": service,
-            "cartesia": cartesia,
+            "primary": primary,
             "store": store,
             "notes": notes,
             "runtime": runtime,
@@ -1572,11 +1594,11 @@ async def test_http_notes_field_roundtrip(episode_http: dict[str, Any]) -> None:
 
 
 async def test_http_generate_maps_an_audio_failure_to_502(episode_http: dict[str, Any]) -> None:
-    episode_http["cartesia"].queue_failure(TTSProviderUnavailableError("cartesia", "503"))
+    episode_http["primary"].queue_failure(TTSProviderUnavailableError("primary", "503"))
     # The second provider of the chain must fail too, otherwise the episode is
     # legitimately produced by the fallback voice.
-    elevenlabs = episode_http["service"]._adapters["elevenlabs"]
-    elevenlabs.queue_failure(TTSProviderUnavailableError("elevenlabs", "503"))
+    fallback = episode_http["service"]._adapters["fallback"]
+    fallback.queue_failure(TTSProviderUnavailableError("fallback", "503"))
     response = await episode_http["client"].post("/api/ext/episode/generate", json={})
     assert response.status_code == 502
 

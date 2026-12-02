@@ -4,10 +4,13 @@
 Each check reads the **generated** configuration, the runtime code or the real
 prompt/prefix rendering — no provider, no network, no database:
 
-1. zero legacy OpenAI audio models in runtime code (`providers.yaml.forbidden_models`);
+1. zero legacy OpenAI audio models in runtime code, and the two *time-boxed*
+   models this release uses (``gpt-4o-mini-tts``/``whisper-1``) carrying their
+   documented shutdown dates in the catalogue;
 2. OpenRouter carries text LLMs only; Realtime/STT/TTS/CAPT stay with the specialists;
 3. the local VAD gate runs before any paid STT frame leaves the engine;
-4. Azure prosody is en-US only and no timestamp comes from ``gpt-live-transcribe``;
+4. CAPT is disabled by configuration (or, in a fork, prosody is en-US only) and no
+   word timestamp comes from ``gpt-live-transcribe``;
 5. the KV-cache prefix hash is stable across sessions and target injection;
 6. H3/H4 human friction: the daily plan carries the human calendar, and the human
    routine itself is reported for what it is (never invented).
@@ -32,15 +35,20 @@ for extra in (ROOT, ROOT / "backend", ROOT / "packages" / "llm_router"):
     if str(extra) not in sys.path:
         sys.path.insert(0, str(extra))
 
+#: Legacy OpenAI audio models the runtime must never use.
 FORBIDDEN = (
     "tts-1-hd",
     "tts-1",
-    "gpt-4o-mini-tts",
-    "whisper-1",
     "gpt-4o-transcribe",
     "gpt-4o-mini-transcribe",
     "gpt-4o-transcribe-diarize",
 )
+
+#: Models used on purpose until their documented shutdown date (plan BYOK §0.3/§0.4).
+TIME_BOXED: dict[str, str] = {
+    "gpt-4o-mini-tts": "2027-01-06",
+    "whisper-1": "2027-02-26",
+}
 
 #: Runtime trees where a provider id would be a real dependency (docs excluded).
 RUNTIME_GLOBS: tuple[str, ...] = (
@@ -109,16 +117,35 @@ def _documentation_files() -> list[Path]:
 
 
 def check_legacy_models(trap: Trap) -> None:
-    """Trap 1 — no legacy OpenAI audio model may be a runtime dependency."""
+    """Trap 1 — no legacy OpenAI audio model is a runtime dependency.
+
+    ``gpt-4o-mini-tts`` and ``whisper-1`` are the documented, *deprecated* paths of
+    this release (TTS and the word-timing second pass).  They are not "legacy by
+    accident": the catalogue must carry their shutdown dates, because the
+    migration is a dated obligation (deprecation calendar).
+    """
     providers = _providers()
     declared = [str(item) for item in providers.get("forbidden_models") or []]
     missing = set(FORBIDDEN) - set(declared)
     if missing:
         raise CheckError(f"forbidden_models misses {sorted(missing)} (K2 §5 trap 1)")
     declaration = _read(ROOT / "config" / "providers.yaml")
-    next(
-        line for line in declaration.splitlines() if line.startswith("forbidden_models:")
+    profiles = providers.get("profiles") or {}
+    tts_model = str((profiles.get("tts_reference") or {}).get("model") or "")
+    timing_model = str(
+        ((profiles.get("stt_verbatim") or {}).get("params") or {}).get("timing_model") or ""
     )
+    if tts_model not in TIME_BOXED or timing_model not in TIME_BOXED:
+        raise CheckError(
+            "the time-boxed models must be the TTS primary and the verbatim timing "
+            f"pass (got tts={tts_model!r}, timing={timing_model!r})"
+        )
+    for model, deadline in TIME_BOXED.items():
+        if deadline not in declaration:
+            raise CheckError(
+                f"{model} is deprecated and shuts down on {deadline}; the date is not "
+                "documented in config/providers.yaml §3.6"
+            )
     hits: list[str] = []
     for path in _runtime_text_files():
         text = _read(path)
@@ -132,6 +159,10 @@ def check_legacy_models(trap: Trap) -> None:
     if hits:
         raise CheckError("legacy model referenced at runtime: " + "; ".join(hits))
     trap.evidence.append(f"config/providers.yaml: forbidden_models has {len(declared)} ids")
+    trap.evidence.append(
+        "time-boxed: "
+        + ", ".join(f"{model} → shutdown {deadline}" for model, deadline in TIME_BOXED.items())
+    )
     trap.evidence.append(
         f"scan of {len(_runtime_text_files())} runtime files (backend/services/packages/"
         "frontend/config/content/scripts): 0 hits"
@@ -210,18 +241,47 @@ def check_local_vad(trap: Trap) -> None:
 
 
 def check_azure_prosody_and_timestamps(trap: Trap) -> None:
-    """Trap 4 — prosody is en-US; timestamps never come from gpt-live-transcribe."""
+    """Trap 4 — CAPT off (or fork prosody en-US); no live-transcribe timestamps."""
     providers = _providers()
-    capt = ((providers.get("profiles") or {}).get("capt_primary") or {}).get("params") or {}
-    if str(capt.get("prosody_locale")) != "en-US":
-        raise CheckError("capt_primary.params.prosody_locale must be en-US (ADR-019)")
-    if not capt.get("prosody"):
-        raise CheckError("capt_primary.params.prosody must be enabled")
+    profiles = providers.get("profiles") or {}
+    capt_spec = profiles.get("capt_primary") or {}
+    capt_enabled = (
+        str(capt_spec.get("provider") or "").strip().lower() not in {"", "none"}
+        and capt_spec.get("enabled", True) is not False
+    )
+    if capt_enabled:
+        capt = capt_spec.get("params") or {}
+        if str(capt.get("prosody_locale")) != "en-US":
+            raise CheckError("capt_primary.params.prosody_locale must be en-US (ADR-019)")
+        if not capt.get("prosody"):
+            raise CheckError("capt_primary.params.prosody must be enabled")
+        trap.evidence.append("providers.yaml capt_primary: prosody=true, prosody_locale=en-US")
+    else:
+        if capt_spec.get("provider") != "none" or capt_spec.get("enabled") is not False:
+            raise CheckError(
+                "capt_primary must be either a working fork profile or explicitly "
+                "disabled (provider: none, enabled: false) — plan BYOK §0.5"
+            )
+        trap.evidence.append(
+            "capt_primary: provider=none, enabled=false (no acoustic assessment from "
+            "OpenAI/OpenRouter; pronunciation reported as not measured)"
+        )
     azure = _read(ROOT / "backend" / "app" / "ext" / "capt" / "azure.py")
     if "prosody_locale" not in azure or "en-US" not in azure:
         raise CheckError("the CAPT client does not pin the prosody locale")
+    stt = profiles.get("stt_verbatim") or {}
+    stt_params = stt.get("params") or {}
+    if str(stt_params.get("timing_model")) != "whisper-1":
+        raise CheckError("the word timing pass must be the time-boxed whisper-1 (§3.6)")
+    if not str(stt_params.get("timing_until") or ""):
+        raise CheckError("stt_verbatim.params.timing_until is missing (§3.6)")
+    if str(stt.get("model")) == "gpt-live-transcribe":
+        raise CheckError("gpt-live-transcribe has no word timestamps (§R1)")
     live_hits: list[str] = []
     for path in _runtime_text_files():
+        if path.name == "providers.yaml":
+            # The streaming/display profile may legitimately use the live model.
+            continue
         if "gpt-live-transcribe" in _read(path):
             live_hits.append(path.relative_to(ROOT).as_posix())
     if live_hits:
@@ -235,17 +295,20 @@ def check_azure_prosody_and_timestamps(trap: Trap) -> None:
     # access (``.transcript_stream``) would be the real leak.
     if re.search(r"\.transcript_stream\b", evidence_module):
         raise CheckError("the evidence bundle reads the display-only dialogue transcript")
-    words = _read(ROOT / "backend" / "app" / "ext" / "verbatim" / "assemblyai.py")
+    words = _read(ROOT / "backend" / "app" / "ext" / "verbatim" / "openai_transcribe.py")
     if "start_ms" not in words or "end_ms" not in words:
-        raise CheckError("word timestamps are not read from the verbatim provider")
-    trap.evidence.append("providers.yaml capt_primary: prosody=true, prosody_locale=en-US")
+        raise CheckError("word timestamps are not read from the whisper-1 timing pass")
     trap.evidence.append(
         f"azure.py pins the en-US prosody pass ({len(azure.splitlines())} lines, real planner)"
     )
-    trap.evidence.append("0 runtime references to gpt-live-transcribe")
     trap.evidence.append(
-        "evidence.py reads transcript_verbatim only; word timestamps come from the verbatim "
-        "provider (assemblyai start_ms/end_ms)"
+        f"verbatim: gpt-transcribe + whisper-1 timings until "
+        f"{stt_params.get('timing_until')}; word timestamps read from the timing pass"
+    )
+    trap.evidence.append("0 runtime references to gpt-live-transcribe outside the streaming profile")
+    trap.evidence.append(
+        "evidence.py reads transcript_verbatim only; word timestamps come from the "
+        "verbatim provider (whisper start_ms/end_ms)"
     )
 
 

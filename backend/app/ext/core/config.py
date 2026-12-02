@@ -21,6 +21,24 @@ class ConfigError(RuntimeError):
     """Raised when a canonical config file is missing or malformed."""
 
 
+#: ``provider`` values that mean "this profile is switched off" in §3.6.
+DISABLED_PROVIDERS: frozenset[str] = frozenset({"", "none", "disabled"})
+
+
+def profile_enabled(spec: dict[str, Any]) -> bool:
+    """True when a ``providers.yaml`` profile is configured to run.
+
+    A profile with ``provider: none`` (or ``enabled: false``) is deliberately
+    switched off — e.g. the CAPT engines, which neither OpenAI nor OpenRouter
+    can serve (plan BYOK §0.5).  Callers use this instead of reading ``provider``
+    ad hoc so a disabled profile never looks like a configured one.
+    """
+    provider = str(spec.get("provider") or "").strip().lower()
+    if provider in DISABLED_PROVIDERS:
+        return False
+    return spec.get("enabled", True) is not False
+
+
 def repo_root() -> Path:
     return get_settings().repo_root
 

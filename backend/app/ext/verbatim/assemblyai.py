@@ -76,11 +76,18 @@ class VerbatimTranscriber(Protocol):
 
 @dataclass(frozen=True, slots=True)
 class TranscriptResult:
-    """One finished verbatim transcript, normalised to our units."""
+    """One finished verbatim transcript, normalised to our units.
+
+    ``words`` is ``None`` when the provider returned no word timings (the OpenAI
+    ``gpt-transcribe`` path after the ``whisper-1`` window closes, or a failed
+    timing pass).  The worker then computes only the metrics the text and the
+    duration still support and marks MLR/internal pauses as *not measured* —
+    an empty tuple would mean "timed, zero words", which is a different fact.
+    """
 
     transcript_id: str
     text: str
-    words: tuple[Word, ...]
+    words: tuple[Word, ...] | None
     audio_duration_ms: float
     model: str
     language_code: str | None = None

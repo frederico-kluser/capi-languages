@@ -297,6 +297,28 @@ def profile_config() -> dict[str, Any]:
     return dict(ext_config.profile(CAPT_PROFILE))
 
 
+def capt_profile_enabled() -> bool:
+    """Is the ``capt_primary`` profile configured to run (§3.6)?
+
+    The canonical profile is ``provider: none`` (plan BYOK §0.5): neither OpenAI
+    nor OpenRouter offers acoustic pronunciation assessment.  The Azure code is
+    kept for forks that re-enable the profile.
+    """
+    try:
+        return ext_config.profile_enabled(profile_config())
+    except ext_config.ConfigError:
+        return False
+
+
+def _disabled_error() -> CaptConfigurationError:
+    return CaptConfigurationError(
+        f"{CAPT_PROFILE} is disabled in config/providers.yaml ({CAPT_PROFILE} has "
+        "provider: none): neither OpenAI nor OpenRouter offers acoustic "
+        "pronunciation assessment (plan BYOK §0.5).  Pronunciation is reported as "
+        "not measured; the Azure code stays for forks that re-enable the profile."
+    )
+
+
 def _explicit(settings: ExtSettings, field: str) -> bool:
     """True when the environment (not the default) supplied ``field``."""
     return field in settings.model_fields_set
@@ -361,6 +383,8 @@ class CaptConfig:
         """Build the config from ``providers.yaml`` and the environment (§3.6)."""
         resolved = settings or get_settings()
         spec = profile_config()
+        if not ext_config.profile_enabled(spec):
+            raise _disabled_error()
         params = dict(spec.get("params") or {})
         resolved_language = str(language or DEFAULT_CAPT_LANGUAGE).strip()
         if not resolved_language:
@@ -1072,6 +1096,8 @@ def build_client(
     prefer_sdk: bool = True,
 ) -> AzureSpeechClient:
     """The configured client: the SDK adapter when present, the REST client otherwise."""
+    if not capt_profile_enabled():
+        raise _disabled_error()
     if prefer_sdk and sdk_available():
         try:
             return AzureSdkAdapter.from_settings(settings, language=language)

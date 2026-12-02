@@ -48,8 +48,8 @@ Contract decisions worth knowing:
   Azure twice.
 
 Authentication is the upstream JWT through :func:`app.ext.api.deps.current_user`
-(until T3.3 lands the dependency answers ``501``, which is why the tests drive the
-routes with ``dependency_overrides``).
+(T3.3/issue #16: a missing or invalid bearer token answers ``401``; the tests still
+drive the routes with ``dependency_overrides``).
 """
 
 from __future__ import annotations

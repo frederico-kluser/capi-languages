@@ -147,10 +147,14 @@ class FluencyMetrics:
     wpm: float | None
     articulation_rate: float | None
     mean_length_run: float | None
-    long_pause_count: int
+    #: ``None`` when the word timeline could not be measured (no timings): the
+    #: count is *not measured*, which is not the same as "zero long pauses".
+    long_pause_count: int | None
     duration_ms: float
     speech_span_ms: float
     articulation_ms: float
+    #: False when only the text + duration were available (no word timings).
+    timings_measured: bool = True
     long_pauses_ms: tuple[float, ...] = ()
     pauses_ms: tuple[float, ...] = ()
 
@@ -175,6 +179,7 @@ class FluencyMetrics:
             "articulation_rate": self.articulation_rate,
             "mean_length_run": self.mean_length_run,
             "long_pause_count": self.long_pause_count,
+            "timings_measured": self.timings_measured,
             "long_pauses_ms": list(self.long_pauses_ms),
             "duration_ms": round(self.duration_ms, 1),
             "speech_span_ms": round(self.speech_span_ms, 1),
@@ -316,13 +321,27 @@ def _runs(timeline: Sequence[_TimedWord]) -> list[int]:
     return runs
 
 
-def compute_metrics(words: Sequence[Word], *, duration_ms: float | None = None) -> FluencyMetrics:
+def compute_metrics(
+    words: Sequence[Word] | None,
+    *,
+    duration_ms: float | None = None,
+    text: str | None = None,
+) -> FluencyMetrics:
     """Compute every metric of one turn from its word timestamps (pure).
 
     ``duration_ms`` is the turn's audio duration (the worker knows it from the
     WAV).  When it is omitted the first-word-to-last-word span is used, which is
     what the offline evaluator has.
+
+    ``words=None`` is the *unmeasured timeline* path: the caller (a ``gpt-transcribe``
+    turn without a ``whisper-1`` timing pass) still knows the transcript and the
+    audio duration, so WPM and the filler counts are measured, while articulation
+    rate, mean length of run and long pauses are reported as ``None`` — never
+    invented.  An empty sequence keeps its original meaning ("timed transcript
+    with zero words").
     """
+    if words is None:
+        return _unmeasured_timeline_metrics(duration_ms=duration_ms, text=text)
     timeline = _timeline(words)
     spoken = [word for word in timeline if word.spoken]
     word_count = len(spoken)
@@ -335,10 +354,10 @@ def compute_metrics(words: Sequence[Word], *, duration_ms: float | None = None) 
             wpm=None,
             articulation_rate=None,
             mean_length_run=None,
-            long_pause_count=0,
-            duration_ms=max(float(duration_ms or 0.0), 0.0),
-            speech_span_ms=0.0,
-            articulation_ms=0.0,
+        long_pause_count=0,
+        duration_ms=max(float(duration_ms or 0.0), 0.0),
+        speech_span_ms=0.0,
+        articulation_ms=0.0,
         )
     span_ms = max(timeline[-1].end_ms - timeline[0].start_ms, 0.0)
     total_ms = float(duration_ms) if duration_ms and duration_ms > 0 else span_ms
@@ -384,8 +403,37 @@ def compute_metrics(words: Sequence[Word], *, duration_ms: float | None = None) 
     )
 
 
+def _unmeasured_timeline_metrics(
+    *, duration_ms: float | None, text: str | None
+) -> FluencyMetrics:
+    """Metrics that survive without word timings: WPM and fillers only."""
+    tokens = [
+        token for token in tokenize(str(text or "")) if not is_non_speech(token)
+    ]
+    word_count = len(tokens)
+    total_ms = max(float(duration_ms or 0.0), 0.0)
+    hits = filler_hits(tokens)
+    fillers = len(hits)
+    pb_fillers = sum(1 for hit in hits if hit.language == "pt")
+    wpm = word_count / (total_ms / 60_000.0) if word_count and total_ms > 0 else None
+    return FluencyMetrics(
+        words=word_count,
+        fillers=fillers,
+        pb_fillers=pb_fillers,
+        fillers_per_100_words=round(fillers * 100.0 / word_count, 2) if word_count else 0.0,
+        wpm=round(wpm, 2) if wpm is not None else None,
+        articulation_rate=None,
+        mean_length_run=None,
+        long_pause_count=None,
+        duration_ms=total_ms,
+        speech_span_ms=0.0,
+        articulation_ms=0.0,
+        timings_measured=False,
+    )
+
+
 def words_payload(
-    words: Sequence[Word],
+    words: Sequence[Word] | None,
     *,
     duration_ms: float | None = None,
     metrics: FluencyMetrics | None = None,
@@ -399,11 +447,14 @@ def words_payload(
     has no separate JSON column for them (the five scalar columns are filled from
     :meth:`FluencyMetrics.as_columns`).
     """
-    computed = metrics or compute_metrics(words, duration_ms=duration_ms)
+    computed = metrics or compute_metrics(
+        words, duration_ms=duration_ms, text=None if words is not None else ""
+    )
     return {
         "provider": provider,
         "model": model,
         "audio_duration_ms": round(float(duration_ms or computed.duration_ms), 1),
+        "timings_measured": computed.timings_measured,
         "metrics": computed.as_dict(),
         "words": [
             {
@@ -412,7 +463,7 @@ def words_payload(
                 "end": round(float(word.end_ms), 1),
                 **({"confidence": round(float(word.confidence), 4)} if word.confidence is not None else {}),
             }
-            for word in words
+            for word in (words or ())
         ],
     }
 

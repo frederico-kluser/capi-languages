@@ -33,6 +33,11 @@ What this module guarantees, and its tests assert:
   ``engine`` the backend put in the session context, so A↔B switching is a new
   session, never a page reload; when the direct OpenAI key is absent the worker
   degrades to Mode A with a reason instead of failing the learner's session.
+  Since the BYOK release the ``realtime`` profile of ``config/providers.yaml``
+  may declare ``api: live``: the same selection then prefers
+  :class:`voice_engine.pipelines.live.LiveVoicePipeline` (``gpt-live-1.1`` via
+  ``v1/live/sessions``) and keeps this Realtime bridge as the runtime fallback
+  when the GPT-Live handshake does not complete.
 
 Latency instrumentation (T2.3, §R4.1): :class:`RealtimeSpans` carries
 ``realtime_connect`` (WebSocket open → ``session.created``), ``first_audio_delta``
@@ -126,11 +131,12 @@ class Engine(StrEnum):
 
     CASCADE = "cascade"
     REALTIME = "realtime"
+    LIVE = "live"
 
     @property
     def mode(self) -> str:
         """The §3.5 ``mode`` letter of this engine."""
-        return "B" if self is Engine.REALTIME else "A"
+        return "A" if self is Engine.CASCADE else "B"
 
     @classmethod
     def from_context(cls, context: SessionContext) -> Engine:
@@ -145,6 +151,8 @@ class Engine(StrEnum):
         raw = str(context.engine or "").strip().lower()
         if raw in {"realtime", "mode_b"}:
             return Engine.REALTIME
+        if raw in {"live", "gpt_live", "gpt-live"}:
+            return Engine.LIVE
         if raw in {"cascade", "mode_a"}:
             return Engine.CASCADE
         if not raw:
@@ -153,7 +161,7 @@ class Engine(StrEnum):
             return Engine.CASCADE
         raise PipelineError(
             f"session {context.session_id} asks for engine {raw!r}, which is not a voice "
-            "conversation this worker can run (expected 'cascade' or 'realtime')"
+            "conversation this worker can run (expected 'cascade', 'realtime' or 'live')"
         )
 
 
@@ -169,20 +177,121 @@ class EngineSelection:
     def fallback(self) -> bool:
         return self.engine is not self.requested
 
+    @property
+    def degraded(self) -> bool:
+        """True when the learner gets the cascade instead of a full-duplex engine."""
+        return self.engine is Engine.CASCADE and self.requested is not Engine.CASCADE
 
-def select_engine(context: SessionContext, *, settings: Settings) -> EngineSelection:
-    """Effective engine of one session, with a *graceful* Mode B fallback.
 
-    Mode B needs the direct OpenAI key (ADR-009) and a budget profile that enables
-    realtime (§2.5: only ``elite``/``ultra`` do).  If either is missing the learner
-    still gets a working conversation: the worker runs the cascade and reports the
-    reason instead of failing the session.  A configuration error that Mode A
-    cannot work around is not swallowed here — :func:`build_realtime_pipeline`
-    raises it.
+class EngineMode(StrEnum):
+    """The ``EP_VOICE_ENGINE`` deployment knob (BYOK plan §4)."""
+
+    AUTO = "auto"
+    LIVE = "live"
+    REALTIME = "realtime"
+    CASCADE = "cascade"
+
+
+def engine_mode(settings: Settings) -> EngineMode:
+    """``EP_VOICE_ENGINE`` as an enum; an unknown value falls back to ``auto``."""
+    raw = str(getattr(settings, "voice_engine", "") or EngineMode.AUTO.value).strip().lower()
+    try:
+        return EngineMode(raw)
+    except ValueError:
+        logger.warning("EP_VOICE_ENGINE=%r is not one of %s: using 'auto'", raw, list(EngineMode))
+        return EngineMode.AUTO
+
+
+def profile_api(settings: Settings, *, profile: str = REALTIME_PROFILE) -> str:
+    """The ``api`` field of a ``providers.yaml`` profile (``realtime`` when absent).
+
+    ``config/providers.yaml`` is the contract (§3.6) and the BYOK release declares
+    ``realtime.api: live``; a checkout that predates that field (or a worker image
+    without the catalogue) keeps the pre-BYOK behaviour: the profile is a
+    ``/v1/realtime`` profile.  The value is read here and never hardcoded in the
+    selection, so flipping the canonical block flips the preferred engine without
+    a code change.
+    """
+    try:
+        catalog = load_catalog(settings)
+    except EngineDependencyError:
+        return "realtime"
+    profiles = catalog.get("profiles")
+    spec = profiles.get(profile) if isinstance(profiles, Mapping) else None
+    if not isinstance(spec, Mapping):
+        return "realtime"
+    api = str(spec.get("api") or "realtime").strip().lower()
+    return api or "realtime"
+
+
+def select_engine(
+    context: SessionContext, *, settings: Settings, api: str | None = None
+) -> EngineSelection:
+    """Effective engine of one session, with a *graceful* full-duplex fallback.
+
+    Two providers of full-duplex voice live behind one profile (§3.6): when the
+    ``realtime`` profile declares ``api: live`` the worker prefers
+    :class:`~voice_engine.pipelines.live.LiveVoicePipeline` (``gpt-live-1.1`` via
+    ``v1/live/sessions``); with ``api: realtime`` (the pre-BYOK block, or no
+    catalogue at all) it keeps the already-shipped
+    :class:`ModeBRealtimePipeline` (``gpt-realtime-2.1`` via ``/v1/realtime``).
+    The switch is per session, never a page reload.
+
+    ``EP_VOICE_ENGINE=auto|live|realtime|cascade`` moves the preference: ``auto``
+    (the default) follows the profile, the three explicit values force one engine
+    (an operator escape hatch to stop selecting the cascade or the Realtime
+    bridge).  On a pre-BYOK catalogue an explicit cascade session still gets the
+    cascade — the legacy A↔B switching of T4.1 and its suite stay meaningful — but
+    once the profile declares ``api: live`` the cascade is **not selected any
+    more** (BYOK plan §0 decision 2): the session runs on the full-duplex engine
+    and the reason says so.
+
+    Both full-duplex engines need the direct OpenAI key (ADR-009) and a budget
+    profile that enables realtime (§2.5: only ``elite``/``ultra`` do).  If either
+    is missing the learner still gets a working conversation: the worker runs the
+    cascade and reports the reason instead of failing the session.  A
+    configuration error that Mode A cannot work around is not swallowed here —
+    :func:`build_realtime_pipeline` / ``build_live_pipeline`` raises it.
+
+    ``api`` is the test seam: production resolves the field from
+    ``config/providers.yaml`` (:func:`profile_api`), while the suite can pin the
+    new BYOK contract without editing the canonical block owned by another agent.
     """
     requested = Engine.from_context(context)
+    mode = engine_mode(settings)
+    resolved_api = (api if api is not None else profile_api(settings)).strip().lower()
+    live_config = resolved_api == "live"
+    if mode is EngineMode.CASCADE:
+        return EngineSelection(
+            requested=requested,
+            engine=Engine.CASCADE,
+            reason="EP_VOICE_ENGINE=cascade forces the cascade (legacy engine of §3.2)",
+        )
+    if mode is EngineMode.LIVE:
+        target = Engine.LIVE
+        reason = "EP_VOICE_ENGINE=live forces the GPT-Live engine"
+    elif mode is EngineMode.REALTIME:
+        target = Engine.REALTIME
+        reason = "EP_VOICE_ENGINE=realtime forces the gpt-realtime-2.1 bridge"
+    elif requested is Engine.CASCADE:
+        if not live_config:
+            # Pre-BYOK catalogue: the session (not the deployment) asked for the
+            # cascade; honour it exactly as T4.1 did.
+            return EngineSelection(requested=requested, engine=Engine.CASCADE)
+        target = Engine.LIVE
+        reason = (
+            f"the {REALTIME_PROFILE!r} profile declares api: live (§3.6); the cascade is "
+            "not selected any more (BYOK plan §0 decision 2)"
+        )
+    elif live_config:
+        target = Engine.LIVE
+        reason = f"the {REALTIME_PROFILE!r} profile declares api: live (§3.6)"
+    else:
+        target = Engine.REALTIME
+        reason = ""
     if requested is Engine.CASCADE:
-        return EngineSelection(requested=requested, engine=requested)
+        # EP_VOICE_ENGINE forced a full-duplex engine over a cascade session.
+        reason = f"{reason}; the session asked for the cascade"
     if not settings.has_realtime:
         return EngineSelection(
             requested=requested,
@@ -198,7 +307,13 @@ def select_engine(context: SessionContext, *, settings: Settings) -> EngineSelec
                 "realtime (ROADMAP §2.5: elite/ultra)"
             ),
         )
-    return EngineSelection(requested=requested, engine=requested)
+    if target is Engine.LIVE and not live_config and mode is EngineMode.AUTO:
+        return EngineSelection(
+            requested=requested,
+            engine=Engine.REALTIME,
+            reason=f"the {REALTIME_PROFILE!r} profile api is {resolved_api!r}, not 'live'",
+        )
+    return EngineSelection(requested=requested, engine=target, reason=reason)
 
 
 # --------------------------------------------------------------------------- #
@@ -1277,6 +1392,7 @@ __all__ = [
     "DEFAULT_BASE_URL",
     "Diagnosis",
     "Engine",
+    "EngineMode",
     "EngineSelection",
     "LearnerTurnAudio",
     "LearnerTurnFork",
@@ -1293,8 +1409,10 @@ __all__ = [
     "WebSocketRealtimeSocket",
     "build_instructions",
     "build_realtime_pipeline",
+    "engine_mode",
     "load_catalog",
     "load_realtime_instructions",
+    "profile_api",
     "realtime_url",
     "resolve_realtime_prompt",
     "select_engine",

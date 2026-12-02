@@ -721,7 +721,7 @@ async def test_the_route_keeps_the_kill_switch_from_blocking_the_erase(
 async def test_the_route_requires_authentication() -> None:
     async with _client(override_user=False) as client:
         response = await client.get("/api/ext/privacy/audio")
-    assert response.status_code in (401, 501)
+    assert response.status_code == 401
 
 
 @pytest.mark.asyncio

@@ -26,7 +26,13 @@ depends on the network.
 from __future__ import annotations
 
 from llm_router.fake import FakeRouter
-from llm_router.router import LLMRouter, Router, get_router, set_router
+from llm_router.router import (
+    LLMRouter,
+    Router,
+    build_router,
+    get_router,
+    set_router,
+)
 from llm_router.types import (
     Completion,
     LLMConfigurationError,
@@ -52,6 +58,7 @@ __all__ = [
     "SchemaValidationError",
     "StructuredResult",
     "Usage",
+    "build_router",
     "get_router",
     "set_router",
 ]

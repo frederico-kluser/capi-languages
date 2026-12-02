@@ -511,7 +511,7 @@ async def test_context_returns_prefix_tail_profile_and_flags(
     assert flags["active_profile"] == "elite"
     assert flags["voice_profile"] == "voice_nuance"
     assert flags["realtime"] is True
-    assert flags["azure_tier"] == "S0"
+    assert flags["capt_primary"] is False, "CAPT is disabled by §3.6 (provider: none)"
     assert flags["session_audit_timeout_s"] == 90
     assert flags["audio_retention_days"] == 90
 

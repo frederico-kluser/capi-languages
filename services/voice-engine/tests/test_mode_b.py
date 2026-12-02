@@ -46,6 +46,7 @@ from voice_engine.context import (
     SessionProfile,
 )
 from voice_engine.errors import EngineDependencyError, PipelineError
+from voice_engine.pipelines.live import LiveVoicePipeline
 from voice_engine.pipelines.mode_a_cascade import ModeACascadePipeline
 from voice_engine.pipelines.mode_b_realtime import (
     MEASURED_FROM_TODO,
@@ -782,8 +783,12 @@ def test_switching_the_engine_selects_the_pipeline_without_restarting() -> None:
         engine="cascade", mode="A", profile=SessionProfile(mode="A", llm=ProviderRef(profile="voice_fast", provider="openrouter", model="fake/fast"))
     )
 
-    assert select_engine(cascade_context, settings=settings).engine is Engine.CASCADE
-    assert select_engine(_context(), settings=settings).engine is Engine.REALTIME
+    # The canonical catalogue is a BYOK live profile: an explicit cascade session is
+    # redirected to the live engine (BYOK plan decision 2), never silently downgraded.
+    cascade_selection = select_engine(cascade_context, settings=settings)
+    assert cascade_selection.engine is Engine.LIVE
+    assert "cascade" in cascade_selection.reason
+    assert select_engine(_context(), settings=settings).engine is Engine.LIVE
 
     cascade = build_pipeline(
         context=cascade_context,
@@ -804,9 +809,8 @@ def test_switching_the_engine_selects_the_pipeline_without_restarting() -> None:
         backend=FakeBackend(_context()),
         vad=FakeVAD(),
     )
-    assert isinstance(cascade, ModeACascadePipeline)
-    assert isinstance(realtime, ModeBRealtimePipeline)
-    assert realtime.engine is Engine.REALTIME
+    assert isinstance(cascade, LiveVoicePipeline)
+    assert isinstance(realtime, LiveVoicePipeline)
 
 
 # --------------------------------------------------------------------------- #

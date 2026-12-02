@@ -101,6 +101,60 @@ SESSION_ID = uuid.uuid4()
 UTTERANCE_ID = uuid.uuid4()
 REFERENCE = "The ship left the sheep behind."
 
+#: The Azure CAPT engine is kept for forks; the canonical profile is
+#: ``provider: none`` (plan BYOK §0.5).  These module tests therefore install the
+#: fork configuration explicitly, so the kept code still has a green suite.  The
+#: *disabled* canonical behaviour is asserted in ``test_premium_config.py``.
+FORK_CAPT_PROFILE: dict[str, Any] = {
+    "provider": "azure-speech",
+    "region": "brazilsouth",
+    "params": {
+        "granularity": "phoneme",
+        "phoneme_alphabet": "IPA",
+        "prosody": True,
+        "miscue": True,
+        "nbest_phonemes": 5,
+        "prosody_locale": "en-US",
+    },
+    "cost_usd_per_hour": {"base": 1.0, "prosody": 0.3},
+    "free_hours_per_month": 5,
+}
+
+
+def install_fork_capt_profiles(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Point ``ext_config`` at the fork CAPT profile (canonical: ``provider: none``)."""
+    canonical = copy.deepcopy(ext_config.providers())
+    canonical["profiles"]["capt_primary"] = copy.deepcopy(FORK_CAPT_PROFILE)
+    real_read_yaml = ext_config.read_yaml
+    real_flags = ext_config.profile_flags
+
+    def read_yaml(relative_path: str) -> dict[str, Any]:
+        if relative_path == "config/providers.yaml":
+            return copy.deepcopy(canonical)
+        return real_read_yaml(relative_path)
+
+    def profile_flags(name: str | None = None) -> dict[str, Any]:
+        data = dict(real_flags(name))
+        data.update(
+            {
+                "capt_primary": True,
+                "capt_cefr": False,
+                "capt_local": False,
+                "azure_tier": "S0",
+            }
+        )
+        return data
+
+    monkeypatch.setattr(ext_config, "read_yaml", read_yaml)
+    monkeypatch.setattr(ext_config, "profile_flags", profile_flags)
+    ext_config.clear_config_cache()
+
+
+@pytest.fixture(autouse=True)
+def fork_capt_profiles(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Every CAPT test runs the fork configuration the module exercises."""
+    install_fork_capt_profiles(monkeypatch)
+
 #: The golden provider payload (REST flattened shape, as Azure documents it).
 GOLDEN_PAYLOAD: dict[str, Any] = {
     "RecognitionStatus": "Success",

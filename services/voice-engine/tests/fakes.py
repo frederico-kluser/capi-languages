@@ -267,14 +267,20 @@ class FakeBackend:
         fail_usage: bool = False,
         fail_end: bool = False,
         fail_utterances: bool = False,
+        fail_keys: bool = False,
         upload_delay_s: float = 0.0,
         verbatim: Mapping[int, Mapping[str, Any]] | None = None,
+        provider_keys: Mapping[str, str] | None = None,
     ) -> None:
         self.context = context
         self.fail_turns = fail_turns
         self.fail_usage = fail_usage
         self.fail_end = fail_end
         self.fail_utterances = fail_utterances
+        self.fail_keys = fail_keys
+        #: Answer of ``GET /internal/providers/keys`` (BYOK plan §1).
+        self.provider_keys: dict[str, str] = dict(provider_keys or {})
+        self.keys_calls = 0
         #: Answers of the turn-verbatim route, keyed by ``turn_index`` (T5.3).
         self.verbatim: dict[int, Mapping[str, Any]] = {
             int(turn): dict(payload) for turn, payload in (verbatim or {}).items()
@@ -377,6 +383,15 @@ class FakeBackend:
         if payload is None:
             raise SessionNotFound(f"utterance {turn_index} of session {session_id} is pending")
         return dict(payload)
+
+    async def fetch_provider_keys(self) -> Mapping[str, str]:
+        """Serve the BYOK provider keys (plan §1); ``fail_keys`` simulates an outage."""
+        from voice_engine.errors import BackendError
+
+        self.keys_calls += 1
+        if self.fail_keys:
+            raise BackendError("providers keys endpoint down")
+        return dict(self.provider_keys)
 
     async def aclose(self) -> None:
         self.closed += 1
