@@ -2,12 +2,13 @@
 
 Covers ROADMAP §3.5 (canonical schema) and §7 T2.2:
 
-* the Alembic revision chain (``0064_ep_schema``) chains the upstream head;
-* the migration's frozen DDL is parsed and compared with
+* the Alembic revision chain (``0064_ep_schema`` → ``0065_ep_provider_credentials``)
+  chains the upstream head;
+* the migrations' frozen DDL is parsed and compared with
   ``packages/contracts/sql/ep_schema.sql``, statement by statement and structurally;
-* the migration is rendered in Alembic **offline** mode and the emitted SQL is compared
-  with the frozen statements (this is how the migration is validated on a machine with no
-  PostgreSQL);
+* each migration is rendered in Alembic **offline** mode and the emitted SQL is compared
+  with its frozen statements (this is how the migrations are validated on a machine with
+  no PostgreSQL);
 * the ORM in ``app.ext.db.models`` is compared column by column with the canonical block
   (the ORM is foundation-owned; the deviations are pinned below and reported to its owner);
 * repositories round-trip every table on SQLite;
@@ -61,14 +62,21 @@ from app.ext.db.search import (
     find_similar_error_nodes,
     load_search_weights,
 )
-from app.ext.db.session import create_ext_engine, session_factory
+from app.ext.db.session import create_ext_engine, register_ext_models, session_factory
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = BACKEND_DIR.parent
 ALEMBIC_DIR = BACKEND_DIR / "alembic"
 MIGRATION_PATH = ALEMBIC_DIR / "versions" / "0064_ep_schema.py"
+PROVIDER_MIGRATION_PATH = ALEMBIC_DIR / "versions" / "0065_ep_provider_credentials.py"
 CANONICAL_PATH = REPO_ROOT / "packages" / "contracts" / "sql" / "ep_schema.sql"
 UPSTREAM_HEAD = "0063_weekly_voice_default"
+EP_BASE_REVISION = "0064_ep_schema"
+EP_HEAD_REVISION = "0065_ep_provider_credentials"
+#: Statements of the canonical block frozen by ``0064_ep_schema``; the BYOK table
+#: is frozen by ``0065_ep_provider_credentials`` (the canonical block grows, the
+#: base revision never does).
+BASE_CANONICAL_STATEMENTS = 26
 EP_TABLES = (
     "voice_sessions",
     "utterances",
@@ -86,6 +94,7 @@ EP_TABLES = (
     "word_game_answers",
     "word_review_logs",
     "provider_usage",
+    "provider_credentials",
 )
 USER_TABLES = (
     "voice_sessions",
@@ -613,21 +622,36 @@ def parse_indexes(statements: Iterable[str]) -> dict[str, IndexSpec]:
 _MIGRATION_CACHE: dict[str, Any] = {}
 
 
-def load_migration() -> Any:
-    """Import ``0064_ep_schema.py`` as a module (Alembic would do the same)."""
-    if "module" not in _MIGRATION_CACHE:
-        spec = importlib.util.spec_from_file_location("ep_migration_0064", MIGRATION_PATH)
+def _load_migration_module(path: Path, module_name: str) -> Any:
+    """Import one Alembic revision file as a module (Alembic would do the same)."""
+    if module_name not in _MIGRATION_CACHE:
+        spec = importlib.util.spec_from_file_location(module_name, path)
         if spec is None or spec.loader is None:  # pragma: no cover - broken checkout
-            raise AssertionError(f"cannot import {MIGRATION_PATH}")
+            raise AssertionError(f"cannot import {path}")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        _MIGRATION_CACHE["module"] = module
-    return _MIGRATION_CACHE["module"]
+        _MIGRATION_CACHE[module_name] = module
+    return _MIGRATION_CACHE[module_name]
 
 
-def render_migration(direction: str) -> str:
+def load_migration() -> Any:
+    """Import ``0064_ep_schema.py`` (the base ``ep`` schema)."""
+    return _load_migration_module(MIGRATION_PATH, "ep_migration_0064")
+
+
+def load_provider_migration() -> Any:
+    """Import ``0065_ep_provider_credentials.py`` (the BYOK table)."""
+    return _load_migration_module(PROVIDER_MIGRATION_PATH, "ep_migration_0065")
+
+
+def frozen_statements() -> list[str]:
+    """Every frozen statement of the ``ep`` chain, in application order."""
+    return [*load_migration().EP_DDL, *load_provider_migration().EP_DDL]
+
+
+def render_migration(direction: str, *, provider: bool = False) -> str:
     """Render ``upgrade()``/``downgrade()`` with Alembic offline SQL generation."""
-    migration = load_migration()
+    migration = load_provider_migration() if provider else load_migration()
     buffer = io.StringIO()
     context = MigrationContext.configure(
         dialect_name="postgresql",
@@ -675,26 +699,27 @@ def test_migration_revision_chains_the_upstream_head() -> None:
     config = Config()
     config.set_main_option("script_location", str(ALEMBIC_DIR))
     script = ScriptDirectory.from_config(config)
-    assert script.get_heads() == ["0064_ep_schema"]
-    revision = script.get_revision("0064_ep_schema")
-    assert revision is not None
-    assert revision.down_revision == UPSTREAM_HEAD
+    assert script.get_heads() == [EP_HEAD_REVISION]
+    head = script.get_revision(EP_HEAD_REVISION)
+    assert head is not None
+    assert head.down_revision == EP_BASE_REVISION
+    base = script.get_revision(EP_BASE_REVISION)
+    assert base is not None
+    assert base.down_revision == UPSTREAM_HEAD
     assert script.get_revision(UPSTREAM_HEAD) is not None
 
 
 def test_migration_freezes_every_canonical_statement() -> None:
     canonical = canonical_statements()
-    migration = load_migration()
-    assert len(canonical) == 26, "the canonical block grew or shrank: add a new revision"
-    frozen = [normalise_sql(statement) for statement in migration.EP_DDL]
+    assert len(canonical) == 27, "the canonical block grew or shrank: add a new revision"
+    frozen = [normalise_sql(statement) for statement in frozen_statements()]
     assert_frozen_in_order(canonical, frozen)
     assert frozen.index(normalise_sql(canonical[0])) == 0, "extensions must come first"
 
 
 def test_frozen_ddl_parses_to_the_canonical_schema() -> None:
-    migration = load_migration()
     canonical = canonical_statements()
-    frozen = list(migration.EP_DDL)
+    frozen = frozen_statements()
 
     canonical_tables = parse_tables(canonical)
     frozen_tables = parse_tables(frozen)
@@ -724,9 +749,8 @@ def test_frozen_error_nodes_has_the_generated_fts_column() -> None:
 
 
 def test_migration_adds_exactly_the_triggers_and_user_foreign_keys() -> None:
-    canonical = canonical_statements()
     migration = load_migration()
-    extras = list(migration.EP_DDL)[len(canonical) :]
+    extras = list(migration.EP_DDL)[BASE_CANONICAL_STATEMENTS:]
     assert len(extras) == 16, "one trigger function + three triggers + twelve foreign keys"
 
     function = [statement for statement in extras if "CREATE FUNCTION" in statement]
@@ -768,6 +792,28 @@ def test_migration_renders_the_frozen_ddl_in_offline_mode() -> None:
     assert_statements_in_order(downgrade_sql, list(migration.EP_DOWNGRADE))
 
 
+def test_provider_migration_freezes_the_canonical_table() -> None:
+    """``0065`` freezes exactly the BYOK table of the canonical block."""
+    migration = load_provider_migration()
+    assert len(migration.EP_DDL) == 1, "one table, one statement"
+    canonical = parse_tables(canonical_statements())
+    frozen = parse_tables(migration.EP_DDL)
+    assert set(frozen) == {"provider_credentials"}
+    assert frozen["provider_credentials"] == canonical["provider_credentials"]
+    assert canonical["provider_credentials"].primary_key == ("provider",)
+
+
+def test_provider_migration_renders_the_frozen_ddl_in_offline_mode() -> None:
+    migration = load_provider_migration()
+    upgrade_sql = render_migration("upgrade", provider=True)
+    assert_statements_in_order(upgrade_sql, list(migration.EP_DDL))
+    assert "CREATE TABLE ep.provider_credentials" in upgrade_sql
+
+    downgrade_sql = render_migration("downgrade", provider=True)
+    assert_statements_in_order(downgrade_sql, list(migration.EP_DOWNGRADE))
+    assert "DROP TABLE ep.provider_credentials" in downgrade_sql
+
+
 # ---------------------------------------------------------------------------------
 # ORM <-> canonical comparison (the ORM is foundation-owned; drift is reported)
 # ---------------------------------------------------------------------------------
@@ -802,6 +848,7 @@ def _orm_family(column_type: sa.types.TypeEngine[Any]) -> str:
 
 
 def orm_tables() -> dict[str, TableSpec]:
+    register_ext_models()
     tables: dict[str, TableSpec] = {}
     for key, table in ExtBase.metadata.tables.items():
         name = key.split(".", 1)[-1]
@@ -1552,11 +1599,13 @@ def apply_migration(connection: sa.Connection) -> None:
     context = MigrationContext.configure(connection)
     with Operations.context(context):
         load_migration().upgrade()
+        load_provider_migration().upgrade()
 
 
 def downgrade_migration(connection: sa.Connection) -> None:
     context = MigrationContext.configure(connection)
     with Operations.context(context):
+        load_provider_migration().downgrade()
         load_migration().downgrade()
 
 
@@ -1669,7 +1718,10 @@ async def test_migration_upgrade_and_downgrade(postgres_url: str) -> None:
                     "WHERE table_schema = 'ep' AND table_type = 'BASE TABLE'"
                 )
             )
-            assert tables == 16
+            assert tables == 17
+            assert await connection.scalar(
+                text("SELECT to_regclass('ep.provider_credentials') IS NOT NULL")
+            )
 
             indexes = set(
                 (
@@ -1725,6 +1777,9 @@ async def test_migration_upgrade_and_downgrade(postgres_url: str) -> None:
                 text("SELECT to_regproc('ep.ep_reject_mutation') IS NULL")
             )
             assert await connection.scalar(text("SELECT to_regclass('ep.error_nodes') IS NULL"))
+            assert await connection.scalar(
+                text("SELECT to_regclass('ep.provider_credentials') IS NULL")
+            )
 
             await connection.run_sync(apply_migration)
             assert await connection.scalar(text("SELECT to_regnamespace('ep') IS NOT NULL"))

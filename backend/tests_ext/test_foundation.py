@@ -73,7 +73,7 @@ def test_roadmap_sync_lists_every_generated_artifact() -> None:
     assert "content/prompts/tutor_core.txt" in paths
 
 
-async def test_ep_schema_has_the_sixteen_tables(engine) -> None:
+async def test_ep_schema_has_the_seventeen_tables(engine) -> None:
     async with engine.connect() as connection:
         rows = await connection.execute(
             text("SELECT name FROM ep.sqlite_master WHERE type = 'table' ORDER BY name")
@@ -85,6 +85,7 @@ async def test_ep_schema_has_the_sixteen_tables(engine) -> None:
         "daily_plans",
         "error_nodes",
         "fsrs_parameters",
+        "provider_credentials",
         "provider_usage",
         "session_insights",
         "spoken_cards",
@@ -98,7 +99,7 @@ async def test_ep_schema_has_the_sixteen_tables(engine) -> None:
         "words",
     }
     assert tables == expected
-    assert len(ExtBase.metadata.tables) == 16
+    assert len(ExtBase.metadata.tables) == 17
 
 
 async def test_schema_matches_the_canonical_column_list(engine) -> None:

@@ -1,7 +1,7 @@
 """Engine and session factory for the ``ep`` schema.
 
 The extension keeps its own ``MetaData`` (see :mod:`app.ext.db.models`) so that
-upstream test fixtures never have to know about our 16 tables.  In PostgreSQL
+upstream test fixtures never have to know about our 17 tables.  In PostgreSQL
 the schema is ``ep``; in SQLite we ``ATTACH`` a second database file as ``ep``,
 which keeps the schema-qualified DDL and queries identical in both dialects.
 """
@@ -122,9 +122,22 @@ async def ensure_schema(engine: AsyncEngine) -> None:
     PostgreSQL deployments get their schema from Alembic (ADR-007); this helper
     exists for SQLite tests and for the ``EP_TEST_MODE`` bootstrap.
     """
+    register_ext_models()
     from app.ext.db.models import ExtBase  # local import: avoid a cycle
 
     async with engine.begin() as connection:
         if connection.dialect.name == "postgresql":
             await connection.execute(text("CREATE SCHEMA IF NOT EXISTS ep"))
         await connection.run_sync(ExtBase.metadata.create_all)
+
+
+def register_ext_models() -> None:
+    """Import every module that declares an ``ExtBase`` table.
+
+    SQLAlchemy only knows a table after its module is imported.  The foundation
+    models are imported by :mod:`app.ext.db.models`; the BYOK table lives in
+    :mod:`app.ext.providers.store` (plan §2), so both the test bootstrap
+    (:func:`ensure_schema`) and the schema comparison call this helper.
+    """
+    from app.ext.db import models as _models  # noqa: F401 - registers the tables
+    from app.ext.providers import store as _store  # noqa: F401 - registers the BYOK table

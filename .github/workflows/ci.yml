@@ -187,7 +187,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r backend/requirements.txt
           python -m pip install -r backend/requirements-ext.txt -r backend/requirements-ext-dev.txt
-      - name: Apply the full migration chain (upstream head then ep 0064)
+      - name: Apply the full migration chain (upstream head, then ep 0064 → 0065)
         working-directory: backend
         run: |
           # alembic.ini points at the container path /app/alembic; in the runner the
