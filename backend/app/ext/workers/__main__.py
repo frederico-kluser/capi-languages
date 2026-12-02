@@ -23,6 +23,8 @@ GROUPS: dict[str, tuple[tuple[str, ...], str]] = {
     # T5.1 — Azure pronunciation assessment of every verbatim turn (§3.4 step 6).
     "capt": (("utterance.verbatim_ready",), "app.ext.capt.worker:handle"),
     "insights": (("session.ended",), "app.ext.insights.worker:handle"),
+    # T6.3 — multimodal synthesizer, once the audit track closed the session.
+    "insights_v2": (("session.audit_complete",), "app.ext.insights.worker:handle_v2"),
     # T3.6 — vocabulary bank: enrich on creation, then build the distractor pools.
     "word_enrichment": (("word.created",), "app.ext.words.enrichment:handle_word_created"),
     "word_distractors": (("word.enriched",), "app.ext.words.distractors:handle_word_enriched"),
