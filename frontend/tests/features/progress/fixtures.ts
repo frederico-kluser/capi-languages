@@ -1,0 +1,236 @@
+import type { WireProgress, WireWeekPoint } from '@/features/progress'
+
+/** Full wire payload of `GET /api/ext/progress` used by the panel tests. */
+
+export function weekWire(overrides: Partial<WireWeekPoint> = {}): WireWeekPoint {
+  return {
+    week_start: '2026-11-23',
+    has_data: true,
+    source: 'rubric',
+    sessions: 2,
+    spoken_words: 240,
+    cefr: {
+      pron: 'B2',
+      fluency: 'B2',
+      grammar: 'B1',
+      vocab: 'B2',
+      coherence: 'B2',
+    },
+    fluency: { wpm: 118.0, mean_length_run: 7.6, filler_rate_per_100w: 4.2 },
+    interference_index: 3.5,
+    fsrs: { reviews: 4, retention: 0.84, target: 0.9 },
+    cost: { cost_usd: 0.32, cost_brl_per_hour: 3.6, speaking_minutes: 30 },
+    pillars: { input: 15, study: 10, fluency: 15, output: 20 },
+    ...overrides,
+  }
+}
+
+export const WIRE_PROGRESS: WireProgress = {
+  generated_at: '2026-12-02T10:00:00Z',
+  window: {
+    weeks: 2,
+    from_week: '2026-11-16',
+    to_week: '2026-11-30',
+    confidence_window: 5,
+  },
+  weeks: [
+    weekWire({
+      week_start: '2026-11-16',
+      fluency: { wpm: 110.0, mean_length_run: 7.2, filler_rate_per_100w: 6.4 },
+      cefr: { pron: 'B1', fluency: 'B2', grammar: 'B1', vocab: 'B2', coherence: 'B1' },
+      interference_index: 4.8,
+      fsrs: { reviews: 3, retention: 0.91, target: 0.9 },
+      cost: { cost_usd: 0.2, cost_brl_per_hour: 2.5, speaking_minutes: 24 },
+      pillars: { input: 10, study: 10, fluency: 10, output: 10 },
+    }),
+    weekWire({
+      week_start: '2026-11-30',
+      sessions: 3,
+      fluency: { wpm: 132.5, mean_length_run: 9.1, filler_rate_per_100w: 5.9 },
+      cefr: { pron: 'C1', fluency: 'B2', grammar: 'B2', vocab: 'B2', coherence: 'B2' },
+      fsrs: { reviews: 5, retention: 0.78, target: 0.9 },
+      cost: { cost_usd: 0.4, cost_brl_per_hour: 4.2, speaking_minutes: 34 },
+    }),
+  ],
+  latest_week: weekWire({
+    week_start: '2026-11-30',
+    sessions: 3,
+    fluency: { wpm: 132.5, mean_length_run: 9.1, filler_rate_per_100w: 5.9 },
+    cefr: { pron: 'C1', fluency: 'B2', grammar: 'B2', vocab: 'B2', coherence: 'B2' },
+    fsrs: { reviews: 5, retention: 0.78, target: 0.9 },
+    cost: { cost_usd: 0.4, cost_brl_per_hour: 4.2, speaking_minutes: 34 },
+  }),
+  changes: {
+    from_week: '2026-11-16',
+    to_week: '2026-11-23',
+    improved: [
+      {
+        metric: 'wpm',
+        label_pt: 'WPM',
+        unit: 'palavras/min',
+        before: 110,
+        after: 132.5,
+        change: 22.5,
+        direction: 'improved',
+      },
+      {
+        metric: 'cefr_pron',
+        label_pt: 'CEFR pronúncia',
+        unit: 'banda',
+        before: 3,
+        after: 4,
+        change: 1,
+        direction: 'improved',
+      },
+    ],
+    worsened: [
+      {
+        metric: 'filler_rate_per_100w',
+        label_pt: 'Muletas/100 palavras',
+        unit: null,
+        before: 4.2,
+        after: 5.9,
+        change: 1.7,
+        direction: 'worsened',
+      },
+    ],
+    stable: [],
+    summary_pt: [
+      'Melhorou: WPM (110 → 132,5; variação 22,5).',
+      'Piorou: Muletas/100 palavras (4,2 → 5,9; variação 1,7).',
+    ],
+  },
+  confidence_trend: {
+    window: 5,
+    available: true,
+    points: [
+      { at: '2026-11-18T20:00:00Z', value: 0.72, sentences: 1 },
+      { at: '2026-11-19T20:00:00Z', value: 0.75, sentences: 2 },
+      { at: '2026-11-20T20:00:00Z', value: 0.8, sentences: 3 },
+    ],
+    note_pt:
+      'Média móvel de 5 frases de confiança do reconhecimento da fala (ideia de Confidence Trend do EchoWise, MIT; atribuição em THIRD_PARTY_NOTICES.txt).',
+  },
+  fsrs: {
+    due_now_spoken: 3,
+    due_now_words: 2,
+    new_words: 7,
+    reviews: 12,
+    retention: 0.83,
+    target_retention: 0.9,
+    forecast: [
+      { day: '2026-12-02', spoken_cards: 1, words: 0 },
+      { day: '2026-12-03', spoken_cards: 2, words: 1 },
+    ],
+  },
+  words: {
+    counts: { mastered: 2, consolidating: 1, learning: 1, new: 1 },
+    history: [
+      { week_start: '2026-11-23', mastered: 1, consolidating: 1, learning: 2, new: 1 },
+      { week_start: '2026-11-30', mastered: 2, consolidating: 1, learning: 1, new: 1 },
+    ],
+    records: {
+      sessions: 4,
+      words_correct: 42,
+      minutes_played: 13.5,
+      words_per_minute: 3.11,
+      best_streak: 7,
+      median_rt_ms: 1450,
+    },
+    ranking_href: '/words/ranking',
+    note_pt: 'Faixas da §4.5 reconstruídas semana a semana pelo FSRS-6.',
+  },
+  baseline: {
+    available: true,
+    samples: [
+      {
+        label: 'H1 baseline — fala livre',
+        cycle: 'baseline',
+        session_id: 'aaaaaaaa-0000-0000-0000-000000000001',
+        captured_at: '2026-06-01T10:00:00Z',
+        audio_url: 'memory://ep/sample.wav',
+        metrics: {
+          words: 120,
+          wpm: 95.5,
+          mean_length_run: 5.2,
+          filler_rate_per_100w: 9.1,
+          long_pauses: 8,
+          duration_seconds: 75.4,
+        },
+      },
+      {
+        label: 'H6 re-gravação — fala livre',
+        cycle: 'recheck',
+        session_id: 'aaaaaaaa-0000-0000-0000-000000000002',
+        captured_at: '2026-11-24T10:00:00Z',
+        audio_url: null,
+        metrics: {
+          words: 160,
+          wpm: 121.0,
+          mean_length_run: 8.4,
+          filler_rate_per_100w: 4.2,
+          long_pauses: 3,
+          duration_seconds: 79.3,
+        },
+      },
+    ],
+    hint_pt: 'Comparação H1 × H6: mesma tarefa, áudio e métricas medidas.',
+  },
+  audit: {
+    available: true,
+    month: '2026-11',
+    snapshot_week_start: '2026-11-23',
+    fusion_audit_md:
+      '<!-- cefr-audit: 2026-11 -->\n# Auditoria CEFR · 2026-11\n- **fluency**: C1 — turno: “we need to ship”\n1. foco da semana 1',
+    hint_pt: 'Bandas finais do painel A.6, divergências e plano das 4 semanas.',
+  },
+  recent_sessions: [
+    {
+      session_id: 'bbbbbbbb-0000-0000-0000-000000000001',
+      kind: 'conversation',
+      scenario: 'deadline',
+      started_at: '2026-11-30T20:00:00Z',
+      ended_at: '2026-11-30T20:12:00Z',
+      learner_turns: 12,
+      spoken_words: 240,
+      wpm: 118,
+      mean_length_run: 7.6,
+      filler_rate_per_100w: 4.2,
+      insights_summary_pt: 'A sessão cobriu prazos e o erro de sujeito expletivo voltou.',
+      next_session_focus: ['Use "it" como sujeito expletivo.'],
+    },
+  ],
+  adherence: {
+    week_start: '2026-11-30',
+    week_end: '2026-12-06',
+    total_minutes: 60,
+    target_minutes: 420,
+    expected_minutes: 120,
+    planned_minutes: 60,
+    tolerance_pp: 5,
+    days_elapsed: 3,
+    on_target: false,
+    adherence_pct: 0.5,
+    by_strand: {
+      input: {
+        minutes: 15,
+        target_minutes: 105,
+        expected_minutes: 30,
+        share: 0.25,
+        actual_pct: 25,
+        target_pct: 25,
+        on_target: true,
+      },
+    },
+  },
+  totals: {
+    weeks: 2,
+    sessions: 5,
+    spoken_words: 980,
+    reviews: 12,
+    cost_usd: 0.6,
+    cost_brl_per_hour: 3.9,
+    practice_minutes: 60,
+  },
+  unavailable: ['Confidence Trend do minigame'],
+}
