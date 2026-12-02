@@ -36,6 +36,8 @@ GROUPS: dict[str, tuple[tuple[str, ...], str]] = {
     "anki_export": (("card.created",), "app.ext.integrations.anki.worker:handle"),
     # T7.2 — weekly CEFR snapshots from the canonical weekly.tick (§3.7).
     "cefr_snapshot": (("weekly.tick",), "app.ext.cefr.snapshot:handle"),
+    # T8.2 — monthly multimodal CEFR audit (Appendix A.6) on the 1st of the month.
+    "cefr_audit": (("cefr.audit",), "app.ext.cefr.audit:handle"),
     # T7.4 — the morning episode: daily.tick → script + two-voice MP3 (§3.4).
     "episode": (("daily.tick",), "app.ext.integrations.episode.worker:handle"),
     # T7.5 — diarise an uploaded human conversation on the session.ended trigger.
