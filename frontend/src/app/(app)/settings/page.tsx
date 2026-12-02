@@ -10,6 +10,7 @@ import {
   Bot,
   CreditCard,
   Globe2,
+  KeyRound,
   MessageSquareText,
   Palette,
   User,
@@ -155,6 +156,12 @@ export default function SettingsPage() {
           label={t('memoryManage')}
           description={t('sectionMemory')}
           icon={Bot}
+        />
+        <SettingsActionCard
+          href="/settings/providers"
+          label="Chaves de IA"
+          description="OpenAI e OpenRouter (BYOK), cifradas em repouso"
+          icon={KeyRound}
         />
       </div>
 

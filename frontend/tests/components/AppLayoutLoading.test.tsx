@@ -50,6 +50,8 @@ beforeEach(() => {
       if (url === '/api/auth/me') return pendingProfile
       if (url === '/api/feedback/unread-summary')
         return Response.json({ unread_count: 0 })
+      if (url === '/api/ext/providers')
+        return Response.json({ ready: true, providers: [] })
       throw new Error(`Unexpected request: ${String(url)}`)
     })
   )

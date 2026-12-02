@@ -12,6 +12,7 @@ import { mapUser } from '@/lib/mappers'
 import { useLogout } from '@/hooks/useLogout'
 import { useTrialStatus } from '@/hooks/useTrialStatus'
 import { useFreemiumStatusRefresh } from '@/hooks/useFreemiumStatusRefresh'
+import { ByokGate } from '@/features/providers'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { ContactFormModal } from '@/components/ui/contact-form-modal'
 import { LoadingBar } from '@/components/ui/loading-bar'
@@ -565,7 +566,9 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
             )}
           </div>
         )}
-        <PageLoadingViewport>{children}</PageLoadingViewport>
+        <PageLoadingViewport>
+          <ByokGate>{children}</ByokGate>
+        </PageLoadingViewport>
       </main>
 
       <LoadingBar />
