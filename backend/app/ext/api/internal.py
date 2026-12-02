@@ -27,6 +27,10 @@ database or the prompts directly: it asks the backend, over HTTPS, with the
 * ``POST /usage`` — records the worker's paid calls through
   :func:`app.ext.telemetry.usage.record_usage` (T2.3); prices come from
   ``config/providers.yaml``, never from the payload.
+* ``GET  /sessions/{id}/utterances/{turn_index}`` — reads the T4.2 verbatim of one
+  recorded turn back into the worker (T5.3): the literal transcript, its word
+  timestamps and the canonical metrics recomputed from them.  The traffic is
+  *evidence* travelling to the 4/3/2 protocol; it never writes a row.
 
 No route here calls a provider: they write rows and publish events.
 """
@@ -37,11 +41,11 @@ import hashlib
 import logging
 import os
 import uuid
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import datetime
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Path, UploadFile, status
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
@@ -77,6 +81,7 @@ from app.ext.verbatim.errors import (
     VerbatimNotFoundError,
     VerbatimStorageError,
 )
+from app.ext.verbatim.metrics import Word, compute_metrics
 from app.ext.verbatim.storage import get_audio_store
 from app.ext.verbatim.uploads import (
     SPEAKER_LEARNER,
@@ -502,6 +507,49 @@ class UtteranceUploaded(BaseModel):
     attached: bool
 
 
+# --------------------------------------------------------------------------- #
+# DTOs of the turn-verbatim route (T4.2 evidence read back by T5.3)
+# --------------------------------------------------------------------------- #
+class VerbatimWord(BaseModel):
+    """One transcribed word with its timestamps, in milliseconds (``words_json``)."""
+
+    text: str
+    #: Milliseconds from the start of the turn's WAV (the T4.2 payload unit).
+    start: float = Field(ge=0)
+    end: float = Field(ge=0)
+    confidence: float | None = None
+
+
+class VerbatimMetrics(BaseModel):
+    """The canonical T4.2 metrics, recomputed from the stored word timeline."""
+
+    words: int = Field(ge=0)
+    fillers: int = Field(ge=0)
+    pb_fillers: int = Field(ge=0)
+    fillers_per_100_words: float
+    wpm: float | None = None
+    articulation_rate: float | None = None
+    mean_length_run: float | None = None
+    long_pause_count: int = Field(ge=0)
+
+
+class TurnVerbatimResponse(BaseModel):
+    """Answer of ``GET /internal/sessions/{id}/utterances/{turn_index}`` (T5.3)."""
+
+    utterance_id: uuid.UUID
+    turn_index: int
+    #: Literal transcript (disfluencies kept); ``None`` while the worker has not
+    #: transcribed the turn yet — never the dialogue STT (principle P4).
+    transcript_verbatim: str | None = None
+    duration_ms: int | None = None
+    words: list[VerbatimWord] = Field(default_factory=list)
+    #: Recomputed with ``app.ext.verbatim.metrics.compute_metrics``; ``None`` when
+    #: there is no verbatim yet, so a caller can never read invented numbers.
+    metrics: VerbatimMetrics | None = None
+    #: True while the T4.2 worker has not written the verbatim of this turn.
+    verbatim_pending: bool = True
+
+
 class InternalSessionEndResponse(BaseModel):
     session_id: uuid.UUID
     ended_at: datetime
@@ -756,6 +804,142 @@ async def post_utterance(
     return _uploaded(record)
 
 
+def _stored_timeline(words_json: Mapping[str, Any] | None) -> list[Word]:
+    """Rebuild the ``Word`` timeline stored in ``ep.utterances.words_json``.
+
+    The payload is the T4.2 ``words_payload`` shape, whose timestamps are
+    milliseconds from the start of the WAV.  A malformed timeline yields an empty
+    list: the route then reports the metrics as unavailable instead of computing
+    them from half a transcript.
+    """
+    if not isinstance(words_json, Mapping):
+        return []
+    raw = words_json.get("words")
+    if not isinstance(raw, list):
+        return []
+    timeline: list[Word] = []
+    for item in raw:
+        if not isinstance(item, Mapping):
+            return []
+        if item.get("text") is None or item.get("start") is None or item.get("end") is None:
+            return []
+        try:
+            confidence = item.get("confidence")
+            timeline.append(
+                Word(
+                    text=str(item["text"]),
+                    start_ms=float(item["start"]),
+                    end_ms=float(item["end"]),
+                    confidence=float(confidence) if confidence is not None else None,
+                )
+            )
+        except (TypeError, ValueError):
+            return []
+    return timeline
+
+
+def _stored_duration_ms(row: Utterance) -> int | None:
+    """The turn duration: the WAV length when known, else the payload's value."""
+    if row.duration_ms is not None:
+        return int(row.duration_ms)
+    payload = row.words_json if isinstance(row.words_json, Mapping) else {}
+    raw = payload.get("audio_duration_ms")
+    if raw is None:
+        return None
+    try:
+        return int(round(float(raw)))
+    except (TypeError, ValueError):
+        return None
+
+
+def _turn_metrics(timeline: Sequence[Word], duration_ms: int | None) -> VerbatimMetrics | None:
+    """Apply the canonical T4.2 formulas to the stored timeline (pure)."""
+    if not timeline:
+        return None
+    computed = compute_metrics(timeline, duration_ms=duration_ms)
+    return VerbatimMetrics(
+        words=computed.words,
+        fillers=computed.fillers,
+        pb_fillers=computed.pb_fillers,
+        fillers_per_100_words=computed.fillers_per_100_words,
+        wpm=computed.wpm,
+        articulation_rate=computed.articulation_rate,
+        mean_length_run=computed.mean_length_run,
+        long_pause_count=computed.long_pause_count,
+    )
+
+
+@router.get(
+    "/sessions/{session_id}/utterances/{turn_index}",
+    response_model=TurnVerbatimResponse,
+)
+async def get_turn_verbatim(
+    session_id: uuid.UUID,
+    turn_index: Annotated[int, Path(ge=0, le=100_000)],
+    speaker: Literal["learner", "tutor", "other"] = "learner",
+) -> TurnVerbatimResponse:
+    """Read back the T4.2 verbatim of one recorded turn (T5.3, §3.7).
+
+    The 4/3/2 protocol records one delivery per round through the audio fork and
+    needs the literal transcript of that turn back in the worker to compute its
+    per-round metrics and its self-repair prompts.  The route:
+
+    * requires the service token (the whole ``/internal`` router does);
+    * answers **404** when the turn does not exist (wrong session, index or
+      speaker) — a turn creation is asynchronous, so a missing turn is not an
+      error of the worker;
+    * answers **200 with** ``verbatim_pending: true`` when the row exists but the
+      T4.2 worker has not transcribed it yet: the callers move on and never see a
+      fabricated metric;
+    * recomputes ``metrics`` with :func:`app.ext.verbatim.metrics.compute_metrics`
+      from the stored word timeline, so the numbers are the canonical ones even if
+      an older row carried a different payload;
+    * never returns ``transcript_stream``: the dialogue STT is display only and
+      never evidence (principle P4).
+    """
+    async with session_scope() as session:
+        row = await session.scalar(
+            select(Utterance).where(
+                Utterance.session_id == session_id,
+                Utterance.turn_index == turn_index,
+                Utterance.speaker == speaker,
+            )
+        )
+        if row is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=(
+                    f"utterance {turn_index!r} ({speaker}) of session {session_id} "
+                    "does not exist"
+                ),
+            )
+        timeline = _stored_timeline(row.words_json)
+        duration_ms = _stored_duration_ms(row)
+        if row.transcript_verbatim is None:
+            return TurnVerbatimResponse(
+                utterance_id=row.id,
+                turn_index=row.turn_index,
+                duration_ms=duration_ms,
+            )
+        return TurnVerbatimResponse(
+            utterance_id=row.id,
+            turn_index=row.turn_index,
+            transcript_verbatim=row.transcript_verbatim,
+            duration_ms=duration_ms,
+            words=[
+                VerbatimWord(
+                    text=word.text,
+                    start=word.start_ms,
+                    end=word.end_ms,
+                    confidence=word.confidence,
+                )
+                for word in timeline
+            ],
+            metrics=_turn_metrics(timeline, duration_ms),
+            verbatim_pending=False,
+        )
+
+
 @router.post("/sessions/{session_id}/end", response_model=InternalSessionEndResponse)
 async def end_session(session_id: uuid.UUID) -> InternalSessionEndResponse:
     """End the session from the worker side and emit ``session.ended`` (§3.4 step 7)."""
@@ -881,13 +1065,17 @@ __all__ = [
     "SessionContextResponse",
     "TurnIn",
     "TurnTimings",
+    "TurnVerbatimResponse",
     "TurnsRequest",
     "TurnsResponse",
     "UtteranceUploaded",
     "UsageRecordIn",
     "UsageRequest",
     "UsageResponse",
+    "VerbatimMetrics",
+    "VerbatimWord",
     "build_session_context",
+    "get_turn_verbatim",
     "learner_goal",
     "post_turns",
     "post_utterance",
