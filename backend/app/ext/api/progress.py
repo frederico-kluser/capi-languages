@@ -51,6 +51,7 @@ from app.ext.api.deps import CurrentUser, current_user
 from app.ext.api.plan import AdherenceOut, adherence_out
 from app.ext.cefr import audit as cefr_audit
 from app.ext.cefr import snapshot as weekly_cefr
+from app.ext.core import config as ext_config
 from app.ext.core.clock import utcnow
 from app.ext.db.models import (
     CefrSnapshot,
@@ -126,6 +127,57 @@ RECHECK_TOKENS: Final[tuple[str, ...]] = ("recheck", "h6", "regrav", "re-grav", 
 
 #: Process-wide object store used to sign baseline audio (tests inject theirs).
 _audio_store: TTSStore | None = None
+
+
+class ProgressConfigError(ValueError):
+    """``flags.yaml['progress']`` is malformed."""
+
+
+@dataclass(frozen=True, slots=True)
+class ProgressConfig:
+    """Configuration of the panel (``flags.yaml['progress']``)."""
+
+    baseline_tokens: tuple[str, ...] = BASELINE_TOKENS
+    recheck_tokens: tuple[str, ...] = RECHECK_TOKENS
+
+
+def _token_list(value: Any, *, where: str) -> tuple[str, ...]:
+    if not isinstance(value, (list, tuple)) or not value:
+        raise ProgressConfigError(f"{where} must be a non-empty list of strings")
+    tokens: list[str] = []
+    for index, item in enumerate(value):
+        if not isinstance(item, str) or not item.strip():
+            raise ProgressConfigError(f"{where}[{index}] must be a non-empty string")
+        tokens.append(item.strip())
+    return tuple(tokens)
+
+
+def load_progress_config(flags_data: Mapping[str, Any] | None = None) -> ProgressConfig:
+    """Read ``flags.yaml['progress']`` with the documented fallbacks."""
+    data = flags_data if flags_data is not None else ext_config.flags()
+    block = data.get("progress")
+    fallback = ProgressConfig()
+    if block is None:
+        return fallback
+    if not isinstance(block, Mapping):
+        raise ProgressConfigError(f"flags.yaml['progress'] must be a mapping, got {block!r}")
+    baseline = block.get("baseline")
+    if baseline is None:
+        return fallback
+    if not isinstance(baseline, Mapping):
+        raise ProgressConfigError(
+            f"flags.yaml['progress']['baseline'] must be a mapping, got {baseline!r}"
+        )
+    return ProgressConfig(
+        baseline_tokens=_token_list(
+            baseline.get("tokens", fallback.baseline_tokens),
+            where="'progress.baseline.tokens'",
+        ),
+        recheck_tokens=_token_list(
+            baseline.get("recheck_tokens", fallback.recheck_tokens),
+            where="'progress.baseline.recheck_tokens'",
+        ),
+    )
 
 
 def get_audio_store() -> TTSStore:
@@ -993,15 +1045,21 @@ def _word_scheduler(parameters: Sequence[float] | None) -> Any:
     return build_scheduler(srs_config, parameters=parameters)
 
 
-def _baseline_cycle(manifest: HumanManifest | None, scenario: str | None) -> str | None:
+def _baseline_cycle(
+    manifest: HumanManifest | None,
+    scenario: str | None,
+    *,
+    config: ProgressConfig | None = None,
+) -> str | None:
     """Classify a human upload as the H1 baseline, an H6 recheck, or neither."""
+    resolved = config if config is not None else ProgressConfig()
     parts = [scenario or ""]
     if manifest is not None:
         parts.extend([manifest.source or "", manifest.context or ""])
     text = _fold(" ".join(parts))
-    if any(token in text for token in RECHECK_TOKENS):
+    if any(_fold(token) in text for token in resolved.recheck_tokens):
         return "recheck"
-    if any(token in text for token in BASELINE_TOKENS):
+    if any(_fold(token) in text for token in resolved.baseline_tokens):
         return "baseline"
     return None
 
@@ -1013,8 +1071,10 @@ async def load_baseline(
     now: datetime,
     manifest_store: HumanManifestStore | None = None,
     audio_store: TTSStore | None = None,
+    config: ProgressConfig | None = None,
 ) -> BaselineOut:
     """Baseline (H1) vs re-recordings (H6) from the labelled human uploads."""
+    resolved = config if config is not None else ProgressConfig()
     sessions = list(
         (
             await session.execute(
@@ -1036,7 +1096,7 @@ async def load_baseline(
         manifest = (
             await store.load(int(user_id), str(voice_session.id)) if store is not None else None
         )
-        cycle = _baseline_cycle(manifest, voice_session.scenario)
+        cycle = _baseline_cycle(manifest, voice_session.scenario, config=resolved)
         if cycle is None:
             continue
         rows = list(
@@ -1474,12 +1534,14 @@ async def build_progress(
     now: datetime | None = None,
     manifest_store: HumanManifestStore | None = None,
     audio_store: TTSStore | None = None,
+    config: ProgressConfig | None = None,
 ) -> ProgressOut:
     """Assemble the whole evolution panel from the ``ep`` evidence."""
     if isinstance(weeks, bool) or not isinstance(weeks, int):
         raise ValueError(f"weeks must be an integer, got {weeks!r}")
     if not 1 <= weeks <= WEEKS_MAX:
         raise ValueError(f"weeks must be within 1..{WEEKS_MAX}, got {weeks}")
+    resolved = config if config is not None else load_progress_config()
     instant = now or utcnow()
     week_starts, start, end = _window(weeks, instant)
     snapshots = await load_snapshots(session, user_id, week_starts[0], week_starts[-1] + timedelta(days=weekly_cefr.WEEK_DAYS))
@@ -1504,7 +1566,12 @@ async def build_progress(
     fsrs = await load_fsrs_load(session, user_id, now=instant)
     words = await load_words(session, user_id, week_starts, now=instant)
     baseline = await load_baseline(
-        session, user_id, now=instant, manifest_store=manifest_store, audio_store=audio_store
+        session,
+        user_id,
+        now=instant,
+        manifest_store=manifest_store,
+        audio_store=audio_store,
+        config=resolved,
     )
     if not baseline.available:
         unavailable.append("Baseline × re-gravações")
@@ -1592,6 +1659,8 @@ __all__ = [
     "ForecastDayOut",
     "FsrsOut",
     "MonthlyAuditOut",
+    "ProgressConfig",
+    "ProgressConfigError",
     "ProgressOut",
     "ProgressTotalsOut",
     "ProgressWindowOut",
@@ -1619,6 +1688,7 @@ __all__ = [
     "load_fsrs_weekly",
     "load_monthly_audit",
     "load_pillar_minutes",
+    "load_progress_config",
     "load_recent_sessions",
     "load_snapshots",
     "load_weekly_sessions",

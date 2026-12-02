@@ -676,6 +676,28 @@ async def test_baseline_ignores_unlabelled_human_uploads(session: Any) -> None:
     assert "Baseline × re-gravações" in panel.unavailable
 
 
+def test_load_progress_config_falls_back_and_reads_the_flags_block() -> None:
+    defaults = progress_api.load_progress_config({})
+    assert "baseline" in defaults.baseline_tokens
+    assert "h6" in defaults.recheck_tokens
+    configured = progress_api.load_progress_config(
+        {"progress": {"baseline": {"tokens": ["marco-zero"], "recheck_tokens": ["s8"]}}}
+    )
+    assert configured.baseline_tokens == ("marco-zero",)
+    assert configured.recheck_tokens == ("s8",)
+
+
+def test_load_progress_config_rejects_malformed_blocks() -> None:
+    with pytest.raises(progress_api.ProgressConfigError):
+        progress_api.load_progress_config({"progress": []})
+    with pytest.raises(progress_api.ProgressConfigError):
+        progress_api.load_progress_config({"progress": {"baseline": {"tokens": []}}})
+    with pytest.raises(progress_api.ProgressConfigError):
+        progress_api.load_progress_config(
+            {"progress": {"baseline": {"tokens": [""]}}}
+        )
+
+
 # --------------------------------------------------------------------------- #
 # Monthly audit
 # --------------------------------------------------------------------------- #
