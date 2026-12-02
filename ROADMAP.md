@@ -1645,12 +1645,14 @@ falhas herdadas do fork, declarados para a §5.2 não parecer mais verde do que 
   `cefr.audit` é o único evento cujo produtor está declarado como `scheduler (pending)`.
 - **Anki/asbplayer:** a verificação manual com Anki real (AnkiConnect no desktop, revisão no celular,
   asbplayer no vídeo) não foi feita — a máquina não tem Anki nem Docker; o passo a passo está na §R6.
-- **Infra herdada do upstream (não bloqueia o release):** o workflow `Build and publish Docker images`
-  falha em **todo** push a `main` porque tenta publicar em `ghcr.io/artcc/*` com o token do fork (sem
-  permissão no pacote do upstream); e o job `build` do CI em push a `main` falha ao validar os 25 commits
-  herdados do upstream (`BASE_SHA` vazio em push) — o CI de PR é o gate e está verde. **Decisão: não tocar
-  nos workflows do upstream** (mantém o merge barato); o deploy do fork é o compose da §R6 e o release é
-  release-please/release-from-changelog (`v0.1.0` released em 02/12/2026).
+- **Infra herdada do upstream (não bloqueia o release):** o workflow upstream `Build and publish Docker
+  images` falha em **todo** push a `main` porque tenta publicar em `ghcr.io/artcc/*` com o token do fork
+  (sem permissão no pacote do upstream) — **decisão: não tocar** (mantém o merge barato). O gate de commits
+  convencionais que falhava no push a `main` foi corrigido na **PR #23**
+  (`fix/ci-build-conventional-range`): o `BASE_SHA` resolve para o `base.sha` do PR em PRs e para o
+  `before` do evento em pushes, e o CI do push `8f207a22` (run `46824977242`) passou **por inteiro**. O
+  deploy do fork é o compose da §R6 e o release é release-please/release-from-changelog (`v0.1.0` released
+  em 02/12/2026).
 - **O que um agente NÃO pode fazer:** instalar Docker/WSL ou dependências de sistema; gravar áudio humano;
   decidir custo/licença de provedor; validar comportamento real de provedor sem chave. **O que você deve
   fornecer:** as gravações H1/H6 (incluindo as etiquetadas para a comparação baseline H1 × H6 do painel), as
@@ -3813,12 +3815,14 @@ Healthchecks: `curl -f http://localhost:8000/health` (upstream) e `curl -f http:
 `255441df` e a GitHub release foi publicada no mesmo dia pela release PR **#10**
 (`chore(main): release 0.1.0`, release-please; a tag `v*` é imutável por ruleset). No push do 0.1.0,
 `Release Please`, `Release from changelog` e `OpenSSF Scorecard` ficaram **verdes**. O CI da PR #10 passou;
-no push a `main` os jobs de conteúdo (contratos, backend, frontend, PostgreSQL real, `secrets`) passam e o
-job `build` falha na validação dos 25 commits herdados do upstream (`BASE_SHA` vazio em push) — falha
-**pré-existente** do fork, não do release; o gate de merge é o CI da PR. O workflow upstream `Build and
-publish Docker images` falha em todo push a `main` porque tenta publicar em `ghcr.io/artcc/*` com o token
-do fork (sem permissão no pacote do upstream): **decisão registada — não tocar** (mantém o merge do upstream
-barato); o deploy do fork é o compose abaixo e não depende dele. No CI, o job
+no push a `main` o CI passou **por inteiro** (run `46824977242`, commit `8f207a22`, todos os jobs incluindo
+`build`) depois de a **PR #23** (`fix/ci-build-conventional-range`) corrigir o gate de commits
+convencionais: o `BASE_SHA` resolve para `github.event.pull_request.base.sha` em PRs e para
+`github.event.before` em pushes, então o gate só policia os commits deste repositório — o histórico herdado
+do upstream deixou de o fazer falhar. O único workflow vermelho em pushes a `main` é o upstream `Build and
+publish Docker images`, que tenta publicar em `ghcr.io/artcc/*` com o token do fork (sem permissão no
+pacote do upstream): **decisão registada — não tocar** (mantém o merge do upstream barato); o deploy do
+fork é o compose abaixo e não depende dele. No CI, o job
 `PostgreSQL (migration, hybrid search, triggers)` corre os testes `-m needs_postgres` contra um pgvector
 real (cadeia Alembic completa, `pg_dump` contra o bloco canónico, busca híbrida e triggers append-only) e
 **bloqueia o merge**; o `Extension backend` corre também `services/voice-engine` e `services/capt-local`
