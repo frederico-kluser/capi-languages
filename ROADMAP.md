@@ -245,6 +245,7 @@ english-project/                         repo privado · upstream = artcc/freeli
 │       ├── db/                          modelos SQLAlchemy do schema `ep` + repositórios         T2.2
 │       ├── events/                      Redis Streams: publish/consume, idempotência, DLQ       T1.1
 │       ├── telemetry/                   uso, custo, latência, teto mensal                        T2.3
+│       ├── audit/                       audit_tracker: janela verbatim+CAPT → session.audit_complete  T6.4b
 │       ├── tutor/                       prefixo + cauda, personas, ferramentas agênticas        T3.1
 │       ├── srs/                         FSRS-6, fila, otimizador                                 T3.2 T8.1
 │       ├── tts/                         TTS de referência + cache (Cartesia/ElevenLabs)         T3.4
@@ -314,7 +315,11 @@ english-project/                         repo privado · upstream = artcc/freeli
    → SSE na UI + evidência compacta enviada à sala (LiveKit data, tópico "ep.tail"):
      o voice-engine atualiza [ACOUSTIC_EVIDENCE] na cauda em memória, sem latência extra no turno
 7. fim: voice-engine → POST /internal/sessions/{id}/end → ep:session.ended
-8. audit_tracker: todos os turnos com verbatim (+ CAPT, se ligado) ou 90 s → ep:session.audit_complete
+8. audit_tracker: consome ep:session.ended; lê os turnos `learner` de ep.utterances e espera o verbatim de
+   todos (+ azure_capt_json quando o perfil paga capt_primary), relendo as linhas a cada
+   EP_SESSION_AUDIT_POLL_S (2 s); ao completar ou ao fim de EP_SESSION_AUDIT_TIMEOUT_S (90 s contados de
+   ended_at) grava ep.voice_sessions.audit_status (complete/partial/timeout) e publica
+   ep:session.audit_complete {session_id, status} — único produtor do gatilho da v2
 9. worker insights (v1 consome session.ended; v2 consome session.audit_complete):
    ep.session_insights + error_nodes + spoken_cards + activities → ep:insights.ready, ep:card.created → SSE
 10. worker tts (consome card.created): áudios do card em 0,75x/1,0x/1,15x → spoken_cards.reference_audio_url
@@ -329,6 +334,22 @@ GET /api/ext/reviews/due → mostra só a pista em PT → grava a resposta → P
   → verbatim + avaliação semântica (A.4) + CAPT roteirizado (ReferenceText = frase alvo) + latência até o início da fala
   → review_grader aplica a rubrica (§3.6) → rating 1–4 → FSRS reagenda → ep:review.logged
   → Again/Hard: abre o Estúdio → POST /api/ext/takes (síncrono, < 2 s p50) até nota ≥ 80 ou 8 repetições
+```
+
+**Modo 4/3/2 modificado (T5.3):**
+
+```text
+POST /api/ext/sessions {kind: "four_three_two", engine} → worker em ep-<session_id> com a cauda do tipo
+→ voice_engine/flows/four_three_two.py (máquina de estados pura; Pipecat Flows é adaptador opcional):
+  tema do domínio profissional + 3 recortes A/B/C → 3–5 chunks ditos uma vez → rodada 1 (4 min) →
+  o fork T4.2 grava 1 WAV por entrega → verbatim T4.2 → 2–3 correções de autorreparo citando o verbatim
+  (llm_router, nunca recast) → rodada 2 (3 min) → rodada 3 (2 min, gravada, sem feedback) → rubrica de
+  4 critérios; 3/2/1 no dia curto. O tutor fica mudo durante a fala, exceto os sinais de 60/30/10 s.
+  Métricas por rodada (wpm, MLR, fillers/100, pausas > 1 s) com as definições da T4.2, correções e
+  sumário vão para o data topic LiveKit "ep.432" (não é rota REST).
+  Fim: POST /internal/sessions/{id}/end → session.ended {kind: "four_three_two"} → insights v1 (T3.5).
+  Motor: EP_FOUR_THREE_TWO_ENGINE=auto|cascade|realtime; sem OPENAI_API_KEY ou com profile sem realtime
+  cai para a cascata com o motivo registado (regras da T4.1) — a sala criada como cascade continua cascade.
 ```
 
 **Reinjeção:**
@@ -763,7 +784,17 @@ srs:
 #            (uma chamada por turno no perfil barato: ~US$ 0,008 por sessão de 20 turnos com `voice_fast`
 #            contra ~US$ 0,25 com `diagnostic_frontier`). Sem as chaves o código usa `true`/`voice_fast`.
 reinjection: {targets_per_session: [3, 5], mastered_threshold: 0.85, include_words: false, words_per_session: 2, detector_profile: voice_fast, enabled: true}
-insights: {version: 1, dedup_similarity: 0.88, max_patterns: 3, max_collocations: 3, cards: [3, 6], activities: [2, 4]}
+insights:
+  version: 1                        # v1 (texto) é o default; a v2 multimodal corre pelo evento
+                                    # session.audit_complete e pelo worker insights_v2 (prompt A.3 +
+                                    # addendum em código até à revisão do Apêndice A, T6.3)
+  dedup_similarity: 0.88
+  max_patterns: 3
+  max_collocations: 3
+  cards: [3, 6]
+  activities: [2, 4]
+  ewma_alpha: 0.3                   # T6.3: suavização do ewma_mastery (revisões + uso espontâneo)
+  max_pronunciation_findings: 8     # T6.3: teto de achados fonéticos (o schema não tem maxItems)
 search:
   vector_weight: 0.7
   fts_weight: 0.3
@@ -784,7 +815,21 @@ word_game:
   slow_replay_speed: 0.75
   tiers_stability_days: {learning: 3, mastered: 21}   # < 3 aprendendo · 3–21 consolidando · ≥ 21 dominada
   distractors: {pool_size: 8, listen_max_ipa_edit: 2, prefer_user_bank: true, exclude_homophones: true, drop_after_ambiguous_reports: 2}
-  pronunciation: {enabled: false, affects_rating: false, min_word_precision_to_affect: 0.80}   # upgrade T6.5
+  pronunciation: {enabled: false, affects_rating: false, min_word_precision_to_affect: 0.80,
+                  engine: capt_primary}   # passo 3 opcional (T6.5); nota indicativa (ADR-012/ADR-035)
+# rationale: T7.3 — a ponte é opt-in; o código lê este bloco e as EP_ANKI_* (env) têm precedência.
+#            `api_key` só existe no ambiente (segredo), nunca no YAML.
+anki:
+  enabled: false
+  base_url: http://127.0.0.1:8765   # headless: http://127.0.0.1:8766/api
+  note_type: "EP Spoken Card"
+  deck: "English::Spoken"
+  mining_deck: "English::Mining"
+  vocab_deck: "English::Vocabulary"
+  export_on_create: true
+  import_reviews: true
+  timeout_s: 10
+  max_retries: 2
 audio_retention_days: 90
 ```
 
@@ -857,9 +902,9 @@ retry: {max_attempts: 3, backoff_s: [2, 10, 60], dead_letter: "ep:dlq"}
 events:
   utterance.recorded:       {producer: backend /internal/utterances, consumers: [verbatim], key: utterance_id,
                              payload: [utterance_id, session_id, speaker, audio_s3_uri]}
-  utterance.verbatim_ready: {producer: verbatim, consumers: [capt, reinjection, sse, audit_tracker], key: utterance_id,
+  utterance.verbatim_ready: {producer: verbatim, consumers: [capt, reinjection, sse], key: utterance_id,
                              payload: [utterance_id, session_id]}
-  utterance.capt_ready:     {producer: capt, consumers: [sse, tail_push, audit_tracker], key: "utterance_id:engine",
+  utterance.capt_ready:     {producer: capt, consumers: [sse, tail_push], key: "utterance_id:engine",
                              payload: [utterance_id, session_id, engine]}
   session.ended:            {producer: backend, consumers: [insights_v1, audit_tracker], key: session_id,
                              payload: [session_id, kind]}
@@ -880,6 +925,17 @@ events:
                              payload: [week_start]}
 ```
 
+**Semântica do `session.audit_complete` (T6.4b):** `status` ∈ `complete` | `partial` | `timeout`. O produtor
+(`audit_tracker`, grupo de workers) consome só `session.ended`, lê as linhas commitadas de
+`ep.utterances`/`ep.voice_sessions` e não reconsome os eventos de prontidão — um `utterance.verbatim_ready`
+perdido custa latência, nunca correção. A transição de `audit_status` (`pending → terminal`) é atómica e o
+evento sai só depois do commit; `partial`/`timeout` também disparam a v2, que sintetiza a evidência que
+existir. A reentrega re-anuncia o status persistido e o barramento deduplica `(session_id, payload)`.
+
+**Tópicos de dados da sala (LiveKit, não são rotas):** `ep.432` (T5.3) — métricas por rodada, correções de
+autorreparo, sinais, autoavaliação e sumário do 4/3/2 (payload snake_case, contrato em
+`frontend/src/features/fluency-432/contract.ts`).
+
 **API pública** (`/api/ext`, autenticada pelo JWT do FreeLingo):
 
 | Rota | Função | Tarefa |
@@ -890,15 +946,28 @@ events:
 | `GET /sessions/{id}/insights` | Relatório da sessão | T4.4 |
 | `PATCH /cards/{id}` | Aceitar, editar ou descartar um card | T4.4 |
 | `GET /reviews/due` | Fila de revisão oral: pista situacional, contadores e orçamento de novas | T4.3 |
-| `POST /reviews/{card_id}` | Resposta falada (multipart) → nota; `override_rating` apenda a correção | T4.3, T6.2 |
-| `POST /takes` | Novo *take* → CAPT síncrono (< 2 s p50) | T6.1 |
+| `POST /reviews/{card_id}` | Resposta falada (multipart) → nota; `override_rating` apenda a correção; a resposta ganha `rubric_table` e `open_studio` (aditivos, T6.2) | T4.3, T6.2 |
+| `POST /takes` | Novo *take* → avaliação CAPT síncrona (< 2 s p50): marcas, IPA esperado × ouvido, dica PB e progressão | T6.1 |
+| `GET /takes/{card_id}` | Abre o Estúdio: card, frase-alvo, 3 registos com áudio-guia 0,75x/1,0x/1,15x e histórico | T6.1 |
+| `GET /takes/{card_id}/history` | Histórico de takes do card com a melhor nota (all-time) | T6.1 |
+| `GET /drills` | Menu dos drills: protocolo de shadowing, famílias de pares mínimos e estado do CAPT local | T6.4 |
+| `GET /drills/shadowing/excerpts` | Trechos embutidos de 60–90 s com legendas (sem pagar TTS) | T6.4 |
+| `POST /drills/shadowing/audio` | Áudio-guia T3.4 nas 3 velocidades (trecho embutido ou importado) | T6.4 |
+| `POST /drills/shadowing/evaluate` | Grava a última tentativa e devolve ProsodyScore/contorno da T5.1 | T6.4 |
+| `GET /drills/minimal-pairs` | Página ABX priorizada pelos `error_nodes` mais fracos (≥4 vozes/sotaques) | T6.4 |
+| `POST /drills/minimal-pairs/{pair_id}/production` | Produção do par → nota indicativa do CAPT (não altera FSRS/placar) | T6.4 |
 | `GET /plan/today` | Plano do dia | T7.1 |
 | `POST /activities/{id}/complete` | Conclui uma atividade | T7.1 |
 | `GET /progress` | Dados do painel de evolução | T8.2 |
 | `GET /usage` | Custos e uso por provedor | T2.3 |
 | `POST /dossier` | Gera o dossiê para o tutor humano | T7.5 |
 | `POST /human-sessions` | Formulário ou upload de conversa humana | T7.5 |
-| `POST /anki/sync` | Sincroniza com o Anki | T7.3 |
+| `GET /anki/status` | Saúde da ponte: configuração, AnkiConnect e contadores do espelho | T7.3 |
+| `POST /anki/export` | Espelha os cards ativos sem `anki_note_id` no note type `EP Spoken Card` | T7.3 |
+| `POST /anki/export/{card_id}` | Espelha um card (idempotente) | T7.3 |
+| `POST /anki/import/mining` | Importa frases/palavras do asbplayer (decks de mineração/vocabulário) | T7.3 |
+| `POST /anki/import/reviews` | Traz revisões do Anki como logs `anki_mobile` (anti-dupla-contagem) | T7.3 |
+| `POST /anki/sync` | Executa as três pernas (export, mineração, revisões) numa operação | T7.3 |
 | `POST /words` | Cadastra uma palavra ou aceita uma sugestão → `word.created` | T3.6 |
 | `GET /words` · `PATCH /words/{id}` | Banco de palavras: listar, editar, suspender, arquivar | T3.6 |
 | `POST /word-game/sessions` | Inicia uma partida (`endless`, `time_attack_60`, `time_attack_120`) | T4.6 |
@@ -916,6 +985,7 @@ events:
 | `GET /sessions/{id}/context` | Prefixo + cauda + perfil + flags | T3.3 |
 | `POST /sessions/{id}/turns` | Texto do STT do diálogo + tempos (exibição e telemetria) | T3.3 |
 | `POST /utterances` | Upload do WAV + metadados → MinIO + evento | T4.2 |
+| `GET /sessions/{id}/utterances/{turn_index}` | Verbatim + words + métricas de um turno gravado; `verbatim_pending: true` se ainda não transcreveu | T4.2, T5.3 |
 | `POST /sessions/{id}/end` | Fim da sessão | T3.3 |
 | `POST /usage` | Telemetria do worker | T2.3 |
 
@@ -952,12 +1022,19 @@ events:
   5. E2E (Playwright + voice-engine com áudio sintético).
 - **CI por PR (`ci.yml`):** lint, tipos, unidade, contrato, integração, `roadmap_sync --check`, `validate_schemas`, `lint_content`, `gitleaks`.
 - **Evals (`evals.yml`):** rodam manualmente ou à noite, nunca por PR, porque custam dinheiro.
-- **Variáveis de ambiente** (todas em `.env.example`, sem valores):
+- **Variáveis de ambiente** (em `.env.example`, sem valores; exceções anotadas):
   - Provedores: `OPENROUTER_API_KEY`, `OPENAI_API_KEY`, `DEEPGRAM_API_KEY`, `ASSEMBLYAI_API_KEY`, `CARTESIA_API_KEY`, `ELEVENLABS_API_KEY`, `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, `SPEECHACE_API_KEY`.
   - LiveKit: `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`.
   - MinIO: `MINIO_ENDPOINT`, `MINIO_ACCESS_KEY`, `MINIO_SECRET_KEY`.
   - Serviço interno: `EP_SERVICE_TOKEN`, `EP_BACKEND_INTERNAL_URL`.
   - Do upstream: `POSTGRES_*`, `REDIS_PASSWORD`, `SECRET_KEY`.
+  - Onda 5–6 (ainda não todas em `.env.example`): `EP_FOUR_THREE_TWO_ENGINE`, `EP_FOUR_THREE_TWO_SIGNALS`,
+    `EP_FOUR_THREE_TWO_CORRECTIONS` (voice-engine, T5.3); `EP_CAPT_LOCAL_URL` (backend, T6.4) e
+    `EP_CAPT_LOCAL_MODEL`, `_DEVICE`, `_LANGUAGE`, `_SERVICE_TOKEN`, `_SAMPLE_RATE`, `_MAX_AUDIO_BYTES`,
+    `_MODEL_CACHE_DIR` (serviço opcional); `EP_SESSION_AUDIT_TIMEOUT_S`, `EP_SESSION_AUDIT_POLL_S` (T6.4b);
+    `EP_ANKI_ENABLED`, `EP_ANKI_BASE_URL`, `EP_ANKI_API_KEY`, `EP_ANKI_NOTE_TYPE`, `EP_ANKI_DECK`,
+    `EP_ANKI_MINING_DECK`, `EP_ANKI_VOCAB_DECK`, `EP_ANKI_TIMEOUT_S`, `EP_ANKI_MAX_RETRIES`,
+    `EP_ANKI_EXPORT_ON_CREATE`, `EP_ANKI_IMPORT_REVIEWS` (T7.3).
 - **Áudio** (ADR-006):
   - Auditoria: WAV PCM16, 16 kHz, mono.
   - Anki e iOS: MP3.
@@ -1347,17 +1424,18 @@ Esforço: **P** ≤ 1 dia · **M** 2–3 dias · **G** 4–5 dias. Status: ⬜ a
 | T4.4 | Relatório da sessão + tela "Hoje" v1 | 4 | T3.5, T3.4, T3.6 | frontend | M | ✅ |
 | T4.5 | Reinjeção espontânea | 4 | T3.1, T3.2, T3.5, T3.6 | backend | M | ✅ |
 | T4.6 | Minigame de palavras (escuta → tradução, tempo, ranking) | 4 | T3.6, T3.4, T3.2 | frontend + backend | G | ✅ |
-| T5.1 | CAPT Azure (worker) | 5 | T4.2 | fonetica | G | ⬜ |
-| T5.2 | Speechace v9 (flag `ultra`) | 5 | T4.2 | fonetica | M | ⬜ |
-| T5.3 | Modo 4/3/2 em Pipecat Flows | 5 | T3.3, T4.2, T0.4 | voz + pedagogo | G | ⬜ |
-| T6.1 | Estúdio de Takes | 6 | T5.1, T3.4, T4.3 | frontend | G | ⬜ |
-| T6.2 | Rubrica CAPT→FSRS automática | 6 | T5.1, T4.3, T3.2 | backend | M | ⬜ |
-| T6.3 | Sintetizador de insights v2 (multimodal) | 6 | T3.5, T4.2, T5.1 | backend + pedagogo | G | ⬜ |
-| T6.4 | Drills: shadowing + pares mínimos HVPT | 6 | T5.1, T3.4, T0.4 | frontend + voz | G | ⬜ |
-| T6.5 | Upgrade opcional: pronúncia da palavra no minigame | 6 | T4.6, T5.1 | fonetica + frontend | M | ⬜ |
+| T5.1 | CAPT Azure (worker) | 5 | T4.2 | fonetica | G | ✅ |
+| T5.2 | Speechace v9 (flag `ultra`) | 5 | T4.2 | fonetica | M | ✅ |
+| T5.3 | Modo 4/3/2 em Pipecat Flows | 5 | T3.3, T4.2, T0.4 | voz + pedagogo | G | ✅ |
+| T6.1 | Estúdio de Takes | 6 | T5.1, T3.4, T4.3 | frontend | G | ✅ |
+| T6.2 | Rubrica CAPT→FSRS automática | 6 | T5.1, T4.3, T3.2 | backend | M | ✅ |
+| T6.3 | Sintetizador de insights v2 (multimodal) | 6 | T3.5, T4.2, T5.1 | backend + pedagogo | G | ✅ |
+| T6.4 | Drills: shadowing + pares mínimos HVPT | 6 | T5.1, T3.4, T0.4 | frontend + voz | G | ✅ |
+| T6.4b | Gap-filler: produtor de `session.audit_complete` (`audit_tracker`) | 6 | T6.3 | backend | P | ✅ |
+| T6.5 | Upgrade opcional: pronúncia da palavra no minigame | 6 | T4.6, T5.1 | fonetica + frontend | M | ✅ |
 | T7.1 | Planejador de atividades (Quatro Pilares) | 7 | T6.3, T6.4, T5.3, T4.4, T4.6 | backend + pedagogo | G | ⬜ |
 | T7.2 | Evolução CEFR: snapshots + *mastery gates* | 7 | T6.3 | backend | M | ⬜ |
-| T7.3 | Ponte Anki + asbplayer *(por prioridade; o DAG permitiria a Onda 4)* | 7 | T3.2, T3.4, T3.6 | backend | M | ⬜ |
+| T7.3 | Ponte Anki + asbplayer *(por prioridade; o DAG permitiria a Onda 4)* | 7 | T3.2, T3.4, T3.6 | backend | M | ✅ |
 | T7.4 | Episódio diário em áudio | 7 | T3.2, T3.4, T6.3 | voz + backend | M | ⬜ |
 | T7.5 | Dossiê para tutor humano + conversas humanas no ciclo | 7 | T6.3, T4.2 | backend + frontend | M | ⬜ |
 | T8.1 | Otimizador FSRS pessoal | 8 | T6.2, T4.6 | backend | M | ⬜ |
@@ -1370,6 +1448,30 @@ Esforço: **P** ≤ 1 dia · **M** 2–3 dias · **G** 4–5 dias. Status: ⬜ a
 | H4 | 👤 Tutor CELTA/DELTA + Toastmasters | 4 → contínuo | H3 (T7.5 enriquece) | você | — | ⬜ |
 | H5 | 👤 Ritual semanal de revisão | 4 → contínuo | T4.4 | você | — | ⬜ |
 | H6 | 👤 Re-gravação do baseline (S4, S8, S12) | 4, 6, 9 | H1 | você | P | ⬜ |
+
+#### Bloqueios de ambiente e pessoa (01/12/2026)
+
+O que abaixo está pendente **não é trabalho de agente**: são bloqueios de ambiente ou de pessoa (você),
+declarados para a §5.2 não parecer mais verde do que é.
+
+- **T0.3 (Docker/WSL):** o host Windows do autor não tem Docker Desktop nem distro WSL; `docker compose up`
+  não roda, `espeak-ng`/torch não estão instalados e as **3 sessões humanas de 5 min** + a cronometragem do
+  take de runtime não podem ser executadas por um agente. A avaliação estática foi feita (§R4.2:
+  inventário, licenças, alinhador numpy validado, 37 ficheiros compilam); os comandos exatos que **você**
+  deve rodar estão em `.work/roadmap/T0.3.md` (git-ignored).
+- **T1.2/H1 (golden set):** o scaffold e os avaliadores estão completos, mas as **30 gravações humanas** do
+  manifesto não existem (nem as re-gravações H6). Por isso todo avaliador `--live` reporta `SKIP`/`not
+  measured` — nunca 0%.
+- **H2 (rotina diária):** as sessões diárias com Gemini Live/ChatGPT Voice e as 3 sessões humanas são tarefa
+  sua; nenhum agente fala no seu lugar.
+- **Chaves de provedor:** não existem `AZURE_SPEECH_KEY`, `ASSEMBLYAI_API_KEY`, `SPEECHACE_API_KEY`,
+  `OPENAI_API_KEY` nem `OPENROUTER_API_KEY` no host; todas as medições live (verbatim, CAPT, Speechace, v2,
+  latência, custo) estão pendentes até você as fornecer por `.env`/secret.
+- **Anki/asbplayer:** a verificação manual com Anki real (AnkiConnect no desktop, revisão no celular,
+  asbplayer no vídeo) não foi feita — a máquina não tem Anki nem Docker; o passo a passo está na §R6.
+- **O que um agente NÃO pode fazer:** instalar Docker/WSL ou dependências de sistema; gravar áudio humano;
+  decidir custo/licença de provedor; validar comportamento real de provedor sem chave. **O que você deve
+  fornecer:** as gravações H1/H6, as chaves acima e (se quiser) Docker Desktop + WSL 2 para o runtime da T0.3.
 
 ### 5.3 Calendário e marcos
 
@@ -3102,6 +3204,17 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 | ADR-025 | Só cards ligados a um `error_nodes` viram alvos escondidos; o detector pós-turno usa `voice_fast`, marca a evidência do diálogo como `low_confidence` e passa a usar o verbatim quando ele existir, com no máximo uma revisão `spontaneous_live` por alvo por sessão | **aceito** (T4.5, 01/12/2026) | O bloco `[HIDDEN_TARGETS]` renderiza a coordenada `(taxonomy, pattern_key)` do nó; um card sem nó apontaria para o erro errado. Uma chamada por turno no `diagnostic_frontier` custaria ~US$ 0,25 por sessão de 20 turnos contra ~US$ 0,008 com `voice_fast`. O texto do diálogo não preserva disfluências, por isso o veredito não pode valer o mesmo que o do verbatim. Repetir o alvo na mesma conversa não gera revisões novas. |
 | ADR-026 | A fila de revisão lê o orçamento de novas de `flags.yaml['srs'].new_cards_per_day`; o ajuste manual grava uma segunda linha append-only em `spoken_review_logs` com `is_override`, sem áudio e sem chamar o modelo | **aceito** (T4.3, 01/12/2026) | O limite já é canônico na §3.6 e o código não pode repeti-lo. O override preserva a revisão original e a sugestão da rubrica, e o `done_today` conta cards distintos para um override não contar duas vezes. A rota filtra cards `proposed` até a T3.2 corrigir `REVIEWABLE_STATUSES`. |
 | ADR-027 | A ponte SSE entre processos será um grupo de worker que consome `utterance.verbatim_ready`, `utterance.capt_ready` e `insights.ready` e os reemite no barramento local do backend; até lá o `GET /sessions/{id}/stream` só vê eventos do próprio processo | **proposto** (T4.2, 01/12/2026) | `EventBus.subscribe` é in-process e o worker `verbatim` roda noutro contentor: sem a ponte a tela de sessão não recebe eventos em produção. A alternativa (backend e workers no mesmo processo) perde isolamento e escala. A decisão de deployment fica para a T9.1. |
+| ADR-028 | O CAPT primário usa o **REST de áudio curto** do Azure Pronunciation Assessment (header `Pronunciation-Assessment` em base64, segmentação a 30 s, dois passes de locale: en-GB para accuracy/fluency e en-US para prosódia) e o adaptador SDK é opcional, atrás de *lazy import* | **aceito** (T5.1, 01/12/2026) | A §R1 corrigiu a premissa "prosódia só via SDK": o REST aceita o header. O caminho REST é testável sem o pacote `azure-cognitiveservices-speech` e o SDK continua disponível por configuração. A prosódia só existe em en-US (ADR-019), por isso o segundo passe é *best-effort*: falhou, `prosody=null` e a rubrica cai em `fallback_without_capt`. |
+| ADR-029 | O Speechace fica atrás do perfil `ultra` com teto mensal e **não** entra em lite/elite; o ledger grava `units_15s` com `cost_usd=0` (plano fixo) e o comparativo da §R4.4 só o mantém se ganhar ≥10 p.p. de deteção sobre o Azure | **proposto** (T5.2, 01/12/2026) | O *shape* do payload e a doc seguem inverificáveis (ADR-020): o normalizador usa acessores tolerantes e nunca inventa valor. O plano fixo de US$ 125/mês é inverificável e só se justifica se pagar o eixo objetivo; nenhuma chamada paga sai sem o gate do perfil e do teto. |
+| ADR-030 | O `audit_tracker` é o **único produtor** de `session.audit_complete`: consome só `session.ended`, lê as linhas commitadas de `ep.utterances`/`ep.voice_sessions`, espera o verbatim (+ `azure_capt_json` quando `capt_primary` está ligado) até `EP_SESSION_AUDIT_TIMEOUT_S` (90 s contados de `ended_at`) e grava `audit_status` (`complete`/`partial`/`timeout`) com transição atómica antes de publicar | **aceito** (T6.4b, 01/12/2026) | O banco é a fonte de verdade: eventos de prontidão perdidos custam latência, nunca correção. `partial`/`timeout` também publicam — a v2 sintetiza o que existe e o status fica no log. O SSE continua a não ver eventos de outro processo até à ponte Redis→bus (ADR-027). |
+| ADR-031 | O Estúdio de Takes **não** ganha tabela `ep.takes`: áudio em `takes/{card}/{take}.wav` e *sidecars* JSON (`takes/{card}/{take}.json` e `takes/{card}/index.json`) no object store, seguindo os padrões da T3.4/T4.3 | **aceito** (T6.1, 01/12/2026) | A §3.5 é canónica e uma tabela nova exigiria migração `ep_*` fora da matriz da tarefa. O histórico consultável é o índice JSON; relatórios que precisem de SQL por fonema ficam como extensão futura (a proposta de `ep.takes` fica registada, não implementada). |
+| ADR-032 | Os factos derivados da rubrica (`long_midclause_pause`, `anomalous_pauses`, `critical_pb_interference`) são definidos em código (`grading/rubric.py`) e a tabela CAPT só se aplica quando accuracy **e** prosódia foram medidas; caso contrário aplica-se `fallback_without_capt` com o motivo registado | **aceito** (T6.2, 01/12/2026) | O bloco canónico §3.6 nomeia os factos, não as definições; movê-las para o YAML criaria uma segunda gramática. A prosódia é en-US-only (ADR-019), logo o caminho sem os dois eixos é estrutural — a nota de accuracy nunca é usada como se fosse a tabela completa. |
+| ADR-033 | A pronúncia do sintetizador v2 é **verbalização de medição**: todo `pronunciation_finding` copia palavra, IPA esperado, IPA ouvido, taxonomia e score de um desvio medido no `acoustic_evidence` do utterance citado e nomeia o engine; o validador descarta qualquer outro achado | **aceito** (T6.3, 01/12/2026) | Materializa P3 no código em vez de confiar no prompt (o modelo multimodal inventa diagnóstico de pronúncia sem âncora). `error_patterns` acústicos também exigem `pattern_key` canónica e desvio medido no turno; card fonético exige `target_ipa` e atividade `minimal_pairs`/`shadowing` ligada. |
+| ADR-034 | O CAPT local é um **serviço opcional, OFF por omissão** (`capt_local: false` nos três perfis), processo separado em `services/capt-local/`, com o alinhador CTC+GOP transplantado do SpeaKoach (MIT) e evidência no schema canónico (`engine:"local"`, sem prosódia nem taxonomia) | **aceito** (T6.4, 01/12/2026) | Pesos (wav2vec2 ~1,2 GB), torch e espeak-ng (GPLv3+) não podem ser embarcados na imagem principal sem decisão de licença do 👤; a costura backend→serviço também fica para o deployment (`EP_CAPT_LOCAL_URL` + fallback). Atribuição MIT no bloco [14] do `THIRD_PARTY_NOTICES.txt`. |
+| ADR-035 | A etapa de pronúncia da palavra no minigame é **indicativa**: veredito ≥60 e IPA não alteram o FSRS (`affects_rating: false`) e a escrita está desligada por código (`RATING_WRITE_ENABLED=False`) mesmo com a config ligada | **aceito** (T6.5, 01/12/2026) | A ADR-012 continua proposto: ligar exige `eval/eval_word_pron.py --live` com precisão por palavra ≥0,80 em ≥30 amostras, o número na §R4.7 e nova decisão em §R3. O `rt_ms` da etapa também não entra nas estatísticas do jogo nem no ranking. |
+| ADR-036 | A importação de revisões do Anki conta cada revisão **uma vez**: só revisões posteriores à última registada, só *revlog* `type` 0/1/2 com `ease` 1–4, só o deck espelho (nunca o de mineração) | **aceito** (T7.3, 01/12/2026) | Implementa a ADR-005 sem dupla contagem: o app continua a fonte do agendamento e as revisões mobile são factos reais da memória do aluno. O *revlog* viaja em `semantic_json` (a tabela não tem coluna de proveniência) e a dedupe usa o instante epoch-ms. |
+| ADR-037 | O sintetizador mantém **duas versões coexistentes**: v1 (`session.ended`, grupo `insights`, só texto) e v2 (`session.audit_complete`, grupo `insights_v2`, verbatim + acústica + mastery), com linhas `(session_id, version)` e `insights.ready` chaveado `session_id:version`; o prompt v2 é A.3 + `MULTIMODAL_ADDENDUM` em código até à revisão humana do Apêndice A.3 | **aceito** (T6.3, 01/12/2026) | A v2 depende do CAPT assíncrono e não pode atrasar o fim da sessão; a v1 fica para rollback e para sessões sem áudio auditado. Mudar o bloco canónico do prompt exige revisão humana + `roadmap_sync --write` (daí o addendum); `flags.insights.version` continua 1 até essa revisão. |
+| ADR-038 | `ep.error_nodes.ewma_mastery` move-se **nos dois sentidos** por revisões e uso espontâneo (pesos: `spontaneous_live` 1,0 · drill/shadowing 0,8 · anki 0,6), aplicado na síntese v2 sobre as revisões posteriores ao último `ep.session_insights.created_at` do aluno; "dominado" usa `reinjection.mastered_threshold` com `>` | **aceito** (T6.3, 01/12/2026) | Sem movimento descendente o nó nunca sai da reinjeção e o tutor cobra para sempre o que já foi aprendido. O watermark usa `session_insights.created_at` (sem schema novo); duas sínteses v2 concorrentes do mesmo aluno podem ler o mesmo watermark — mitigação futura com lock por `user_id`. |
 <!-- END:R3 -->
 
 ## R4. Medições e avaliações
@@ -3115,10 +3228,73 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 | 01/12/2026 | Modo B · realtime (elite) | a medir | a medir | n/a | não medido: `cost_usd_per_1m_audio` fora do ledger | a medir (SP) |
 
 **Medições de suporte (01/12/2026):** a bifurcação do áudio da T4.2 custa **0,43 ms de `push` + 0,54 ms com o `cut`** por turno de 5 s (250 frames; pior frame 28,6 µs), e 1 000 frames custam 1,78 ms — bem abaixo do orçamento de 20 ms, com o upload fora do caminho do diálogo. A alternância A↔B é decidida pelo `engine` do contexto, sem recarregar a página, e cai para a cascata **com motivo** quando falta `OPENAI_API_KEY` ou o perfil de orçamento não liga `realtime` (§2.5); falha de *handshake* com a chave presente encerra a sessão em vez de degradar em silêncio. O Modo B mede `realtime_connect`, `first_audio_delta` e `total`, mas o campo `measured_from` fica vazio (`MEASURED_FROM_TODO`) até uma execução real de São Paulo — por isso as linhas de p50/p95 continuam **a medir**.
+
+**Modo 4/3/2 (T5.3, 01/12/2026) — factos offline apenas.** As rodadas vêm do YAML canónico (`content/protocols/four_three_two.yaml`): 4/3/2 = **240/180/120 s** e 3/2/1 = **180/120/60 s**; 2–3 correções entre as rodadas 1 e 2, sinais de **60/30/10 s** e tutor mudo durante a entrega. O motor é decidido por `EP_FOUR_THREE_TWO_ENGINE` (`auto|cascade|realtime`): `auto` pede realtime quando o perfil liga `realtime` **e** existe `OPENAI_API_KEY`, caindo para a cascata com motivo registado; uma sala criada como cascade continua cascade e o custo de latência não é pago. `pytest services/voice-engine` → **189 passed** (inclui 52 testes do protocolo, medidos offline). As latências do protocolo (sinal, feedback entre rodadas, ida-e-volta) continuam **a medir** — sem chaves e sem worker em us-east.
 <!-- END:R4.1 -->
 
 <!-- BEGIN:R4.2 -->
-**R4.2 · Avaliação do SpeaKoach** *(T0.3)*
+**R4.2 · Avaliação do SpeaKoach** *(T0.3; atualizada pela T6.4)*
+
+**Estado (01/12/2026): parcial.** O clone raso do `wzsyyh/SpeaKoach` (commit `5ce9aba8`, versão 0.3.1 no
+`pyproject.toml`) foi auditado ficheiro a ficheiro. O eval dinâmico **não foi executado**: o host do autor
+(Windows) não tem Docker Desktop nem distro WSL, `espeak-ng`/torch/transformers não estão instalados e as
+3 sessões humanas de 5 min (👤) não foram feitas. Por isso tempo de reavaliação de take, qualidade
+percebida e falsos positivos percebidos ficam explicitamente **não medidos**; os números marcados "doador"
+são publicados pelo próprio SpeaKoach, não medidos aqui. Os comandos exatos que o 👤 deve correr estão em
+`.work/roadmap/T0.3.md` (git-ignored).
+
+**Componentes candidatos, acoplamento e licença** (MIT, `LICENSE:1-21`):
+
+- **Estúdio de Takes (UI):** `web/src/components/chat/UserBubble.tsx` (marcação âmbar/vermelho por palavra
+  + IPA esperado × ouvido), `PushToTalkButton.tsx`, `lib/recorder.ts`, `FeedbackBlock.tsx` (3 registos).
+  React 18/Vite/Tailwind 3, servidor próprio por `/api/transcribe`, `/api/assess` e `/api/tts`; **nada de
+  Next.js**. Estratégia: reimplementar a casca em `frontend/src/features/studio/` e `_shared/audio/`
+  (T6.1), com atribuição. O doador **não tem** seletor de registo, áudio-guia 0,75x/1,0x/1,15x, melhor
+  nota, progressão por nota, teto de 5–8 repetições nem abertura em Again/Hard; as faixas de cor
+  (0–39/40–69/≥70) foram re-derivadas para âmbar 70–79 / vermelho <70 (T6.1).
+- **Alinhador CTC/GOP:** `speakcoach/pronunciation/align.py` (Viterbi CTC vetorizado em numpy),
+  `gop.py`, `phoneme_model.py` (wav2vec2 `facebook/wav2vec2-lv-60-espeak-cv-ft`) e `g2p.py`
+  (phonemizer/espeak-ng). CPU-only (`config.py` cai para cpu); MIT. Estratégia: copiar `align.py` +
+  `gop.py` com atribuição e isolar inferência/G2P em `services/capt-local/` (T6.4), sem versionar pesos.
+- **Comparador de IPA:** não é módulo separado — vive em `pronunciation/__init__.py` (IPA esperado ×
+  predito por palavra, score por fonema, piso 0,72 para "a", dica se o pior fonema < 0,55) e no contrato
+  `AssessResult`. Estratégia: reimplementar a agregação para o nosso `acoustic_evidence` (T5.1).
+- **3 registos (casual/native/formal):** `speakcoach/feedback.py` (prompt JSON com
+  `casual`/`formal`/`native`) e `speakcoach_api/routes/chat.py`; é LLM puro, sem pós-processamento, e o
+  doador usa também casual/neutral/formal. Estratégia: reimplementar o prompt no Apêndice A via
+  `llm_router`, fixando a tríade canónica.
+- **HVPT/pares mínimos:** o doador **não implementa** ABX nem multi-voz; só o mecanismo
+  `(esperado, ouvido) → dica` (dados de mandarim → trocar pelos mecanismos PB de `pb_en.yaml`) e a
+  agregação `weakest_phonemes`. Os estímulos com ≥4 vozes vêm da T3.4/T6.4.
+
+**Verificação estática (reproduzida em 01/12/2026):** `python -m compileall` compila os **37** ficheiros
+`.py` dos três diretórios (exit 0); `tests/test_align.py` passa **4/4** (50 lattices aleatórios contra uma
+implementação de referência) com benchmark de **24–31 ms** por Viterbi (30 s de áudio, 1 500 frames,
+60 fonemas, CPU) em duas execuções; `tests/test_progress_metrics.py` passa **3/3**. O benchmark do
+alinhador **não é** tempo de reavaliação de take: o runtime real é dominado pela inferência wav2vec2,
+upload e decode. O doador publica estabilidade determinística em 8 repetições (média 1,000, desvio 0,000)
+e discriminação áudio bom × ruim (1,000 × 0,558) — números **do doador**, não reproduzidos aqui.
+
+**Tempo de reavaliação de take:** **não medido** (sem Docker e sem runtime). No código, o fluxo é rewind
+no cliente → gravar → `/api/transcribe` → `/api/assess` (síncrono, upload ≤25 MB), com modelos
+pré-carregados no startup; o alvo do T5.1/T6.1 é **< 2 s p50**.
+
+**Falsos positivos percebidos:** **não medidos** (sem as sessões humanas). Risco documentado pelo doador:
+instabilidade em função fraca (artigo "a"), tratada com regra de G2P contextual e piso de score; os
+limiares do doador (dica < 0,55, `exp(gop/1,5)`) são heurísticos não calibrados contra fala de
+brasileiro.
+
+**Limitações:** `requires-python <3.13`, `numpy<2.0`, `espeak-ng`/`ffmpeg` de sistema e GPL no G2P; o L1
+do doador é mandarim (tabela de dicas e copy a refazer); UI React 18/Vite ≠ Next 16/React 19; a chave do
+OpenRouter fica em texto claro no SQLite do volume; sem Docker nesta máquina, a avaliação humana e a
+medição de latência/FP ficam pendentes.
+
+**T6.4 (01/12/2026) — primeiro transplante efetivo:** o alinhador CTC e o GOP (`align.py` e `gop.py`,
+MIT, commit `5ce9aba8`) vivem em `services/capt-local/`, com atribuição no bloco [14] do
+`THIRD_PARTY_NOTICES.txt`; o teste de referência (50 lattices aleatórios) foi reaproveitado como teste de
+equivalência do Viterbi. A **latência real do CAPT local continua não medida** (faltam pesos wav2vec2
+~1,2 GB, torch e espeak-ng nesta máquina); o modo offline segue atrás da flag `capt_local` (false nos três
+perfis) e não está conectado ao backend.
 <!-- END:R4.2 -->
 
 <!-- BEGIN:R4.3 -->
@@ -3159,10 +3335,46 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 **Como rodar:** `python eval/common.py --check` valida o manifesto; `python eval/eval_verbatim.py --dry-run`, `python eval/eval_capt.py --dry-run`, `python eval/eval_latency.py --dry-run` imprimem o plano sem tocar em provedor nenhum. `--live` exige a chave do provedor e só passa a existir nas T4.2 (verbatim) e T5.1 (CAPT).
 
 **Resultado do verbatim (T4.2, 01/12/2026):** a preservação e o F1 de *fillers* **não foram medidos** — não há gravações (H1) nem `ASSEMBLYAI_API_KEY`. O avaliador está completo: `--self-check` (a anotação contra si mesma) devolve **preservação 1,0 (7 verificáveis, 8 acústicas não verificáveis)** e **F1 nulo**, e o *gate* sai `SKIP` — os `expected_verbatim` do manifesto são texto roteirizado, sem `um/uh`, e o F1 só existe depois de anotar os *fillers* das falas livres da H1. O *gap* de normalização exige o baseline do STT do diálogo (`--dialogue-root`, um `<id>.dialogue.txt` por amostra); sem ele o relatório grava `null`, nunca um número inventado. O *gate* (preservação ≥ 0,90 e F1 ≥ 0,70) só falha com código 1 quando houver pelo menos 5 anotações verificáveis **e** fillers anotados; caso contrário sai `SKIP` com código 0.
+
+**Resultado do sintetizador v2 (T6.3, 01/12/2026):** os gates de §7 T6.3 estão implementados em
+`eval/eval_synthesizer.py` (limiares no manifesto: recall sintático ≥ 0,75, precisão fonética ≥ 0,80 e
+controle nativo = 0 achados após o validador). **Não medidos com o modelo**: sem chaves e sem as gravações
+da H1, as sessões v2 do golden set (3 desvios fonéticos anotados + 1 padrão sintático + 1 controle
+nativo) são `model_output` *hand-authored*; o replay offline mede o validador, o scorer e os gates, não a
+qualidade do modelo. Resultado do *harness* (reproduzido em 01/12/2026): recall sintático **1,00 (1/1)**,
+precisão fonética **1,00 (3/3)**, controle nativo **0 achados e 0 padrões**; a v1 mantém recall/precisão
+**0,83/0,83** e o gate PASS. Sem fixtures o relatório grava `null` e o gate sai `NOT MEASURED` (exit 0),
+nunca 0% nem PASS fabricado. A medição real exige `eval/eval_synthesizer.py --live` com A.3 revisto +
+gravações e orçamento aprovado (o `--live` de v2 ainda não está implementado).
+
+**Janela de auditoria (T6.4b, 01/12/2026):** o p95 real de verbatim+CAPT depois de `ended_at` **não foi
+medido**; `EP_SESSION_AUDIT_TIMEOUT_S=90` continua o default canónico da §3.6 e será calibrado com os dados
+da primeira semana. A preservação de erros no verbatim continua bloqueada pela H1 (sem gravações e sem
+`ASSEMBLYAI_API_KEY`), como registado acima.
 <!-- END:R4.3 -->
 
 <!-- BEGIN:R4.4 -->
 **R4.4 · CAPT: precisão no golden set e comparativo Azure × Speechace** *(T5.1, T5.2)*
+
+**Estado (01/12/2026): implementado, não medido.** Azure PA (T5.1) e Speechace v9 (T5.2) têm cliente,
+normalização para `acoustic_evidence`, persistência idempotente, ledger por requisição e avaliadores
+completos (`eval/eval_capt.py`; `python -m app.ext.capt.speechace --live --max-units N`; comparador sem
+custo a partir dos dois relatórios). Nenhuma chamada real foi feita: não há `AZURE_SPEECH_KEY` nem
+`SPEECHACE_API_KEY` nesta máquina e as gravações da H1 não existem, por isso os gates saem `SKIP` (nunca
+"0%").
+
+| Data | Motor / perfil | Deteção (≥70%) | Precisão | p50 take (≤2 s) | Custo | Fonte |
+| :-- | :-- | :-: | :-: | :-: | :-: | :-- |
+| 01/12/2026 | azure · `capt_primary` (en-GB + prosódia en-US, ADR-019) | a medir | a medir | local: 800 ms com transporte falso (400 ms/requisição); real a medir | US$ 1,30/h (base 1,00 + prosódia 0,30; valores não verificáveis na §R1) | `eval_capt.py --dry-run`: 30 amostras, 0 áudio, gate SKIP; SLA testado em `test_takes.py` |
+| 01/12/2026 | speechace · `capt_cefr` (perfil ultra) | a medir | a medir | a medir | US$ 125/mês fixo (não verificável na §R1); ledger grava `units_15s` com `cost_usd=0` | avaliador e CLI prontos; sem chave e sem H1 |
+| 01/12/2026 | comparativo Azure × Speechace | — | — | — | — | **pendente**: exige os dois relatórios no mesmo golden set; `build_comparison` recomenda `keep` só com ≥70% de deteção **e** ≥10 p.p. sobre o Azure, senão `drop` |
+
+**Factos e limites:** o take síncrono usa **2 requisições concorrentes** (accuracy en-GB + prosódia
+en-US), uma linha de ledger por requisição; o custo do avaliador `--live` conta 2× o áudio quando o locale
+do plano não é en-US. `MAX_SEGMENT_MS=30 s`, `PROSODY_CONFIDENCE_THRESHOLD=0,75` e
+`MISPRONUNCIATION_THRESHOLD=60` são recomendações documentadas do provedor e continuam **constantes de
+módulo** — a proposta de `flags.yaml['capt']` não foi aplicada (ver §R5 T5.1). O Speechace é síncrono
+(`evaluate()`), não publica evento próprio e o comparativo de deteção só olha amostras roteirizadas.
 <!-- END:R4.4 -->
 
 <!-- BEGIN:R4.5 -->
@@ -3174,6 +3386,9 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 | 01/12/2026 | synthesizer | Input explicitado como JSON (session, learner_profile, utterances, error_nodes, taxonomy, activity_map, fluency_metrics, limits); citações só de turnos do aluno; escala de `severity`; `pattern_key` estável; atividades presas ao mapa canônico; `suggested_words` só com sinal lexical. | recall 0,83 · precisão 0,83 no conjunto anotado. |
 | 01/12/2026 | A.4 · `review_semantic.txt` (avaliador semântico da revisão oral) | Reescrito: input explicitado como JSON (`card.prompt_cue_pt`, `card.target_sentence`, `answer.verbatim`, `answer.speech_onset_ms`, `answer.fillers`); paráfrase natural conta quando preserva a estrutura/colocação; `deviations` ≤ 6 com `type` do enum do schema, `quote` literal e `expected` mínima; `suggested_rating_without_capt` é só dica; `reason_pt` factual; proibição explícita de julgar pronúncia/acento/fluência/áudio. | Sem eval de prompts nesta tarefa; validação pelo schema, pela rubrica e por 201 testes offline. |
 | 01/12/2026 | A.10 · `reinjection_detector.txt` (novo; detector de uso espontâneo) | Prompt próprio do detector pós-turno: input fixo (`learner_turn`, `tutor_turn`, `targets`, `transcript_source`); `tutor_turn` nunca é evidência; `evidence_quote` literal (≤ 40 palavras); `fluent` só sem auto-reparo/hesitação; pontuação ignorada quando a fonte é o diálogo; uma resposta por alvo e só o JSON. | Sem eval de prompts; 60 testes offline com `FakeRouter`; recall e precisão do detector não medidos. |
+| 01/12/2026 | A.3 · `synthesizer.txt` (v2 multimodal) | Bloco canónico **inalterado**: a v2 usa o A.3 + `MULTIMODAL_ADDENDUM` (regras 16–20) em `app/ext/insights/synthesizer.py`, com `prompt_sha256_v2` no relatório; a revisão completa do A.3 está proposta e aguarda decisão humana + `roadmap_sync --write`. | Gates v2 *offline* com fixtures *hand-authored*: recall sintático 1,00 · precisão fonética 1,00 · controle nativo 0 achados; sem eval do modelo (live pendente). |
+
+Nenhum outro prompt canónico mudou nas ondas 5–6: `git log --oneline 5da24a8a..origin/main -- content/prompts/` só mostra os prompts da onda 4 já registados acima.
 <!-- END:R4.5 -->
 
 <!-- BEGIN:R4.6 -->
@@ -3191,6 +3406,14 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 - **Áudio:** 4 vozes/sotaques e 8 clipes por palavra (4 × 1,0/0,75), voz sorteada por aparição; uma segunda chamada não gera áudio novo (0 chamadas ao provedor) — o custo marginal é o enriquecimento da T3.6 mais uma síntese.
 
 **A medir com dados reais (primeira semana de uso):** tempos médios por etapa e faixa (`ep.word_game_answers.rt_ms` × faixa de `words.fsrs_state_json->>'stability'`), taxa de acerto por etapa e faixa, distratores reportados (`reported_ambiguous` por `kind`/`step`) e calibração da rubrica (se > 40% dos acertos caírem em `hard` por tempo, os limiares do YAML estão apertados para este aluno). Todas as colunas já existem na §3.5; nenhum número foi inventado.
+
+**Pronúncia da palavra isolada (T6.5, ADR-012/ADR-035) — não medido.** Amostras = pares mínimos do banco,
+com e sem erro deliberado; métrica = precisão por palavra (flags corretas / flags), com *recall* e
+concordância reportados; gate = `word_game.pronunciation.min_word_precision_to_affect` (0,80).
+`eval/eval_word_pron.py --dry-run` reproduz "not measured": **0 amostras** no manifesto de palavras (as
+gravações são bloqueio humano, como na H1) e `--live` não arranca sem `AZURE_SPEECH_KEY`. `affects_rating`
+continua `false` e a ADR-012 continua proposto; o `rt_ms` da etapa não entra nas estatísticas do jogo nem
+no ranking. A tela da etapa 3 só aparece com as duas flags ligadas e após a tradução certa (T6.5).
 <!-- END:R4.7 -->
 
 ## R5. Registro de execução
@@ -3214,6 +3437,16 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 | T4.4 | #6 | 01/12/2026 | Relatório da sessão (citações literais + player assinado, colocações em 3 registos, nota pragmática, 4 métricas de fluência, `suggested_words` só após "Adicionar ao banco") e tela "Hoje" v1 (fila, atividades com o "porquê", barra 25/25/25/25 e tolerância lidas do payload, sequência); `PATCH /cards/{id}` (`proposed→active`, editar sem agendar, `→archived`, 409/404/422) e `GET /sessions/{id}/insights`; 43 testes backend + 24 vitest. | `GET /sessions/{id}/insights` mora em `api/reviews.py`, não em `api/sessions.py`. "Hoje" consome `plan/today` (T7.1) e a fila da T4.3; sem plano mostra "ainda não disponível". Páginas de rota/navegação são costura do orquestrador. `PATCH /cards/{id}` não publica evento. |
 | T4.5 | #6 | 01/12/2026 | `app/ext/reinjection/`: seleção de 3–5 alvos vencidos/fracos por `error_nodes` (1 por nó, respeitando `mastered_threshold`), injeção só na cauda com `prefix_sha256` inalterado e prefixo = `tutor_core.txt`, detector pós-turno de uma chamada com schema de `enum` fechado e quote literal (`spontaneous_live` 4/3), E2E em que o alvo usado avança e o não usado continua vencido, modo palavra opcional na faixa "consolidando" com preset `words`; 60 testes. | Alvos escondidos só de cards ligados a `error_nodes`. **Não verificado**: eval do tutor criando a situação (a T2.4 não tem caso de reinjeção). O detector roda em `POST /turns` sobre o diálogo (`low_confidence`); o gancho em `utterance.verbatim_ready` fica para o worker. Uma revisão por alvo por sessão. `word_review_logs` sem sessão de origem durável; a revisão de palavra não publica `review.logged`. |
 | T4.6 | #6 | 01/12/2026 | Minigame ponta a ponta (`words/{selection,audio,game,rating,ranking}.py`, rotas `/word-game/{sessions,next,answers,sessions/{id}/end,ambiguous}` + `/words/ranking`, `frontend/src/features/words/`): fila erros→vencidas→novas→livre com `min_gap` 3 e amostra de 5%, gabarito só no servidor, posição da resposta uniforme (χ² abaixo do crítico), rubrica do YAML → FSRS preset `words`, áudio HVPT em 4 vozes cache-aware, seletor ~2,4 ms/item; 89 testes backend + 30 vitest. | `words_audio` entra em `workers/__main__.py` (costura). `/words/ranking` vive em `api/word_game.py`. "Opção ambígua" marca `validated=false` (nada é apagado). `/next` re-assina o áudio a cada rodada (cache hit). Sem E2E com JWT real (a dependência da T3.3 responde 501) e Playwright fica para a T9.1. Pronúncia desligada (T6.5). Prioridade estrita na fila. |
+| T5.1 | #11 | 01/12/2026 | `app/ext/capt/` completo: `azure.py` (REST de áudio curto com `Pronunciation-Assessment` em base64 — Granularity=Phoneme, PhonemeAlphabet=IPA, Dimension=Comprehensive, EnableMiscue, EnableProsodyAssessment, NBestPhonemeCount=5 — segmentação a 30 s, passes de locale ADR-019 en-GB+en-US, adaptador SDK opcional por *lazy import*, gate do tier F0/S0 e uma linha `provider_usage` por requisição); `normalize.py` (payload → `acoustic_evidence` validado contra o modelo gerado, offsets por segmento, scores ponderados por duração); `taxonomy_map.py` (fonema→taxonomia PB pelas regras de `pb_en.yaml`/`keys.yaml`, sem valor inventado); `sync_takes.py` (`evaluate_take` síncrono, **800 ms p50** com transporte falso e SLA de 2 s testado); `worker.py` (`utterance.verbatim_ready` → `azure_capt_json` → `utterance.capt_ready` depois do commit, idempotente por `azure_capt_json IS NULL`, `ReferenceText` = verbatim); grupo `capt` no seam de `workers/__main__.py`; `eval/eval_capt.py` completo (dry-run, `--findings/--latencies`, `--live` com recusa de orçamento, relatório em `eval/reports/`). **83 testes novos**; suíte `backend/tests_ext` 1126 passed / 6 skipped no corte; ruff/mypy/roadmap_sync/validate_schemas verdes. | Avaliação live não executada: sem chave Azure e sem gravações H1 (gate `SKIP`, nunca "0%"); p50 real e preço efetivo do add-on de prosódia a medir na §R4.4. Adaptador SDK só no *lazy import*/fallback. Prosódia só em en-US (ADR-019): segundo passe *best-effort*, falha → `fallback_without_capt`. `prosody_confidence=0,75`, `mispronunciation_accuracy=60` e `max_segment_s=30` continuam constantes de módulo (proposta de `flags.yaml['capt']` não aplicada). `EP_CAPT_ARCHIVE_HOURS` (nome suspeito) é o override do tier grátis até revisão. |
+| T5.2 | #11 | 01/12/2026 | `app/ext/capt/speechace.py` (2112 linhas): clientes `score/text` (multipart `text` + `user_audio_file`, `include_fluency=1`, `include_intonation=1`) e `score/speech` (sem referência), roteamento 20 s/fim de sessão, normalização no **mesmo** `acoustic_evidence` da T5.1 validada pelo modelo gerado + `cefr_score`, `articulation_rate`, `mean_length_run`, `all_pause_list` (unidade de 10 ms), `stress_score` e `pitch_range`, gate `ultra`-only e teto mensal antes de qualquer chamada paga, uma linha `provider_usage` por requisição (`units_15s`, `cost_usd=0` do plano fixo), erros tipados, persistência idempotente em `speechace_json`/colunas de fluência e o caminho de avaliação/comparativo da §R4.4 (worksheet *paste-ready* + CLI). **90 testes novos**; suíte 1216 passed / 6 skipped. | Avaliação live não executada: sem `SPEECHACE_API_KEY` e sem gravações H1 (gate `SKIP`, nunca "0%"). O *shape* dos payloads é inverificável (§R1/ADR-020): o normalizador usa acessores tolerantes e nunca inventa valor. `articulation_rate`/`mean_length_run` não cabem no `acoustic_evidence` (schema canónico intocado): vão para `ep.utterances` + `speechace_json`. Sem worker/evento novo: o seam é `evaluate()`/`persist_speechace()` para a T6.3. Comparativo §R4.4 fica `undetermined` até haver os dois relatórios. |
+| T5.3 | #11 | 01/12/2026 | `services/voice-engine/voice_engine/flows/`: máquina de estados pura do 4/3/2 e do 3/2/1 lendo `content/protocols/four_three_two.yaml` (tema + 3 recortes intercalados → 3–5 chunks → 4 min → 2–3 correções de autorreparo tiradas do verbatim da rodada 1 via `llm_router` → 3 min → 2 min → rubrica); sinais de 60/30/10 s e tutor mudo durante a entrega; métricas por rodada com as definições canónicas da T4.2 e comparação 4→3→2; `engine.py` decide auto/cascade/realtime com as regras de fallback da T4.1; `runtime.py` liga a máquina ao fork T4.2 (1 turno cortado por entrega), à voz/canal de dados da sala (`ep.432`) e a `POST /internal/sessions/{id}/end` (`session.ended` com `kind=four_three_two`); adaptador declarativo Pipecat Flows com *lazy import* (`pipecat.flows` ≥1.5, fallback `pipecat_flows`); `app.py` passou a montar o protocolo na cascata; `frontend/src/features/fluency-432/` (29 vitest). `pytest services/voice-engine` **189 passed** (52 novos); backend intocado. | `RoundVerbatim` de produção precisava da rota interna `GET /internal/sessions/{id}/utterances/{turn_index}` — entregue no follow-up e agora na §3.7. Página/rota Next e item de navegação são costura do orquestrador (feature exportada). `livekit-client` não é dependência do repo: o canal `ep.432` é uma porta (`subscribeRounds`). Rounds/correções/sinais/engine vivem no YAML do protocolo + `EP_FOUR_THREE_TWO_*`; a proposta de bloco `flags.yaml` não foi aplicada. |
+| T6.1 | #12 | 01/12/2026 | `api/takes.py`: `GET /takes/{card_id}` (card + 3 registos com áudio-guia 0,75x/1,0x/1,15x do cache T3.4 + histórico com melhor nota + tentativa de prática), `POST /takes` (multipart → `sync_takes.evaluate_take` síncrono, 1 requisição por passe, sem bus/worker) e `GET /takes/{card}/history`; frase auditada com marcas âmbar 70–79 / vermelho <70, IPA esperado × ouvido e dica PB de `pb_en.yaml`; progressão 0,75x→1,0x em ≥80 (1,15x nunca automático); teto 5–8 repetições por tentativa (`shadowing.yaml` + `review_rubric.on_again_or_hard.max_reps_per_passage`) com 409 na 9.ª; `Idempotency-Key` devolve o take original sem pagar Azure de novo; áudio em `takes/{card}/{take}.wav` + sidecars JSON `takes/{card}/{take}.json` e `takes/{card}/index.json` (**sem tabela nova**, ADR-031). Frontend: `features/studio/` + `features/_shared/audio/` (recorder/player/level-meter/waveform/speed, mobile-first). **84 testes** em `tests_ext/test_takes.py` (suíte 1210 passed / 6 skipped) e **52 vitest**. Atribuição MIT no bloco [13] do `THIRD_PARTY_NOTICES.txt`. | Avaliação live do take pendente: sem chave Azure e sem gravações H1; p50 real a medir na §R4.4 (offline <2 s com transporte falso de 400 ms/requisição). Playwright não aprovado (testes vitest). A página que monta o estúdio é costura do orquestrador; o componente e o seam de Again/Hard (`shouldOpenTakeStudio`) estão prontos. Recorder da T4.3 duplicado em `_shared/audio` por posse (consolidação futura registada). Velocidades-guia vêm de `tts_reference.params.speeds`; o rubric declara só 0,75/1,0. |
+| T6.2 | #12 | 01/12/2026 | `app/ext/grading/rubric.py`: avaliador da rubrica canónica §3.6 — tabela CAPT completa (`again/hard/easy/good` na `precedence` do YAML, `default` quando nenhuma regra fecha) combinando `review_result` + `accuracy` + `prosody` + latência + *fillers*, nota FSRS 1–4 e justificativa curta em PT montada só com os factos que fecharam a regra; `api/reviews.py` integra a tabela na rota da revisão (seam `set_capt_assessor` sobre `sync_takes.evaluate_take` da T5.1, sem alterar o caminho T4.3); `fallback_without_capt` com motivo registado (`capt_error.code` + `rubric.fallback_reason`) quando a prosódia não existe (ADR-019) ou o Azure falha; *override* manual preservado; `pron_score`/`prosody_score`/`fluency_score`/`recall_latency_ms`/`heard_ipa` gravados pelo escritor único da T3.2; gatilho `open_studio` (Again/Hard) e blocos `fsrs_on_good`/`fsrs_on_easy` lidos do YAML. **167 testes novos** (153 de unidade + 14 de integração); suíte 1293 passed / 6 skipped. | Nenhuma chamada Azure real (sem `AZURE_SPEECH_KEY`). A fiação de produção (`set_capt_assessor(rubric.sync_takes_assessor())` no *startup*) fica para o orquestrador: testes cobrem os dois caminhos, mas a rota em produção continua a T4.3 até essa linha existir. `spontaneous_live_correct` (segunda perna do `easy`) só terá produtor na T4.5. Definições dos factos derivados ficam em código (ADR-032). `rubric_table`/`open_studio` são campos aditivos da resposta (§3.7). |
+| T6.3 | #12 | 01/12/2026 | Sintetizador v2 multimodal em `app/ext/insights/`: `acoustic.py` (leitura validada de `azure_capt_json`/`speechace_json`/`local_capt_json` contra `acoustic_evidence.json`, engines pelo perfil de orçamento, índice por `utterance_id`+palavra+taxonomia, `pattern_key` só se declarada em `pb_en.yaml`); `mastery.py` (`ewma_mastery` bidirecional por revisões e uso espontâneo com pesos por modo, watermark em `ep.session_insights.created_at`, limiar canónico de reinjeção); evidência v2 = verbatim literal + `acoustic_evidence` + 4 métricas de fluência + top-10 nós + movimento de mastery; revisão do prompt A.3 como `MULTIMODAL_ADDENDUM` em código até à revisão canónica; validador que **só** mantém `pronunciation_finding` copiado de um desvio medido (utterance + palavra + taxonomia + par IPA + score + engine) e ancora também `error_patterns` acústicos e atividade `minimal_pairs`/`shadowing` ligada ao card fonético; worker v2 no grupo `insights_v2` consumindo `session.audit_complete` e persistindo `(session_id, version=2)` sem apagar a v1; `eval/eval_synthesizer.py` com gates v2 e "not measured" honesto; fixtures `phonetic_standup`/`native_control`. **60 testes novos**; suíte 1186 passed / 6 skipped; offline: v1 0,83/0,83 (inalterado), v2 recall sintático 1,00, precisão fonética 1,00, controle nativo 0 achados. | O produtor de `session.audit_complete` **não existia no corte** (o `audit_tracker` entrou como T6.4b no mesmo PR). O bloco A.3 canónico ficou intocado e o v2 usa addendum em código; `content/prompts/synthesizer.txt` e `flags.insights.version=1` só mudam com revisão humana. Números v2 são do *harness* com fixtures *hand-authored* (medem o validador, não o modelo); live exige chaves + H1 e o `--live` de v2 ainda não existe. `acoustic_max_deviations` é lido de `limits` mas o caminho de produção não o preenche (override inerte; flag não aplicada). `mastered_threshold` canónico continua `reinjection.mastered_threshold`. |
+| T6.4 | #12 | 01/12/2026 | `api/drills.py`: router `/api/ext/drills` com 6 rotas — **shadowing** (trecho de 60–90 s validado contra `content/protocols/shadowing.yaml`, legenda por frase, áudio de referência T3.4 nas 3 velocidades, teto de 5–8 repetições vindo do YAML, última tentativa gravada em `takes/` e comparada via `evaluate_take` da T5.1 com ProsodyScore + contorno + pausas + ritmo, sessão 10–15 min) e **pares mínimos** (ABX com ≥4 vozes/sotaques do `tts_hvpt`, página priorizada pelo `ewma_mastery` mais fraco de `ep.error_nodes`, produção do lado A graduada pelo CAPT síncrono da T5.1, tudo indicativo); `GET /drills/shadowing/excerpts` descobre os trechos sem pagar TTS; invariante testada: **nenhuma rota escreve o placar global** (13 tabelas comparadas antes/depois e `counts_in_scoreboard:false` em toda resposta). `services/capt-local/`: serviço FastAPI opcional atrás de `capt_local` com o transplante MIT do alinhador CTC + GOP (`align.py`/`gop.py`, numpy puro, CPU), evidência no formato canónico (`engine:"local"`, sem prosódia/taxonomia), `GET /health` honesto, 49 testes offline em quadros sintéticos. `frontend/src/features/drills/` (menu + shadowing + ABX, 40 vitest). **71 testes** em `test_drills.py`; suíte 1197 passed / 6 skipped. Atribuição MIT no bloco [14]. | Sem chamada Azure real e sem áudio real no `capt-local` (pesos/torch/espeak-ng ausentes: `/health` reporta `ready:false` com o motivo). O `capt-local` **não está conectado ao backend** (costura de deployment; `capt_local=false` nos três perfis; `EP_CAPT_LOCAL_URL` documentado em §3.9). Playwright não aprovado (vitest/RTL). Rota/página Next não criada porque o checkout não traz `frontend/messages/`; navegação é costura do orquestrador. `WORDS_PER_MINUTE=150`, `PAIR_LIMIT=8/12` e `MAX_AUDIO_BYTES=20 MB` continuam constantes de módulo. |
+| T6.4b | #12 | 01/12/2026 | `app/ext/audit/tracker.py` (grupo `audit_tracker` no seam de `workers/__main__.py`) consome `session.ended`, lê os turnos `learner` de `ep.utterances` e espera `transcript_verbatim` de todos (+ `azure_capt_json` quando o perfil paga `capt_primary`) relendo as linhas a cada `EP_SESSION_AUDIT_POLL_S` (2 s), ou fecha ao fim de `EP_SESSION_AUDIT_TIMEOUT_S` (90 s ancorados em `ended_at`); grava `ep.voice_sessions.audit_status` (`complete`/`partial`/`timeout`) com update condicional a `pending` e publica `session.audit_complete` `{session_id, status}` **depois do commit** — único produtor do gatilho da v2 (ADR-030); zero turnos de aluno fecha `complete` imediato; reentrega re-anuncia o status persistido e o barramento deduplica. **25 testes** em `tests_ext/test_audit_tracker.py`, incluindo tracker→bus→`insights_v2` persistindo `version=2`. | Sem migração (`audit_status` já existia na §3.5) e sem contrato novo. O grupo consome **só** `session.ended` (lê as linhas commitadas, não os eventos de prontidão) — os consumers de `events.yaml` foram corrigidos nesta PR. Pendências de deployment: ponte Redis→bus local (ADR-027), incluir `audit_tracker` no `--groups`, mover o publish de `session.ended` para depois do commit (T3.3) e documentar as 2 env vars no `.env.example` (hoje só em `settings.py` e na §3.9). |
+| T6.5 | #12 | 01/12/2026 | Etapa 3 opcional atrás de `word_game.pronunciation.enabled`: `backend/app/ext/words/pronounce.py` (bloco canónico com *fallbacks*; motor CAPT **plugável** por perfil — hoje `capt_primary`, o caminho `scripted` de `sync_takes.evaluate_take` com `ReferenceText` = a palavra, granularidade de fonema e IPA; resultado com IPA **esperado × ouvido** e dica PB→EN de `pb_en.yaml`; nota **indicativa** com `RATING_WRITE_ENABLED=False` a bloquear qualquer escrita FSRS mesmo com `affects_rating: true`; áudio content-addressed em `utterances/{user}/{session}/{sha}.wav` e resultado em `ep.word_game_answers` etapa `pronounce`; erro recorrente de 2 falhas propõe **uma** atividade `minimal_pairs`/`shadowing` pelo caminho `ep.activities`, deduplicada), rota `POST /api/ext/word-game/pronounce` (multipart, auth, idempotência por conteúdo, erros 403/404/409/413/422/429/502/503/504), tela `frontend/src/features/words/game/pronounce/` (WAV PCM16 16 kHz no cliente, feedback factual, integrada só após tradução certa e com as duas flags), avaliador `eval/eval_word_pron.py`. **88 testes backend** + **32 vitest**; suíte 1214 passed / 6 skipped. | **Não medido** (honesto): precisão por palavra do golden set não existe — zero gravações de palavra e `eval_word_pron.py --dry-run` → `SKIP`/"not measured"; `affects_rating` continua `false` e ADR-012 fica `proposto` (condição de viragem na ADR-035). Sem Azure real (`AZURE_SPEECH_KEY` ausente): o motor foi testado no contrato/seam. `engine` entrou no bloco canónico; `language` ficou fora de propósito (o locale canónico do plano é en-GB e duplicá-lo no YAML criaria segunda fonte de verdade). `recurrent_error_attempts=2` e `max_attempt_bytes=2 MiB` são constantes de módulo. A tela não tem E2E com JWT real (a dependência da T3.3 responde 501). |
+| T7.3 | #11 | 01/12/2026 | Ponte bidirecional Anki/asbplayer em `backend/app/ext/integrations/anki/` (config, client, notes, asbplayer, service, worker) + `api/anki.py` com 6 rotas: cliente AnkiConnect v6 (httpx, handshake `version`, retry só em transporte/5xx, erros acionáveis); note type próprio `EP Spoken Card` (frente: pista em PT; verso: frase + 3 registos + IPA + dica PB + MP3 via `storeMediaFile`; campo oculto `CardId`; tags `ep::spoken`, `ep::card::<uuid>`, `ep::taxonomy::…`, `ep::pattern::…`); exportação idempotente por `ep.spoken_cards.anki_note_id` e só `status=active` (recria nota apagada, adota duplicata recusada); importação de mineração (`findNotes`+`notesInfo`) → `spoken_cards(source=mining, status=proposed)` e banco de palavras T3.6 (`source=mining`, dedup `term_norm`); revisões do Anki (`getReviewsOfCards`) → `spoken_review_logs(mode=anki_mobile)` append-only em UTC, com as 3 guardas anti-dupla-contagem (ADR-036); adapter asbplayer JSON/TSV + aliases de campo Yomitan; worker `anki_export` no `card.created`; flags `EP_ANKI_*` com fallback em `flags.yaml['anki']` (novo bloco canónico). **93 testes novos** (offline com `respx` + SQLite); suíte 1136 passed / 6 skipped; ruff/mypy/roadmap_sync/validate_schemas verdes. | Teste manual com Anki real **pendente do 👤** (máquina sem Anki nem Docker; passo a passo na §R6). A mineração entra como card `proposed` e só vira alvo escondido da T4.5 depois de ligada a um `error_node` — a extensão do seletor fica registada. `ep.spoken_cards` não tem coluna de proveniência (a nota minerada usa `anki_note_id`) e `ep.spoken_review_logs` guarda o *revlog* em `semantic_json`. Edição posterior (`PATCH /cards`) não reescreve campos da nota já exportada (proposta `updateNoteFields`). |
 <!-- END:R5 -->
 
 ## R6. Operação
@@ -3233,6 +3466,8 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\lint_content.py              # conteúdo pedagógico
 .\.venv\Scripts\python.exe -m pytest backend\tests_ext -o addopts="" -q
 .\.venv\Scripts\python.exe -m ruff check backend\app\ext backend\tests_ext packages\llm_router scripts
+.\.venv\Scripts\python.exe -m pytest services\voice-engine -q          # protocolo 4/3/2, engine A/B (T5.3)
+.\.venv\Scripts\python.exe -m pytest services\capt-local -q            # CAPT local offline (T6.4)
 ```
 
 Consulta SQL de prova (nível + 1 conversa persistida), quando houver Postgres:
@@ -3244,6 +3479,33 @@ SELECT id, user_id, created_at FROM conversations ORDER BY id DESC LIMIT 1;
 ```
 
 Healthchecks: `curl -f http://localhost:8000/health` (upstream) e `curl -f http://localhost:8000/api/ext/health` (extensão, devolve o perfil ativo).
+
+**CI e release (01/12/2026).** O job `PostgreSQL (migration, hybrid search, triggers)` corre os testes
+`-m needs_postgres` contra um pgvector real (cadeia Alembic completa, `pg_dump` contra o bloco canónico,
+busca híbrida e triggers append-only) e **bloqueia o merge**: uma migração quebrada deixa de ser ignorada em
+silêncio. O job `Extension backend` passou a correr também `services/voice-engine` (ruff/mypy/pytest) e
+`services/capt-local` (ruff/pytest *offline*, sem torch, pesos ou espeak-ng). O release-please iniciou a
+linha da extensão em **0.1.0** (`.release-please-manifest.json` a 0.0.0; PR #9) — o primeiro release calcula
+o próximo SemVer a partir dos commits.
+
+**Anki e asbplayer (T7.3, verificação manual pendente do 👤).**
+
+1. Instale o Anki Desktop e o add-on AnkiConnect (*Tools → Add-ons → Browse & Install*, código
+   **2055492159**) e reinicie o Anki; `http://127.0.0.1:8765` deve responder `AnkiConnect v.6`.
+2. `EP_ANKI_ENABLED=true` e `EP_ANKI_BASE_URL=http://127.0.0.1:8765` (backend em Docker:
+   `http://host.docker.internal:8765`; headless: `http://127.0.0.1:8766/api` + `EP_ANKI_API_KEY`). Deck,
+   note type e decks de mineração/vocabulário vêm de `flags.yaml['anki']` (ou das `EP_ANKI_*`).
+3. `POST /api/ext/anki/export` cria o deck `English::Spoken` com o note type **EP Spoken Card**; repetir a
+   chamada devolve `created: false` (idempotente).
+4. Reveja no celular (AnkiDroid/AnkiMobile sincronizado via AnkiWeb) e corra
+   `POST /api/ext/anki/import/reviews`: `logs_imported` conta só as revisões ainda não importadas e rodar de
+   novo não duplica (`skipped_old`).
+5. asbplayer: com AnkiConnect configurado na extensão, **Ctrl+Shift+X** manda a frase para
+   `English::Mining` (palavras do Yomitan → `English::Vocabulary`); depois
+   `POST /api/ext/anki/import/mining` cria cards `proposed` e palavras `source=mining`. Sem Anki, o mesmo
+   endpoint aceita `{"payload": "<JSON ou TSV>", "format": "auto"}` (formato em `.work/roadmap/T7.3.md`).
+6. `GET /api/ext/anki/status` mostra `enabled`, `reachable`, `api_version`, `deck_ready`, `model_ready`,
+   `pending_export` e `exported`.
 <!-- END:R6 -->
 
 ## R7. Metas e baseline (você)
