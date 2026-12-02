@@ -101,3 +101,23 @@ Projects: https://github.com/killergerbah/asbplayer (MIT)
           https://github.com/FooSoft/anki-connect (AGPL-3.0)
 Used as:  external tools integrated over their APIs only (T7.3). No code is
           copied into this repository.
+
+--------------------------------------------------------------------------------
+[13] SpeaKoach — Take Studio (transplante efetivo, T6.1)
+Project:  https://github.com/wzsyyh/SpeaKoach
+Commit:   5ce9aba82c19aa09a0a04e37e0366f837e4edd6d (v0.3.1, 2026-07-21)
+License:  MIT — "MIT License" / "Copyright (c) 2026 wzsyyh and SpeaKoach contributors".
+          Requirement (MIT, verbatim): "The above copyright notice and this permission
+          notice shall be included in all copies or substantial portions of the Software."
+Used as:  web/src/components/chat/UserBubble.tsx (inline scored text plus the
+          expected-vs-heard IPA tooltip) and web/src/components/PronunciationBadge.tsx
+          (the take score badge) were adapted into
+          frontend/src/features/studio/AuditedSentence.tsx and
+          frontend/src/features/studio/TakeScore.tsx; the "Gravar novo take" +
+          take-history interaction pattern informs the studio screen (T6.1).
+Notes:    The donor thresholds (0.4/0.7 scoring, 0-39/40-69/>=70 colouring with green
+          for >=70) were NOT copied: the ROADMAP bands (amber 70-79, red < 70) were
+          re-derived, and the data comes from our acoustic_evidence contract (T5.1)
+          instead of the donor's local CAPT. The shell was reimplemented for
+          Next.js 16 / React 19 and the fl-* tokens. Modifications are
+          (c) english-project contributors, AGPL-3.0.
