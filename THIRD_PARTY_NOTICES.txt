@@ -101,3 +101,45 @@ Projects: https://github.com/killergerbah/asbplayer (MIT)
           https://github.com/FooSoft/anki-connect (AGPL-3.0)
 Used as:  external tools integrated over their APIs only (T7.3). No code is
           copied into this repository.
+
+--------------------------------------------------------------------------------
+[13] SpeaKoach — Take Studio (transplante efetivo, T6.1)
+Project:  https://github.com/wzsyyh/SpeaKoach
+Commit:   5ce9aba82c19aa09a0a04e37e0366f837e4edd6d (v0.3.1, 2026-07-21)
+License:  MIT — "MIT License" / "Copyright (c) 2026 wzsyyh and SpeaKoach contributors".
+          Requirement (MIT, verbatim): "The above copyright notice and this permission
+          notice shall be included in all copies or substantial portions of the Software."
+Used as:  web/src/components/chat/UserBubble.tsx (inline scored text plus the
+          expected-vs-heard IPA tooltip) and web/src/components/PronunciationBadge.tsx
+          (the take score badge) were adapted into
+          frontend/src/features/studio/AuditedSentence.tsx and
+          frontend/src/features/studio/TakeScore.tsx; the "Gravar novo take" +
+          take-history interaction pattern informs the studio screen (T6.1).
+Notes:    The donor thresholds (0.4/0.7 scoring, 0-39/40-69/>=70 colouring with green
+          for >=70) were NOT copied: the ROADMAP bands (amber 70-79, red < 70) were
+          re-derived, and the data comes from our acoustic_evidence contract (T5.1)
+          instead of the donor's local CAPT. The shell was reimplemented for
+          Next.js 16 / React 19 and the fl-* tokens. Modifications are
+          (c) english-project contributors, AGPL-3.0.
+--------------------------------------------------------------------------------
+[14] SpeaKoach — CTC forced alignment and GOP transplant (effective copy)
+Project:  https://github.com/wzsyyh/SpeaKoach
+Commit:   5ce9aba82c19aa09a0a04e37e0366f837e4edd6d (v0.3.1, 2026-07-21)
+License:  MIT — "MIT License" / "Copyright (c) 2026 wzsyyh and SpeaKoach
+          contributors". Requirement (MIT, verbatim): "The above copyright notice
+          and this permission notice shall be included in all copies or
+          substantial portions of the Software."
+Used as:  services/capt-local/capt_local/align.py (hand-rolled, vectorised CTC
+          forced-alignment Viterbi) and .../gop.py (goodness-of-pronunciation
+          scorer), both transplanted from speakcoach/pronunciation/align.py and
+          speakcoach/pronunciation/gop.py (T6.4, block [2] above is the earlier
+          conceptual entry). The HTTP surface, WAV decoding, assessment mapping
+          and the optional model/G2P wrappers are original work.
+Notes:    Modified for this project: package-relative imports, frozen dataclasses,
+          numpy typing and the logger; the algorithms are unchanged. Changes are
+          (c) english-project contributors, AGPL-3.0-only.
+          The real-audio path additionally needs, at runtime and NOT
+          redistributed here: facebook/wav2vec2-lv-60-espeak-cv-ft (Apache-2.0,
+          ~1.2 GB weights, downloaded on first request), espeak-ng
+          (GPL-3.0-or-later, system package) and the phonemizer wheel
+          (GPL-3.0-or-later); see services/capt-local/requirements.txt.

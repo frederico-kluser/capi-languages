@@ -70,6 +70,16 @@ jobs:
       - name: Pytest (offline suite)
         working-directory: backend
         run: python -m pytest tests_ext -o addopts="" -q --strict-markers
+      - name: Voice engine (tests, lint, types)
+        run: |
+          ruff check services/voice-engine
+          mypy services/voice-engine/voice_engine --ignore-missing-imports --no-error-summary
+          cd services/voice-engine && python -m pytest -q
+      - name: Offline CAPT service (tests, lint)
+        run: |
+          # Pure numpy/stdlib + FastAPI: no torch, no model weights, no espeak-ng.
+          ruff check services/capt-local
+          cd services/capt-local && python -m pytest -q
 
   frontend:
     name: Frontend features (lint, types, unit)

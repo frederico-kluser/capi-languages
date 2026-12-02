@@ -34,6 +34,7 @@ from app.ext.db.models import Word, WordGameAnswer, WordGameSession, WordReviewL
 from app.ext.srs.cards import as_utc, require_utc
 from app.ext.words import bank
 from app.ext.words.selection import (
+    STEPS,
     TIER_CONSOLIDATING,
     TIER_LEARNING,
     TIER_MASTERED,
@@ -323,7 +324,11 @@ async def _recent_ratings(
 async def _recent_reaction_times(
     session: AsyncSession, word_ids: Sequence[uuid.UUID]
 ) -> dict[uuid.UUID, tuple[int, ...]]:
-    """The last ``RT_WINDOW`` measured steps of each word."""
+    """The last ``RT_WINDOW`` measured steps of each word.
+
+    Only the two playable steps count: the optional ``pronounce`` row of T6.5 has
+    its own (indicative) timing and is not a word-game reaction time.
+    """
     if not word_ids:
         return {}
     ranked = func.row_number().over(
@@ -336,7 +341,7 @@ async def _recent_reaction_times(
             WordGameAnswer.rt_ms.label("rt_ms"),
             ranked.label("position"),
         )
-        .where(WordGameAnswer.word_id.in_(list(word_ids)))
+        .where(WordGameAnswer.word_id.in_(list(word_ids)), WordGameAnswer.step.in_(STEPS))
         .subquery()
     )
     rows = await session.execute(
@@ -379,6 +384,7 @@ async def _records(session: AsyncSession, user_id: int) -> Records:
                 .join(WordGameSession, WordGameAnswer.session_id == WordGameSession.id)
                 .where(
                     WordGameSession.user_id == user_id,
+                    WordGameAnswer.step.in_(STEPS),
                     WordGameAnswer.rt_ms.is_not(None),
                 )
                 .order_by(WordGameAnswer.id.desc())

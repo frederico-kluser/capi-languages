@@ -14,6 +14,22 @@ compares the surviving ``error_patterns`` with the annotated ones, per taxonomy:
   over the *text-detectable* taxonomies of §4.2 — v1 has no acoustic evidence, so
   pronunciation patterns are out of scope by design.
 
+Multimodal v2 (T6.3)
+--------------------
+The same harness replays the **v2** fixtures (``v2_sessions`` in the manifest) and
+checks the gates of ROADMAP §7 T6.3:
+
+* **syntactic recall** ≥ 0.75 over the text-detectable taxonomies of §4.2;
+* **phonetic precision** ≥ 0.80: among the ``pronunciation_findings`` that survived
+  the evidence validator, the share whose ``(utterance_id, word, taxonomy)`` is an
+  annotated measured deviation (the validator already guarantees that every
+  surviving finding is anchored to a measured field, so this measures the
+  *choice*, not the anchoring);
+* **native control**: a session without errors must yield **zero** invented findings
+  (and no acoustic pattern) after validation;
+* every v2 gate is reported as ``"not measured"`` (``null``) when the manifest has no
+  fixture that supports it — a missing fixture is never scored as 0% or as a pass.
+
 Modes
 -----
 * **offline (default)** — a deterministic ``FakeRouter`` replays the
@@ -62,6 +78,7 @@ from app.ext.insights.synthesizer import (  # noqa: E402
     DIAGNOSTIC_PROFILE,
     default_prompt,
     synthesize,
+    v2_prompt,
 )
 from app.ext.insights.validate import TEXT_TAXONOMIES, validate_insights  # noqa: E402
 from app.ext.telemetry.usage import estimate_cost_usd  # noqa: E402
@@ -96,6 +113,15 @@ class GoldPattern:
 
 
 @dataclass(frozen=True, slots=True)
+class PhoneticGold:
+    """One annotated measured deviation the synthesizer must report (v2)."""
+
+    utterance_id: str
+    word: str
+    taxonomy: str
+
+
+@dataclass(frozen=True, slots=True)
 class Prediction:
     """One error pattern that survived the evidence validator."""
 
@@ -103,6 +129,16 @@ class Prediction:
     pattern_key: str
     quotes: tuple[str, ...] = ()
     utterance_ids: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class PronunciationPrediction:
+    """One ``pronunciation_finding`` that survived the evidence validator."""
+
+    word: str
+    taxonomy: str
+    utterance_id: str
+    score: float = 0.0
 
 
 @dataclass(frozen=True, slots=True)
@@ -114,6 +150,8 @@ class Fixture:
     bundle: EvidenceBundle
     model_output: Mapping[str, Any]
     gold: tuple[GoldPattern, ...]
+    gold_pronunciation: tuple[PhoneticGold, ...] = ()
+    native_control: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -125,6 +163,7 @@ class SessionResult:
     dropped: tuple[dict[str, str], ...]
     cost_usd: float
     score: dict[str, Any]
+    findings: tuple[PronunciationPrediction, ...] = ()
 
 
 # --------------------------------------------------------------------------- #
@@ -144,7 +183,7 @@ def resolve_fixture_path(value: str) -> Path:
     return candidate if candidate.is_absolute() else ROOT / candidate
 
 
-def load_fixture(name: str, path: Path) -> Fixture:
+def load_fixture(name: str, path: Path, *, native_control: bool = False) -> Fixture:
     if not path.is_file():
         raise EvalError(f"fixture {name!r} not found at {path}")
     payload = json.loads(path.read_text(encoding="utf-8"))
@@ -164,9 +203,27 @@ def load_fixture(name: str, path: Path) -> Fixture:
         for item in (payload.get("gold") or [])
         if isinstance(item, Mapping)
     )
-    if not gold:
+    gold_pronunciation = tuple(
+        PhoneticGold(
+            utterance_id=str(item.get("utterance_id") or ""),
+            word=str(item.get("word") or ""),
+            taxonomy=str(item.get("taxonomy") or ""),
+        )
+        for item in (payload.get("gold_pronunciation") or [])
+        if isinstance(item, Mapping)
+    )
+    is_control = native_control or bool(payload.get("native_control"))
+    if not gold and not gold_pronunciation and not is_control:
         raise EvalError(f"fixture {name!r} has no 'gold' annotations")
-    return Fixture(name=name, path=path, bundle=bundle, model_output=model_output, gold=gold)
+    return Fixture(
+        name=name,
+        path=path,
+        bundle=bundle,
+        model_output=model_output,
+        gold=gold,
+        gold_pronunciation=gold_pronunciation,
+        native_control=is_control,
+    )
 
 
 def load_fixtures(manifest: Mapping[str, Any], *, limit: int | None = None) -> list[Fixture]:
@@ -181,6 +238,23 @@ def load_fixtures(manifest: Mapping[str, Any], *, limit: int | None = None) -> l
         fixtures.append(load_fixture(name, resolve_fixture_path(str(entry["fixture"]))))
     if not fixtures:
         raise EvalError("the manifest selected no sessions")
+    return fixtures
+
+
+def load_v2_fixtures(manifest: Mapping[str, Any]) -> list[Fixture]:
+    """The multimodal fixtures of the manifest (``v2_sessions``), possibly empty."""
+    fixtures: list[Fixture] = []
+    for entry in list(manifest.get("v2_sessions") or []):
+        if not isinstance(entry, Mapping) or not entry.get("fixture"):
+            raise EvalError(f"manifest v2 session {entry!r} needs a 'fixture' path")
+        name = str(entry.get("id") or Path(str(entry["fixture"])).stem)
+        fixtures.append(
+            load_fixture(
+                name,
+                resolve_fixture_path(str(entry["fixture"])),
+                native_control=bool(entry.get("native_control")),
+            )
+        )
     return fixtures
 
 
@@ -312,11 +386,200 @@ def gate(passed_recall: float, passed_precision: float, thresholds: Mapping[str,
 
 
 # --------------------------------------------------------------------------- #
+# Multimodal v2 scoring (ROADMAP §7 T6.3)
+# --------------------------------------------------------------------------- #
+def findings_from(insights: Any) -> tuple[PronunciationPrediction, ...]:
+    data = insights.model_dump(mode="json")
+    return tuple(
+        PronunciationPrediction(
+            word=str(finding.get("word") or ""),
+            taxonomy=str(finding.get("taxonomy") or ""),
+            utterance_id=str(finding.get("utterance_id") or ""),
+            score=float(finding.get("score") or 0.0),
+        )
+        for finding in data.get("pronunciation_findings") or []
+    )
+
+
+def matches_finding(prediction: PronunciationPrediction, gold: PhoneticGold) -> bool:
+    """Same measured deviation: same taxonomy, same word and same utterance."""
+    if prediction.taxonomy != gold.taxonomy:
+        return False
+    if normalise_text(prediction.word) != normalise_text(gold.word):
+        return False
+    return not gold.utterance_id or prediction.utterance_id == gold.utterance_id
+
+
+def score_findings(
+    predictions: Sequence[PronunciationPrediction],
+    gold: Sequence[PhoneticGold],
+) -> dict[str, Any]:
+    """Precision/recall of the validated pronunciation findings against the gold."""
+    matched_gold: set[int] = set()
+    matched_predictions: set[int] = set()
+    for gold_index, expected in enumerate(gold):
+        for prediction_index, actual in enumerate(predictions):
+            if prediction_index in matched_predictions:
+                continue
+            if matches_finding(actual, expected):
+                matched_gold.add(gold_index)
+                matched_predictions.add(prediction_index)
+                break
+    return {
+        "gold": len(gold),
+        "predicted": len(predictions),
+        "matched": len(matched_gold),
+        "precision": _ratio(len(matched_gold), len(predictions)),
+        "recall": _ratio(len(matched_gold), len(gold)),
+        "missed": [
+            {
+                "utterance_id": item.utterance_id,
+                "word": item.word,
+                "taxonomy": item.taxonomy,
+            }
+            for index, item in enumerate(gold)
+            if index not in matched_gold
+        ],
+        "false_positives": [
+            {
+                "utterance_id": item.utterance_id,
+                "word": item.word,
+                "taxonomy": item.taxonomy,
+            }
+            for index, item in enumerate(predictions)
+            if index not in matched_predictions
+        ],
+    }
+
+
+def v2_thresholds(manifest: Mapping[str, Any]) -> dict[str, float]:
+    """The v2 gate thresholds, with the values of ROADMAP §7 T6.3 as defaults."""
+    configured = dict(manifest.get("v2_thresholds") or {})
+    return {
+        "syntactic_recall": float(configured.get("syntactic_recall", 0.75)),
+        "phonetic_precision": float(configured.get("phonetic_precision", 0.80)),
+        "native_control_findings": float(configured.get("native_control_findings", 0)),
+    }
+
+
+def build_v2_report(
+    results: Sequence[SessionResult],
+    *,
+    thresholds: Mapping[str, Any],
+    mode: str = "offline-fixture",
+) -> dict[str, Any]:
+    """The v2 gate report of ROADMAP §7 T6.3, honest about what is measured.
+
+    Every gate is ``None`` ("not measured") when the loaded fixtures cannot support
+    it: the report never invents a number for a missing dataset. ``passed`` is
+    ``False`` as soon as one *measured* gate fails, ``True`` when at least one gate
+    is measured and all measured gates pass, and ``None`` when nothing is measured
+    (the CLI treats that as ``SKIP``, exit 0 — never as pass or fail).
+    """
+    standards = {
+        "syntactic_recall": float(thresholds.get("syntactic_recall", 0.75)),
+        "phonetic_precision": float(thresholds.get("phonetic_precision", 0.80)),
+        "native_control_findings": float(thresholds.get("native_control_findings", 0)),
+    }
+    controls = [result for result in results if result.fixture.native_control]
+    scored = [result for result in results if not result.fixture.native_control]
+    syntactic = score_predictions(
+        [item for result in scored for item in result.predictions],
+        [item for result in scored for item in result.fixture.gold],
+    )
+    phonetic = score_findings(
+        [item for result in scored for item in result.findings],
+        [item for result in scored for item in result.fixture.gold_pronunciation],
+    )
+    control_findings = sum(len(result.findings) for result in controls)
+    control_patterns = sum(len(result.predictions) for result in controls)
+    measured = {
+        "syntactic_recall": syntactic["gold"] > 0,
+        "phonetic_precision": phonetic["gold"] > 0,
+        "native_control": bool(controls),
+    }
+    gates: dict[str, Any] = {
+        "syntactic_recall": {
+            "measured": measured["syntactic_recall"],
+            "threshold": standards["syntactic_recall"],
+            "value": syntactic["recall"] if measured["syntactic_recall"] else None,
+            "passed": (
+                syntactic["recall"] >= standards["syntactic_recall"]
+                if measured["syntactic_recall"]
+                else None
+            ),
+        },
+        "phonetic_precision": {
+            "measured": measured["phonetic_precision"],
+            "threshold": standards["phonetic_precision"],
+            "value": phonetic["precision"] if measured["phonetic_precision"] else None,
+            "passed": (
+                phonetic["precision"] >= standards["phonetic_precision"]
+                if measured["phonetic_precision"]
+                else None
+            ),
+        },
+        "native_control": {
+            "measured": measured["native_control"],
+            "threshold": standards["native_control_findings"],
+            "findings": control_findings if measured["native_control"] else None,
+            "patterns": control_patterns if measured["native_control"] else None,
+            "passed": (
+                control_findings <= standards["native_control_findings"]
+                and control_patterns == 0
+                if measured["native_control"]
+                else None
+            ),
+        },
+    }
+    measured_gates = [item for item in gates.values() if item["measured"]]
+    if not measured_gates:
+        passed: bool | None = None
+        reason = "no v2 fixture in the manifest"
+    else:
+        passed = all(bool(item["passed"]) for item in measured_gates)
+        reason = ""
+    return {
+        "mode": mode,
+        "reason": reason,
+        "thresholds": standards,
+        "measured": bool(measured_gates),
+        "gates": gates,
+        "syntactic": syntactic,
+        "phonetic": phonetic,
+        "native_control": {
+            "sessions": len(controls),
+            "findings": control_findings,
+            "patterns": control_patterns,
+        },
+        "sessions": [
+            {
+                "id": result.fixture.name,
+                "native_control": result.fixture.native_control,
+                "gold": len(result.fixture.gold),
+                "gold_pronunciation": len(result.fixture.gold_pronunciation),
+                "predicted": len(result.predictions),
+                "findings": len(result.findings),
+                "dropped": list(result.dropped),
+            }
+            for result in results
+        ],
+        "passed": passed,
+    }
+
+
+def v2_failed(report: Mapping[str, Any] | None) -> bool:
+    """True only when a *measured* v2 gate failed (``SKIP`` is not a failure)."""
+    return bool(report and report.get("passed") is False)
+
+
+# --------------------------------------------------------------------------- #
 # Running
 # --------------------------------------------------------------------------- #
 def estimate_session_cost(bundle: EvidenceBundle, *, max_tokens: int) -> float:
     """Worst-case provider cost of one synthesis, priced by ``providers.yaml``."""
-    characters = len(default_prompt()) + len(bundle.prompt_json())
+    system = v2_prompt() if bundle.version >= 2 else default_prompt()
+    characters = len(system) + len(bundle.prompt_json())
     tokens_in = max(1, characters // CHARS_PER_TOKEN)
     try:
         input_cost = estimate_cost_usd(DIAGNOSTIC_PROFILE, "tokens_in", tokens_in)
@@ -340,6 +603,7 @@ async def run_offline(
         outcome = await synthesize(fixture.bundle, router=router, prompt=prompt, max_tokens=max_tokens)
         report = validate_insights(outcome.insights, fixture.bundle)
         predictions = predictions_from(report.insights)
+        findings = findings_from(report.insights)
         results.append(
             SessionResult(
                 fixture=fixture,
@@ -347,6 +611,7 @@ async def run_offline(
                 dropped=tuple(item.as_dict() for item in report.dropped),
                 cost_usd=float(getattr(outcome.usage, "cost_usd", 0.0) or 0.0),
                 score=score_predictions(predictions, fixture.gold),
+                findings=findings,
             )
         )
     return results
@@ -379,6 +644,7 @@ async def run_live(
         spent += float(getattr(outcome.usage, "cost_usd", 0.0) or 0.0)
         report = validate_insights(outcome.insights, fixture.bundle)
         predictions = predictions_from(report.insights)
+        findings = findings_from(report.insights)
         results.append(
             SessionResult(
                 fixture=fixture,
@@ -386,6 +652,7 @@ async def run_live(
                 dropped=tuple(item.as_dict() for item in report.dropped),
                 cost_usd=float(getattr(outcome.usage, "cost_usd", 0.0) or 0.0),
                 score=score_predictions(predictions, fixture.gold),
+                findings=findings,
             )
         )
     return results, exhausted
@@ -401,6 +668,7 @@ def build_report(
     thresholds: Mapping[str, Any],
     mode: str,
     budget: Mapping[str, Any] | None = None,
+    v2: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     all_predictions = [item for result in results for item in result.predictions]
     all_gold = [item for result in results for item in result.fixture.gold]
@@ -410,8 +678,10 @@ def build_report(
         "mode": mode,
         "manifest": str(manifest),
         "prompt_sha256": _prompt_fingerprint(),
+        "prompt_sha256_v2": _prompt_fingerprint_v2(),
         "thresholds": dict(thresholds),
         "budget": dict(budget or {}),
+        "v2": dict(v2 or {}),
         "sessions": [
             {
                 "id": result.fixture.name,
@@ -443,6 +713,12 @@ def _prompt_fingerprint() -> str:
     import hashlib
 
     return hashlib.sha256(default_prompt().encode("utf-8")).hexdigest()
+
+
+def _prompt_fingerprint_v2() -> str:
+    import hashlib
+
+    return hashlib.sha256(v2_prompt().encode("utf-8")).hexdigest()
 
 
 def print_report(report: Mapping[str, Any]) -> None:
@@ -489,6 +765,52 @@ def print_report(report: Mapping[str, Any]) -> None:
             f"${float(budget.get('estimated_usd') or 0):.4f}"
             + (" · EXHAUSTED" if budget.get("exhausted") else "")
         )
+    v2 = report.get("v2") or {}
+    if v2:
+        print("")
+        print(
+            f"v2 (multimodal, {v2.get('mode')}): "
+            + ("NOT MEASURED — " + str(v2.get("reason")) if not v2.get("measured") else "measured")
+        )
+        gates = v2.get("gates") or {}
+        syntactic = gates.get("syntactic_recall") or {}
+        phonetic = gates.get("phonetic_precision") or {}
+        control = gates.get("native_control") or {}
+        print(
+            "  syntactic recall: "
+            + _gate_text(syntactic, "recall")
+            + f" (threshold {syntactic.get('threshold')})"
+        )
+        print(
+            "  phonetic precision: "
+            + _gate_text(phonetic, "precision")
+            + f" (threshold {phonetic.get('threshold')})"
+        )
+        print(
+            "  native control: "
+            + (
+                "not measured"
+                if not control.get("measured")
+                else f"{control.get('findings')} finding(s), {control.get('patterns')} pattern(s)"
+            )
+            + f" (threshold {control.get('threshold')} findings)"
+        )
+        print(
+            "  v2 gate: "
+            + (
+                "NOT MEASURED"
+                if v2.get("passed") is None
+                else ("PASS" if v2.get("passed") else "FAIL")
+            )
+        )
+
+
+def _gate_text(gate: Mapping[str, Any], metric: str) -> str:
+    if not gate.get("measured"):
+        return "not measured"
+    value = gate.get("value")
+    assert value is not None
+    return f"{float(value):.2f} ({metric})"
 
 
 # --------------------------------------------------------------------------- #
@@ -524,12 +846,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         manifest = load_manifest(manifest_path)
         fixtures = load_fixtures(manifest, limit=args.limit)
-        validate_fixture_documents(fixtures)
+        v2_fixtures = load_v2_fixtures(manifest)
+        validate_fixture_documents([*fixtures, *v2_fixtures])
         prompt = _load_prompt(args.prompt)
     except EvalError as error:
         print(f"Erro: {error} — Solução: corrija o manifesto/fixtures.", file=sys.stderr)
         return 2
     thresholds = dict(manifest.get("thresholds") or {})
+    standards_v2 = v2_thresholds(manifest)
     estimates = [estimate_session_cost(fixture.bundle, max_tokens=args.max_tokens) for fixture in fixtures]
     total_estimate = round(sum(estimates), 6)
     if args.dry_run:
@@ -544,6 +868,21 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"precision >= {thresholds.get('precision')} · scoring taxonomies: "
             f"{', '.join(sorted(TEXT_TAXONOMIES))}"
         )
+        print(
+            f"v2 thresholds: syntactic recall >= {standards_v2['syntactic_recall']} · "
+            f"phonetic precision >= {standards_v2['phonetic_precision']} · "
+            f"native control <= {int(standards_v2['native_control_findings'])} finding(s)"
+        )
+        if v2_fixtures:
+            print(f"{'v2 session':28} {'kind':16} {'gold':>4} {'gold-IPA':>9}")
+            for fixture in v2_fixtures:
+                kind = "native_control" if fixture.native_control else "phonetic"
+                print(
+                    f"{fixture.name:28} {kind:16} {len(fixture.gold):>4} "
+                    f"{len(fixture.gold_pronunciation):>9}"
+                )
+        else:
+            print("v2: no fixture in the manifest → gates NOT MEASURED")
         print("no model was called and no report was written")
         return 0
     if args.live:
@@ -579,19 +918,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         "estimated_usd": total_estimate,
         "exhausted": exhausted,
     }
+    v2_results = asyncio.run(run_offline(v2_fixtures, prompt=prompt, max_tokens=args.max_tokens))
+    v2_report = build_v2_report(v2_results, thresholds=standards_v2)
     report = build_report(
         results,
         manifest=manifest_path,
         thresholds=thresholds,
         mode="live" if args.live else "offline-fixture",
         budget=budget_report,
+        v2=v2_report,
     )
     print_report(report)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"report written to {out}")
-    return 0 if report["passed"] else 1
+    return 0 if report["passed"] and not v2_failed(v2_report) else 1
 
 
 if __name__ == "__main__":

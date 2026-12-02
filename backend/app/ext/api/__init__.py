@@ -33,6 +33,7 @@ PUBLIC_MODULES: tuple[str, ...] = (
     "dossier",  # T7.5
     "human",  # T7.5
     "anki",  # T7.3
+    "drills",  # T6.4
 )
 
 #: ``/internal/*`` routers, authenticated with ``EP_SERVICE_TOKEN``.

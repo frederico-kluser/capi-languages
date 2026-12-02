@@ -7,6 +7,8 @@ import type {
   Clip,
   Feedback,
   GameSession,
+  MicRecorder,
+  PronounceResult,
   Round,
   SessionSummary,
   WordGamePorts,
@@ -386,22 +388,136 @@ describe('WordGameScreen', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('no valid listen set')
   })
 
-  it('keeps the pronunciation step behind the T6.5 flag', async () => {
+  it('keeps the pronunciation step hidden when the T6.5 flag is off', async () => {
     const { ports } = harness()
     const { unmount } = render(<WordGameScreen ports={ports} />)
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Infinito' }))
     })
-    expect(screen.queryByRole('button', { name: 'Falar a palavra' })).toBeNull()
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'ship' }))
+    })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'navio' }))
+    })
+    expect(screen.queryByText(/Etapa 3/)).toBeNull()
+    expect(
+      screen.getByRole('button', { name: 'Continuar' })
+    ).toBeInTheDocument()
     unmount()
+  })
 
-    const flagged = harness()
-    render(<WordGameScreen ports={flagged.ports} pronunciationEnabled />)
+  it('shows the optional pronunciation step after the translation when the flag is on', async () => {
+    const flaggedRound: Round = {
+      ...ROUND,
+      pronunciation: { enabled: true, availableIn: 'T6.5', affectsRating: false },
+    }
+    const { ports } = harness({
+      nextWord: vi.fn(async () => flaggedRound),
+    })
+    const start = vi.fn(async () => undefined)
+    const stop = vi.fn(async () => ({
+      blob: new Blob(['wav'], { type: 'audio/wav' }),
+      durationMs: 700,
+    }))
+    const recorder: MicRecorder = { start, stop, cancel: vi.fn() }
+    const pronouncePort = vi.fn(
+      async (): Promise<PronounceResult> => ({
+        answerId: 3,
+        sessionId: SESSION.sessionId,
+        wordId: ROUND.wordId,
+        term: 'ship',
+        expectedIpa: 'ʃɪp',
+        heardIpa: 'ʃip',
+        accuracyScore: 42,
+        isCorrect: false,
+        verdict: 'attention',
+        indicative: true,
+        affectsRating: false,
+        engine: 'capt_primary',
+        hints: [],
+        rtMs: null,
+        pronouncedAt: '2026-12-01T12:00:00Z',
+        latencyMs: 30,
+        requests: 1,
+        alreadyAnswered: false,
+        ratingNote: 'Nota indicativa (ADR-012).',
+        practiceActivity: null,
+      })
+    )
+    render(
+      <WordGameScreen
+        ports={ports}
+        pronunciationEnabled
+        pronouncePort={pronouncePort}
+        recorderFactory={() => recorder}
+      />
+    )
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Infinito' }))
     })
-    const button = screen.getByRole('button', { name: /Falar a palavra/ })
-    expect(button).toBeDisabled()
-    expect(button).toHaveTextContent('T6.5')
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'ship' }))
+    })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    })
+    expect(screen.queryByText(/Etapa 3/)).toBeNull()
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'navio' }))
+    })
+    expect(screen.getByText(/Etapa 3 · fale a palavra/)).toBeInTheDocument()
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Gravar a palavra' }))
+    })
+    expect(start).toHaveBeenCalledTimes(1)
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Parar e avaliar' }))
+    })
+    await waitFor(() => expect(pronouncePort).toHaveBeenCalledTimes(1))
+    expect(pronouncePort).toHaveBeenCalledWith(
+      expect.objectContaining({
+        sessionId: SESSION.sessionId,
+        wordId: ROUND.wordId,
+      })
+    )
+    expect(screen.getByTestId('expected-ipa')).toHaveTextContent('ʃɪp')
+    expect(screen.getByText(/Precisa de atenção/)).toBeInTheDocument()
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    })
+    await waitFor(() => expect(ports.nextWord).toHaveBeenCalledTimes(2))
+  })
+
+  it('skips the optional pronunciation step and moves to the next word', async () => {
+    const flaggedRound: Round = {
+      ...ROUND,
+      pronunciation: { enabled: true, availableIn: 'T6.5', affectsRating: false },
+    }
+    const { ports } = harness({
+      nextWord: vi.fn(async () => flaggedRound),
+    })
+    render(<WordGameScreen ports={ports} pronunciationEnabled />)
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Infinito' }))
+    })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'ship' }))
+    })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'navio' }))
+    })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Pular' }))
+    })
+    await waitFor(() => expect(ports.nextWord).toHaveBeenCalledTimes(2))
   })
 })

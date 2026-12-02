@@ -21,6 +21,12 @@
 # Annotations are limited to the text-detectable taxonomies of ROADMAP §4.2
 # (pro_drop_syntax, passive_overlap, collocation_gap, pragmatic_hedging): v1 has no
 # acoustic evidence, so pronunciation patterns are out of scope by design.
+#
+# `v2_sessions` holds the multimodal fixtures of T6.3. They carry `version: 2`,
+# `acoustic_evidence` (the exact prompt shape of the v2 synthesizer) and
+# `gold_pronunciation` annotations; a `native_control: true` fixture is a session
+# without errors whose gate is the anti-hallucination one: zero surviving findings
+# and zero acoustic patterns. The `v2_thresholds` are the gates of ROADMAP §7 T6.3.
 version: 1
 schema: session_insights
 dataset: synthesizer
@@ -36,8 +42,18 @@ scoring_taxonomies:
 thresholds:
   recall: 0.70
   precision: 0.80
+v2_thresholds:
+  syntactic_recall: 0.75
+  phonetic_precision: 0.80
+  native_control_findings: 0
 sessions:
   - id: negotiation_scope
     fixture: eval/golden/synthesizer/sessions/negotiation_scope.json
   - id: standup_planning
     fixture: eval/golden/synthesizer/sessions/standup_planning.json
+v2_sessions:
+  - id: phonetic_standup
+    fixture: eval/golden/synthesizer/sessions/phonetic_standup.json
+  - id: native_control
+    fixture: eval/golden/synthesizer/sessions/native_control.json
+    native_control: true

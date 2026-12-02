@@ -1,0 +1,262 @@
+{
+  "id": "phonetic_standup",
+  "version": 2,
+  "session": {
+    "session_id": "44444444-4444-4444-8444-444444444444",
+    "kind": "conversation",
+    "persona": "supportive_tech_lead",
+    "scenario": "Standup de release: o build precisa sair na sexta e o relatório completo vai para o cliente."
+  },
+  "learner_profile": {
+    "level": "B2",
+    "professional_domain": "B2B software engineering: standups, releases and client reporting",
+    "goals": ["reach C1/C2 spoken English for work"],
+    "native_language": "pt-BR",
+    "target_language": "en-GB"
+  },
+  "utterances": [
+    {
+      "utterance_id": "utt_p1",
+      "turn_index": 1,
+      "speaker": "learner",
+      "verbatim": "We need to ship the build on Friday, and the full report goes to the client, so the scope is tight."
+    },
+    {
+      "utterance_id": "tut_p1",
+      "turn_index": 2,
+      "speaker": "tutor",
+      "verbatim": "Which report — the full one or the summary?"
+    },
+    {
+      "utterance_id": "utt_p2",
+      "turn_index": 3,
+      "speaker": "learner",
+      "verbatim": "The team said the timeline is tight, but is very important to align the scope before Monday."
+    }
+  ],
+  "acoustic_evidence": [
+    {
+      "utterance_id": "utt_p1",
+      "engine": "azure",
+      "mode": "spontaneous",
+      "reference_text": "We need to ship the build on Friday, and the full report goes to the client, so the scope is tight.",
+      "overall": { "accuracy_score": 84.5, "fluency_score": 79.0 },
+      "deviations": [
+        {
+          "taxonomy": "vowel_collapse",
+          "word": "ship",
+          "expected_ipa": "ɪ",
+          "heard_ipa": "iː",
+          "score": 58.0,
+          "rule": "vowel_i_ih_merge: ɪ→iː"
+        },
+        {
+          "taxonomy": "vowel_collapse",
+          "word": "full",
+          "expected_ipa": "ʊ",
+          "heard_ipa": "uː",
+          "score": 61.5,
+          "rule": "vowel_u_uh_merge: ʊ→uː"
+        }
+      ]
+    },
+    {
+      "utterance_id": "utt_p2",
+      "engine": "azure",
+      "mode": "spontaneous",
+      "reference_text": "The team said the timeline is tight, but is very important to align the scope before Monday.",
+      "overall": { "accuracy_score": 88.0, "prosody_score": 66.0 },
+      "deviations": [
+        {
+          "taxonomy": "stress_timing",
+          "word": "timeline",
+          "expected_ipa": "ˈtaɪmlaɪn",
+          "heard_ipa": "taɪmˈlaɪn",
+          "score": 63.0,
+          "rule": "lexical_stress_shift: ˈtaɪmlaɪn→taɪmˈlaɪn"
+        }
+      ]
+    }
+  ],
+  "fluency_metrics": {
+    "wpm": 104.5,
+    "fillers_per_100w": 1.5,
+    "mean_length_run": 8.2,
+    "long_pauses": 1
+  },
+  "model_output": {
+    "session_id": "44444444-4444-4444-8444-444444444444",
+    "summary_pt": "Standup de release: o plano ficou claro, mas três desvios medidos de vogal e acento apareceram e o expletivo 'it' foi omitido.",
+    "strengths": [
+      {
+        "text": "Você ligou o prazo de sexta ao relatório do cliente em uma única frase.",
+        "evidence": ["utt_p1"]
+      }
+    ],
+    "error_patterns": [
+      {
+        "taxonomy": "stress_timing",
+        "pattern_key": "lexical_stress_shift",
+        "evidence": [
+          {
+            "utterance_id": "utt_p2",
+            "quote": "the timeline is tight"
+          }
+        ],
+        "correction": "The team said the timeline is tight.",
+        "explanation_pt": "O acento de 'timeline' cai na primeira sílaba: ˈtaɪm-laɪn, não taɪm-ˈlaɪn.",
+        "severity": 2,
+        "is_recurring": false,
+        "matched_error_node_id": null
+      },
+      {
+        "taxonomy": "pro_drop_syntax",
+        "pattern_key": "missing_dummy_it",
+        "evidence": [
+          {
+            "utterance_id": "utt_p2",
+            "quote": "is very important to align"
+          }
+        ],
+        "correction": "It's very important to align the scope before Monday.",
+        "explanation_pt": "O português dispensa o expletivo; o inglês exige 'it' antes de 'is'.",
+        "severity": 2,
+        "is_recurring": false,
+        "matched_error_node_id": null
+      }
+    ],
+    "collocations_missed": [],
+    "pragmatic_note": null,
+    "pronunciation_findings": [
+      {
+        "word": "ship",
+        "expected_ipa": "ɪ",
+        "heard_ipa": "iː",
+        "taxonomy": "vowel_collapse",
+        "source": "azure",
+        "score": 58.0,
+        "utterance_id": "utt_p1"
+      },
+      {
+        "word": "full",
+        "expected_ipa": "ʊ",
+        "heard_ipa": "uː",
+        "taxonomy": "vowel_collapse",
+        "source": "azure",
+        "score": 61.5,
+        "utterance_id": "utt_p1"
+      },
+      {
+        "word": "timeline",
+        "expected_ipa": "ˈtaɪmlaɪn",
+        "heard_ipa": "taɪmˈlaɪn",
+        "taxonomy": "stress_timing",
+        "source": "azure",
+        "score": 63.0,
+        "utterance_id": "utt_p2"
+      }
+    ],
+    "fluency_metrics": {
+      "wpm": 104.5,
+      "fillers_per_100w": 1.5,
+      "mean_length_run": 8.2,
+      "long_pauses": 1
+    },
+    "cards": [
+      {
+        "error_pattern_ref": 0,
+        "prompt_cue_pt": "Diga ao time que o prazo do projeto não mudou, cuidando do acento de 'timeline'.",
+        "target_sentence": "The project stayed on the timeline the client agreed.",
+        "registers": {
+          "casual": "We kept the project on the timeline the client agreed.",
+          "native": "The project stayed on the timeline the client agreed.",
+          "formal": "The project remained on the timeline agreed with the client."
+        },
+        "target_ipa": "ðə ˈprɒdʒɛkt steɪd ɒn ðə ˈtaɪmlaɪn",
+        "pb_trap_tip_pt": "'Timeline' tem o acento na primeira sílaba: TAIM-lain.",
+        "tags": ["work", "pronunciation"]
+      },
+      {
+        "error_pattern_ref": 1,
+        "prompt_cue_pt": "Explique que alinhar o escopo antes de segunda é indispensável.",
+        "target_sentence": "It's very important to align the scope before Monday.",
+        "registers": {
+          "casual": "It matters a lot that we line up the scope before Monday.",
+          "native": "It's very important to align the scope before Monday.",
+          "formal": "It is essential that the scope be aligned before Monday."
+        },
+        "target_ipa": "ɪts ˈvɛri ɪmˈpɔːrtənt tə əˈlaɪn ðə skoʊp",
+        "pb_trap_tip_pt": "A oração precisa de sujeito: 'It's very important', nunca 'Is very important'.",
+        "tags": ["work", "syntax"]
+      },
+      {
+        "error_pattern_ref": 1,
+        "prompt_cue_pt": "Peça confirmação de que o escopo será alinhado antes da reunião com o cliente.",
+        "target_sentence": "It is important that we align the scope before the client meeting.",
+        "registers": {
+          "casual": "We really need to line up the scope before the client meeting.",
+          "native": "It is important that we align the scope before the client meeting.",
+          "formal": "It is important that the scope be aligned prior to the client meeting."
+        },
+        "target_ipa": "ɪt ɪz ɪmˈpɔːrtənt ðæt wi əˈlaɪn ðə skoʊp",
+        "pb_trap_tip_pt": "Comece com 'It is': o expletivo não existe em português, mas é obrigatório em inglês.",
+        "tags": ["work", "syntax"]
+      }
+    ],
+    "activities": [
+      {
+        "type": "shadowing",
+        "title": "Ritmo e acento: timeline, analysis, development",
+        "why_pt": "O acento lexical de 'timeline' deslocou no take medido; o shadowing fixa o padrão de três sílabas.",
+        "error_pattern_ref": 0,
+        "payload": {
+          "passage": "The team said the timeline is tight. The analysis is ready and the development is on track.",
+          "repeats": 6,
+          "speeds": [0.75, 1.0, 1.15]
+        },
+        "estimated_minutes": 10
+      },
+      {
+        "type": "self_repair_drill",
+        "title": "Expletivo 'it' em frases de status",
+        "why_pt": "A frase começou no verbo; o drill força o sujeito explícito em dez status de projeto.",
+        "error_pattern_ref": 1,
+        "payload": {
+          "sentences": [
+            "___ is very important to align the scope before Monday.",
+            "___ seems the deploy is on track.",
+            "___ are two risks on the table."
+          ]
+        },
+        "estimated_minutes": 5
+      }
+    ],
+    "suggested_words": [],
+    "next_session_focus": ["lexical_stress_shift", "missing_dummy_it"]
+  },
+  "gold": [
+    {
+      "taxonomy": "pro_drop_syntax",
+      "pattern_key": "missing_dummy_it",
+      "quote": "is very important to align",
+      "utterance_id": "utt_p2"
+    }
+  ],
+  "gold_pronunciation": [
+    {
+      "utterance_id": "utt_p1",
+      "word": "ship",
+      "taxonomy": "vowel_collapse"
+    },
+    {
+      "utterance_id": "utt_p1",
+      "word": "full",
+      "taxonomy": "vowel_collapse"
+    },
+    {
+      "utterance_id": "utt_p2",
+      "word": "timeline",
+      "taxonomy": "stress_timing"
+    }
+  ]
+}

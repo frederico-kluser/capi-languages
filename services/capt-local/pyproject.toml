@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ep-capt-local"
+version = "0.1.0"
+description = "Offline CAPT service of the english-project roadmap (CTC forced alignment + GOP, ROADMAP T6.4)"
+readme = { text = "See ROADMAP.md §3.2 and .work/roadmap/T6.4.md; this project has no README by design.", content-type = "text/plain" }
+requires-python = ">=3.12"
+license = { text = "AGPL-3.0-only" }
+dependencies = [
+  # The pure-numpy core (align.py + gop.py) and the HTTP surface.  The model
+  # weights and the optional wheels live in the "model" extra: the offline suite
+  # imports and tests the whole service without torch, transformers or espeak-ng.
+  "fastapi>=0.110",
+  "numpy>=1.26",
+  "pydantic>=2.5",
+]
+
+[project.optional-dependencies]
+# Real audio: wav2vec2 CTC inference + espeak-ng G2P.  See requirements.txt.
+model = [
+  "torch>=2.2",
+  "transformers>=4.44",
+  "phonemizer>=3.2",
+]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.24",
+  "httpx>=0.27",
+  "jsonschema>=4.20",
+  "mypy>=1.10",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+capt-local = "capt_local.app:main"
+
+[tool.setuptools]
+packages = ["capt_local"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+filterwarnings = ["error::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "ANN", "S"]
+ignore = ["E501", "ANN401", "S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "ANN"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+disallow_untyped_defs = true
+warn_unused_ignores = true
+ignore_missing_imports = true

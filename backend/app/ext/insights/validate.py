@@ -14,6 +14,15 @@ do not survive are dropped — never repaired, never replaced by a guess:
 * **v1 has no acoustic evidence**, so ``pronunciation_findings`` is always emptied
   and acoustic-taxonomy error patterns are dropped: a text quote can prove syntax,
   never pronunciation (§4.1);
+* **v2 keeps a pronunciation finding only when it is a literal copy of a measured
+  deviation**: the cited utterance must carry ``acoustic_evidence``, the word and
+  the taxonomy must match a measured deviation, the expected/heard IPA pair must be
+  the measured pair, the score must be the measured score (small tolerance) and the
+  source must name the engine that measured it. This is principle P3 enforced in
+  code: the model verbalises the CAPT, it never invents a sound. The same rule
+  anchors a v2 acoustic-taxonomy error pattern to a measured deviation, and a
+  phonetic card must be trained by a linked ``minimal_pairs``/``shadowing`` activity
+  of the pattern it repairs (§4.3);
 * ``fluency_metrics`` are replaced by the values derived from ``ep.utterances`` —
   the model has no basis to invent them and the schema requires the key;
 * cards and activities are capped by ``flags.yaml['insights']`` (§3.6); an activity
@@ -32,6 +41,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
+from app.ext.core import config as ext_config
+from app.ext.insights import acoustic as acoustic_evidence
 from app.ext.insights.contracts import insight_limits, session_insights_model
 from app.ext.insights.errors import InsightsValidationError
 from app.ext.insights.evidence import EvidenceBundle, normalise_text
@@ -47,6 +58,17 @@ ACOUSTIC_TAXONOMIES = frozenset(
 TEXT_TAXONOMIES = frozenset(
     {"pro_drop_syntax", "passive_overlap", "collocation_gap", "pragmatic_hedging"}
 )
+
+#: Activity types that train an acoustic pattern, and therefore the only ones that
+#: can be the linked activity of a phonetic card (ROADMAP §4.3, §7 T6.3).
+PHONETIC_ACTIVITY_TYPES = frozenset({"minimal_pairs", "shadowing"})
+
+#: Pronunciation findings kept per session when the flags do not cap the list (the
+#: schema has no ``maxItems`` for it; this is a prompt/response guard, not pedagogy).
+DEFAULT_MAX_PRONUNCIATION_FINDINGS = 8
+
+#: Tolerance (score points) between a finding's copied score and the measurement.
+SCORE_TOLERANCE = 0.5
 
 
 @dataclass(frozen=True, slots=True)
@@ -124,6 +146,40 @@ def _limit(limits: Mapping[str, Any], name: str) -> int:
     raise InsightsValidationError(f"limits[{name!r}] is missing")
 
 
+def max_pronunciation_findings() -> int:
+    """Ceiling of ``pronunciation_findings`` (``flags.yaml['insights']`` override).
+
+    ``content/schemas/session_insights.json`` has no ``maxItems`` for the list, so
+    the cap is a deployment knob with the documented module default; a negative or
+    non-integer value is a configuration error, not a silent 0.
+    """
+    configured = (ext_config.flags().get("insights") or {}).get(
+        "max_pronunciation_findings"
+    )
+    if configured is None:
+        return DEFAULT_MAX_PRONUNCIATION_FINDINGS
+    if isinstance(configured, bool) or not isinstance(configured, int):
+        raise InsightsValidationError(
+            "flags.yaml['insights']['max_pronunciation_findings'] must be an integer, "
+            f"got {configured!r}"
+        )
+    if configured < 0:
+        raise InsightsValidationError(
+            "flags.yaml['insights']['max_pronunciation_findings'] must be >= 0, "
+            f"got {configured}"
+        )
+    return configured
+
+
+def _score(value: object) -> float | None:
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        return float(str(value))
+    except (TypeError, ValueError):
+        return None
+
+
 def _clean_patterns(
     checker: _Checker, data: dict[str, Any], limits: Mapping[str, Any]
 ) -> dict[int, int]:
@@ -131,9 +187,10 @@ def _clean_patterns(
     max_patterns = _limit(limits, "error_patterns")
     kept: list[dict[str, Any]] = []
     old_to_new: dict[int, int] = {}
+    acoustic_index = checker.evidence.acoustic_index()
     for old_index, pattern in enumerate(data.get("error_patterns") or []):
         taxonomy = str(pattern.get("taxonomy") or "")
-        if taxonomy in ACOUSTIC_TAXONOMIES:
+        if taxonomy in ACOUSTIC_TAXONOMIES and checker.evidence.version < 2:
             checker.drop(
                 "error_pattern",
                 "v1_no_acoustic_evidence",
@@ -165,6 +222,15 @@ def _clean_patterns(
                 f"{taxonomy}/{pattern.get('pattern_key')}",
             )
             continue
+        if taxonomy in ACOUSTIC_TAXONOMIES and not _acoustic_pattern_supported(
+            checker, pattern, evidence_items, acoustic_index
+        ):
+            checker.drop(
+                "error_pattern",
+                "unanchored_acoustic_pattern",
+                f"{taxonomy}/{pattern.get('pattern_key')}",
+            )
+            continue
         if len(kept) >= max_patterns:
             checker.drop(
                 "error_pattern",
@@ -177,6 +243,39 @@ def _clean_patterns(
         kept.append(pattern)
     data["error_patterns"] = kept
     return old_to_new
+
+
+def _acoustic_pattern_supported(
+    checker: _Checker,
+    pattern: Mapping[str, Any],
+    evidence_items: Any,
+    index: acoustic_evidence.AcousticIndex,
+) -> bool:
+    """True when an acoustic pattern cites a measured deviation of its own key.
+
+    The ``pattern_key`` must be one of the canonical ``pattern_keys`` of
+    ``content/taxonomy/pb_en.yaml`` and at least one cited utterance must carry a
+    measured deviation whose ``rule`` starts with that key. A text quote alone
+    cannot establish a phonetic pattern (P3); neither can a key the taxonomy does
+    not declare.
+    """
+    taxonomy = str(pattern.get("taxonomy") or "")
+    pattern_key = str(pattern.get("pattern_key") or "")
+    try:
+        declared = acoustic_evidence.pattern_keys(taxonomy)
+    except Exception as error:  # noqa: BLE001 - a broken canonical file is config
+        checker.drop("error_pattern", "acoustic_config_error", str(error))
+        return False
+    if pattern_key not in declared:
+        return False
+    for item in evidence_items:
+        utterance_id = str(item.get("utterance_id") or "")
+        for _engine, deviation in index.measured(utterance_id):
+            if deviation.taxonomy != taxonomy:
+                continue
+            if acoustic_evidence.canonical_pattern_key(deviation) == pattern_key:
+                return True
+    return False
 
 
 def _clean_evidence_list(
@@ -362,6 +461,126 @@ def _clean_activities(
     data["activities"] = kept
 
 
+def _clean_pronunciation_findings(checker: _Checker, data: dict[str, Any]) -> None:
+    """Keep only findings that are a literal copy of a measured deviation (P3)."""
+    index = checker.evidence.acoustic_index()
+    cap = max_pronunciation_findings()
+    kept: list[dict[str, Any]] = []
+    for finding in data.get("pronunciation_findings") or []:
+        word = str(finding.get("word") or "")
+        utterance_id = str(finding.get("utterance_id") or "")
+        if not checker.citation_ok(utterance_id, learner_only=True):
+            checker.drop(
+                "pronunciation_finding",
+                "invalid_utterance",
+                f"{word}: {utterance_id}",
+            )
+            continue
+        if not index.has_evidence(utterance_id):
+            checker.drop(
+                "pronunciation_finding", "no_acoustic_evidence", f"{word}: {utterance_id}"
+            )
+            continue
+        taxonomy = str(finding.get("taxonomy") or "")
+        source = str(finding.get("source") or "")
+        anchors = index.anchor(utterance_id, word, taxonomy)
+        if not anchors:
+            checker.drop(
+                "pronunciation_finding",
+                "unanchored",
+                f"{word}/{taxonomy}: {utterance_id}",
+            )
+            continue
+        measured_by_source = [
+            deviation for engine, deviation in anchors if engine == source
+        ]
+        if not measured_by_source:
+            checker.drop(
+                "pronunciation_finding", "unknown_acoustic_source", f"{word}: {source}"
+            )
+            continue
+        measured = [
+            deviation
+            for deviation in measured_by_source
+            if acoustic_evidence.normalise_ipa(deviation.expected_ipa)
+            == acoustic_evidence.normalise_ipa(finding.get("expected_ipa"))
+            and acoustic_evidence.normalise_ipa(deviation.heard_ipa)
+            == acoustic_evidence.normalise_ipa(finding.get("heard_ipa"))
+        ]
+        if not measured:
+            checker.drop(
+                "pronunciation_finding",
+                "ipa_not_measured",
+                f"{word}: {finding.get('expected_ipa')} -> {finding.get('heard_ipa')}",
+            )
+            continue
+        reported = _score(finding.get("score"))
+        measured_deviation = min(
+            measured, key=lambda item: abs(float(item.score) - float(reported or 0.0))
+        )
+        if reported is None or abs(reported - float(measured_deviation.score)) > SCORE_TOLERANCE:
+            checker.drop(
+                "pronunciation_finding",
+                "score_not_measured",
+                f"{word}: {reported!r} != {measured_deviation.score}",
+            )
+            continue
+        if len(kept) >= cap:
+            checker.drop("pronunciation_finding", "over_limit", word)
+            continue
+        # Persist the measured values, not the model's wording of them: the finding
+        # then remains a traceable CAPT record when the insight is re-read.
+        finding["word"] = measured_deviation.word
+        finding["expected_ipa"] = measured_deviation.expected_ipa
+        finding["heard_ipa"] = measured_deviation.heard_ipa
+        finding["taxonomy"] = measured_deviation.taxonomy
+        finding["score"] = round(float(measured_deviation.score), 2)
+        kept.append(finding)
+    data["pronunciation_findings"] = kept
+
+
+def _link_phonetic_cards(checker: _Checker, data: dict[str, Any]) -> None:
+    """Drop a phonetic card that no ``minimal_pairs``/``shadowing`` activity trains.
+
+    Criterion 3 of §7 T6.3: a card that repairs an acoustic pattern carries
+    ``target_ipa`` (the schema already requires it) and a *linked* activity of a
+    phonetic type referencing the same pattern. Only v2 knows which pattern is
+    acoustic, so v1 is untouched.
+    """
+    if checker.evidence.version < 2:
+        return
+    patterns = data.get("error_patterns") or []
+    activities = data.get("activities") or []
+    kept: list[dict[str, Any]] = []
+    for card in data.get("cards") or []:
+        reference = card.get("error_pattern_ref")
+        taxonomy = ""
+        if reference is not None and 0 <= int(reference) < len(patterns):
+            taxonomy = str((patterns[int(reference)] or {}).get("taxonomy") or "")
+        if taxonomy not in ACOUSTIC_TAXONOMIES:
+            kept.append(card)
+            continue
+        if not str(card.get("target_ipa") or "").strip():
+            checker.drop(
+                "card", "phonetic_card_without_target_ipa", str(card.get("target_sentence"))
+            )
+            continue
+        linked = any(
+            str(activity.get("type") or "") in PHONETIC_ACTIVITY_TYPES
+            and activity.get("error_pattern_ref") == reference
+            for activity in activities
+        )
+        if not linked:
+            checker.drop(
+                "card",
+                "phonetic_card_without_activity",
+                str(card.get("target_sentence")),
+            )
+            continue
+        kept.append(card)
+    data["cards"] = kept
+
+
 def _clean_next_focus(data: dict[str, Any], limits: Mapping[str, Any]) -> None:
     cap = _limit(limits, "next_session_focus")
     kept = [str(item).strip() for item in (data.get("next_session_focus") or []) if str(item).strip()]
@@ -382,11 +601,14 @@ def validate_insights(
     resolved = dict(limits) if limits is not None else insight_limits()
     data = dict(insights.model_dump(mode="json"))
     checker = _Checker(evidence)
-    for finding in data.get("pronunciation_findings") or []:
-        checker.drop(
-            "pronunciation_finding", "v1_no_acoustic_evidence", str(finding.get("word"))
-        )
-    data["pronunciation_findings"] = []
+    if evidence.version >= 2:
+        _clean_pronunciation_findings(checker, data)
+    else:
+        for finding in data.get("pronunciation_findings") or []:
+            checker.drop(
+                "pronunciation_finding", "v1_no_acoustic_evidence", str(finding.get("word"))
+            )
+        data["pronunciation_findings"] = []
     data["fluency_metrics"] = dict(evidence.fluency_metrics)
     old_to_new = _clean_patterns(checker, data, resolved)
     _clean_strengths(checker, data, resolved)
@@ -395,6 +617,7 @@ def validate_insights(
     _clean_suggested_words(checker, data, resolved)
     _clean_cards(checker, data, old_to_new, resolved)
     _clean_activities(checker, data, old_to_new, resolved)
+    _link_phonetic_cards(checker, data)
     _clean_next_focus(data, resolved)
     try:
         cleaned = session_insights_model().model_validate(data)
@@ -413,9 +636,13 @@ def validate_insights(
 
 __all__ = [
     "ACOUSTIC_TAXONOMIES",
+    "DEFAULT_MAX_PRONUNCIATION_FINDINGS",
+    "PHONETIC_ACTIVITY_TYPES",
+    "SCORE_TOLERANCE",
     "TEXT_TAXONOMIES",
     "DroppedFinding",
     "ValidationReport",
+    "max_pronunciation_findings",
     "quote_in",
     "validate_insights",
 ]

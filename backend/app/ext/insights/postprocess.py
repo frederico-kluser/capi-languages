@@ -62,6 +62,11 @@ from app.ext.insights.errors import (
 )
 from app.ext.insights.evidence import EvidenceBundle, cosine_similarity, normalise_text
 from app.ext.insights.llm import default_router
+from app.ext.insights.mastery import (
+    DEFAULT_MASTERY_ALPHA,
+    mastery_alpha,
+    observe_failure,
+)
 from app.ext.insights.synthesizer import SynthesisOutcome
 from app.ext.srs.cards import new_card, serialise_state
 from app.ext.srs.scheduler import load_srs_config
@@ -71,19 +76,14 @@ logger = logging.getLogger(__name__)
 #: Version of the synthesized document: 1 = text only (T3.5), 2 = multimodal (T6.3).
 INSIGHTS_VERSION = 1
 
+#: Second version of the document: verbatim + acoustic evidence (T6.3).
+INSIGHTS_VERSION_V2 = 2
+
 #: Event of ``packages/contracts/events.yaml`` whose producer is ``insights`` (§3.7).
 INSIGHTS_READY_EVENT = "insights.ready"
 
 #: Event of every new spoken card (producers ``insights``/``mining``/``human``).
 CARD_CREATED_EVENT = "card.created"
-
-#: EWMA smoothing of ``error_nodes.ewma_mastery``.
-#:
-#: ROADMAP §3.6 has no key for it yet (the §R3 proposal lives in
-#: ``.work/roadmap/T3.5.md``), so a deployment can override it with
-#: ``flags.yaml['insights']['ewma_alpha']``; the default below is a model
-#: constant, not a product threshold.
-DEFAULT_MASTERY_ALPHA = 0.3
 
 #: ``ep.spoken_cards.source`` of a card produced by the synthesizer (§3.5).
 CARD_SOURCE = "insight"
@@ -131,31 +131,21 @@ class ApplyResult:
         }
 
 
-def mastery_alpha() -> float:
-    """Smoothing factor of ``ewma_mastery`` (config override, then the constant)."""
-    configured = (ext_config.flags().get("insights") or {}).get("ewma_alpha")
-    if configured is None:
-        return DEFAULT_MASTERY_ALPHA
-    value = float(configured)
-    if not 0.0 < value <= 1.0:
-        raise InsightsConfigError(
-            f"flags.yaml['insights']['ewma_alpha'] must be in (0, 1], got {value}"
+def resolve_version(version: object) -> int:
+    """The supported document version (1 = text only, 2 = multimodal)."""
+    if isinstance(version, bool) or not isinstance(version, (int, str)):
+        raise InsightsSynthesisError(
+            f"insights version {version!r} is not an integer"
+        )
+    try:
+        value = int(version)
+    except ValueError as error:
+        raise InsightsSynthesisError(f"insights version {version!r} is not an integer") from error
+    if value not in (INSIGHTS_VERSION, INSIGHTS_VERSION_V2):
+        raise InsightsSynthesisError(
+            f"insights version {value} is not supported (1 = v1, 2 = multimodal)"
         )
     return value
-
-
-def observe_failure(mastery: float, severity: int, *, alpha: float | None = None) -> float:
-    """Pull ``ewma_mastery`` down for one observed occurrence of the error.
-
-    ``error_nodes.ewma_mastery`` is 0 = weak, 1 = mastered (§3.5). Seeing the error
-    again is an observation of "not mastered" (target 0), weighted by severity
-    (1–3): ``mastery' = mastery * (1 - alpha * severity / 3)``. A severity-3 error
-    moves the estimate by ``alpha``, a severity-1 one by a third of it.
-    """
-    weight = max(0.0, min(1.0, float(alpha if alpha is not None else mastery_alpha())))
-    clamped = max(1, min(3, int(severity)))
-    updated = float(mastery) * (1.0 - weight * clamped / 3.0)
-    return round(max(0.0, min(1.0, updated)), 3)
 
 
 def _dialect_name(session: AsyncSession) -> str:
@@ -519,18 +509,19 @@ async def _write_insight(
     evidence: EvidenceBundle,
     document: Mapping[str, Any],
     model: str,
+    version: int,
 ) -> tuple[SessionInsight, bool]:
     """Insert or update the ``(session_id, version)`` row; returns it and "inserted"."""
     session_uuid = uuid.UUID(evidence.session_id)
     statement = select(SessionInsight).where(
         SessionInsight.session_id == session_uuid,
-        SessionInsight.version == INSIGHTS_VERSION,
+        SessionInsight.version == version,
     )
     row = (await session.execute(statement)).scalar_one_or_none()
     if row is None:
         row = SessionInsight(
             session_id=session_uuid,
-            version=INSIGHTS_VERSION,
+            version=version,
             model=model or "unknown",
             insights_json=dict(document),
         )
@@ -558,6 +549,7 @@ async def apply_insights(
     audio: AudioGenerator | None = None,
     now: Any | None = None,
     limits: Mapping[str, Any] | None = None,
+    version: int | None = None,
     commit: bool = True,
     publish: bool = True,
 ) -> ApplyResult:
@@ -570,9 +562,19 @@ async def apply_insights(
     ``outcome`` is a :class:`SynthesisOutcome` (the worker's validated copy) or the
     generated Pydantic document itself: both expose the contract JSON, and the
     second form keeps the API usable from the eval/reporting paths.
+
+    ``version`` defaults to the version of the evidence bundle: the v2 worker writes
+    ``(session_id, 2)`` while the v1 worker keeps writing ``(session_id, 1)`` for the
+    same session. Both rows coexist and each is the idempotency marker of its own
+    pipeline, so a later v2 synthesis never counts a v1 recurrence twice.
     """
     if not evidence.session_id:
         raise InsightsEvidenceError("the evidence bundle has no session_id")
+    document_version = resolve_version(evidence.version if version is None else version)
+    if document_version != evidence.version:
+        raise InsightsEvidenceError(
+            f"the evidence bundle is v{evidence.version} but the document is v{document_version}"
+        )
     instant = now if now is not None else utcnow()
     document = contract_document(outcome)
     model_name = contract_model_name(outcome)
@@ -583,7 +585,7 @@ async def apply_insights(
         await session.execute(
             select(SessionInsight.id).where(
                 SessionInsight.session_id == uuid.UUID(evidence.session_id),
-                SessionInsight.version == INSIGHTS_VERSION,
+                SessionInsight.version == document_version,
             )
         )
     ).scalar_one_or_none()
@@ -619,12 +621,16 @@ async def apply_insights(
         node_ids=node_ids,
     )
     insight, _inserted = await _write_insight(
-        session, evidence=evidence, document=document, model=model_name
+        session,
+        evidence=evidence,
+        document=document,
+        model=model_name,
+        version=document_version,
     )
     result = ApplyResult(
         session_id=uuid.UUID(evidence.session_id),
         insight_id=insight.id,
-        version=INSIGHTS_VERSION,
+        version=document_version,
         model=insight.model,
         error_node_ids=tuple(node_ids),
         card_ids=tuple(card_ids),
@@ -696,6 +702,7 @@ __all__ = [
     "DEFAULT_MASTERY_ALPHA",
     "INSIGHTS_READY_EVENT",
     "INSIGHTS_VERSION",
+    "INSIGHTS_VERSION_V2",
     "ApplyResult",
     "AudioGenerator",
     "apply_insights",
@@ -709,4 +716,5 @@ __all__ = [
     "publish_card_created",
     "publish_insights_ready",
     "publish_result",
+    "resolve_version",
 ]
