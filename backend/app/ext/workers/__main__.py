@@ -40,6 +40,9 @@ GROUPS: dict[str, tuple[tuple[str, ...], str]] = {
     "episode": (("daily.tick",), "app.ext.integrations.episode.worker:handle"),
     # T7.5 — diarise an uploaded human conversation on the session.ended trigger.
     "human_ingest": (("session.ended",), "app.ext.integrations.human.worker:handle"),
+    # T8.1 — weekly personal FSRS-6 optimization (the ``fsrs_optimizer`` consumer
+    # of ``weekly.tick`` in ``packages/contracts/events.yaml``, §3.7).
+    "fsrs_optimizer": (("weekly.tick",), "app.ext.srs.optimizer:handle"),
 }
 
 
