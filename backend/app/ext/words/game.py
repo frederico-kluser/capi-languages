@@ -214,7 +214,9 @@ class WordRound:
                 {"step": item.step, "options": list(item.options)} for item in self.steps
             ],
             "pronunciation": {
-                "enabled": False,
+                # T6.5 owns the optional step 3; this only announces the flag the
+                # rest of the game already reads (``word_game.pronunciation``).
+                "enabled": self.config.pronunciation_enabled,
                 "available_in": "T6.5",
                 "affects_rating": self.config.pronunciation_affects_rating,
             },
@@ -398,7 +400,12 @@ async def load_answers(session: AsyncSession, session_id: uuid.UUID) -> list[Wor
 
 
 def answer_records(rows: Iterable[WordGameAnswer]) -> list[selection.AnswerRecord]:
-    """Project the ORM rows onto the pure records :mod:`selection` consumes."""
+    """Project the ORM rows onto the pure records :mod:`selection` consumes.
+
+    Only the two steps of §4.5 take part in a round: the optional ``pronounce``
+    row appended by T6.5 is part of the audit trail, never of the queue or of the
+    match statistics (it is a display-only, indicative score).
+    """
     return [
         selection.AnswerRecord(
             word_id=row.word_id,
@@ -408,6 +415,7 @@ def answer_records(rows: Iterable[WordGameAnswer]) -> list[selection.AnswerRecor
             replays=int(row.replays or 0),
         )
         for row in rows
+        if row.step in PLAYABLE_STEPS
     ]
 
 
@@ -418,8 +426,13 @@ def session_stats(rows: Iterable[WordGameAnswer]) -> SessionStats:
     ``words_correct`` counts the appearances whose two steps were right — which is
     what "conta as palavras totalmente certas" means for *contra o relógio*
     (§4.5).  The streak is the longest run of correct appearances.
+
+    Only the two playable steps are measured: the optional ``pronounce`` row of
+    T6.5 is part of the audit trail and its reaction time (if any) is not a game
+    reaction time, so it never feeds the session statistics (§4.5, T6.5).
     """
-    state = selection.MatchState.from_answers(answer_records(rows))
+    records = answer_records(rows)
+    state = selection.MatchState.from_answers(records)
     streak = 0
     best = 0
     for appearance in state.appearances:
@@ -428,7 +441,7 @@ def session_stats(rows: Iterable[WordGameAnswer]) -> SessionStats:
             best = max(best, streak)
         else:
             streak = 0
-    measurements = [row.rt_ms for row in rows if row.rt_ms is not None]
+    measurements = [record.rt_ms for record in records if record.rt_ms is not None]
     return SessionStats(
         words_seen=len(state.appearances),
         words_correct=sum(1 for appearance in state.appearances if appearance.correct),
