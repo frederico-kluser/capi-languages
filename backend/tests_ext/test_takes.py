@@ -50,7 +50,7 @@ from app.ext.capt.azure import (
 from app.ext.core.clock import utcnow
 from app.ext.db.models import ProviderUsage, SpokenCard
 from app.ext.tts.cache import MemoryTTSStore, TTSStorageError, card_audio_key
-from tests_ext.test_capt import FakeAzureClient
+from tests_ext.test_capt import FakeAzureClient, install_fork_capt_profiles
 
 NOW = datetime(2026, 12, 1, 18, 0, tzinfo=UTC)
 USER = 7
@@ -67,6 +67,12 @@ TRAP = "'ship' — não 'sheep'."
 # --------------------------------------------------------------------------- #
 # Fixtures and helpers
 # --------------------------------------------------------------------------- #
+@pytest.fixture(autouse=True)
+def fork_capt_config(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The CAPT engine is kept for forks; the tests install its profile."""
+    install_fork_capt_profiles(monkeypatch)
+
+
 def _wav(ms: float = 2000, *, sample_rate: int = 16_000, channels: int = 1) -> bytes:
     """A valid PCM16 16 kHz mono WAV of ``ms`` milliseconds (ADR-006)."""
     import io

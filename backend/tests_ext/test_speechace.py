@@ -71,6 +71,47 @@ SESSION_ID = uuid.uuid4()
 UTTERANCE_ID = uuid.uuid4()
 REFERENCE = "The ship left the sheep behind."
 
+#: The Speechace engine is kept for forks; the canonical profile is
+#: ``provider: none`` (plan BYOK §0.5).  These tests install the fork profile and
+#: the ``ultra`` flag it used to need, so the kept code still has a green suite;
+#: the *disabled* canonical behaviour is asserted in ``test_premium_config.py``.
+FORK_SPEECHACE_PROFILE: dict[str, Any] = {
+    "provider": "speechace",
+    "model": "v9",
+    "params": {"include_fluency": 1, "include_intonation": 1},
+    "cost_usd_per_month": 125,
+    "flag": "ultra",
+}
+
+
+def install_fork_speechace_profile(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Point ``ext_config`` at the fork Speechace profile (canonical: none)."""
+    canonical = copy.deepcopy(ext_config.providers())
+    canonical["profiles"]["capt_cefr"] = copy.deepcopy(FORK_SPEECHACE_PROFILE)
+    real_read_yaml = ext_config.read_yaml
+    real_flags = ext_config.profile_flags
+
+    def read_yaml(relative_path: str) -> dict[str, Any]:
+        if relative_path == "config/providers.yaml":
+            return copy.deepcopy(canonical)
+        return real_read_yaml(relative_path)
+
+    def profile_flags(name: str | None = None) -> dict[str, Any]:
+        data = dict(real_flags(name))
+        resolved = name or ext_config.active_profile()
+        data["capt_cefr"] = resolved == "ultra"
+        return data
+
+    monkeypatch.setattr(ext_config, "read_yaml", read_yaml)
+    monkeypatch.setattr(ext_config, "profile_flags", profile_flags)
+    ext_config.clear_config_cache()
+
+
+@pytest.fixture(autouse=True)
+def fork_speechace_profile(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Every Speechace test runs the fork configuration the module exercises."""
+    install_fork_speechace_profile(monkeypatch)
+
 #: The golden ``score/text`` payload (shape documented by K2 §2.4; unverified, §R1).
 TEXT_PAYLOAD: dict[str, Any] = {
     "status": "success",

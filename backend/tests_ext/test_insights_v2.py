@@ -407,6 +407,14 @@ def reasons(report: Any) -> set[str]:
     return set(report.reasons())
 
 
+@pytest.fixture(autouse=True)
+def fork_capt_flags(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The v2 acoustic path consumes fork CAPT evidence (canonical: CAPT disabled)."""
+    from tests_ext.conftest import install_fork_capt_flags
+
+    install_fork_capt_flags(monkeypatch)
+
+
 def _patch_flags(monkeypatch: pytest.MonkeyPatch, **blocks: Any) -> None:
     """Patch ``config/flags.yaml`` in memory, merging the given blocks."""
     base = {key: dict(value) if isinstance(value, Mapping) else value for key, value in ext_config.flags().items()}

@@ -23,6 +23,7 @@ are missing (the H1 human blocker).
 
 from __future__ import annotations
 
+import copy
 import io
 import json
 import wave
@@ -57,6 +58,54 @@ TUTOR = "tutor"
 #: Word offsets of the scripted Azure payload (one word every 400 ms).
 WORD_STEP_MS = 400
 WORD_DURATION_MS = 360
+
+#: The Azure CAPT engine is kept for forks; the canonical profile is
+#: ``provider: none`` (plan BYOK §0.5).  The offline E2E exercises the CAPT path of
+#: the roadmap, so it installs the fork profile explicitly (a no-op for prod code:
+#: the canonical catalogue stays disabled).
+FORK_CAPT_PROFILE: dict[str, Any] = {
+    "provider": "azure-speech",
+    "region": "brazilsouth",
+    "params": {
+        "granularity": "phoneme",
+        "phoneme_alphabet": "IPA",
+        "prosody": True,
+        "miscue": True,
+        "nbest_phonemes": 5,
+        "prosody_locale": "en-US",
+    },
+    "cost_usd_per_hour": {"base": 1.0, "prosody": 0.3},
+    "free_hours_per_month": 5,
+}
+
+
+def install_fork_capt_profile() -> None:
+    """Teach ``ext_config`` the fork CAPT profile for the offline E2E run.
+
+    The E2E script drives the real CAPT worker and take path, which a single-tenant
+    deployment no longer enables; the fork profile is what those steps exercise.
+    """
+    from app.ext.core import config as ext_config
+
+    canonical = copy.deepcopy(ext_config.providers())
+    canonical["profiles"]["capt_primary"] = copy.deepcopy(FORK_CAPT_PROFILE)
+    real_read_yaml = ext_config.read_yaml
+    real_profile_flags = ext_config.profile_flags
+
+    def read_yaml(relative_path: str) -> dict[str, Any]:
+        if relative_path == "config/providers.yaml":
+            return copy.deepcopy(canonical)
+        return real_read_yaml(relative_path)
+
+    def profile_flags(name: str | None = None) -> dict[str, Any]:
+        data = dict(real_profile_flags(name))
+        data.update({"capt_primary": True, "capt_cefr": False, "capt_local": False})
+        data.setdefault("azure_tier", "S0")
+        return data
+
+    ext_config.read_yaml = read_yaml
+    ext_config.profile_flags = profile_flags
+    ext_config.clear_config_cache()
 
 
 # --------------------------------------------------------------------------- #

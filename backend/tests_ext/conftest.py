@@ -26,6 +26,24 @@ from app.ext.db.session import (  # noqa: E402
 from app.ext.events.bus import EventBus, set_bus  # noqa: E402
 
 
+def install_fork_capt_flags(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Re-enable CAPT in the budget flags for the kept-for-forks acoustic path.
+
+    The canonical ``capt_primary`` profile is ``provider: none`` (plan BYOK §0.5),
+    so the budget flag is off and the code reports pronunciation as *not measured*.
+    Tests that exercise the kept acoustic code (insights v2, CEFR audit, dossier)
+    call this helper to run as a fork that re-enabled CAPT.
+    """
+    real_profile_flags = ext_config.profile_flags
+
+    def profile_flags(name: str | None = None) -> dict:
+        data = dict(real_profile_flags(name))
+        data["capt_primary"] = True
+        return data
+
+    monkeypatch.setattr(ext_config, "profile_flags", profile_flags)
+
+
 @pytest.fixture(autouse=True)
 def ext_environment(monkeypatch: pytest.MonkeyPatch) -> AsyncIterator[None]:
     """Point the extension at this checkout and keep it in memory-only mode."""

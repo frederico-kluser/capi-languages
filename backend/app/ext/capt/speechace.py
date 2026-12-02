@@ -264,6 +264,13 @@ class SpeechaceConfig:
         """
         resolved = settings or get_settings()
         spec = ext_config.profile(SPEECHACE_PROFILE)
+        if not ext_config.profile_enabled(spec):
+            raise SpeechaceConfigurationError(
+                f"{SPEECHACE_PROFILE} is disabled in config/providers.yaml "
+                f"({SPEECHACE_PROFILE} has provider: none): pronunciation "
+                "assessment is not available from OpenAI or OpenRouter (plan BYOK "
+                "§0.5).  The Speechace code stays for forks that re-enable it."
+            )
         params = dict(spec.get("params") or {})
         return cls(
             provider=str(spec.get("provider") or "speechace"),
@@ -296,6 +303,9 @@ def speechace_enabled(profile: str | None = None) -> bool:
     ``providers.yaml`` marks ``capt_cefr`` with ``flag: ultra`` and
     ``flags.yaml`` sets ``profiles.ultra.capt_cefr: true``; the T2.3 helper
     resolves both, so ``lite``/``elite`` are off and only ``ultra`` is on.
+    The canonical profile is also ``provider: none`` (plan BYOK §0.5), which turns
+    the gate off for every budget profile; a fork that re-enables the profile
+    gets the flag semantics back.
     """
     from app.ext.telemetry import provider_enabled
 
