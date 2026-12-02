@@ -698,6 +698,22 @@ def test_load_progress_config_rejects_malformed_blocks() -> None:
         )
 
 
+@pytest.mark.asyncio
+async def test_baseline_survives_an_unavailable_manifest_store(session: Any) -> None:
+    class BrokenStore:
+        async def load(self, user_id: int, session_id: str) -> Any:
+            raise RuntimeError("object store is down")
+
+    voice = await make_voice(session, kind="human_upload", started_at=NOW - timedelta(days=5))
+    await add_turn(session, voice, 1)
+    with frozen_time(NOW):
+        panel = await progress_api.build_progress(
+            session, USER, weeks=2, manifest_store=BrokenStore()  # type: ignore[arg-type]
+        )
+    assert panel.baseline.available is False
+    assert "Baseline × re-gravações" in panel.unavailable
+
+
 # --------------------------------------------------------------------------- #
 # Monthly audit
 # --------------------------------------------------------------------------- #

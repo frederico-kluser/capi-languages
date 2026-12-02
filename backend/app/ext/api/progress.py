@@ -1090,12 +1090,19 @@ async def load_baseline(
         .scalars()
         .all()
     )
-    store = manifest_store if manifest_store is not None else get_manifest_store()
+    try:
+        store = manifest_store if manifest_store is not None else get_manifest_store()
+    except Exception:  # noqa: BLE001 - the panel must survive an unavailable store
+        logger.warning("progress: human manifest store unavailable", exc_info=True)
+        store = None
     samples: list[BaselineSampleOut] = []
     for voice_session in sessions:
-        manifest = (
-            await store.load(int(user_id), str(voice_session.id)) if store is not None else None
-        )
+        manifest: HumanManifest | None = None
+        if store is not None:
+            try:
+                manifest = await store.load(int(user_id), str(voice_session.id))
+            except Exception:  # noqa: BLE001 - a broken sidecar is not a panel failure
+                logger.warning("progress: could not read the human manifest", exc_info=True)
         cycle = _baseline_cycle(manifest, voice_session.scenario, config=resolved)
         if cycle is None:
             continue
