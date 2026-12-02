@@ -55,6 +55,19 @@ EP_RESTORE_DATABASE=ep_restore_drill
 """
 
 
+@pytest.fixture(autouse=True)
+def _hermetic_external_tools(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Never call a real ``pg_restore``/``mc`` when the CI runner happens to ship them.
+
+    The fixture dumps are intentionally tiny (``PGDMP`` header + payload): a real
+    ``pg_restore --list`` would refuse them, so the suite has to behave the same on a
+    developer machine without the PostgreSQL client as on the GitHub runner that has
+    it installed. Tests that need a specific tool name pass it explicitly.
+    """
+
+    monkeypatch.setattr(verify.shutil, "which", lambda _name: None)
+
+
 def write_config(tmp_path: Path, **overrides: str) -> Path:
     backup_dir = overrides.pop("backup_dir", (tmp_path / "backups").as_posix())
     path = tmp_path / "backup.env"
