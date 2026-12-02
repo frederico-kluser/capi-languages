@@ -1,0 +1,30 @@
+# systemd unit of the daily backup (ROADMAP §7 T9.2).
+#
+# Install (on the VPS, as root):
+#   install -m 0644 ep-backup.service /etc/systemd/system/ep-backup.service
+#   install -m 0644 ep-backup.timer   /etc/systemd/system/ep-backup.timer
+#   systemctl daemon-reload && systemctl enable --now ep-backup.timer
+#
+# The environment file is the only place with credentials (mode 0600):
+#   install -m 0600 backup.env.example /etc/english-project/backup.env
+[Unit]
+Description=english-project daily backup (PostgreSQL + audio store)
+Documentation=file:/opt/english-project/ROADMAP.md
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/english-project/backup.env
+ExecStart=/usr/bin/python3 /opt/english-project/infra/backup/backup.py run
+Nice=10
+IOSchedulingClass=best-effort
+TimeoutStartSec=3600
+# The backup writes BACKUP_DIR and reads the MinIO bind mount only.
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

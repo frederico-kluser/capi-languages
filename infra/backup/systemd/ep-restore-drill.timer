@@ -1,0 +1,16 @@
+# Weekly timer of the restore drill (ROADMAP §7 T9.2).
+#
+# Sunday 06:00 UTC, after the 04:30 backup of the day.  The drill does not touch
+# the production database; a failed drill is visible in `systemctl --failed`.
+[Unit]
+Description=Weekly english-project restore drill
+Documentation=file:/opt/english-project/ROADMAP.md
+
+[Timer]
+OnCalendar=Sun *-*-* 06:00:00 UTC
+Persistent=true
+AccuracySec=60s
+Unit=ep-restore-drill.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,19 @@
+# Weekly timer of the daily backup unit (ROADMAP §7 T9.2).
+#
+# 04:30 UTC every day; Persistent=true re-runs the latest missed occurrence
+# after a reboot/downtime, and RandomizedDelaySec spreads the I/O of several
+# installations without changing the day directory (the date is taken from the
+# clock at run time).
+[Unit]
+Description=Daily english-project backup
+Documentation=file:/opt/english-project/ROADMAP.md
+
+[Timer]
+OnCalendar=*-*-* 04:30:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+AccuracySec=60s
+Unit=ep-backup.service
+
+[Install]
+WantedBy=timers.target
