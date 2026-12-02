@@ -64,8 +64,8 @@ from app.ext.reinjection import config as reinjection_config
 from app.ext.reinjection import detector as reinjection_detector
 from app.ext.reinjection import inject as reinjection_inject
 from app.ext.reinjection import selector as reinjection_selector
-from app.ext.srs import service as srs_service
 from app.ext.srs import queue as srs_queue
+from app.ext.srs import service as srs_service
 from app.ext.tutor import personas as tutor_personas
 from app.ext.tutor import prompting as tutor_prompting
 from app.ext.tutor import service as tutor_service
