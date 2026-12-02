@@ -20,7 +20,8 @@ from __future__ import annotations
 
 import json
 import logging
-from collections.abc import Callable, Mapping, Sequence
+import time
+from collections.abc import AsyncIterator, Callable, Mapping, Sequence
 from typing import Any
 
 from voice_engine.adapters import STT, TTS, VAD, Transport, TurnDetector
@@ -28,6 +29,10 @@ from voice_engine.backend_client import BackendClient, VoiceBackend
 from voice_engine.config import Settings
 from voice_engine.context import SessionContext
 from voice_engine.errors import EngineDependencyError, PipelineError, VoiceEngineError
+from voice_engine.flows.corrections import LLMCorrections
+from voice_engine.flows.four_three_two import KIND as FOUR_THREE_TWO_KIND
+from voice_engine.flows.runtime import FourThreeTwoSession, ProtocolPlan
+from voice_engine.flows.verbatim import BackendRoundVerbatim
 from voice_engine.llm import LLM, build_llm
 from voice_engine.pipecat_adapters import (
     CartesiaTTS,
@@ -43,7 +48,7 @@ from voice_engine.pipelines.mode_b_realtime import (
     build_realtime_pipeline,
     select_engine,
 )
-from voice_engine.turn import TurnPolicy
+from voice_engine.turn import SpeechOutput, TurnPolicy
 
 logger = logging.getLogger(__name__)
 
@@ -76,6 +81,81 @@ def job_metadata(ctx: Any) -> str:
     return str(getattr(job, "metadata", "") or "")
 
 
+async def _one_delta(text: str) -> AsyncIterator[str]:
+    """One-delta stream: the shape :meth:`SpeechOutput.speak` consumes."""
+    yield text
+
+
+class SpeechOutputTutor:
+    """``TutorVoice`` over the pipeline's own ``SpeechOutput`` (T5.3, §3.4).
+
+    The 4/3/2 protocol speaks only through :class:`~voice_engine.flows.runtime.TutorVoice`;
+    this adapter reuses the exact speech path of a normal tutor turn, so the
+    sentence chunker, the barge-in and the T3.3 output accounting apply unchanged.
+    """
+
+    def __init__(self, output: SpeechOutput) -> None:
+        self._output = output
+
+    async def say(self, text: str, *, kind: str = "") -> None:
+        """Speak one protocol line (round start, time signal, corrections…)."""
+        words = " ".join(str(text or "").split())
+        if not words:
+            return
+        outcome = await self._output.speak(_one_delta(words))
+        logger.info(
+            "4/3/2 tutor line (%s): %d chars, %.0f ms of audio",
+            kind or "cue",
+            len(words),
+            outcome.audio_ms,
+        )
+
+
+def _build_protocol_session(
+    *,
+    context: SessionContext,
+    transport: Transport,
+    settings: Settings,
+    backend: VoiceBackend,
+    fork: AudioFork | None,
+    tts: TTS,
+    llm: LLM,
+    clock: Callable[[], float],
+) -> tuple[FourThreeTwoSession, SpeechOutput]:
+    """Wire the 4/3/2 session from the real objects of this worker (T5.3).
+
+    * the **T4.2 fork** cuts one recorded turn per delivery;
+    * the **backend client** writes the end of the session and reads the verbatim
+      of each delivery back (``BackendRoundVerbatim``);
+    * the **tutor's voice** is the pipeline's own ``SpeechOutput`` behind
+      :class:`SpeechOutputTutor`; the **LiveKit data channel** is the transport
+      (``publish_data``) behind ``CueSink``;
+    * the 2–3 self-repair prompts come from the session's LLM (``LLMCorrections``),
+      the same ``llm_router`` profile the tutor uses;
+    * the clock is the one the pipeline uses, so the round timer and the tick
+      never disagree.
+    """
+    output = SpeechOutput(
+        tts,
+        transport,
+        clock=clock,
+        buffer_chunks=settings.tts_buffer_chunks,
+        sentence_max_chars=settings.tts_sentence_max_chars,
+    )
+    protocol = FourThreeTwoSession(
+        context=context,
+        backend=backend,
+        fork=fork,
+        verbatim=BackendRoundVerbatim(client=backend),
+        tutor=SpeechOutputTutor(output),
+        cues=transport,
+        corrections=LLMCorrections(llm),
+        settings=settings,
+        clock=clock,
+    )
+    return protocol, output
+
+
 def build_pipeline(
     *,
     context: SessionContext,
@@ -92,6 +172,8 @@ def build_pipeline(
     fork: AudioFork | None = None,
     enable_fork: bool = True,
     clock: Callable[[], float] | None = None,
+    protocol: FourThreeTwoSession | None = None,
+    protocol_plan: ProtocolPlan | None = None,
 ) -> ModeACascadePipeline | ModeBRealtimePipeline:
     """Wire the engine the session asked for (A or B) — one builder, no reload.
 
@@ -102,6 +184,14 @@ def build_pipeline(
     ``{OPENAI_BASE_URL}/realtime`` (ADR-009), and when its key or its budget
     profile is missing the worker degrades to the cascade of Mode A instead of
     failing a learner who is already in the room.
+
+    T5.3: a ``four_three_two`` session gets the protocol wired into the cascade —
+    ``FourThreeTwoSession`` over the same fork, backend, TTS, room data channel
+    and LLM — and the flow drives the deliveries from ``ModeACascadePipeline``.
+    ``protocol``/``protocol_plan`` are the injection seam of the suite: when the
+    session is built here, the topic plan comes from ``protocol_plan``; while no
+    plan has reached the worker the pipeline keeps the standard tutor (the plan
+    transport is the remaining deployment item of ``.work/roadmap/T5.3.md``).
     """
     # T4.2: one audio fork for the session, whichever engine runs it.  Mode A
     # pushes frames through it; Mode B hands it the assembled turn.
@@ -112,6 +202,12 @@ def build_pipeline(
         )
     selection = select_engine(context, settings=settings)
     if selection.engine is Engine.REALTIME:
+        if context.kind == FOUR_THREE_TWO_KIND:
+            logger.warning(
+                "4/3/2 session %s runs on Mode B; the protocol drives the cascade only, "
+                "so the standard realtime tutor handles this room",
+                context.session_id,
+            )
         return build_realtime_pipeline(
             context=context,
             transport=transport,
@@ -152,9 +248,34 @@ def build_pipeline(
     )
     resolved_llm = llm or build_llm(settings, profile=context.profile.llm.profile)
     resolved_detector = detector if detector is not None else build_detector(settings)
+    resolved_clock = clock if clock is not None else time.monotonic
+    resolved_protocol = protocol
+    resolved_output: SpeechOutput | None = None
+    if resolved_protocol is None and context.kind == FOUR_THREE_TWO_KIND:
+        resolved_protocol, resolved_output = _build_protocol_session(
+            context=context,
+            transport=transport,
+            settings=settings,
+            backend=backend,
+            fork=resolved_fork,
+            tts=resolved_tts,
+            llm=resolved_llm,
+            clock=resolved_clock,
+        )
+        logger.info(
+            "4/3/2 session %s: protocol wired (fork=%s)",
+            context.session_id,
+            "on" if resolved_fork is not None else "off",
+        )
+        if protocol_plan is not None:
+            protocol_plan.apply(resolved_protocol)
     kwargs: dict[str, Any] = {}
     if clock is not None:
         kwargs["clock"] = clock
+    if resolved_output is not None:
+        kwargs["output"] = resolved_output
+    if resolved_protocol is not None:
+        kwargs["protocol"] = resolved_protocol
     return ModeACascadePipeline(
         transport=transport,
         vad=resolved_vad,

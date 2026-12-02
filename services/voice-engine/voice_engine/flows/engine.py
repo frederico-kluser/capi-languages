@@ -30,10 +30,13 @@ import os
 from collections.abc import Mapping
 from dataclasses import dataclass
 from enum import StrEnum
+from typing import TYPE_CHECKING
 
 from voice_engine.config import Settings
 from voice_engine.context import SessionContext
-from voice_engine.pipelines.mode_b_realtime import Engine, EngineSelection, select_engine
+
+if TYPE_CHECKING:  # pragma: no cover - imported lazily to keep the import graph acyclic
+    from voice_engine.pipelines.mode_b_realtime import Engine, EngineSelection
 
 logger = logging.getLogger(__name__)
 
@@ -109,6 +112,12 @@ def plan_flow_engine(
     pipeline, it only decides whether Mode B *should* have been selected and
     reports the gap so the UI/summary can say the latency cost was not paid.
     """
+    # Lazy import: ``mode_b_realtime`` imports the Mode A pipeline, which imports
+    # the 4/3/2 flow package back (T5.3).  Keeping this hop inside the function
+    # leaves the import graph acyclic for a worker that enters by the pipeline
+    # package first (``pytest.importorskip("voice_engine.pipelines.fork")``).
+    from voice_engine.pipelines.mode_b_realtime import Engine, select_engine
+
     flow = flow_settings or FlowEngineSettings.from_env()
     sensitive = flow.latency_sensitive if latency_sensitive is None else bool(latency_sensitive)
     wants_realtime = flow.choice is FlowEngineChoice.REALTIME or (

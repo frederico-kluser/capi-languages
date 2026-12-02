@@ -268,12 +268,17 @@ class FakeBackend:
         fail_end: bool = False,
         fail_utterances: bool = False,
         upload_delay_s: float = 0.0,
+        verbatim: Mapping[int, Mapping[str, Any]] | None = None,
     ) -> None:
         self.context = context
         self.fail_turns = fail_turns
         self.fail_usage = fail_usage
         self.fail_end = fail_end
         self.fail_utterances = fail_utterances
+        #: Answers of the turn-verbatim route, keyed by ``turn_index`` (T5.3).
+        self.verbatim: dict[int, Mapping[str, Any]] = {
+            int(turn): dict(payload) for turn, payload in (verbatim or {}).items()
+        }
         #: How long ``post_utterance`` pretends the network takes (T4.2 overhead test).
         self.upload_delay_s = upload_delay_s
         self.turns: list[list[dict[str, Any]]] = []
@@ -361,6 +366,17 @@ class FakeBackend:
             }
         )
         return {"utterance_id": f"utt-{turn_index}", "created": True}
+
+    async def get_utterance_verbatim(
+        self, session_id: str, turn_index: int, *, speaker: str = "learner"
+    ) -> Mapping[str, Any]:
+        """Serve one turn's verbatim (T5.3); a turn without a row is a 404."""
+        from voice_engine.errors import SessionNotFound
+
+        payload = self.verbatim.get(int(turn_index))
+        if payload is None:
+            raise SessionNotFound(f"utterance {turn_index} of session {session_id} is pending")
+        return dict(payload)
 
     async def aclose(self) -> None:
         self.closed += 1
