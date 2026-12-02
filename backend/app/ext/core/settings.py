@@ -66,6 +66,20 @@ class ExtSettings(BaseSettings):
     EP_ANKI_EXPORT_ON_CREATE: bool = True
     #: Import the Anki mobile reviews as ``anki_mobile`` logs (ADR-005).
     EP_ANKI_IMPORT_REVIEWS: bool = True
+    #: Daily audio episode (T7.4): kill switch, shape and the daily cost limit.
+    EP_EPISODE_ENABLED: bool = True
+    EP_EPISODE_DUE_CARDS: int = Field(default=10, ge=1, le=20)
+    EP_EPISODE_TARGET_SECONDS: int = Field(default=300, ge=60, le=900)
+    EP_EPISODE_PAUSE_MS: int = Field(default=3000, ge=250, le=20000)
+    EP_EPISODE_SCRIPT_PROFILE: str = "voice_fast"
+    EP_EPISODE_TTS_PROFILE: str = "tts_reference"
+    EP_EPISODE_VOICES: int = Field(default=2, ge=1, le=4)
+    EP_EPISODE_DAILY_COST_LIMIT_USD: float = Field(default=0.75, ge=0)
+    EP_EPISODE_NOTES_MAX_CHARS: int = Field(default=1200, ge=40, le=8000)
+    EP_EPISODE_NOTES_LOOKBACK_DAYS: int = Field(default=3, ge=0, le=31)
+    EP_EPISODE_MAX_ATTEMPTS: int = Field(default=2, ge=1, le=3)
+    #: Local offset of the 05:00 job (Brazil has no DST: -3 is exact).
+    EP_EPISODE_UTC_OFFSET_H: float = Field(default=-3.0, ge=-12, le=14)
 
     # --- Data stores --------------------------------------------------------
     EP_DATABASE_URL: str = ""
