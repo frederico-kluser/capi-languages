@@ -1,12 +1,18 @@
 # GERADO DE ROADMAP.md — não edite; edite o ROADMAP e rode scripts/roadmap_sync.py --write
 # GERADO DE ROADMAP.md §3.6 — não edite; edite o ROADMAP e rode scripts/roadmap_sync.py --write
-active_profile: elite             # lite | elite | ultra (§2.5)
-monthly_cap_usd: 100              # elite 20 h ≈ US$ 82 (K2 §2.5); alerta em 80%, bloqueio dos opcionais em 100%
+active_profile: elite             # lite | elite | ultra (§2.5); ultra usa o tutor OpenAI direto (voice_openai)
+monthly_cap_usd: 100              # teto mensal; alerta em 80%, bloqueio dos opcionais em 100%
 alert_threshold: 0.8
+providers: [openai, openrouter]   # rationale: runtime só com estes dois provedores de IA (decisão §0.1 do plano BYOK);
+                                  #            nenhum Azure/AssemblyAI/Cartesia/ElevenLabs/Deepgram/Speechace em runtime.
+byok_required: true               # rationale: as duas chaves são pedidas e validadas no site no primeiro arranque (plano §0.8);
+                                  #            sem elas o app não liberta e o ambiente é só fallback de operação.
 profiles:
-  lite:  {voice_profile: voice_fast,   realtime: false, capt_primary: true, azure_tier: F0, capt_cefr: false, capt_local: false}
-  elite: {voice_profile: voice_nuance, realtime: true,  capt_primary: true, azure_tier: S0, capt_cefr: false, capt_local: false}
-  ultra: {voice_profile: voice_nuance, realtime: true,  capt_primary: true, azure_tier: S0, capt_cefr: true,  capt_local: false}
+  lite:  {voice_profile: voice_fast,   realtime: false, capt_primary: false, capt_cefr: false, capt_local: false}
+  elite: {voice_profile: voice_nuance, realtime: true,  capt_primary: false, capt_cefr: false, capt_local: false}
+  ultra: {voice_profile: voice_openai, realtime: true,  capt_primary: false, capt_cefr: false, capt_local: false}
+  # rationale: `capt_*` fica explicitamente false nos três perfis porque os provedores de CAPT estão
+  #            desligados em §3.6 (`provider: none`); o kill switch da T5.1 continua por perfil para forks.
 srs:
   desired_retention: 0.90
   learning_steps: ["1m", "10m"]

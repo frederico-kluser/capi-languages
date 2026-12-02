@@ -57,13 +57,6 @@ class LLMRouter(Protocol):
     async def aclose(self) -> None: ...
 
 
-def _keys_configured() -> bool:
-    from app.ext.core.settings import get_settings
-
-    settings = get_settings()
-    return bool(settings.OPENROUTER_API_KEY or settings.OPENAI_API_KEY)
-
-
 class Router:
     """Facade that picks the right adapter per profile.
 
@@ -137,31 +130,45 @@ _router: LLMRouter | None = None
 def build_router() -> LLMRouter:
     """Build the production router from settings + providers.yaml.
 
-    Falls back to :class:`FakeRouter` when no key is configured, which keeps
-    local development and CI free of accidental spend.
+    The provider keys come from :mod:`llm_router._keys`, which resolves the BYOK
+    database row first and the environment second (plan §2), so a key saved
+    through the site is used without a redeploy.  Falls back to
+    :class:`FakeRouter` when neither provider is configured, which keeps local
+    development and CI free of accidental spend.
     """
     from app.ext.core.settings import get_settings
 
     settings = get_settings()
-    if settings.EP_TEST_MODE or not _keys_configured():
+    if settings.EP_TEST_MODE:
         from llm_router.fake import FakeRouter
 
         return FakeRouter()
 
     from app.ext.core.config import providers  # local import: avoid hard dependency
+    from llm_router._keys import effective_keys
     from llm_router.openai_adapter import OpenAIAdapter
     from llm_router.openrouter_adapter import OpenRouterAdapter
 
+    keys = effective_keys()
+    if not keys:
+        from llm_router.fake import FakeRouter
+
+        return FakeRouter()
+    catalog = providers()
     adapters: dict[str, LLMRouter] = {}
-    if settings.OPENROUTER_API_KEY:
+    if keys.get("openrouter"):
         adapters["openrouter"] = OpenRouterAdapter(
-            api_key=settings.OPENROUTER_API_KEY, base_url=settings.OPENROUTER_BASE_URL
+            api_key=keys["openrouter"],
+            base_url=settings.OPENROUTER_BASE_URL,
+            catalog=catalog,
         )
-    if settings.OPENAI_API_KEY:
+    if keys.get("openai"):
         adapters["openai"] = OpenAIAdapter(
-            api_key=settings.OPENAI_API_KEY, base_url=settings.OPENAI_BASE_URL
+            api_key=keys["openai"],
+            base_url=settings.OPENAI_BASE_URL,
+            catalog=catalog,
         )
-    return Router(adapters=adapters, catalog=providers())
+    return Router(adapters=adapters, catalog=catalog)
 
 
 def get_router() -> LLMRouter:

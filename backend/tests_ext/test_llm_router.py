@@ -761,15 +761,18 @@ async def test_openai_embeddings_preserve_input_order(
         )
         vectors = await adapter.embed(["first", "second"])
     payload = json.loads(route.calls.last.request.content)
-    assert payload["model"] == _profile("embeddings")["model"]
+    spec = _profile("embeddings")
+    assert payload["model"] == spec["model"]
     assert payload["input"] == ["first", "second"]
+    # ADR-010: text-embedding-3-large is truncated to the pgvector index width.
+    assert payload["dimensions"] == spec["params"]["dimensions"] == 1536
     assert vectors == [[0.1, 0.1], [0.2, 0.2]]
     usage = adapter.last_usage
     assert usage is not None
     assert usage.tokens_in == 7
-    # providers.yaml quotes no per-token price for embeddings: never invent one.
-    assert usage.cost_usd == 0.0
-    assert usage.meta["priced"] is False
+    # The official 3-large price (US$ 0,13/1M tokens) is quoted in providers.yaml.
+    assert usage.meta["priced"] is True
+    assert usage.cost_usd == pytest.approx(7 * 0.13 / 1_000_000)
 
 
 async def test_realtime_token_is_minted_for_the_worker_only(

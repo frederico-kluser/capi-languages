@@ -214,8 +214,8 @@ async def seed_word(
 @pytest.fixture
 def tts() -> Any:
     """Fake TTS providers behind the in-memory store (no network, no cost)."""
-    adapter = FakeTTSAdapter(name="elevenlabs")
-    service = memory_service(adapters={"elevenlabs": adapter})
+    adapter = FakeTTSAdapter(name="openai")
+    service = memory_service(adapters={"openai": adapter})
     set_service(service)
     yield adapter, service
     set_service(None)
@@ -1089,7 +1089,7 @@ async def test_audio_is_cache_aware(session, tts) -> None:
 async def test_a_failing_provider_raises_a_word_audio_error(session, tts) -> None:
     adapter, service = tts
     word = await seed_word(session, "ship", "navio", audio=False)
-    adapter.queue_failure(TTSProviderError("elevenlabs", "provider down"))
+    adapter.queue_failure(TTSProviderError("openai", "provider down"))
     with pytest.raises(word_audio.WordAudioError):
         await word_audio.generate_word_audio(session, word, service=service)
 

@@ -4,94 +4,128 @@ fx_brl_per_usd: 5.57          # rationale: PTAX venda 5,5686 em 01/12/2026 e 5,5
 profiles:
   voice_fast:
     provider: openrouter
-    model: google/gemini-3.1-flash-lite          # rationale: id confirmado no catálogo OpenRouter (1.048.576 ctx); sem mudança.
-    alt: [anthropic/claude-haiku-5.5]            # rationale: id confirmado; US$ 0,10/0,50 é MAIS BARATO que o primário — candidato a promover, decidir por eval de qualidade, não por preço.
+    model: anthropic/claude-haiku-5.5            # rationale: TROCA de google/gemini-3.1-flash-lite → claude-haiku-5.5 (dossier Q4): é o modelo mais rápido do catálogo e o mais barato que ainda segue o prompt anti-bajulação; US$ 0,10/0,50.
+    alt: [anthropic/claude-sonnet-5.5]           # rationale: promoção do antigo primário a alternativa de qualidade; US$ 2,00/10,00 (o gemini-3.1-pro, US$ 2/12, sai do conjunto — a decisão §0.1 fixa Claude como família de texto do OpenRouter).
     params: {provider: {preferred_max_latency: {p90: 1.2}}, session_sticky: true}
-    # rationale: inalterado na forma, mas o valor de p90 é em SEGUNDOS e é só preferência (não bloqueia), e
+    # rationale: inalterado na forma; `p90` é em SEGUNDOS e é só preferência (não bloqueia) e
     #            `session_sticky` é realizado pelo campo de request `session_id` do OpenRouter (máx. 256 chars).
-    cost_usd_per_1m: {in: 0.25, out: 1.50, cache_read: 0.025}
-    # rationale: preço real 0,25/1,50 (era 0,45/2,70) + cache-read 0,025; o custo estimado do K2 estava ~44% alto.
+    cost_usd_per_1m: {in: 0.10, out: 0.50, cache_read: 0.01}
+    # rationale: preços oficiais do claude-haiku-5.5 (dossier Q4); `cache_read` é estimado a 10% do input
+    #            porque a OpenRouter não publica o desconto por modelo — medir em §R4 e corrigir aqui.
   voice_nuance:
     provider: openrouter
-    model: anthropic/claude-sonnet-5.5           # rationale: TROCA de claude-sonnet-4.6 → 5.5. Existe, é mais novo e mais barato: US$ 2,00/10,00/0,10 vs 3,00/15,00/0,30. Critério da T0.1 cumprido.
-    alt: [anthropic/claude-sonnet-4.6]           # rationale: mantém o 4.6 como alternativa (id existe e preço confere com o ROADMAP: 3,00/15,00/0,30). Descartar a comparação implícita com "claude-sonnet-5.5" como algo futuro: ele já existe.
+    model: anthropic/claude-sonnet-5.5           # rationale: mantém o primário de nuance (US$ 2,00/10,00/0,10); sem mudança.
+    alt: [anthropic/claude-fable-5.2]            # rationale: TROCA do claude-sonnet-4.6 → fable-5.2 como alternativa "nuance máxima": o 4.6 (3,00/15,00/0,30) é mais caro que o 5.5 e o fable-5.2 (8,00/40,00) já é o primário do diagnóstico.
     params: {provider: {preferred_max_latency: {p90: 1.2}}, session_sticky: true}
-    cost_usd_per_1m: {in: 2.00, out: 10.00, cache_read: 0.10}   # rationale: preços do claude-sonnet-5.5 verificados no catálogo OpenRouter.
+    cost_usd_per_1m: {in: 2.00, out: 10.00, cache_read: 0.10}   # rationale: preço oficial do claude-sonnet-5.5 (dossier Q4).
     flag: elite
   voice_openai:
     provider: openai
-    model: gpt-6.2-sol                           # rationale: id confirmado na OpenAI e no OpenRouter; sem mudança.
-    cost_usd_per_1m: {in: 2.00, out: 10.00, cache_read: 0.10}
-    # rationale: cache-read real = 0,10 (era 0,20). O 0,20 do ROADMAP é o valor do modo Fast; "Priority" foi
-    #            renomeado para "Fast" em 30/07/2026 — atualizar o comentário da linha do model.
+    model: gpt-6.2-sol                           # rationale: id confirmado na OpenAI; standard US$ 2,00/10,00; Fast mode 4,00/20,00 ("Priority" renomeado para "Fast" em 30/07/2026).
+    cost_usd_per_1m: {in: 2.00, out: 10.00, cache_read: 0.10}   # rationale: cache-read real = 0,10 (era 0,20); conferido.
   diagnostic_frontier:
     provider: openrouter
-    model: anthropic/claude-fable-5.2            # rationale: id confirmado; US$ 8,00/40,00. Sem mudança.
-    alt: [openai/gpt-6.2-astra, anthropic/claude-opus-5.5]   # rationale: ambos existem (8,00/40,00/0,40 e 4,00/20,00/0,20). Sem mudança.
+    model: anthropic/claude-fable-5.2            # rationale: mantém o primário de diagnóstico (US$ 8,00/40,00); conferido.
+    alt: [openai/gpt-6.2-astra, anthropic/claude-opus-5.5]   # rationale: ambos existem (8,00/40,00/0,40 e 4,00/20,00/0,20); o gpt-6.2-astra é o passe cruzado para sair do cluster Anthropic.
     params: {response_format: json_schema, provider: {require_parameters: true}}
-    # rationale: `json_schema` e `structured_outputs` confirmados no OpenAPI do OpenRouter e nos
-    #            supported_parameters dos três modelos; `require_parameters` é booleano real (default false).
+    # rationale: `json_schema`/`structured_outputs` e `require_parameters` conferidos no OpenAPI e nos
+    #            supported_parameters dos três modelos; só provedores que cumprem o schema respondem.
     cost_usd_per_1m: {in: 8.00, out: 40.00, cache_read: 0.20}   # rationale: cache-read real = 0,20 (era 0,40).
+  stt_stream:
+    provider: openai
+    model: gpt-live-transcribe                   # rationale: TROCA de deepgram/flux-general-en → gpt-live-transcribe: o streaming passa a ser da OpenAI (decisão §0.1 remove a Deepgram do runtime); o worker legacy só lê este perfil e o Modo B usa o próprio Realtime.
+    cost_usd_per_min: 0.0045                     # rationale: o gpt-live-transcribe não tem preço publicado separado; usa-se o preço oficial da transcrição OpenAI (US$ 0,0045/min, dossier S5) como estimativa conservadora — medir em §R4.
+  stt_verbatim:
+    provider: openai
+    model: gpt-transcribe                        # rationale: TROCA de assemblyai-stt-3-7 → gpt-transcribe (US$ 0,0045/min): único STT de ficheiro da OpenAI e a decisão §0.1 remove a AssemblyAI. Devolve texto, NÃO devolve timestamps por palavra (dossier Q2/S7).
+    params:
+      prompt_preset: verbatim_fidelity           # rationale: nome do preset do cookbook "verbatim fidelity" (dossier Q2/S7); o texto canónico vive em `prompt` para o código nunca o hardcodar.
+      prompt: >-
+        Transcribe verbatim. Keep every filler, false start, repetition and
+        self-correction exactly as spoken. Do not paraphrase, normalise or remove
+        disfluencies. Use the punctuation the speaker's intonation implies.
+      timing_model: whisper-1                    # rationale: ÚNICO caminho OpenAI para timestamps por palavra/segmento (verbose_json + timestamp_granularities[], dossier Q2/S7); desligado em 26/02/2027.
+      timing_until: "2027-02-26"                 # rationale: data de shutdown do whisper-1 (dossier S9). Depois dela o worker devolve `words=None` e MLR/pausas internas ficam NÃO MEDIDAS (nunca inventar).
+      response_format: json                      # rationale: o gpt-transcribe só devolve `text`; o verbose_json é exclusivo da segunda passagem whisper-1.
+    cost_usd_per_min: 0.0045                     # rationale: preço oficial do gpt-transcribe (dossier S5); a segunda passagem whisper-1 usa o mesmo preço por minuto (não publicado separadamente) — estimativa a medir em §R4.
   realtime:
     provider: openai
-    model: gpt-realtime-2.1                      # rationale: id confirmado; é o substituto oficial de gpt-realtime (que desliga em 2027-01-20). Não existe via OpenRouter — confirmado (nenhum id *realtime* no catálogo).
-    params: {turn_detection: {type: semantic_vad, eagerness: auto}}
-    # rationale: a forma canônica hoje é session.audio.input.turn_detection (não session.turn_detection);
-    #            eagerness aceita low/high, default auto. `conversation: "none"` NÃO é parâmetro de sessão:
-    #            vive em response.create → response.conversation (resposta out-of-band). Não mover para cá.
-    cost_usd_per_1m_audio: {in: 32.00, out: 64.00}   # rationale: conferido na tabela oficial (áudio 32/64/0,40 cached). Sem mudança.
+    model: gpt-live-1.1                          # rationale: TROCA de gpt-realtime-2.1 → gpt-live-1.1: é a via full-duplex recomendada pela OpenAI (v1/live/sessions, turn-taking 0,798 s vs 1,41 s, dossier Q1/A1); não existe via OpenRouter.
+    api: live                                    # rationale: chave nova do §3.6 consumida pelo voice-engine; `api: realtime` no fallback mantém o pipeline T4.1 intacto até à consolidação.
+    alt: [{model: gpt-realtime-2.1, api: realtime}]   # rationale: fallback de runtime se o handshake /live/sessions falhar; formato de MAPA porque a API muda sem mudar de provedor (o worker lê `api`).
+    params:
+      turn_detection: {type: semantic_vad, eagerness: auto}
+      # rationale: forma canónica session.audio.input.turn_detection (não session.turn_detection); eagerness aceita low/high, default auto. É também o VAD §R1 do fallback Realtime — os testes da T4.1 constroem o perfil a partir daqui.
+      voices: {tutor: halo, alt: vesper}         # rationale: vozes do GPT-Live (dossier Q1); o pipeline live omite a voz quando o perfil não a declara.
+    cost_usd_per_min_audio: {in: 0.05, out: 0.02}   # rationale: preço oficial do GPT-Live por minuto ativo (US$ 0,05 in / 0,02 out, dossier S5/S28); NÃO é por token como o Realtime (32/64 por 1M de tokens de áudio).
     flag: elite
   embeddings:
     provider: openai
-    model: text-embedding-3-small                # rationale: confirmado; vetor de 1536 dims, compatível com vector(1536). ADR-010 confirmada.
-  stt_stream:
-    provider: deepgram
-    model: flux-general-en                       # rationale: TROCA de `flux` → `flux-general-en`. Não existe modelo chamado só `flux`; os ids reais são flux-general-en e flux-general-multi.
-    alt: [elevenlabs/scribe-v3-live, speechmatics/melia-1, deepgram/nova-3]
-    # rationale: REMOVIDOS `assemblyai/universal-3.6-pro` (não existe; os modelos AssemblyAI são assemblyai-stt-3-7
-    #            e universal-2) e `nari/qwen3-asr-fast` (nenhum id de ASR/whisper/transcribe nos 469 modelos do
-    #            OpenRouter). Entram alternativas verificadas: Scribe v3 Live, melia-1 e nova-3.
-    cost_usd_per_min: 0.0065                     # rationale: preço real do Flux STT English = 0,0065/min (0,0077 é o preço anterior, ainda exibido riscado).
-  stt_verbatim:
-    provider: assemblyai
-    model: assemblyai-stt-3-7                    # rationale: TROCA de `assemblyai-stt-3.7` → `assemblyai-stt-3-7` (hífen, não ponto); é o default de contas novas desde 17/11/2026.
-    params: {disfluencies: true, format_text: false}
-    # rationale: ambos os parâmetros existem, mas `disfluencies` JÁ é default true neste modelo — enviar explícito
-    #            para não depender do default; `format_text: false` é válido (default true).
-    alt: [speechmatics/melia-1]                  # rationale: melia-1 confirmado em Batch e Realtime. Sem mudança.
-    cost_usd_per_hour: 0.21                      # rationale: conferido. Sem mudança.
+    model: text-embedding-3-large                # rationale: TROCA de text-embedding-3-small → 3-large com dimensions=1536: melhor recall no MESMO índice pgvector(1536) (dossier Q6/S29); o default 3072 não cabe no índice atual.
+    params: {dimensions: 1536}                   # rationale: une o preço do 3-large ao contrato do vector(1536) da ADR-010; um único modelo por índice.
+    cost_usd_per_1m: {in: 0.13}                  # rationale: preço oficial US$ 0,13/1M tokens (dossier Q6/S29); embeddings não têm tokens de saída, por isso `out` fica omitido.
   tts_reference:
-    provider: cartesia
-    model: sonic-3.6                             # rationale: id confirmado (GA, 44 idiomas). Sem mudança.
-    params: {speeds: [0.75, 1.0, 1.15]}          # rationale: inalterado.
-    alt: [elevenlabs/eleven_v4_turbo]            # rationale: TROCA do rótulo `v4-turbo` → id real `eleven_v4_turbo` (o ROADMAP usava o nome de marketing).
-    cost_usd_per_1m_chars: [37, 50]              # rationale: NÃO VERIFICÁVEL — a Cartesia só publica planos por créditos; manter como estimativa e medir em §R4 (não tratar como preço oficial).
+    provider: openai
+    model: gpt-4o-mini-tts                       # rationale: TROCA de cartesia/sonic-3.6 → gpt-4o-mini-tts em /audio/speech (dossier Q3/S10): 13 vozes, `instructions` até 4096 chars, `speed` 0,25–4,0. DEPRECIADO — shutdown em 2027-01-06; o caminho substituto é o `alt` via Realtime.
+    api: speech                                  # rationale: chave nova do §3.6 que distingue `/audio/speech` (esta release) da sessão Realtime (não implementada nesta release).
+    params:
+      voice: ballad                              # rationale: `params.voice` fixa a voz de referência do card; o default do projeto é en-GB (AGENTS.md), por isso a voz marcada `uk` no `tts_hvpt`.
+      accent: uk
+      voices:
+        - {id: ballad, accent: uk, label: "Ballad (UK)"}
+        - {id: onyx, accent: us, label: "Onyx (US)"}
+      # rationale: DUAS vozes porque o episódio diário (T7.4) lê um diálogo de dois
+      #            falantes (`synthesize_lines(voices_required=2)`); o card continua a
+      #            usar a voz `uk` (params.voice + params.accent).
+      speeds: [0.75, 1.0, 1.15]                  # rationale: inalterado (T3.4: mesma voz em 0,75x/1,0x/1,15x; o estúdio de takes lê daqui).
+    alt: [{model: gpt-realtime-2.1-mini, api: realtime}]
+    # rationale: o substituto nomeado do gpt-4o-mini-tts (dossier Q3/S11) só existe via sessão Realtime
+    #            (PCM16 24 kHz, vozes marin/cedar); o /audio/speech não o aceita. O worker devolve
+    #            `TTSEngineUnavailable` com a nota de migração em vez de tentar o endpoint errado.
+    cost_usd_per_min: 0.015                      # rationale: preço oficial do gpt-4o-mini-tts (~US$ 0,015/min de áudio, dossier Q3/S10).
+    cost_usd_per_1m_chars: [15, 25]              # rationale: a OpenAI só publica o preço por MINUTO; o ledger do T3.4 é por caractere. 1 min ≈ 1.000 caracteres a ~150 wpm ⇒ US$ 15/1M; a faixa [15, 25] cobre fala mais lenta — estimativa a substituir quando houver medição (§R4).
   tts_hvpt:
-    provider: elevenlabs
-    model: eleven_v4_turbo                        # rationale: TROCA de `v4-turbo` → `eleven_v4_turbo` (~100 ms). `eleven_v4` é o irmão de maior qualidade/latência.
-    params: {min_voices: 4, accents: [us, uk, au, in]}   # rationale: inalterado.
+    provider: openai
+    model: gpt-4o-mini-tts                       # rationale: mesma voz OpenAI do tts_reference.
+    api: speech
+    params:
+      min_voices: 4                              # rationale: critério do T6.4 (HVPT com ≥ 4 vozes).
+      accents: [us, uk, au, in]
+      # rationale: os 4 acentos NATIVOS US/UK/AU/IN não estão documentados pela OpenAI (dossier Q3); o
+      #            acento é pedido por `instructions` (best-effort) e validado por QA humano no §R4.
+      accent_instructions:
+        us: Speak with a General American accent.
+        uk: Speak with a standard British (Received Pronunciation) accent.
+        au: Speak with an Australian accent.
+        in: Speak with an Indian English accent.
+      voices:
+        - {id: alloy, accent: us, label: "Alloy (US)"}
+        - {id: ballad, accent: uk, label: "Ballad (UK)"}
+        - {id: coral, accent: au, label: "Coral (AU)"}
+        - {id: sage, accent: in, label: "Sage (IN)"}
+      # rationale: as 4 vozes vêm da lista documentada de 13 (dossier Q3/S10); o mapeamento US/UK/AU/IN
+      #            é best-effort nosso (a OpenAI não declara acento nativo por voz), por isso o
+      #            `instruction` é obrigatório e não há promessa de acento nativo.
   capt_primary:
-    provider: azure-speech
-    region: brazilsouth                          # rationale: brazilsouth é região válida do Speech. Sem mudança.
-    params: {granularity: phoneme, phoneme_alphabet: IPA, prosody: true, miscue: true, nbest_phonemes: 5, prosody_locale: en-US}
-    # rationale: EnableProsodyAssessment/NBestPhonemes(5)/miscue confirmados; a prosódia existe SÓ em en-US e o
-    #            padrão do projeto é en-GB → `prosody_locale: en-US` torna o conflito explícito (ver §R1 item 4).
-    #            Corrigir também a premissa "prosódia só via SDK": o REST de áudio curto aceita o header.
-    cost_usd_per_hour: {base: 1.00, prosody: 0.30}   # rationale: estrutura confirmada (prosody é "enhanced add-on" por hora), mas os VALORES não são verificáveis na página (renderizada por JS) nem na Retail Prices API.
-    free_hours_per_month: 5                      # rationale: confirmado no tier F0. Sem mudança.
+    provider: none
+    enabled: false
+    # rationale: nenhum dos dois provedores (OpenAI/OpenRouter) tem avaliação de pronúncia acústica
+    #            (dossier Q7/A3) e a decisão §0.5 desliga o CAPT por configuração: o worker não publica
+    #            `utterance.capt_ready` e a pronúncia fica NÃO MEDIDA (nunca uma nota inventada).
+    #            O código Azure fica no repositório para forks que voltem a ligar o perfil.
   capt_cefr:
-    provider: speechace
-    model: v9                                    # rationale: NÃO VERIFICÁVEL em 01/12/2026 (host inacessível). Manter com flag e tratar T5.2 como bloqueada até haver conta/doc.
-    params: {include_fluency: 1, include_intonation: 1}   # rationale: não verificável (nem `score/speech` nem `cefr_score` puderam ser checados).
-    cost_usd_per_month: 125                      # rationale: não verificável (página de preços inacessível).
-    flag: ultra
+    provider: none
+    enabled: false
+    # rationale: o Speechace era o passe `ultra` opcional; sai do runtime pela mesma razão do capt_primary (§0.5). Código mantido para forks.
   capt_local:
-    provider: local
-    model: speakoach-wav2vec2-ctc-gop            # rationale: confirmado no código do SpeaKoach (speakcoach/pronunciation/{phoneme_model,gop,align}.py). Sem mudança.
-    alt: [openpronounce]                         # rationale: repo renomeado para OpenPronounce/OpenPronounce (AGPL-3.0, ativo) — atualizar o link em §2.2.
-    flag: capt_local
+    provider: none
+    enabled: false
+    # rationale: o CAPT local (SpeaKoach/wav2vec2) exigia o serviço `capt-local`; fica fora do runtime por decisão §0.5 e o código é mantido para forks.
   lexicon:
     provider: local
     model: cmudict+wordfreq                      # rationale: licenças resolvidas — CMUdict BSD-2-Clause; wordfreq Apache-2.0 (código) e dados com NOTICE próprio. Atribuição tem de cobrir os dois.
     alt: [diagnostic_frontier]                   # rationale: inalterado.
-forbidden_models: [tts-1, tts-1-hd, gpt-4o-mini-tts, whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize]
+forbidden_models: [tts-1, tts-1-hd, gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize]
+# rationale: a lista de modelos proibidos perde `gpt-4o-mini-tts` e `whisper-1` porque passam a ser o
+#            caminho DOCUMENTADO desta release (TTS primário e timing por palavra), com data de shutdown
+#            no calendário de deprecação (06/01/2027 e 26/02/2027). Os restantes continuam proibidos.

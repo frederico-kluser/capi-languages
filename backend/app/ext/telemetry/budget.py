@@ -313,10 +313,18 @@ def _flag_enabled(flag: str, budget_profile: str) -> bool:
 
 
 def provider_enabled(provider_kind: str, profile: str | None = None) -> bool:
-    """Is this provider kind switched on by the given budget profile?"""
+    """Is this provider kind switched on by the given budget profile?
+
+    A profile that ``providers.yaml`` disables (``provider: none`` /
+    ``enabled: false`` — the CAPT engines after plan BYOK §0.5) is off for every
+    budget profile: the flag can no longer switch on a provider the app does not
+    run at all.
+    """
     specs = matching_profiles(provider_kind)
     if not specs:
         return True
+    if not any(ext_config.profile_enabled(spec) for _, spec in specs):
+        return False
     budget_profile = profile or ext_config.active_profile()
     for _, spec in specs:
         flag = spec.get("flag")

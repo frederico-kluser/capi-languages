@@ -99,16 +99,20 @@ class TTSStore(Protocol):
     async def aclose(self) -> None: ...
 
 
-def cache_key(text: str, voice: str, speed: float, model: str) -> str:
-    """``sha256(text, voice, speed, model)`` as required by T3.4.
+def cache_key(text: str, voice: str, speed: float, model: str, *, provider: str = "") -> str:
+    """``sha256(text, voice, speed, model, provider)`` as required by T3.4.
 
-    The four fields are hashed as one canonical JSON object (sorted keys, no
+    The fields are hashed as one canonical JSON object (sorted keys, no
     whitespace) so no delimiter can be forged into a collision, and the speed is
-    normalised to four decimals so ``1`` and ``1.0`` are the same tempo.
+    normalised to four decimals so ``1`` and ``1.0`` are the same tempo.  The
+    provider belongs to the identity because two providers may share a voice id
+    and a model name: a clip synthesised by a fallback provider must never be
+    served as the primary one (and the plan BYOK §3 lists provider in the key).
     """
     payload = json.dumps(
         {
             "model": model,
+            "provider": provider,
             "speed": f"{float(speed):.4f}",
             "text": text,
             "voice": voice,

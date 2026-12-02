@@ -1,11 +1,19 @@
 """TTS provider adapters behind one interface (ROADMAP T3.4, §3.6).
 
-The product needs two providers:
+The runtime provider is **OpenAI** (``/v1/audio/speech``, ``gpt-4o-mini-tts``):
+one voice reads the card reference audio at 0.75x / 1.0x / 1.15x and four voices
+with best-effort accent instructions answer the high-variability phonetic
+training (HVPT) drills.  The Cartesia and ElevenLabs adapters stay in the module
+for forks that prefer them, but the canonical ``providers.yaml`` no longer routes
+to them (plan BYOK §0.1).
 
-* **Cartesia** (profile ``tts_reference``) synthesises the card reference audio
-  with a speed control, so the same voice can be heard at 0.75x / 1.0x / 1.15x;
-* **ElevenLabs** (profile ``tts_hvpt``) supplies at least four voices with
-  different accents for the high-variability phonetic training drills.
+The OpenAI path is a bridge with a deadline: ``gpt-4o-mini-tts`` on
+``/audio/speech`` is **deprecated and shuts down on 2027-01-06** (dossier Q3/S10);
+the named substitute ``gpt-realtime-2.1-mini`` only exists through a Realtime
+text-to-audio session, which this release does **not** implement.  The profile
+declares that alternative with ``api: realtime`` and the service answers a typed
+:class:`TTSEngineUnavailable` with the migration note instead of calling the wrong
+endpoint.
 
 This module knows only provider *protocol*: endpoint, authentication header,
 request body and error semantics.  Which provider and which model answer a
@@ -43,17 +51,42 @@ CARTESIA_VOICES_URL = "https://api.cartesia.ai/voices"
 CARTESIA_API_VERSION = "2026-08-14"
 ELEVENLABS_TTS_URL = "https://api.elevenlabs.io/v1/text-to-speech"
 ELEVENLABS_VOICES_URL = "https://api.elevenlabs.io/v1/voices"
+OPENAI_SPEECH_PATH = "audio/speech"
 
 MP3_SAMPLE_RATE = 44_100
 MP3_BIT_RATE = 128_000
 ELEVENLABS_MP3_FORMAT = "mp3_44100_128"
 ELEVENLABS_PCM_FORMAT = "pcm_16000"
 
+#: Voices documented for ``gpt-4o-mini-tts`` on ``/v1/audio/speech`` (dossier
+#: Q3/S10: 13 voices).  The canonical profile pins the ones it uses; this tuple
+#: validates those pins and is the fallback catalogue of the adapter.
+OPENAI_TTS_VOICES: tuple[str, ...] = (
+    "alloy",
+    "ash",
+    "ballad",
+    "coral",
+    "echo",
+    "fable",
+    "nova",
+    "onyx",
+    "sage",
+    "shimmer",
+    "verse",
+    "marin",
+    "cedar",
+)
+
+#: ``/audio/speech`` accepts at most 4096 input characters per request.
+OPENAI_MAX_INPUT_CHARS = 4096
+
 #: Speed ranges the providers document; a fallback provider outside the range is
 #: skipped instead of silently altering the requested tempo.
 _SPEED_RANGES: dict[str, tuple[float, float]] = {
     "cartesia": (0.6, 1.5),
     "elevenlabs": (0.7, 1.2),
+    #: ``gpt-4o-mini-tts`` documents ``speed`` 0.25–4.0 (dossier Q3).
+    "openai": (0.25, 4.0),
 }
 
 #: Provider label -> canonical accent key used by ``providers.yaml`` params.
@@ -99,10 +132,13 @@ class SynthesisResult:
 
 @dataclass(frozen=True, slots=True)
 class ProviderTarget:
-    """One entry of a profile chain: the provider and the model it must use."""
+    """One entry of a profile chain: the provider, its model and the API it uses."""
 
     provider: str
     model: str
+    #: ``speech`` (``/audio/speech``) or ``realtime`` (a Realtime session).  The
+    #: service never calls a target whose API this release does not implement.
+    api: str = "speech"
 
 
 @dataclass(frozen=True, slots=True)
@@ -149,6 +185,32 @@ class TTSProviderUnavailableError(TTSProviderError):
         self, provider: str, message: str, *, status_code: int | None = None
     ) -> None:
         super().__init__(provider, message, status_code=status_code, retryable=True)
+
+
+class TTSEngineUnavailable(TTSError):
+    """The profile points at a TTS engine this release does not implement.
+
+    The canonical substitute of ``gpt-4o-mini-tts`` (``gpt-realtime-2.1-mini``,
+    shutdown 2027-01-06 of the deprecated endpoint) only exists through a Realtime
+    text-to-audio session; until that path lands, the worker answers this typed
+    error with the migration note instead of pretending the clip exists.
+    """
+
+    def __init__(self, profile: str, target: ProviderTarget) -> None:
+        migration = (
+            "o TTS da OpenAI em /audio/speech (gpt-4o-mini-tts) desliga em "
+            "2027-01-06 e o substituto gpt-realtime-2.1-mini só existe numa sessão "
+            "Realtime (PCM16 24 kHz); migrar o TTS para o caminho Realtime — esta "
+            "release não o implementa (plano BYOK §0.4, dossier Q3/S10/S11)"
+        )
+        super().__init__(
+            f"TTS engine {target.api!r} of profile {profile!r} is not implemented: "
+            f"{migration}"
+        )
+        self.profile = profile
+        self.provider = target.provider
+        self.model = target.model
+        self.api = target.api
 
 
 class TTSAllProvidersFailed(TTSError):
@@ -206,20 +268,35 @@ def profile_params(profile: str) -> dict[str, Any]:
 def provider_chain(profile: str) -> list[ProviderTarget]:
     """Providers to try, in configuration order: ``provider`` then every ``alt``.
 
-    ``alt`` entries are written ``provider/model`` in ``providers.yaml``; an entry
-    without a model inherits the primary model.
+    ``alt`` entries are written ``provider/model`` **or** as a mapping
+    (``{model: ..., api: realtime}``) in ``providers.yaml``; an entry without a
+    provider inherits the primary provider and an entry without a model inherits
+    the primary model.  The mapping form exists because the TTS substitute keeps
+    the provider (OpenAI) and changes the *API* — see :class:`TTSEngineUnavailable`.
     """
     spec = profile_spec(profile)
     primary = ProviderTarget(
         provider=str(spec.get("provider", "")).lower(),
         model=str(spec.get("model", "")),
+        api=str(spec.get("api") or "speech").strip().lower(),
     )
     if not primary.provider or not primary.model:
         raise TTSConfigurationError(f"profile {profile!r} has no provider/model")
+    if primary.provider == "none":
+        raise TTSConfigurationError(
+            f"profile {profile!r} is disabled (provider: none) in config/providers.yaml"
+        )
     chain = [primary]
     alternatives = spec.get("alt")
     if isinstance(alternatives, Sequence) and not isinstance(alternatives, (str, bytes)):
         for alternative in alternatives:
+            if isinstance(alternative, Mapping):
+                provider = str(alternative.get("provider") or primary.provider).strip().lower()
+                model = str(alternative.get("model") or primary.model).strip()
+                api = str(alternative.get("api") or "speech").strip().lower()
+                if provider and model:
+                    chain.append(ProviderTarget(provider=provider, model=model, api=api))
+                continue
             provider, _, model = str(alternative).partition("/")
             provider = provider.strip().lower()
             if not provider:
@@ -566,6 +643,127 @@ class ElevenLabsAdapter(_HttpAdapter):
         return select_voices(self._catalog, accents=accents, minimum=minimum)
 
 
+class OpenAIAdapter(_HttpAdapter):
+    """``tts_reference``/``tts_hvpt`` adapter: OpenAI ``POST /audio/speech``.
+
+    Endpoint, authentication and error semantics live here; the *model*, the
+    voice ids and the accent instructions come from ``config/providers.yaml``
+    (§3.6) — a profile whose ``params.voices`` is pinned never has to ask the
+    provider for a catalogue, because OpenAI has no public ``/voices`` endpoint.
+    ``synthesize`` sends ``response_format: mp3`` (the only container the API
+    serves), ``speed`` and, when the profile declares an accent instruction for
+    the voice, ``instructions`` (best-effort pronunciation guidance: the provider
+    documents no native accent per voice, dossier Q3).
+
+    ``pcm16`` (the ADR-006 WAV audit format) is refused with a typed configuration
+    error: ``/audio/speech`` returns 24 kHz PCM, and adding a resampler is not
+    part of this release; every production caller stores MP3.
+    """
+
+    name = "openai"
+
+    def __init__(
+        self,
+        api_key: str,
+        *,
+        base_url: str = "",
+        timeout_s: float | None = None,
+        transport: httpx.AsyncBaseTransport | None = None,
+        tts_url: str | None = None,
+        voices: Sequence[Voice] | None = None,
+        accent_instructions: Mapping[str, str] | None = None,
+    ) -> None:
+        super().__init__(api_key=api_key, timeout_s=timeout_s, transport=transport)
+        configured_base = str(base_url or get_settings().OPENAI_BASE_URL or "").rstrip("/")
+        self._tts_url = tts_url or (
+            f"{configured_base}/{OPENAI_SPEECH_PATH}" if configured_base else ""
+        )
+        if not self._tts_url:
+            raise TTSConfigurationError(
+                "OPENAI_BASE_URL is empty: the OpenAI TTS adapter needs its endpoint"
+            )
+        self._catalog = _validate_openai_voices(
+            voices if voices is not None else _documented_openai_voices()
+        )
+        self._instructions = {
+            str(accent).strip().lower(): str(text).strip()
+            for accent, text in (accent_instructions or {}).items()
+            if str(accent).strip() and str(text).strip()
+        }
+        self._accent_by_voice = {voice.id: voice.accent for voice in self._catalog
+        }
+
+    def _headers(self, *, accept: str = "audio/*") -> dict[str, str]:
+        return {
+            "Authorization": f"Bearer {self._api_key}",
+            "Content-Type": "application/json",
+            "Accept": accept,
+        }
+
+    def _instruction_for(self, voice: str) -> str:
+        """Accent instruction of *voice*, when the profile declares one."""
+        accent = self._accent_by_voice.get(voice, "")
+        return self._instructions.get(accent, "") if accent else ""
+
+    async def synthesize(
+        self,
+        text: str,
+        *,
+        voice: str,
+        speed: float,
+        model: str,
+        fmt: AudioFormat = "mp3",
+    ) -> SynthesisResult:
+        if fmt != "mp3":
+            raise TTSConfigurationError(
+                "OpenAI /audio/speech returns 24 kHz audio and this release has no "
+                "resampler: the ADR-006 WAV (PCM16 16 kHz) path is not available on "
+                "the OpenAI provider; store MP3"
+            )
+        if len(text) > OPENAI_MAX_INPUT_CHARS:
+            raise TTSConfigurationError(
+                f"OpenAI /audio/speech accepts at most {OPENAI_MAX_INPUT_CHARS} "
+                f"characters per request, got {len(text)}"
+            )
+        if voice not in self._accent_by_voice:
+            raise TTSConfigurationError(
+                f"voice {voice!r} is not in the configured OpenAI catalogue "
+                f"({sorted(self._accent_by_voice)}); pin it in providers.yaml params.voices"
+            )
+        body: dict[str, Any] = {
+            "model": model,
+            "input": text,
+            "voice": voice,
+            "response_format": "mp3",
+            "speed": float(speed),
+        }
+        instruction = self._instruction_for(voice)
+        if instruction:
+            body["instructions"] = instruction
+        started = time.perf_counter()
+        response = await self._request(
+            "POST", self._tts_url, headers=self._headers(), json=body
+        )
+        audio = response.content
+        if not audio:
+            raise TTSProviderError(self.name, "empty audio response", retryable=False)
+        return SynthesisResult(
+            audio=audio,
+            format=fmt,
+            provider=self.name,
+            model=model,
+            voice=voice,
+            speed=float(speed),
+            characters=len(text),
+            latency_ms=_elapsed_ms(started),
+        )
+
+    async def voices(
+        self, *, accents: Sequence[str] = (), minimum: int = 1
+    ) -> list[Voice]:
+        return select_voices(self._catalog, accents=accents, minimum=minimum)
+
+
 class FakeTTSAdapter:
     """Deterministic adapter for tests and offline development (ROADMAP T3.4).
 
@@ -651,9 +849,23 @@ def fake_voice_catalog() -> list[Voice]:
 def build_adapters(
     *, transport: httpx.AsyncBaseTransport | None = None
 ) -> dict[str, TTSAdapter]:
-    """Adapters for the providers whose key is configured (keys stay server-side)."""
+    """Adapters for the providers whose key is configured (keys stay server-side).
+
+    OpenAI is the runtime provider and its key is resolved through the BYOK
+    module (database row over environment); Cartesia and ElevenLabs stay for
+    forks that re-enable their profiles in ``providers.yaml``.
+    """
     settings = get_settings()
     adapters: dict[str, TTSAdapter] = {}
+    openai_key = openai_effective_key(settings)
+    if openai_key:
+        adapters["openai"] = OpenAIAdapter(
+            openai_key,
+            base_url=settings.OPENAI_BASE_URL,
+            transport=transport,
+            voices=openai_voice_catalog(),
+            accent_instructions=openai_accent_instructions(),
+        )
     if settings.CARTESIA_API_KEY:
         adapters["cartesia"] = CartesiaAdapter(settings.CARTESIA_API_KEY, transport=transport)
     if settings.ELEVENLABS_API_KEY:
@@ -661,6 +873,84 @@ def build_adapters(
             settings.ELEVENLABS_API_KEY, transport=transport
         )
     return adapters
+
+
+def openai_effective_key(settings: Any | None = None) -> str:
+    """Clear-text OpenAI key of the TTS runtime: BYOK database row, else env.
+
+    The TTS service is synchronous at construction time, so the cache/env variant
+    of :mod:`app.ext.providers.keys` is the right seam (the async worker resolves
+    the database row first).  An unavailable BYOK module degrades to the
+    environment.
+    """
+    resolved = settings if settings is not None else get_settings()
+    try:
+        from app.ext.providers.keys import effective_key_sync
+
+        key = str(effective_key_sync("openai") or "").strip()
+    except Exception:  # noqa: BLE001 - a broken BYOK store must not break TTS
+        key = ""
+    return key or str(getattr(resolved, "OPENAI_API_KEY", "") or "").strip()
+
+
+def openai_voice_catalog() -> list[Voice]:
+    """Voices pinned by the OpenAI profiles of ``providers.yaml`` (validated).
+
+    ``params.voices`` of ``tts_reference``/``tts_hvpt`` are the single source of
+    truth; a voice that repeats keeps the first declaration (the reference profile
+    wins, which is where the card voice is pinned).  The result is validated
+    against the 13 documented voices so a typo fails fast instead of at request
+    time.
+    """
+    voices: list[Voice] = []
+    seen: set[str] = set()
+    for profile in ("tts_reference", "tts_hvpt"):
+        try:
+            configured = pinned_voices(profile)
+        except (TTSConfigurationError, config.ConfigError):
+            continue
+        for voice in configured:
+            if voice.id in seen:
+                continue
+            seen.add(voice.id)
+            voices.append(voice)
+    return _validate_openai_voices(voices) if voices else _documented_openai_voices()
+
+
+def openai_accent_instructions() -> dict[str, str]:
+    """``tts_hvpt.params.accent_instructions`` (accent key -> instruction text).
+
+    ``gpt-4o-mini-tts`` does not document native accents, so the drills ask for
+    them through ``instructions`` — best-effort, validated by human QA (§R4).
+    """
+    try:
+        raw = profile_params("tts_hvpt").get("accent_instructions")
+    except (TTSConfigurationError, config.ConfigError):
+        return {}
+    if not isinstance(raw, Mapping):
+        return {}
+    return {
+        str(accent).strip().lower(): str(text).strip()
+        for accent, text in raw.items()
+        if str(accent).strip() and str(text).strip()
+    }
+
+
+def _documented_openai_voices() -> list[Voice]:
+    """The 13 documented ``gpt-4o-mini-tts`` voices without an accent tag."""
+    return [Voice(id=voice_id, accent="", label=voice_id.title()) for voice_id in OPENAI_TTS_VOICES]
+
+
+def _validate_openai_voices(voices: Sequence[Voice]) -> list[Voice]:
+    """Reject a pinned voice that is not in the documented OpenAI catalogue."""
+    known = set(OPENAI_TTS_VOICES)
+    unknown = sorted({voice.id for voice in voices if voice.id not in known})
+    if unknown:
+        raise TTSConfigurationError(
+            f"providers.yaml pins OpenAI voices that /audio/speech does not document: "
+            f"{unknown}; known voices: {list(OPENAI_TTS_VOICES)}"
+        )
+    return list(voices)
 
 
 def _cartesia_output_format(fmt: AudioFormat) -> dict[str, str | int]:
@@ -733,15 +1023,20 @@ __all__ = [
     "CARTESIA_VOICES_URL",
     "ELEVENLABS_TTS_URL",
     "ELEVENLABS_VOICES_URL",
+    "OPENAI_MAX_INPUT_CHARS",
+    "OPENAI_SPEECH_PATH",
+    "OPENAI_TTS_VOICES",
     "CartesiaAdapter",
     "ElevenLabsAdapter",
     "FakeTTSAdapter",
+    "OpenAIAdapter",
     "ProviderTarget",
     "SynthesisResult",
     "SynthCall",
     "TTSAdapter",
     "TTSAllProvidersFailed",
     "TTSConfigurationError",
+    "TTSEngineUnavailable",
     "TTSError",
     "TTSProviderError",
     "TTSProviderUnavailableError",
@@ -751,6 +1046,9 @@ __all__ = [
     "build_adapters",
     "char_price_usd_per_million",
     "fake_voice_catalog",
+    "openai_accent_instructions",
+    "openai_effective_key",
+    "openai_voice_catalog",
     "pinned_voices",
     "profile_params",
     "profile_spec",

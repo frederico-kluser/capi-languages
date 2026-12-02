@@ -66,6 +66,7 @@ from app.ext.tts.providers import (
     TTSAdapter,
     TTSAllProvidersFailed,
     TTSConfigurationError,
+    TTSEngineUnavailable,
     TTSError,
     TTSProviderError,
     Voice,
@@ -242,8 +243,8 @@ class _Job:
     fmt: AudioFormat
     key: str
 
-    def identity(self, voice: str, model: str) -> str:
-        return cache_key(self.text, voice, self.speed, model)
+    def identity(self, voice: str, model: str, provider: str) -> str:
+        return cache_key(self.text, voice, self.speed, model, provider=provider)
 
 
 @dataclass(slots=True)
@@ -290,6 +291,18 @@ class TTSService:
     # -- provider/voice resolution ----------------------------------------
     def _adapter(self, provider: str) -> TTSAdapter | None:
         return self._adapters.get(provider)
+
+    @staticmethod
+    def _chain_skip(target: ProviderTarget, profile: str) -> TTSError | None:
+        """Why a chain entry cannot answer in this release (``None`` when it can).
+
+        The profile may point at the Realtime TTS engine of the deprecation
+        window; this release does not implement that API, so the entry fails with
+        :class:`TTSEngineUnavailable` instead of reaching the wrong endpoint.
+        """
+        if target.api and target.api not in {"speech", "audio/speech"}:
+            return TTSEngineUnavailable(profile, target)
+        return None
 
     def _require_adapter(self, provider: str) -> TTSAdapter:
         adapter = self._adapter(provider)
@@ -339,6 +352,10 @@ class TTSService:
         """Try the profile chain in order (``provider``, then every ``alt``)."""
         failures: list[Exception] = []
         for target in provider_chain(profile):
+            skipped = self._chain_skip(target, profile)
+            if skipped is not None:
+                failures.append(skipped)
+                continue
             adapter = self._adapter(target.provider)
             if adapter is None:
                 failures.append(
@@ -420,7 +437,9 @@ class TTSService:
     ) -> AudioEntry | None:
         """Return the cached clip, or ``None`` when it must be generated."""
         stored = await self._store.head(job.key)
-        if stored is None or stored.cache_key != job.identity(voice.id, target.model):
+        if stored is None or stored.cache_key != job.identity(
+            voice.id, target.model, target.provider
+        ):
             return None
         stats.cache_hits += 1
         url = await self._signed_url(job.key)
@@ -440,7 +459,7 @@ class TTSService:
         """Wrap PCM in WAV when needed, store the object and record the cost."""
         payload = pcm16_to_wav(result.audio) if job.fmt == "pcm16" else result.audio
         audio_format = "wav" if job.fmt == "pcm16" else "mp3"
-        identity = job.identity(voice.id, target.model)
+        identity = job.identity(voice.id, target.model, target.provider)
         await self._store.put(
             job.key,
             payload,
@@ -713,6 +732,10 @@ class TTSService:
         started = time.perf_counter()
         failures: list[Exception] = []
         for target in provider_chain(profile):
+            skipped = self._chain_skip(target, profile)
+            if skipped is not None:
+                failures.append(skipped)
+                continue
             adapter = self._adapter(target.provider)
             if adapter is None:
                 failures.append(
@@ -782,7 +805,9 @@ class TTSService:
         pending: list[tuple[ScriptLine, Voice, _Job]] = []
         for line in script:
             voice = voices[min(max(line.voice_index, 0), len(voices) - 1)]
-            identity = cache_key(line.text, voice.id, line.speed, target.model)
+            identity = cache_key(
+                line.text, voice.id, line.speed, target.model, provider=target.provider
+            )
             job = _Job(
                 index=line.index,
                 variant=LINE_REGISTER,
@@ -869,6 +894,10 @@ class TTSService:
         segment = _segment_or_draft(word_id, text)
         failures: list[Exception] = []
         for target in provider_chain(profile):
+            skipped = self._chain_skip(target, profile)
+            if skipped is not None:
+                failures.append(skipped)
+                continue
             adapter = self._adapter(target.provider)
             if adapter is None:
                 failures.append(
@@ -978,8 +1007,7 @@ def memory_service(
 ) -> TTSService:
     """In-process service for tests: fake providers + memory store (no network)."""
     defaults = {
-        "cartesia": FakeTTSAdapter(name="cartesia"),
-        "elevenlabs": FakeTTSAdapter(name="elevenlabs"),
+        "openai": FakeTTSAdapter(name="openai"),
     }
     return TTSService(
         adapters=adapters if adapters is not None else defaults,

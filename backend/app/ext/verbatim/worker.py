@@ -44,8 +44,9 @@ from app.ext.verbatim.assemblyai import (
     TranscriptResult,
     VerbatimTranscriber,
 )
-from app.ext.verbatim.errors import VerbatimError
+from app.ext.verbatim.errors import VerbatimConfigurationError, VerbatimError
 from app.ext.verbatim.metrics import FluencyMetrics, compute_metrics, words_payload
+from app.ext.verbatim.openai_transcribe import OpenAITranscriber
 from app.ext.verbatim.storage import UtteranceAudioStore, get_audio_store
 
 logger = logging.getLogger(__name__)
@@ -90,8 +91,21 @@ class VerbatimOutcome:
 
 
 def build_transcriber() -> VerbatimTranscriber:
-    """The real provider, built from the environment and ``providers.yaml``."""
-    return AssemblyAIClient.from_settings()
+    """The provider the ``stt_verbatim`` profile selects (§3.6), key included.
+
+    The canonical profile routes to OpenAI (``gpt-transcribe``); the AssemblyAI
+    client stays selectable for forks that restore that provider in the config.
+    """
+    spec = ext_config.profile(VERBATIM_PROFILE)
+    provider = str(spec.get("provider", "")).strip().lower()
+    if provider == "openai":
+        return OpenAITranscriber.from_settings()
+    if provider == "assemblyai":
+        return AssemblyAIClient.from_settings()
+    raise VerbatimConfigurationError(
+        f"{VERBATIM_PROFILE} selects provider {provider!r}; expected 'openai' or "
+        "'assemblyai' in config/providers.yaml (§3.6)"
+    )
 
 
 def _payload_ids(envelope: Envelope) -> tuple[uuid.UUID | None, str]:
@@ -146,7 +160,7 @@ async def transcribe_snapshot(
     logger.info(
         "verbatim %s: %d words in %.0f ms (provider %s)",
         snapshot.utterance_id,
-        len(result.words),
+        len(result.words or ()),
         (time.monotonic() - started) * 1000.0,
         getattr(transcriber, "provider", "assemblyai"),
     )
@@ -171,7 +185,7 @@ async def persist_verbatim(
         result.words,
         duration_ms=snapshot.audio_duration_ms or result.audio_duration_ms,
         metrics=metrics,
-        provider=getattr(transcriber, "provider", "assemblyai") if transcriber else "assemblyai",
+        provider=_provider_name(transcriber),
         model=result.model,
     )
     columns = metrics.as_columns()
@@ -205,7 +219,7 @@ async def persist_verbatim(
         model = result.model or str(ext_config.profile(VERBATIM_PROFILE).get("model", ""))
         usage_ids.append(
             await record_usage(
-                provider="assemblyai",
+                provider=_provider_name(transcriber),
                 model=model,
                 unit="audio_seconds",
                 qty=seconds,
@@ -299,7 +313,9 @@ async def handle(
     result, _audio = await transcribe_snapshot(snapshot, transcriber=provider, store=audio_store)
     latency_ms = int((time.monotonic() - started) * 1000.0)
     metrics = compute_metrics(
-        result.words, duration_ms=snapshot.audio_duration_ms or result.audio_duration_ms
+        result.words,
+        duration_ms=snapshot.audio_duration_ms or result.audio_duration_ms,
+        text=result.text,
     )
 
     updated = False
@@ -324,6 +340,18 @@ async def handle(
         usage_ids=usage_ids,
         published=True,
     )
+
+
+def _provider_name(transcriber: VerbatimTranscriber | None) -> str:
+    """Provider id of the transcriber for the ledger (config, never a constant)."""
+    if transcriber is not None:
+        return str(getattr(transcriber, "provider", "") or "openai")
+    try:
+        return str(ext_config.profile(VERBATIM_PROFILE).get("provider") or "openai")
+    except ext_config.ConfigError:
+        return "openai"
+
+
 __all__ = [
     "EVENTS",
     "GROUP",

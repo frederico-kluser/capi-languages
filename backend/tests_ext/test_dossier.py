@@ -68,6 +68,14 @@ from app.ext.integrations.dossier.render import (  # noqa: E402
 )
 from app.ext.tts.cache import MemoryTTSStore  # noqa: E402
 from app.ext.verbatim.storage import set_audio_store  # noqa: E402
+from tests_ext.conftest import install_fork_capt_flags  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def fork_capt_flags(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The dossier's acoustic findings are fork CAPT (canonical: CAPT disabled)."""
+    install_fork_capt_flags(monkeypatch)
+
 
 NOW = datetime(2026, 12, 2, 12, 0, tzinfo=UTC)
 REFERENCE = date(2026, 12, 2)

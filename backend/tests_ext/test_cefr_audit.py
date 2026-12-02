@@ -42,6 +42,13 @@ from app.ext.db.models import CefrSnapshot, ProviderUsage, Utterance, VoiceSessi
 from app.ext.events import Envelope  # noqa: E402
 from app.ext.workers.__main__ import GROUPS  # noqa: E402
 from llm_router import FakeRouter, Usage  # noqa: E402
+from tests_ext.conftest import install_fork_capt_flags  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def fork_capt_flags(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The monthly acoustic evidence is fork CAPT (canonical: CAPT disabled)."""
+    install_fork_capt_flags(monkeypatch)
 
 MONTH = date(2026, 11, 1)  # November 2026 (ends on 30 Nov)
 NOW = datetime(2026, 12, 2, 10, 0, tzinfo=UTC)  # the month is closed
