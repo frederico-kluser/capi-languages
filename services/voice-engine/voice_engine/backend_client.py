@@ -1,6 +1,6 @@
 """Client of the backend ``/internal`` API (ROADMAP T3.3, T4.2, T5.3, §3.7).
 
-Six calls, all authenticated with ``X-Service-Token``:
+Seven calls, all authenticated with ``X-Service-Token``:
 
 * ``GET  /internal/sessions/{id}/context``  → :class:`SessionContext`
 * ``POST /internal/sessions/{id}/turns``    → dialogue text + timings
@@ -11,6 +11,9 @@ Six calls, all authenticated with ``X-Service-Token``:
 * ``GET  /internal/sessions/{id}/utterances/{turn_index}`` → the T4.2 verbatim of
   one recorded turn (literal transcript + word timestamps): what the 4/3/2
   protocol reads back to compute its per-round metrics (T5.3)
+* ``GET  /internal/providers/keys`` → the effective OpenAI/OpenRouter keys the
+  backend resolved (BYOK plan §1): the worker uses them when its environment has
+  none, so a BYOK deployment does not need the key in the worker's ``.env``
 
 The HTTP client is injected (``transport=``), so the suite asserts the wire
 contract with ``httpx.MockTransport`` and never opens a socket.  Errors are
@@ -21,6 +24,8 @@ must tell "the token is wrong" (never retry) from "the backend is restarting"
 
 from __future__ import annotations
 
+import logging
+import time
 from collections.abc import Mapping, Sequence
 from typing import Any, Protocol
 
@@ -34,6 +39,27 @@ from voice_engine.errors import (
     SessionNotFound,
 )
 from voice_engine.telemetry import TurnSpans, UsageRecord
+
+logger = logging.getLogger(__name__)
+
+#: ``GET /internal/providers/keys`` (BYOK plan §1).  Only the configured providers
+#: appear; the values are secrets and are never logged or sent to the room.
+PROVIDER_KEYS_PATH = "/internal/providers/keys"
+
+#: How long a resolved key snapshot is trusted before asking the backend again.
+#: Keys rarely rotate, but a 30 s window means a rotation is picked up by the next
+#: sessions without a process restart (the same TTL the backend uses).
+PROVIDER_KEYS_CACHE_TTL_S = 30.0
+
+#: Per-process cache keyed by backend URL: one fetch serves every session of the
+#: worker while the TTL holds.  ``clear_provider_keys_cache()`` resets it for tests
+#: and for a configuration reload.
+_provider_keys_cache: dict[str, tuple[float, dict[str, str]]] = {}
+
+
+def clear_provider_keys_cache() -> None:
+    """Forget the cached provider keys (tests, or a forced reload)."""
+    _provider_keys_cache.clear()
 
 
 class VoiceBackend(Protocol):
@@ -71,6 +97,8 @@ class VoiceBackend(Protocol):
     async def get_utterance_verbatim(
         self, session_id: str, turn_index: int, *, speaker: str = "learner"
     ) -> Mapping[str, Any]: ...
+
+    async def fetch_provider_keys(self) -> Mapping[str, str]: ...
 
     async def aclose(self) -> None: ...
 
@@ -240,6 +268,37 @@ class BackendClient:
             params={"speaker": speaker},
         )
 
+    async def fetch_provider_keys(
+        self, *, cache_ttl_s: float | None = None, use_cache: bool = True
+    ) -> Mapping[str, str]:
+        """The effective provider keys (BYOK plan §1), cached per process.
+
+        The backend is the single owner of the BYOK store: it applies the
+        documented precedence (database > environment) and answers
+        ``{"keys": {"openai": "...", "openrouter": "..."}}`` — only the providers
+        that are configured.  The worker uses these values when its own environment
+        has no key, so a BYOK deployment does not need the secrets in the worker's
+        environment.  The values never leave this process: they are not logged,
+        not put in a payload and not sent to the room.
+        """
+        ttl = PROVIDER_KEYS_CACHE_TTL_S if cache_ttl_s is None else float(cache_ttl_s)
+        if use_cache and ttl > 0:
+            cached = _provider_keys_cache.get(self._base_url)
+            if cached is not None and (time.monotonic() - cached[0]) <= ttl:
+                return dict(cached[1])
+        payload = await self._request("GET", PROVIDER_KEYS_PATH)
+        raw = payload.get("keys")
+        keys: dict[str, str] = {}
+        if isinstance(raw, Mapping):
+            for name, value in raw.items():
+                text = str(value or "").strip()
+                if text:
+                    keys[str(name)] = text
+        if use_cache and ttl > 0:
+            _provider_keys_cache[self._base_url] = (time.monotonic(), dict(keys))
+        logger.debug("provider keys fetched from the backend: %s", sorted(keys))
+        return keys
+
     async def aclose(self) -> None:
         if self._client is not None and not self._closed:
             self._closed = True
@@ -247,4 +306,4 @@ class BackendClient:
             self._client = None
 
 
-__all__ = ["BackendClient", "VoiceBackend"]
+__all__ = ["BackendClient", "VoiceBackend", "clear_provider_keys_cache"]

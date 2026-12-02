@@ -3,10 +3,10 @@
 The acceptance criterion is "uses Mode B when latency matters (configurable)".
 The 4/3/2 is not a turn-by-turn conversation: the learner speaks a monologue and
 the tutor answers only between rounds, so the *only* place latency is felt is the
-feedback between rounds 1 and 2 and the time signals themselves.  Mode B
-(``gpt-realtime-2.1``, ~440 ms) makes that feedback feel immediate; Mode A
-(cascade, ~750–1000 ms) is the fallback and the default when the budget profile
-does not enable realtime.
+feedback between rounds 1 and 2 and the time signals themselves.  Mode B (the
+GPT-Live bridge, or ``gpt-realtime-2.1`` when the profile is a Realtime one)
+makes that feedback feel immediate; Mode A (cascade, ~750–1000 ms) is the fallback
+and the default when the budget profile does not enable realtime.
 
 The decision is a pure function of the session context (flags + engine column),
 the worker settings (keys) and one configurable knob, ``EP_FOUR_THREE_TWO_ENGINE``:
@@ -127,11 +127,11 @@ def plan_flow_engine(
     current = Engine.from_context(context)
     if requested is Engine.CASCADE:
         return FlowEngineDecision(requested=requested, engine=current)
-    if current is Engine.REALTIME:
-        # The room is already realtime: the rules of T4.1 decide whether it can run.
+    if current in (Engine.REALTIME, Engine.LIVE):
+        # The room is already full-duplex: the rules of T4.1 decide whether it can run.
         selection: EngineSelection = select_engine(context, settings=settings)
         reason = selection.reason
-        if selection.fallback:
+        if selection.degraded:
             logger.warning("4/3/2 asked for realtime but runs cascade: %s", reason)
         return FlowEngineDecision(
             requested=requested, engine=selection.engine, reason=reason
