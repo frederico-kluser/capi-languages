@@ -38,8 +38,10 @@ import uuid
 from dataclasses import dataclass
 from typing import Any
 
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.ext.db.models import VoiceSession
 from app.ext.db.session import session_scope
 from app.ext.events.bus import Envelope
 from app.ext.insights.errors import InsightsError
@@ -76,6 +78,9 @@ VERSION_V1 = 1
 
 #: Version of the multimodal document: verbatim + acoustic evidence (T6.3).
 VERSION_V2 = 2
+
+#: Kind of a human conversation (ROADMAP T7.5); its evidence arrives asynchronously.
+KIND_HUMAN_UPLOAD = "human_upload"
 
 
 @dataclass(frozen=True, slots=True)
@@ -146,6 +151,14 @@ async def process_session(
     :func:`app.ext.insights.postprocess.publish_result`, so an event never describes
     work that was rolled back.
     """
+    kind = await _session_kind(session, session_id)
+    if kind == KIND_HUMAN_UPLOAD:
+        logger.info(
+            "session %s is a human conversation; the v2 pipeline synthesizes it after "
+            "the ingest/audit window (T7.5)",
+            session_id,
+        )
+        return None
     evidence = await build_evidence(
         session, session_id, router=router, learner_profile=learner_profile
     )
@@ -157,6 +170,17 @@ async def process_session(
     return await _synthesize_session(
         session, evidence, router=router, audio=audio, prompt=prompt, now=now
     )
+
+
+async def _session_kind(session: AsyncSession, session_id: uuid.UUID | str) -> str | None:
+    """The ``kind`` of the session, or ``None`` when it does not exist (v1 pre-check)."""
+    try:
+        identifier = uuid.UUID(str(session_id))
+    except (TypeError, ValueError):
+        return None
+    return (
+        await session.execute(select(VoiceSession.kind).where(VoiceSession.id == identifier))
+    ).scalar_one_or_none()
 
 
 async def process_session_v2(

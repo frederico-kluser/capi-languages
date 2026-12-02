@@ -88,8 +88,22 @@ CARD_CREATED_EVENT = "card.created"
 #: ``ep.spoken_cards.source`` of a card produced by the synthesizer (§3.5).
 CARD_SOURCE = "insight"
 
+#: ``ep.spoken_cards.source`` of a card produced from a human conversation (T7.5).
+CARD_SOURCE_HUMAN = "human_session"
+
 #: How an audio provider is injected (tests pass a fake, production uses T3.4).
 AudioGenerator = Callable[[Mapping[str, Any]], Awaitable[Mapping[str, Any]]]
+
+
+def card_source(evidence: EvidenceBundle) -> str:
+    """Source tag of the cards of one synthesis (§3.5: ``insight`` vs ``human_session``).
+
+    A session created from a human conversation (``kind='human_upload'``, T7.5) is
+    reported in the graph as ``human_session`` so the dossier and the tutor can tell
+    which cards came from the real-world conversation rather than from the app's
+    tutor.
+    """
+    return CARD_SOURCE_HUMAN if evidence.kind == "human_upload" else CARD_SOURCE
 
 
 async def generate_card_audio(card: Mapping[str, Any]) -> Mapping[str, Any]:
@@ -134,9 +148,7 @@ class ApplyResult:
 def resolve_version(version: object) -> int:
     """The supported document version (1 = text only, 2 = multimodal)."""
     if isinstance(version, bool) or not isinstance(version, (int, str)):
-        raise InsightsSynthesisError(
-            f"insights version {version!r} is not an integer"
-        )
+        raise InsightsSynthesisError(f"insights version {version!r} is not an integer")
     try:
         value = int(version)
     except ValueError as error:
@@ -383,9 +395,10 @@ async def _upsert_cards(
 ) -> tuple[list[uuid.UUID], int]:
     """Upsert the cards of the session; returns their ids and how many were new."""
     session_uuid = uuid.UUID(evidence.session_id)
+    source = card_source(evidence)
     statement = select(SpokenCard).where(
         SpokenCard.user_id == evidence.user_id,
-        SpokenCard.source == CARD_SOURCE,
+        SpokenCard.source == source,
         SpokenCard.source_session_id == session_uuid,
     )
     existing = {
@@ -406,7 +419,7 @@ async def _upsert_cards(
                 id=uuid.uuid4(),
                 user_id=evidence.user_id,
                 error_node_id=node_id,
-                source=CARD_SOURCE,
+                source=source,
                 source_session_id=session_uuid,
                 prompt_cue=str(card.get("prompt_cue_pt") or ""),
                 target_sentence=str(card.get("target_sentence") or ""),
@@ -699,6 +712,7 @@ async def _publish(event: str, key: str, payload: dict[str, Any]) -> str | None:
 __all__ = [
     "CARD_CREATED_EVENT",
     "CARD_SOURCE",
+    "CARD_SOURCE_HUMAN",
     "DEFAULT_MASTERY_ALPHA",
     "INSIGHTS_READY_EVENT",
     "INSIGHTS_VERSION",
@@ -706,6 +720,7 @@ __all__ = [
     "ApplyResult",
     "AudioGenerator",
     "apply_insights",
+    "card_source",
     "contract_document",
     "contract_model_name",
     "dedup_similarity",

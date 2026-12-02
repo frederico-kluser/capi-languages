@@ -67,6 +67,18 @@ class ExtSettings(BaseSettings):
     #: Import the Anki mobile reviews as ``anki_mobile`` logs (ADR-005).
     EP_ANKI_IMPORT_REVIEWS: bool = True
 
+    # --- Human tutor dossier and human conversations (T7.5) -----------------
+    #: The 5 fossilised errors of the tutor dossier (ROADMAP §7 T7.5).
+    EP_DOSSIER_TOP_ERRORS: int = Field(default=5, ge=1, le=20)
+    #: The 3 real audio clips of the tutor dossier.
+    EP_DOSSIER_CLIPS: int = Field(default=3, ge=0, le=10)
+    #: Weeks of ``ep.cefr_snapshots`` shown in the fluency trend.
+    EP_DOSSIER_TREND_WEEKS: int = Field(default=8, ge=1, le=52)
+    #: Maximum number of diarised turns of one uploaded human conversation.
+    EP_HUMAN_MAX_TURNS: int = Field(default=400, ge=1, le=1000)
+    #: Maximum characters of a pasted human-conversation transcript.
+    EP_HUMAN_MAX_TEXT_CHARS: int = Field(default=20_000, ge=200, le=200_000)
+
     # --- Data stores --------------------------------------------------------
     EP_DATABASE_URL: str = ""
     DATABASE_URL: str = ""
