@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 from sqlalchemy import text
 
 from app.ext.core import config as ext_config
@@ -20,6 +21,18 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 #: Mirrors ``CANONICAL_RE`` of ``scripts/roadmap_sync.py``: a marker counts only as
 #: a whole line, so the inline mentions of the syntax in ROADMAP §3.8 are ignored.
 CANONICAL_MARKER_RE = re.compile(r"^<!-- canonical: (?P<path>\S+) -->$", re.MULTILINE)
+
+
+def canonical_yaml_block(path: str) -> dict:
+    """Load the YAML block that follows the ``<!-- canonical: path -->`` marker."""
+    roadmap = (REPO_ROOT / "ROADMAP.md").read_text(encoding="utf-8")
+    lines = roadmap.splitlines()
+    start = lines.index(f"<!-- canonical: {path} -->") + 1
+    assert lines[start].startswith("```"), lines[start]
+    end = start + 1
+    while not lines[end].startswith("```"):
+        end += 1
+    return yaml.safe_load("\n".join(lines[start + 1 : end]))
 
 
 def test_roadmap_sync_check_passes() -> None:
@@ -120,9 +133,12 @@ async def test_schema_matches_the_canonical_column_list(engine) -> None:
 def test_event_catalog_matches_contract() -> None:
     catalog = EventBus.memory().catalog
     events = catalog.events
-    assert len(events) == 13
+    canonical = canonical_yaml_block("packages/contracts/events.yaml")["events"]
+    assert set(events) == set(canonical)
     assert "utterance.recorded" in events
     assert catalog.consumers("utterance.recorded")[0] == "verbatim"
+    assert events["cefr.audit"].producers == ("scheduler (pending)",)
+    assert events["cefr.audit"].consumers == ("cefr_audit",)
     with pytest.raises(UnknownEventError):
         catalog.get("session.started")
 
