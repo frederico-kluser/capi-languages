@@ -4,10 +4,12 @@ import type { ReactNode } from 'react'
 import { useToday, type TodayPorts } from './useToday'
 import { StrandBar } from './StrandBar'
 import { EpisodePlayer } from './episode'
+import { AdherenceBlock, PlanBlock } from './PlanBlock'
 import {
   STRAND_LABEL,
   formatDay,
   formatNumber,
+  planActivityIds,
   pendingActivities,
   type DayStreak,
   type ReviewQueue,
@@ -146,10 +148,16 @@ function ActivitiesBlock({ activities }: { activities: TodayActivity[] }) {
 }
 
 export function TodayScreen({ ports }: TodayScreenProps) {
-  const { state, reload } = useToday(ports)
+  const { state, reload, complete } = useToday(ports)
   const snapshot = state.snapshot
   const day = formatDay(snapshot?.day ?? null)
-  const pending = snapshot ? pendingActivities(snapshot) : []
+  const plannedIds = planActivityIds(snapshot?.plan ?? null)
+  const pending = snapshot
+    ? pendingActivities(snapshot).filter(
+        (activity) => !activity.id || !plannedIds.has(activity.id)
+      )
+    : []
+  const hasPlan = Boolean(snapshot?.plan)
 
   return (
     <section className="border-fl-border bg-fl-surface border p-6" aria-label="Hoje">
@@ -229,9 +237,20 @@ export function TodayScreen({ ports }: TodayScreenProps) {
           {/* T7.4: the daily audio episode has its own block and route. */}
           <EpisodePlayer />
 
-          <Block title="Atividades pendentes" hint={`${pending.length}`}>
-            <ActivitiesBlock activities={pending} />
-          </Block>
+          {snapshot.plan ? (
+            <PlanBlock
+              plan={snapshot.plan}
+              onComplete={(activityId) => complete(activityId)}
+            />
+          ) : null}
+
+          {snapshot.adherence ? <AdherenceBlock week={snapshot.adherence} /> : null}
+
+          {hasPlan && pending.length === 0 ? null : (
+            <Block title="Atividades pendentes" hint={`${pending.length}`}>
+              <ActivitiesBlock activities={pending} />
+            </Block>
+          )}
         </div>
       ) : null}
     </section>
