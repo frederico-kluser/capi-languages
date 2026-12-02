@@ -1206,9 +1206,10 @@ autorreparo, sinais, autoavaliação e sumário do 4/3/2 (payload snake_case, co
 
 **Semântica do BYOK (PR #26):** `GET /providers` só devolve `ready: true` com as duas chaves
 configuradas — a UI de primeiro arranque não liberta o app enquanto faltar uma. A validação é uma
-chamada de metadados, sem tokens de inferência: OpenAI `GET /v1/models`, OpenRouter `GET /api/v1/key`
-(401 inválida; 403 `forbidden`; 402/429 quota/limite; 5xx/timeout indeterminado; chave de gestão
-recusada). O `PUT` valida **antes** de cifrar; um erro de decifra (chave-mestra mudada) aparece como
+chamada de metadados, sem tokens de inferência: OpenAI `GET /v1/models`, OpenRouter `GET /api/v1/key`.
+Respostas do provedor: 401 → `invalid`; 403 → `forbidden`; 402/429 → `quota`/`rate_limited`;
+5xx/timeout → `unreachable`/`timeout`; chave de gestão → `management_key`. O `PUT` valida **antes** de
+cifrar; um erro de decifra (chave-mestra mudada) aparece como
 `configured: false` + `error` e **nunca** cai em silêncio para o ambiente. Nenhuma resposta devolve a
 chave: só `last4`, `key_version` e `validated_at` ficam na tabela. O rate limit (5/15 min) é em
 memória e vale para a instância single-tenant de **uma** réplica; reiniciar o backend limpa a janela.
@@ -4100,11 +4101,11 @@ como drill. O `restore` de produção só corre com `--allow-production`, em jan
   num log ou num evento. `OPENAI_API_KEY`/`OPENROUTER_API_KEY` no `.env` são apenas fallback e a
   precedência é **BD > ambiente**.
 - **Rotação e revogação (sem reinício):** colar a chave nova e **Validar e guardar** → valida online,
-  regrava o ciphertext e a cache de 30 s passa a servir a chave nova; **Revogar** faz `DELETE`
+  regrava o ciphertext e invalida a cache (a leitura seguinte já serve a chave nova); **Revogar** faz `DELETE`
   (204 idempotente) e o fallback de ambiente volta a valer. Se revogar sem fallback, o ecrã de
   primeiro arranque bloqueia o app de novo. A validação/save tem rate limit de **5 tentativas/15 min
   por utilizador** e o erro é genérico PT (`invalid`, `forbidden`, `quota`, `rate_limited`,
-  `unreachable`, `timeout`, `management_key`), sem corpo cru do provedor.
+  `unreachable`, `timeout`, `management_key`, `unknown`), sem corpo cru do provedor.
 - **Chave-mestra (`EP_BYOK_SECRET`):** ≥32 caracteres, base64url ou UTF-8. Mudá-la (ou mudar o
   `SECRET_KEY` quando ela está vazia) torna as chaves guardadas **ilegíveis**: o `GET /providers`
   devolve `configured=false` + `error` e o ecrã BYOK pede as chaves outra vez — **não** existe
