@@ -1254,7 +1254,7 @@ async def test_endpoints_answer_401_without_the_jwt_seam() -> None:
         missing = await client.post("/api/ext/words", json={"term": "sea"})
         unknown = await client.get("/api/ext/words", headers={"Authorization": "Bearer x"})
     assert missing.status_code == 401
-    assert unknown.status_code == 501  # T3.3 owns the JWT dependency
+    assert unknown.status_code == 401  # real JWT validation (T3.3/issue #16)
 
 
 async def test_http_crud_roundtrip(session, bus, monkeypatch: pytest.MonkeyPatch) -> None:

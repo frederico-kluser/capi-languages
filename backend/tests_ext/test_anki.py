@@ -1518,7 +1518,7 @@ async def test_routes_require_authentication() -> None:
             "/api/ext/anki/status", headers={"Authorization": "Bearer token"}
         )
     assert missing.status_code == 401
-    assert invalid.status_code == 501  # T3.3 owns the JWT dependency
+    assert invalid.status_code == 401  # real JWT validation (T3.3/issue #16)
 
 
 async def test_http_status_roundtrip(

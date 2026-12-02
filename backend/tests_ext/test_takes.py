@@ -1435,7 +1435,7 @@ async def test_the_studio_routes_require_the_upstream_jwt() -> None:
     assert studio.status_code == 401
     assert history.status_code == 401
     assert take.status_code == 401
-    assert seam.status_code == 501, "the JWT integration is the T3.3 seam"
+    assert seam.status_code == 401, "an unverifiable JWT is a 401"
 
 
 async def test_a_capt_client_without_a_key_answers_503(

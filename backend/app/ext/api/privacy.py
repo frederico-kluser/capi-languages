@@ -1,8 +1,8 @@
 """``/api/ext/privacy`` — the learner's own audio (ROADMAP §7 T9.2, §3.7).
 
 Two routes, both authenticated with the upstream JWT through
-:func:`app.ext.api.deps.current_user` (until T3.3 lands the dependency answers
-``501``, which is why the tests drive the routes with ``dependency_overrides``):
+:func:`app.ext.api.deps.current_user` (T3.3/issue #16: a missing or invalid bearer token
+answers ``401``; the tests still drive the routes with ``dependency_overrides``):
 
 * ``GET /api/ext/privacy/audio`` — the **policy** (retention window, kill switch,
   which families are preserved and why) and how much raw audio the store holds

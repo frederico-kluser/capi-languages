@@ -1446,7 +1446,7 @@ async def test_routes_require_authentication() -> None:
         with_token = await client.get(
             "/api/ext/episode/today", headers={"Authorization": "Bearer token"}
         )
-        assert with_token.status_code == 501, "the T3.3 JWT seam"
+        assert with_token.status_code == 401, "an unverifiable JWT is a 401"
 
 
 @pytest.fixture

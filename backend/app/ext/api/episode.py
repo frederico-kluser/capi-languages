@@ -16,8 +16,8 @@ onto HTTP statuses.
 * ``GET``/``PUT /episode/notes`` — the learner's "notas do dia" field of the day.
 
 Authentication is the upstream JWT through :func:`app.ext.api.deps.current_user`
-(the T3.3 seam; until it lands the dependency answers ``501``, which is why the
-acceptance tests drive the routes with ``dependency_overrides``).
+(T3.3/issue #16: a missing or invalid bearer token answers ``401``; the acceptance
+tests still drive the routes with ``dependency_overrides``).
 """
 
 from __future__ import annotations
