@@ -193,3 +193,34 @@ async def test_network_failures_are_typed() -> None:
 async def test_a_client_without_base_url_is_refused() -> None:
     with pytest.raises(BackendError, match="EP_BACKEND_INTERNAL_URL"):
         BackendClient(base_url="", service_token=TOKEN)
+
+
+async def test_the_turn_verbatim_is_read_with_the_learner_speaker() -> None:
+    """T5.3 reads the T4.2 evidence back through the same authenticated client."""
+    calls: list[httpx.Request] = []
+    payload = {
+        "utterance_id": "aaaaaaaa-0000-0000-0000-000000000001",
+        "turn_index": 2,
+        "transcript_verbatim": "um I was thinking",
+        "duration_ms": 238_000,
+        "words": [{"text": "um", "start": 120.0, "end": 260.0}],
+        "metrics": {"wpm": 101.2},
+        "verbatim_pending": False,
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json=payload)
+
+    client = _client(handler, calls)
+    try:
+        answer = await client.get_utterance_verbatim("abc", 2)
+    finally:
+        await client.aclose()
+
+    assert answer["transcript_verbatim"] == "um I was thinking"
+    assert len(calls) == 1
+    request = calls[0]
+    assert request.method == "GET"
+    assert request.url.path == "/internal/sessions/abc/utterances/2"
+    assert request.url.params["speaker"] == "learner"
+    assert request.headers["x-service-token"] == TOKEN

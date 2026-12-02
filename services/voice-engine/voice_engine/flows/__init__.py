@@ -30,9 +30,15 @@ from voice_engine.flows.runtime import (
     ROUND_TOPIC,
     CueSink,
     FourThreeTwoSession,
+    ProtocolPlan,
     RoundTurnPolicy,
     RoundVerbatim,
     TutorVoice,
+)
+from voice_engine.flows.verbatim import (
+    BackendRoundVerbatim,
+    VerbatimBackend,
+    transcript_from_payload,
 )
 
 __all__ = [
@@ -49,12 +55,16 @@ __all__ = [
     "FlowSummary",
     "FourThreeTwoFlow",
     "FourThreeTwoSession",
+    "BackendRoundVerbatim",
     "ProtocolMode",
+    "ProtocolPlan",
     "RoundResult",
     "RoundTurnPolicy",
     "RoundVerbatim",
     "SelfAssessment",
     "TimerState",
     "TutorVoice",
+    "VerbatimBackend",
     "load_protocol",
+    "transcript_from_payload",
 ]

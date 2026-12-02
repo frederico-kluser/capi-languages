@@ -102,6 +102,24 @@ class RoundTranscript:
         return not self.words and not self.text.strip()
 
 
+@dataclass(frozen=True, slots=True)
+class ProtocolPlan:
+    """The setup of one 4/3/2 session: topic, three angles and 3–5 chunks.
+
+    The learner declares it before the first delivery (§3.4 step 2); the worker
+    receives it as one value so :meth:`FourThreeTwoSession.plan` can be called by
+    :func:`voice_engine.app.build_pipeline` without five loose arguments.
+    """
+
+    topic: str
+    angles: tuple[str, ...]
+    chunks: tuple[str, ...]
+
+    def apply(self, session: FourThreeTwoSession) -> None:
+        """Declare the plan on a session (the flow validates it)."""
+        session.plan(topic=self.topic, angles=self.angles, chunks=self.chunks)
+
+
 @runtime_checkable
 class RoundVerbatim(Protocol):
     """Fetch the verbatim of the recorded delivery (backend's word timestamps).
@@ -213,6 +231,11 @@ class FourThreeTwoSession:
     @property
     def flow(self) -> FourThreeTwoFlow:
         return self._flow
+
+    @property
+    def fork(self) -> ForkCutter | None:
+        """The T4.2 fork the protocol cuts (one recorded turn per delivery)."""
+        return self._fork
 
     @property
     def turn_index(self) -> int:
@@ -457,6 +480,7 @@ __all__ = [
     "CueSink",
     "ForkCutter",
     "FourThreeTwoSession",
+    "ProtocolPlan",
     "RoundTranscript",
     "RoundTurnPolicy",
     "RoundVerbatim",

@@ -27,6 +27,12 @@ What this module guarantees, and its tests assert:
 * **every turn is measured and recorded** (``/internal/turns`` and
   ``/internal/usage``) and the session is closed with ``/internal/sessions/{id}/end``
   even when the transport dies — that is what emits ``session.ended``.
+
+The 4/3/2 protocol (T5.3) plugs into this loop as an optional ``protocol``: the
+pipeline starts it before the first frame, ticks it on every frame, closes the
+delivery when the round timer runs out and uses ``protocol.turn_policy`` for the
+end-of-turn decision — which is what keeps a delivery open past the hard
+endpoint.  Without a protocol the loop is exactly the T3.3 cascade.
 """
 
 from __future__ import annotations
@@ -36,17 +42,21 @@ import logging
 import time
 from collections.abc import AsyncIterator, Callable, Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING, Any, Protocol
 
 from voice_engine.adapters import STT, TTS, VAD, AudioFrame, Transport, TurnDetector
 from voice_engine.backend_client import VoiceBackend
 from voice_engine.config import Settings
 from voice_engine.context import Message, SessionContext
 from voice_engine.errors import BackendError, SessionEnded
+from voice_engine.flows.four_three_two import FlowError
 from voice_engine.llm import LLM
 from voice_engine.pipelines.fork import AudioFork
 from voice_engine.telemetry import Stopwatch, TurnSpans, UsageRecord, stt_usage, tts_usage
-from voice_engine.turn import OutputStats, SpeechOutput, TurnPolicy, VADGate
+from voice_engine.turn import OutputStats, SpeechOutput, TurnDecision, TurnPolicy, VADGate
+
+if TYPE_CHECKING:  # pragma: no cover - the runtime imports this module back
+    from voice_engine.flows.runtime import FourThreeTwoSession
 
 logger = logging.getLogger(__name__)
 
@@ -54,6 +64,19 @@ logger = logging.getLogger(__name__)
 #: stores at most ``max_length`` turns in one request, so batching is trivial.
 LEARNER = "learner"
 TUTOR = "tutor"
+
+
+class TurnDecider(Protocol):
+    """End-of-turn decision: the T3.3 :class:`TurnPolicy` or the 4/3/2's wrapper."""
+
+    def decide(
+        self,
+        *,
+        silence_ms: float,
+        semantic_score: float | None = None,
+        turn_ms: float = 0.0,
+        heard_speech: bool = True,
+    ) -> TurnDecision: ...
 
 
 @dataclass(frozen=True)
@@ -106,6 +129,7 @@ class ModeACascadePipeline:
         policy: TurnPolicy | None = None,
         output: SpeechOutput | None = None,
         fork: AudioFork | None = None,
+        protocol: FourThreeTwoSession | None = None,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self._transport = transport
@@ -121,12 +145,20 @@ class ModeACascadePipeline:
         #: frames ahead of the gate while the tutor is speaking.
         self._barge_in_vad = barge_in_vad or vad
         self._detector = detector
-        self._policy = policy or TurnPolicy(
-            min_silence_ms=settings.endpoint_min_silence_ms,
-            hesitation_ms=settings.hesitation_ms,
-            hard_endpoint_ms=settings.hard_endpoint_ms,
-            semantic_threshold=settings.semantic_turn_threshold,
-            max_turn_ms=settings.max_turn_ms,
+        #: T5.3 — when present, the 4/3/2 decides when a delivery ends (silence
+        #: never does); an explicit ``policy`` still wins over the protocol's.
+        self._protocol = protocol
+        self._protocol_running = False
+        self._policy: TurnDecider = policy or (
+            protocol.turn_policy
+            if protocol is not None
+            else TurnPolicy(
+                min_silence_ms=settings.endpoint_min_silence_ms,
+                hesitation_ms=settings.hesitation_ms,
+                hard_endpoint_ms=settings.hard_endpoint_ms,
+                semantic_threshold=settings.semantic_turn_threshold,
+                max_turn_ms=settings.max_turn_ms,
+            )
         )
         self._gate = VADGate(
             vad,
@@ -171,8 +203,19 @@ class ModeACascadePipeline:
         """The audio fork of this session (``None`` when ``EP_FORK_ENABLED`` is off)."""
         return self._fork
 
+    @property
+    def protocol(self) -> FourThreeTwoSession | None:
+        """The 4/3/2 session driven by this loop (``None`` for a normal tutor)."""
+        return self._protocol
+
+    @property
+    def policy(self) -> TurnDecider:
+        """The end-of-turn policy in force (the protocol's during a 4/3/2)."""
+        return self._policy
+
     async def run(self) -> PipelineResult:
         """Consume the room until the transport closes; always ends the session."""
+        await self._begin_protocol()
         pump = asyncio.create_task(self._pump(), name=f"voice-pump-{self.session_id}")
         self._pump_task = pump
         try:
@@ -181,6 +224,7 @@ class ModeACascadePipeline:
                 if frame is None:
                     break
                 await self._ingest(frame)
+                await self._advance_protocol()
                 if self._settings.max_turns and self._turn_index >= self._settings.max_turns:
                     logger.info(
                         "stopping after %s turns (EP_MAX_TURNS)", self._turn_index
@@ -246,6 +290,64 @@ class ModeACascadePipeline:
             except Exception:  # noqa: BLE001 - teardown must not mask the first error
                 logger.warning("error closing %s", name, exc_info=True)
         return self._end_state
+
+    # -- 4/3/2 driver (T5.3) -------------------------------------------------
+    async def _begin_protocol(self) -> None:
+        """Start the protocol before the first frame (round 1 + its spoken cue).
+
+        The 4/3/2 needs the learner's topic plan before round 1.  When that plan
+        has not reached the worker yet the session keeps running the standard
+        tutor instead of failing a learner who is already in the room: the plan
+        transport is the remaining deployment item of ``.work/roadmap/T5.3.md``.
+        """
+        protocol = self._protocol
+        if protocol is None:
+            return
+        try:
+            await protocol.begin(now=self._clock())
+        except FlowError as error:
+            logger.warning(
+                "4/3/2 session %s cannot start yet (%s); the standard tutor answers until "
+                "the setup reaches the worker",
+                self.session_id,
+                error,
+            )
+            return
+        except Exception:  # noqa: BLE001 - a broken protocol must not fail the room
+            logger.warning("the 4/3/2 protocol failed to start", exc_info=True)
+            return
+        self._protocol_running = True
+        logger.info("4/3/2 session %s: protocol started", self.session_id)
+
+    async def _advance_protocol(self) -> None:
+        """Tick the protocol and close the delivery when its round timer ends.
+
+        The loop calls this once per microphone frame (20 ms of wall time in the
+        room), which is the granularity of the time signals.  The turn policy
+        decides the end-of-turn: ``protocol.turn_policy`` never closes it while a
+        delivery is open, so only ``end_round`` can, exactly when the timer of the
+        protocol says the round is over.
+        """
+        protocol = self._protocol
+        if protocol is None or not self._protocol_running:
+            return
+        now = self._clock()
+        try:
+            await protocol.on_tick(now=now)
+            if self._round_is_over(protocol, now):
+                await protocol.end_round(now=now)
+        except FlowError as error:
+            logger.warning("4/3/2 session %s skipped a step: %s", self.session_id, error)
+        except Exception:  # noqa: BLE001 - never let the protocol kill the room
+            logger.warning("the 4/3/2 protocol failed to advance", exc_info=True)
+
+    @staticmethod
+    def _round_is_over(protocol: FourThreeTwoSession, now: float) -> bool:
+        """True when the current delivery reached the round length of the protocol."""
+        if not protocol.flow.speaking:
+            return False
+        timer = protocol.flow.timer(now)
+        return timer is not None and timer.remaining_s <= 0
 
     # -- microphone pump -----------------------------------------------------
     async def _pump(self) -> None:
@@ -500,4 +602,11 @@ class ModeACascadePipeline:
             return False
 
 
-__all__ = ["LEARNER", "TUTOR", "ModeACascadePipeline", "PipelineResult", "TurnOutcome"]
+__all__ = [
+    "LEARNER",
+    "TUTOR",
+    "ModeACascadePipeline",
+    "PipelineResult",
+    "TurnDecider",
+    "TurnOutcome",
+]
