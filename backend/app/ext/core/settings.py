@@ -66,6 +66,32 @@ class ExtSettings(BaseSettings):
     EP_ANKI_EXPORT_ON_CREATE: bool = True
     #: Import the Anki mobile reviews as ``anki_mobile`` logs (ADR-005).
     EP_ANKI_IMPORT_REVIEWS: bool = True
+    #: Daily audio episode (T7.4): kill switch, shape and the daily cost limit.
+    EP_EPISODE_ENABLED: bool = True
+    EP_EPISODE_DUE_CARDS: int = Field(default=10, ge=1, le=20)
+    EP_EPISODE_TARGET_SECONDS: int = Field(default=300, ge=60, le=900)
+    EP_EPISODE_PAUSE_MS: int = Field(default=3000, ge=250, le=20000)
+    EP_EPISODE_SCRIPT_PROFILE: str = "voice_fast"
+    EP_EPISODE_TTS_PROFILE: str = "tts_reference"
+    EP_EPISODE_VOICES: int = Field(default=2, ge=1, le=4)
+    EP_EPISODE_DAILY_COST_LIMIT_USD: float = Field(default=0.75, ge=0)
+    EP_EPISODE_NOTES_MAX_CHARS: int = Field(default=1200, ge=40, le=8000)
+    EP_EPISODE_NOTES_LOOKBACK_DAYS: int = Field(default=3, ge=0, le=31)
+    EP_EPISODE_MAX_ATTEMPTS: int = Field(default=2, ge=1, le=3)
+    #: Local offset of the 05:00 job (Brazil has no DST: -3 is exact).
+    EP_EPISODE_UTC_OFFSET_H: float = Field(default=-3.0, ge=-12, le=14)
+
+    # --- Human tutor dossier and human conversations (T7.5) -----------------
+    #: The 5 fossilised errors of the tutor dossier (ROADMAP §7 T7.5).
+    EP_DOSSIER_TOP_ERRORS: int = Field(default=5, ge=1, le=20)
+    #: The 3 real audio clips of the tutor dossier.
+    EP_DOSSIER_CLIPS: int = Field(default=3, ge=0, le=10)
+    #: Weeks of ``ep.cefr_snapshots`` shown in the fluency trend.
+    EP_DOSSIER_TREND_WEEKS: int = Field(default=8, ge=1, le=52)
+    #: Maximum number of diarised turns of one uploaded human conversation.
+    EP_HUMAN_MAX_TURNS: int = Field(default=400, ge=1, le=1000)
+    #: Maximum characters of a pasted human-conversation transcript.
+    EP_HUMAN_MAX_TEXT_CHARS: int = Field(default=20_000, ge=200, le=200_000)
 
     # --- Data stores --------------------------------------------------------
     EP_DATABASE_URL: str = ""

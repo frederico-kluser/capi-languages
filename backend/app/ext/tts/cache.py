@@ -121,6 +121,18 @@ def take_key(card_id: str, take_id: str) -> str:
     return f"takes/{_segment(card_id)}/{_segment(take_id)}.wav"
 
 
+def line_audio_key(identity: str) -> str:
+    """Content-addressed script line: ``scripts/lines/{identity}.mp3`` (T7.4).
+
+    The daily episode (ROADMAP T7.4) synthesises arbitrary dialogue lines that do
+    not belong to a card or a word.  The object key *is* the content identity
+    (``sha256(text, voice, speed, model)``), so a line that appears again — the
+    same due card sentence, the same episode rebuilt after a failure — reuses the
+    bytes already paid for without trusting the file name alone.
+    """
+    return f"scripts/lines/{_segment(identity)}.mp3"
+
+
 def utterance_key(user_id: int, session_id: str, utterance_id: str) -> str:
     """§3.9 layout for dialogue audio: ``utterances/{user}/{session}/{utt}.wav``."""
     return (
@@ -475,6 +487,7 @@ __all__ = [
     "cache_key",
     "card_audio_key",
     "draft_id",
+    "line_audio_key",
     "speed_label",
     "store_mode",
     "take_key",
