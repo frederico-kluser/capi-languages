@@ -3814,9 +3814,9 @@ Healthchecks: `curl -f http://localhost:8000/health` (upstream) e `curl -f http:
 **Release e CI (02/12/2026).** O `v0.1.0` está **tagged e released**: a tag `v0.1.0` aponta para
 `255441df` e a GitHub release foi publicada no mesmo dia pela release PR **#10**
 (`chore(main): release 0.1.0`, release-please; a tag `v*` é imutável por ruleset). No push do 0.1.0,
-`Release Please`, `Release from changelog` e `OpenSSF Scorecard` ficaram **verdes**. O CI da PR #10 passou;
-no push a `main` o CI passou **por inteiro** (run `46824977242`, commit `8f207a22`, todos os jobs incluindo
-`build`) depois de a **PR #23** (`fix/ci-build-conventional-range`) corrigir o gate de commits
+`Release Please`, `Release from changelog` e `OpenSSF Scorecard` ficaram **verdes**. O CI da PR #10 passou.
+**Desde a correção**, o push a `main` passa **por inteiro** (run `46824977242`, commit `8f207a22`, todos os
+jobs incluindo `build`): a **PR #23** (`fix/ci-build-conventional-range`) corrigiu o gate de commits
 convencionais: o `BASE_SHA` resolve para `github.event.pull_request.base.sha` em PRs e para
 `github.event.before` em pushes, então o gate só policia os commits deste repositório — o histórico herdado
 do upstream deixou de o fazer falhar. O único workflow vermelho em pushes a `main` é o upstream `Build and
