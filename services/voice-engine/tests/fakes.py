@@ -427,9 +427,15 @@ def make_settings(**overrides: Any) -> Settings:
 
 
 async def wait_until(
-    predicate: Callable[[], bool], *, timeout_s: float = 2.0, interval_s: float = 0.001
+    predicate: Callable[[], bool], *, timeout_s: float = 10.0, interval_s: float = 0.001
 ) -> None:
-    """Busy-wait (with ``await``) until ``predicate`` is true; fail on timeout."""
+    """Busy-wait (with ``await``) until ``predicate`` is true; fail on timeout.
+
+    The generous default is for CI: these predicates complete in microseconds on an
+    idle machine, but a 2-core shared runner can starve the event loop while other
+    jobs build the same repository.  The wait still fails fast when the pipeline is
+    genuinely broken.
+    """
     deadline = time.monotonic() + timeout_s
     while time.monotonic() < deadline:
         if predicate():
