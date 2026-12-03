@@ -1,13 +1,14 @@
 # Exact commands a human must run to test T3.3 with a real LiveKit room.
 #
-# Why these cannot run in the automated suite: there is no LiveKit, Deepgram or
-# Cartesia credential on the development machine, and a paid provider must never
-# be called from a test (AGENT_BRIEF). The offline suite proves the pipeline with
-# fakes; this file is the runbook that closes the remaining gap.
+# Why these cannot run in the automated suite: there is no LiveKit or OpenAI
+# credential on the development machine, and a paid provider must never be called
+# from a test (AGENT_BRIEF). The offline suite proves the pipeline with fakes;
+# this file is the runbook that closes the remaining gap.
 #
 # Prerequisites on the human side:
 #   - a LiveKit Cloud project (free tier is enough) with the São Paulo edge;
-#   - a Deepgram key, a Cartesia key and an OpenRouter key in the repository .env;
+#   - the BYOK keys configured on the site (Configurações › Chaves de IA) or, as
+#     an operation fallback, OPENAI_API_KEY/OPENROUTER_API_KEY in the environment;
 #   - the browser on http://localhost (a secure context is required for the mic).
 
 version: 1
@@ -62,7 +63,7 @@ steps:
       answer carries livekit_url and token; `dispatched: true` proves the agent
       job was queued.
     run: |
-      $body = '{"kind":"roleplay","engine":"cascade","persona":"sceptical_director","scenario":"prag_refuse_01"}'
+      $body = '{"kind":"roleplay","engine":"realtime","persona":"sceptical_director","scenario":"prag_refuse_01"}'
       curl.exe -s -X POST http://127.0.0.1:8000/api/ext/sessions `
         -H "Authorization: Bearer <access token>" -H "Content-Type: application/json" -d $body
 
@@ -102,8 +103,8 @@ acceptance:
     where: "worker log lines + GET /api/ext/usage (T2.3 spans), recorded in §R4.1"
     status: pending-real-room
   - id: vad-gate
-    measure: "no audio reaches Deepgram before local speech is confirmed"
-    where: "Deepgram usage dashboard: audio seconds ≈ speech seconds, never idle minutes"
+    measure: "legacy cascade only: no audio reaches the paid STT before local speech is confirmed"
+    where: "cascade run + worker log/provider usage; the GPT-Live engine streams continuous audio by protocol design (§3.4)"
     status: pending-real-room
   - id: hesitation
     measure: "a 2 s pause does not end the turn"

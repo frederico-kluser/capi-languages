@@ -182,16 +182,17 @@ FreeLingo (Next.js + FastAPI + Postgres/pgvector + Redis): local em dev; VPS + C
 
 ### 2.5 Perfis de orçamento (feature flags)
 
-| Perfil | O que liga | Custo estimado (K2 §2.5, US$ 1 = R$ 5,57, sem IOF) |
+| Perfil | O que liga | Custo estimado (dossiê BYOK Q8, 02/12/2026; US$ 1 = R$ 5,57) |
 | :-- | :-- | :-- |
-| `lite` | Modo A com `voice_fast` + verbatim + Azure F0 (5 h/mês grátis) | O mínimo, para testes |
-| `elite` (padrão) | + `voice_nuance`, Modo B sob demanda, Azure pago | ~R$ 454/mês em 20 h (R$ 22,70/h); ~R$ 805/mês em 40 h |
-| `ultra` | + Speechace Premium (US$ 125/mês fixo) | ~R$ 1.150/mês em 20 h (R$ 57,51/h); R$ 37,53/h em 40 h |
+| `lite` | `voice_fast` (Claude Haiku 5.5) + verbatim OpenAI + TTS OpenAI; sem full-duplex, sem CAPT | Piso ~US$ 35/mês (texto + STT/TTS do ciclo, sem GPT-Live) |
+| `elite` (padrão) | + `voice_nuance` (Claude Sonnet 5.5), GPT-Live full-duplex, TTS/HVPT/episódio OpenAI | Típico **US$ 78–110/mês** em 20 h ativas: GPT-Live US$ 0,05/min ativo ≈ US$ 60 + texto (40 h) US$ 14–50 + STT US$ 3–10 + embeddings US$ 0,13/1M |
+| `ultra` | + tutor OpenAI direto (`voice_openai`, `gpt-6.2-sol`); o CAPT continua desligado (não existe em OpenAI/OpenRouter) | Teto ~US$ 300/mês (fatura real pela telemetria T2.3) |
 
 **Regras:**
-- O Speechace só liga depois que a T6.3 provar que ele agrega valor.
+- **Sem CAPT:** os três perfis têm `capt_primary`/`capt_cefr`/`capt_local` em `false` (§3.6) — a pronúncia é reportada **não medida** (ADR-062), não há Azure/Speechace a pagar e o HVPT continua com as 4 vozes OpenAI.
 - O teto mensal de gasto fica no bloco canônico de `config/flags.yaml` (§3.6), com alerta em 80% (T2.3).
-- **Conta honesta (K1 §5):** para volume puro de conversa, Gemini AI Plus (R$ 24,99) ou ChatGPT Go (R$ 39,90) saem mais baratos. O BYOK se paga pelo **controle**: verbatim, CAPT, ciclo FSRS e reinjeção. Por isso você usa essas assinaturas desde o Dia 1 (H2) enquanto o sistema é construído.
+- **Dívida datada:** `gpt-4o-mini-tts` (TTS) desliga em **06/01/2027** e o `whisper-1` (timings por palavra) em **26/02/2027**; depois das datas o TTS muda de endpoint e as métricas por palavra ficam não medidas, com as consequências operacionais na §R6.
+- **Conta honesta (K1 §5):** para volume puro de conversa, Gemini AI Plus (R$ 24,99) ou ChatGPT Go (R$ 39,90) saem mais baratos. O BYOK se paga pelo **controle**: verbatim, ciclo FSRS, reinjeção e GPT-Live full-duplex. Por isso você usa essas assinaturas desde o Dia 1 (H2) enquanto o sistema é construído.
 
 ---
 
@@ -250,9 +251,10 @@ english-project/                         repo privado · upstream = artcc/freeli
 │       ├── audit/                       audit_tracker: janela verbatim+CAPT → session.audit_complete  T6.4b
 │       ├── tutor/                       prefixo + cauda, personas, ferramentas agênticas        T3.1
 │       ├── srs/                         FSRS-6, fila, otimizador                                 T3.2 T8.1
-│       ├── tts/                         TTS de referência + cache (Cartesia/ElevenLabs)         T3.4
-│       ├── verbatim/                    AssemblyAI + métricas de fluência                        T4.2
-│       ├── capt/                        Azure, Speechace, normalizador, fonema→taxonomia        T5.1 T5.2
+│       ├── tts/                         TTS de referência + cache (OpenAI /v1/audio/speech)     T3.4
+│       ├── verbatim/                    gpt-transcribe + timing whisper-1 + métricas            T4.2
+│       ├── capt/                        desligado por config; Azure/Speechace p/ forks          T5.1 T5.2
+│       ├── providers/                   cofre BYOK: cifra, validação, chave efetiva             BYOK
 │       ├── insights/                    sintetizador v1/v2 + validador de evidência              T3.5 T6.3
 │       ├── grading/                     avaliador semântico + rubrica CAPT→FSRS                  T4.3 T6.2
 │       ├── reinjection/                 seleção de alvos + detector de uso espontâneo            T4.5
@@ -266,7 +268,7 @@ english-project/                         repo privado · upstream = artcc/freeli
 │   └── llm_router/                      OpenRouter + OpenAI direta, perfis, structured, sticky    T2.1
 ├── services/
 │   ├── voice-engine/                    Pipecat + LiveKit · Agent Worker em us-east              T3.3 T4.1 T4.2 T5.3
-│   │   ├── pipelines/                   mode_a_cascade.py · mode_b_realtime.py · fork.py
+│   │   ├── pipelines/                   live.py (GPT-Live) · mode_b_realtime.py · cascade · fork.py
 │   │   ├── flows/                       four_three_two.py (Pipecat Flows)
 │   │   └── backend_client.py            API interna: contexto, turnos, upload de áudio, fim
 │   └── capt-local/                      opcional: SpeaKoach wav2vec2+CTC+GOP / OpenPronounce      T6.4
@@ -290,8 +292,8 @@ english-project/                         repo privado · upstream = artcc/freeli
 | :-- | :-- | :-- | :-- |
 | `frontend` (Next.js) | container | VPS ou local | backend (REST + SSE), LiveKit (WebRTC) |
 | `backend` (FastAPI) | container | VPS ou local | Postgres, Redis, MinIO, LiveKit Server API, provedores não-tempo-real |
-| `workers` | container (mesma imagem do backend, outro comando) | VPS ou local | Redis Streams, Postgres, MinIO, AssemblyAI, Azure, Speechace, OpenRouter, Cartesia, ElevenLabs |
-| `voice-engine` | LiveKit Agent Worker | **us-east** (LiveKit Cloud Agents ou VPS em Ashburn) | LiveKit (borda em SP), Deepgram, OpenRouter, Cartesia/ElevenLabs, OpenAI Realtime, backend `/internal` (HTTPS) |
+| `workers` | container (mesma imagem do backend, outro comando) | VPS ou local | Redis Streams, Postgres, MinIO, OpenAI (verbatim/TTS/embeddings), OpenRouter (texto); CAPT desligado |
+| `voice-engine` | LiveKit Agent Worker | **us-east** (LiveKit Cloud Agents ou VPS em Ashburn) | LiveKit (borda em SP), OpenAI GPT-Live (Realtime como fallback), backend `/internal` (HTTPS); adaptadores Deepgram/Cartesia só na cascata de fork |
 | `capt-local` | container opcional | local | workers (HTTP) |
 | Postgres 16 + pgvector, Redis 7, MinIO | containers | VPS ou local | backend, workers |
 | Caddy | container | VPS | HTTPS e roteamento de `/ws/*`, `/api/*` e `/internal/*` |
@@ -327,7 +329,28 @@ english-project/                         repo privado · upstream = artcc/freeli
 10. worker tts (consome card.created): áudios do card em 0,75x/1,0x/1,15x → spoken_cards.reference_audio_url
 ```
 
-**Modo B (full-duplex):** o passo 3 troca a cascata por uma conexão *server-side* do voice-engine ao `gpt-realtime-2.1` (`semantic_vad`). O fork e os passos 4–10 são idênticos. A chave fica no worker (ADR-009).
+**Modo B (full-duplex, motor preferido GPT-Live):** o passo 3 abre uma sessão *server-side* do
+voice-engine ao `wss://api.openai.com/v1/live/sessions` (`gpt-live-1.1`, ADR-059). O protocolo
+**não** é compatível com `/v1/realtime`: é um adaptador novo (`voice-engine/pipelines/live.py`) com
+`session.start` (modelo, instruções A.1b + cauda A.2, voz e PCM16 16 kHz), append do áudio do aluno
+por frame da sala e deltas de áudio/transcrição de saída. A chave continua **só no worker**
+(ADR-009): nunca chega ao browser, a um payload do backend, a uma linha de log ou à sala — o
+browser fala com o LiveKit, não com a OpenAI. O fork e os passos 4–10 são idênticos, a evidência
+continua a ser o verbatim da T4.2 (as transcrições do motor são só de exibição) e os turnos são
+delimitados localmente pelo VAD; como o protocolo não documenta um frame de cancel, o barge-in
+limpa o buffer do transporte e deixa o servidor parar a resposta.
+
+**Fallback e seleção de motor:** se o handshake do GPT-Live falhar (endpoint indisponível, socket
+fechado antes de `session.started`, timeout), a sessão passa ao **modo B Realtime**
+(`gpt-realtime-2.1` em `/v1/realtime`, `semantic_vad`/`eagerness: auto`) sem duplicar
+`session.ended`; `realtime.alt: [{model: gpt-realtime-2.1, api: realtime}]` no `providers.yaml`
+(§3.6) é a fonte do fallback e o VAD `semantic_vad` fica como default documentado. O motor é
+selecionável entre `live` e `realtime` por `EP_VOICE_ENGINE=auto|live|realtime|cascade` (`auto`
+segue `realtime.api`); com `api: live` uma sessão que pede `engine="cascade"` é **redirecionada**
+para o motor full-duplex com o motivo registado, e a cascata antiga (Modo A, adaptadores
+Deepgram/Cartesia) fica para forks e para `EP_VOICE_ENGINE=cascade` — não é o caminho do runtime
+OpenAI+OpenRouter. **Não medido ainda:** nomes exatos dos campos do `session.start`/eventos,
+latência de São Paulo e p50/p95 dependem de uma chave real (§R5, §R4.1).
 
 **Revisão oral e Estúdio de Takes:**
 
@@ -1164,6 +1187,10 @@ autorreparo, sinais, autoavaliação e sumário do 4/3/2 (payload snake_case, co
 | `POST /word-game/pronounce` | (Upgrade) fala da palavra → CAPT roteirizado | T6.5 |
 | `GET /privacy/audio` | Política de retenção dos áudios brutos, famílias preservadas e objetos/bytes guardados do titular | T9.2 |
 | `DELETE /privacy/audio` | "Apagar meus áudios": apaga as gravações brutas do titular, limpa `audio_s3_uri` e é idempotente; falha do store → `503`, nunca um "apagado" falso | T9.2 |
+| `GET /providers` | Estado das chaves BYOK: `ready` (OpenAI **e** OpenRouter configuradas), fonte (`db`/`env`), `last4`, `validated_at` e erro de decifra; nunca devolve a chave | BYOK |
+| `POST /providers/{provider}/validate` | Valida a chave online (OpenAI `GET /v1/models`, OpenRouter `GET /api/v1/key`) sem guardar nada; 5 tentativas/15 min por utilizador (`429`) | BYOK |
+| `PUT /providers/{provider}` | Valida e **só então** guarda a chave cifrada em repouso; `422` chave recusada/de gestão, `503` estado indeterminado ou cofre sem chave-mestra; nunca devolve a chave | BYOK |
+| `DELETE /providers/{provider}` | Revoga a chave guardada (`204`, idempotente); o fallback de ambiente volta a valer | BYOK |
 
 **API interna** (`/internal`, token de serviço `EP_SERVICE_TOKEN`, usada só pelo voice-engine):
 
@@ -1175,6 +1202,26 @@ autorreparo, sinais, autoavaliação e sumário do 4/3/2 (payload snake_case, co
 | `GET /sessions/{id}/utterances/{turn_index}` | Verbatim + words + métricas de um turno gravado; `verbatim_pending: true` se ainda não transcreveu | T4.2, T5.3 |
 | `POST /sessions/{id}/end` | Fim da sessão | T3.3 |
 | `POST /usage` | Telemetria do worker | T2.3 |
+| `GET /providers/keys` | Chaves efetivas dos provedores configurados (`{"keys": {...}}`), resolvidas pelo backend (BD > ambiente); contrato do voice-engine quando o próprio ambiente não tem chave | BYOK |
+
+**Semântica do BYOK (PR #26):** `GET /providers` só devolve `ready: true` com as duas chaves
+configuradas — a UI de primeiro arranque não liberta o app enquanto faltar uma. A validação é uma
+chamada de metadados, sem tokens de inferência: OpenAI `GET /v1/models`, OpenRouter `GET /api/v1/key`.
+Respostas do provedor: 401 → `invalid`; 403 → `forbidden`; 402/429 → `quota`/`rate_limited`;
+5xx/timeout → `unreachable`/`timeout`; chave de gestão → `management_key`. O `PUT` valida **antes** de
+cifrar; um erro de decifra (chave-mestra mudada) aparece como
+`configured: false` + `error` e **nunca** cai em silêncio para o ambiente. Nenhuma resposta devolve a
+chave: só `last4`, `key_version` e `validated_at` ficam na tabela. O rate limit (5/15 min) é em
+memória e vale para a instância single-tenant de **uma** réplica; reiniciar o backend limpa a janela.
+
+**Contratos que não mudaram:** o `session.audit_complete` fica **inalterado** (mesmo produtor
+`audit_tracker`, mesmos `status` e payload) e o `events.yaml` não ganha evento nenhum com o BYOK — a
+chave efetiva é resolvida dentro dos consumidores, não anunciada no barramento. O motor de voz é
+selecionável entre `live` (GPT-Live, preferido) e `realtime` (fallback); `ep.voice_sessions.engine`
+continua a persistir `realtime` para os dois (o `live` é interno do worker). O
+`GET /internal/sessions/{id}/utterances/{turn_index}` devolve `metrics=null` quando o `words_json`
+não tem timeline utilizável (o caso depois de 26/02/2027, sem a segunda passagem `whisper-1`): o
+`transcript_verbatim` continua a ser evidência e os timings nunca são sintetizados.
 
 ### 3.8 Fonte única na prática: `roadmap_sync`
 
@@ -1207,19 +1254,37 @@ autorreparo, sinais, autoavaliação e sumário do 4/3/2 (payload snake_case, co
   3. integração (Postgres + Redis + MinIO em containers; provedores mockados com fixtures gravadas, ex.: `respx`/`vcrpy`);
   4. evals (golden set com provedores reais e `--budget`);
   5. E2E (`eval/e2e/` offline — ciclo fechado + minigame com provedores falsos, T9.1; Playwright + voice-engine com áudio sintético quando aprovado).
+- **Dependência nova (BYOK, PR #26):** `cryptography>=46` em `backend/requirements-ext.txt` para o
+  AES-256-GCM do cofre de chaves (`app.ext.providers.crypto`; traz o `hkdf` da derivação da
+  chave-mestra). É instalada pela imagem de deploy (`infra/docker/backend.Dockerfile` instala
+  `requirements-ext.txt`) e pelos jobs de CI; nenhuma outra dependência de runtime entrou.
 - **CI por PR (`ci.yml`):** lint, tipos, unidade, contrato, integração, `roadmap_sync --check`,
   `validate_schemas`, `lint_content` e o job `secrets` com **duas passagens do gitleaks** (intervalo do
   evento via action + história inteira com o binário 8.24.3 fixado por versão/SHA-256, `fetch-depth: 0`,
   ADR-052); o `secrets` é dependência do `build`, o gate da ruleset. O `postgres` roda a cadeia Alembic
-  completa e bloqueia o merge. **Release:** release-please (`initial-version 0.1.0`) e
+  completa — do head upstream até `0065_ep_provider_credentials` (17 tabelas do schema `ep`, `pg_dump`
+  contra o bloco canónico) — e bloqueia o merge; o job usa um `SECRET_KEY` de CI, pelo que a derivação
+  da chave-mestra BYOK também é exercitada sem segredo real. **Release:** release-please
+  (`initial-version 0.1.0`) e
   `release-from-changelog` criam a tag/release `v*` imutável a partir do `CHANGELOG.md` (ADR-054, §R6).
 - **Evals (`evals.yml`):** rodam manualmente ou à noite, nunca por PR, porque custam dinheiro.
 - **Variáveis de ambiente** (em `.env.example`, sem valores; exceções anotadas):
-  - Provedores: `OPENROUTER_API_KEY`, `OPENAI_API_KEY`, `DEEPGRAM_API_KEY`, `ASSEMBLYAI_API_KEY`, `CARTESIA_API_KEY`, `ELEVENLABS_API_KEY`, `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, `SPEECHACE_API_KEY`.
-  - LiveKit: `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`.
+  - **BYOK (PR #26):** `OPENAI_API_KEY` e `OPENROUTER_API_KEY` são **opcionais** e só fallback de
+    operação — a UI pede e valida as duas no primeiro arranque (plano BYOK §0.8) e o backend guarda-as
+    cifradas em `ep.provider_credentials` (BD > ambiente); `OPENAI_BASE_URL`/`OPENROUTER_BASE_URL`
+    (hosts fixos do código, não configuráveis pela UI); `EP_BYOK_SECRET` (≥32 caracteres, base64url ou
+    UTF-8; vazio → HKDF-SHA256 de `SECRET_KEY`) e `EP_BYOK_VALIDATE_TIMEOUT_S` (10 s).
+  - LiveKit: `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`; motor de voz em
+    `EP_VOICE_ENGINE=auto|live|realtime|cascade` (voice-engine, default `auto`).
   - MinIO: `MINIO_ENDPOINT`, `MINIO_ACCESS_KEY`, `MINIO_SECRET_KEY`.
   - Serviço interno: `EP_SERVICE_TOKEN`, `EP_BACKEND_INTERNAL_URL`.
-  - Do upstream: `POSTGRES_*`, `REDIS_PASSWORD`, `SECRET_KEY`.
+  - Do upstream: `POSTGRES_*`, `REDIS_PASSWORD`, `SECRET_KEY` (também material da chave-mestra BYOK
+    quando `EP_BYOK_SECRET` está vazio: rodar o `SECRET_KEY` sem `EP_BYOK_SECRET` invalida as chaves
+    guardadas — §R6).
+  - Chaves de fala dos motores mantidos para forks (não são necessárias no runtime OpenAI+OpenRouter):
+    `DEEPGRAM_API_KEY`, `ASSEMBLYAI_API_KEY`, `CARTESIA_API_KEY`, `ELEVENLABS_API_KEY`,
+    `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, `SPEECHACE_API_KEY`. Só um fork que reative o perfil em
+    `providers.yaml` (CAPT, cascata, diarização de conversa humana) as usa.
   - Onda 5–6 (ainda não todas em `.env.example`): `EP_FOUR_THREE_TWO_ENGINE`, `EP_FOUR_THREE_TWO_SIGNALS`,
     `EP_FOUR_THREE_TWO_CORRECTIONS` (voice-engine, T5.3); `EP_CAPT_LOCAL_URL` (backend, T6.4) e
     `EP_CAPT_LOCAL_MODEL`, `_DEVICE`, `_LANGUAGE`, `_SERVICE_TOKEN`, `_SAMPLE_RATE`, `_MAX_AUDIO_BYTES`,
@@ -1237,7 +1302,7 @@ autorreparo, sinais, autoavaliação e sumário do 4/3/2 (payload snake_case, co
     painel reusa `EP_FX_BRL_PER_USD`/`EP_SIGNED_URL_TTL_S` já existentes.
   - Onda 9 (já em `.env.example`): `EP_AUDIO_RETENTION_DAYS`, `EP_AUDIO_RETENTION_ENABLED` (T9.2) e as
     variáveis do deploy diário `EP_SITE_ADDRESS`, `EP_ACME_EMAIL`, `EP_HTTP_PORT`, `EP_HTTPS_PORT`,
-    `EP_CAPT_LOCAL_PORT`, `EP_CAPT_LOCAL_SERVICE_TOKEN`. O backup usa um contrato próprio
+    `EP_CAPT_LOCAL_PORT`, `EP_CAPT_LOCAL_SERVICE_TOKEN` (perfil `capt`, fork-only). O backup usa um contrato próprio
     (`infra/backup/backup.env.example`, instalado fora do git), não o `.env`.
 - **Áudio** (ADR-006):
   - Auditoria: WAV PCM16, 16 kHz, mono.
@@ -1661,7 +1726,9 @@ Esforço: **P** ≤ 1 dia · **M** 2–3 dias · **G** 4–5 dias. Status: ⬜ a
 #### Bloqueios de ambiente, pessoa e infraestrutura (02/12/2026)
 
 O que abaixo está pendente **não é trabalho de agente**: são bloqueios de ambiente ou de pessoa (você) ou
-falhas herdadas do fork, declarados para a §5.2 não parecer mais verde do que é.
+falhas herdadas do fork, declarados para a §5.2 não parecer mais verde do que é. **Resolvido depois da
+T9.2:** a migração BYOK (PR #26) fechou a costura JWT (issue #16) e passou as chaves de provedor para o
+ecrã BYOK validado; os itens abaixo são os que continuam pendentes.
 
 - **T0.3 (Docker/WSL):** o host Windows do autor não tem Docker Desktop nem distro WSL; `docker compose up`
   não roda, `espeak-ng`/torch não estão instalados e as **3 sessões humanas de 5 min** + a cronometragem do
@@ -1675,19 +1742,27 @@ falhas herdadas do fork, declarados para a §5.2 não parecer mais verde do que 
   CELTA/DELTA + Toastmasters (H4) **não começaram**: a §7 T9.1 encontrou H3/H4 com 4 itens desmarcados e a
   §R7 vazia. O suporte está ativo (calendário humano no planejador, rotas `/api/ext/human` e
   `/api/ext/dossier`), mas a rotina é sua — a armadilha 6 da §R4.6 fica **PENDENTE (humano)** até começar.
-- **Chaves de provedor:** não existem `AZURE_SPEECH_KEY`, `ASSEMBLYAI_API_KEY`, `SPEECHACE_API_KEY`,
-  `OPENAI_API_KEY` nem `OPENROUTER_API_KEY` no host; todas as medições live (verbatim, CAPT, Speechace, v2,
-  latência, custo) estão pendentes até você as fornecer por `.env`/secret. Isso inclui a **auditoria CEFR
-  mensal** (T8.2: sem perfil LLM o job sai `no_provider_key`/`SKIP`, nunca fabrica veredito), o **áudio real
-  do episódio** (T7.4: sem `CARTESIA_API_KEY` o roteiro e a montagem foram exercitados só com provedores
-  falsos e a naturalidade das 2 vozes não foi ouvida) e o **fit real do FSRS** (T8.1).
+- **Chaves BYOK (você):** já **não** são bloqueio de arranque de software — o primeiro login abre
+  **Configurações › Chaves de IA**, você cola uma chave OpenAI e uma OpenRouter, o backend valida-as
+  online e guarda-as cifradas (ADR-055/ADR-056/ADR-057). O que continua humano é **fornecê-las** (contas
+  com saldo) e aceitar o custo; até lá todas as medições live continuam `SKIP`/"a medir", nunca 0%:
+  verbatim/F1, GPT-Live (handshake, latência, p50/p95), TTS e vozes, insights v2, custo/h, **auditoria
+  CEFR mensal** (T8.2: sem perfil LLM o job sai `no_provider_key`/`SKIP`), **áudio real do episódio**
+  (T7.4), **fit real do FSRS** (T8.1) e as gravações H1 (issue #20). Sem as duas chaves o app não liberta
+  — é o gate do BYOK, não uma avaria.
+- **CAPT/pronúncia desligado por desenho (não é bug):** a OpenAI e a OpenRouter não têm avaliação de
+  pronúncia acústica (dossiê Q7/A3), por isso `capt_primary`/`capt_cefr`/`capt_local` ficam `provider:
+  none` e a pronúncia é reportada **não medida** (ADR-062, P3/R3). O HVPT e as métricas de entrega
+  medidas (WPM, pausas por VAD, fillers) continuam; ligar o CAPT exige um terceiro provedor/serviço local
+  e uma nova decisão §R3 — não é uma regressão desta migração.
+- **Funcionalidades fora do runtime OpenAI+OpenRouter:** a diarização da conversa humana por áudio
+  (`human_ingest`) e a cascata Modo A continuam a usar os adaptadores AssemblyAI/Deepgram/Cartesia
+  mantidos para forks. Sem essas chaves, use os modos `form`/`transcript` do upload humano e o motor
+  full-duplex (`live`/`realtime`); o resto do ciclo não depende delas.
 - **FSRS real (T8.1):** o extra opcional `fsrs[optimizer]` (torch/pandas/tqdm) não está instalado; o job
   reporta `optimizer_unavailable`, mantém os pesos padrão da biblioteca e não ativa nada. O primeiro ajuste
   real exige ≥ 640 revisões inter-dias do aluno — nenhuma promoção/rollback com dados reais foi exercitada.
   Reagendar os cards existentes sob os pesos novos continua aberto na **issue #19**.
-- **JWT seam (issue #16):** as rotas `/api/ext/*` respondem **501** em produção enquanto `current_user` não
-  integra o JWT do FreeLingo (`backend/app/ext/api/deps.py`); a suíte e o E2E da T9.1 dirigem as rotas com
-  `dependency_overrides`. É o bloqueio de deployment mais visível da API pública.
 - **Ponte SSE (issue #17/ADR-027):** o `GET /sessions/{id}/stream` só vê eventos do próprio processo; a
   ponte worker→barramento local (Redis→bus) não existe.
 - **Scheduler/cron (issue #18):** nenhum publicador de `daily.tick`, `weekly.tick` ou `cefr.audit` existe no
@@ -1706,8 +1781,9 @@ falhas herdadas do fork, declarados para a §5.2 não parecer mais verde do que 
   em 02/12/2026).
 - **O que um agente NÃO pode fazer:** instalar Docker/WSL ou dependências de sistema; gravar áudio humano;
   decidir custo/licença de provedor; validar comportamento real de provedor sem chave. **O que você deve
-  fornecer:** as gravações H1/H6 (incluindo as etiquetadas para a comparação baseline H1 × H6 do painel), as
-  chaves acima e (se quiser) Docker Desktop + WSL 2 para o runtime da T0.3; iniciar a rotina H2/H3/H4.
+  fornecer:** as duas chaves BYOK (OpenAI e OpenRouter, no ecrã do primeiro login), as gravações H1/H6
+  (incluindo as etiquetadas para a comparação baseline H1 × H6 do painel) e, se quiser o runtime dockerizado
+  local, Docker Desktop + WSL 2 (T0.3); iniciar a rotina H2/H3/H4.
 
 ### 5.3 Calendário e marcos
 
@@ -3360,7 +3436,7 @@ forbidden_models: [tts-1, tts-1-hd, gpt-4o-mini-tts, whisper-1, gpt-4o-transcrib
 | — | `backend/app/ext/` | nosso código, montado por 1 chamada em `main.py` |
 | `frontend/src/{app,components,lib,store,hooks,i18n,data,types}` | mantido intacto | Next.js 16 App Router |
 | — | `frontend/src/features/` | nossas features, 1 pasta por domínio |
-| `backend/alembic/versions` (63 revisões, head `0063_weekly_voice_default.py`) | migrações `ep_*` encadeadas no head | ADR-007 |
+| `backend/alembic/versions` (63 revisões upstream, head `0063_weekly_voice_default.py`; cadeia `ep_*` até `0065_ep_provider_credentials.py`) | migrações `ep_*` encadeadas no head | ADR-007 |
 | `docker-compose.yml`, `docker-compose.dev.yml` | + `docker-compose.override.yml` | pgvector, minio, workers, voice-engine, caddy |
 | `backend/tests` (~120 arquivos, pytest + `asyncio_mode=auto`, cobertura mínima 70%) | + `backend/tests_ext` | suíte offline da extensão |
 | `specs/*.instructions.md`, `docs/`, `AGENTS.md`, `README.md` | não são fonte de verdade (§0.1) | allowlist do `roadmap_sync` |
@@ -3379,7 +3455,7 @@ forbidden_models: [tts-1, tts-1-hd, gpt-4o-mini-tts, whisper-1, gpt-4o-transcrib
 - SM-2: `backend/app/services/flashcard_sm2.py` (`sm2_update`), modelo `app/models/flashcard.py`, fluxo `app/services/review_service.py`. Nossos cards falados vivem em `ep.spoken_cards` com FSRS-6 (`app.ext.srs`), não tocam nesses arquivos (ADR-005).
 - **PK de usuário: `Integer` autoincrement** (`backend/app/models/user.py:15`), não `uuid` → `ep.user_id` é `integer` em todas as tabelas e as FKs para `users.id` entram na migração `ep_*` (ADR-014).
 - Autenticação: JWT HS256 (`app/core/security.py:27` `create_access_token(user_id: int, role: str)`) com *access* curto e *refresh* rotativo em Redis; `app/core/deps.py` resolve o usuário.
-- Migrações: `backend/alembic/versions` (63 revisões; head `0063_weekly_voice_default.py`); a migração `ep_001` encadeia nesse head.
+- Migrações: `backend/alembic/versions` (63 revisões upstream; head `0063_weekly_voice_default.py`), com a cadeia `ep_*` a ir até `0065_ep_provider_credentials.py` (17 tabelas do schema `ep`).
 - Testes: backend `pytest` (`backend/tests`, SQLite em memória, `SECRET_KEY` de teste); frontend `vitest`; E2E Playwright.
 
 **Pontos de costura (`arquivo:linha`):** *(T0.2)*
@@ -3467,6 +3543,16 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 | ADR-052 | O **gitleaks** corre em duas passagens no job `secrets` do CI: o intervalo do evento (gitleaks-action, comenta no PR) **e a história inteira** (`gitleaks git --log-opts=--all`, `fetch-depth: 0`) com o binário **8.24.3 fixado por versão e SHA-256**; a allowlist (`.gitleaks.toml`) estende as regras por omissão e só aceita placeholders documentados — nunca caminhos | **aceito** (T9.2, 02/12/2026) | Uma chave apagada entre duas execuções continuaria no histórico do git; o scan da história inteira é o que faz "segredos fora do git" ser verificável. Um segredo encontrado resolve-se por **revogação + rotação**, nunca por reescrita de histórico (política de merge). O `secrets` é dependência do `build`, o gate da ruleset. |
 | ADR-053 | O **deploy de uso diário** é `docker compose --profile ext up -d --build` (mais os perfis opcionais `voice` e `capt`): backend/workers/frontend buildados do fork (as imagens `ghcr.io/artcc/*` não têm `app.ext`), `config/`+`content/` montados ro, MinIO e `EP_SERVICE_TOKEN` obrigatórios por `${VAR:?}` (nenhum segredo literal no compose), Caddy como frente HTTPS (Let's Encrypt com domínio; CA interna ou certificado Tailscale no local) e pgvector 16 na mesma base do upstream | **aceito** (T9.2, 02/12/2026) | O Dockerfile do fork usa a raiz do repo como contexto, portanto update de conteúdo/config é `git pull` + restart, não rebuild. O workflow upstream `Build and publish Docker images` (push a `ghcr.io/artcc/*` com o token do fork) continua a falhar em cada push a `main`; **decisão: não tocar** para manter o merge do upstream barato — o deploy e o release do fork não dependem dele (§R6). |
 | ADR-054 | O **release é automático e calculado**: o release-please mantém a linha da extensão com `initial-version: 0.1.0` e abre o PR de release no `main`; o workflow `release-from-changelog` lê a versão e as notas do `CHANGELOG.md`, cria a tag/release `v*` só quando ela ainda não existe (idempotente) e a tag `v*` é **imutável** por ruleset. `v0.1.0` foi tagged/released em **02/12/2026** (release PR #10) | **aceito** (T9.2, 02/12/2026) | Versão é cálculo (SemVer pelos Conventional Commits), não digitação, e a publicação é reprodutível a partir do changelog. `release-please` + `release-from-changelog` são os caminhos de release do fork; o `docker-publish` do upstream não faz parte do release. A imutabilidade da tag impede retroceder uma versão publicada (reverter um `BREAKING CHANGE` publicado exige novo MAJOR). |
+| ADR-055 | As chaves BYOK são cifradas em repouso com **AES-256-GCM** em `ep.provider_credentials`, com a chave-mestra **fora da base de dados** (`EP_BYOK_SECRET` ou HKDF-SHA256 de `SECRET_KEY`), AAD = provider e envelope `v1.<base64url(nonce12‖ciphertext‖tag16)>`; a validação é **online antes de guardar**, o par validação/save tem rate limit de 5/15 min por utilizador e nenhuma resposta devolve a chave (só `last4`) | **aceito** (PR #26, 02/12/2026) | OWASP ASVS V13/V14 e Key Management (dossiê Q5/Q9): AEAD com chave fora da BD, `last4`/`key_version`/`validated_at` para identificação e rotação, hosts fixos no código (sem `base_url` configurável → sem SSRF), logs mascarados e `429` no abuso. `cryptography>=46` entra por causa disto (§3.9). Um erro de decifra (chave-mestra mudada) expõe-se como `configured=false` + `error`, nunca como fallback silencioso para o ambiente. |
+| ADR-056 | O BYOK é **de instância** (single-tenant): as duas chaves pertencem à implantação, não a cada utilizador; a chave efetiva resolve-se em `app.ext.providers.keys` com precedência estrita **BD > ambiente** e cache de 30 s, e todos os consumidores (router, TTS, verbatim, workers e voice-engine via `GET /internal/providers/keys`) leem essa chave efetiva | **aceito** (PR #26, 02/12/2026) | Uma conta OpenAI/OpenRouter serve o laboratório pessoal inteiro; um cofre por utilizador só faria sentido multi-tenant (dossiê Q5). A cache curta faz a UI mudar a chave sem deploy nem reinício; a precedência estrita é o que faz a UI mandar. `llm_router` sem chave devolve `FakeRouter`, nunca uma chave inventada. |
+| ADR-057 | A **costura de autenticação** fecha-se: `app.ext.api.deps.current_user` valida o access token HS256 do upstream (`app.core.security`), resolve `users.id` na BD do upstream (utilizador inativo recusado) e devolve `CurrentUser`; sem token ou inválido → **401**, stack de auth indisponível → **503** | **aceito** (PR #26, 02/12/2026) | Fecha a issue #16 e o **501** que todas as rotas `/api/ext/*` respondiam em produção. A importação do stack upstream é preguiçosa (a imagem de testes da extensão não instala PyJWT/bcrypt) e a suíte mantém `dependency_overrides`; o caminho válido foi coberto pelos seams `_decode_token`/`_load_active_user` com monkeypatch, porque a validação real exige o backend completo. Corrigiu-se também (1 linha) um `SyntaxError` herdado do upstream em `app/core/deps.py`, sem o qual o backend não importa. |
+| ADR-058 | O runtime só usa **OpenAI (direto) e OpenRouter**: `flags.yaml` publica `providers: [openai, openrouter]` e `byok_required: true`; nenhum Azure, AssemblyAI, Cartesia, ElevenLabs, Deepgram ou Speechace em runtime, e os perfis CAPT ficam `provider: none` / `enabled: false` | **aceito** (PR #26, 02/12/2026) | Dossiê Q4/A5: o OpenRouter cobre texto/raciocínio e áudio HTTP, mas não há realtime nem avaliação de pronúncia em nenhum dos dois (Q7/A3). O código e as `*_API_KEY` dos motores antigos ficam no repositório para forks que reativem o perfil; a lista `forbidden_models` continua a proibir os modelos áudio legados, exceto o caminho documentado `gpt-4o-mini-tts`/`whisper-1` (ADR-060/ADR-061). |
+| ADR-059 | O motor full-duplex preferido é o **GPT-Live** (`realtime.api: live`, `gpt-live-1.1`, `wss://api.openai.com/v1/live/sessions`), com protocolo **próprio** (não é compatível com `/v1/realtime`); o `gpt-realtime-2.1` (`api: realtime`, `semantic_vad`) é o fallback de runtime e a cascata fica como degradação de fork / `EP_VOICE_ENGINE=cascade` | **aceito** (PR #26, 02/12/2026) | Dossiê Q1/A1 (turn-taking 0,798 s vs 1,41 s). A chave continua só no worker (ADR-009) e a falha de handshake cai para o Realtime sem duplicar `session.ended`; `ep.voice_sessions.engine` continua a persistir `realtime` para os dois motores (o `live` é interno do worker). O handshake e a latência de São Paulo **não foram medidos** (sem chave real): os nomes de campo/eventos do protocolo são o contrato do dossiê e ficam por confirmar no primeiro run. |
+| ADR-060 | O **verbatim** corre em `gpt-transcribe` com o prompt de fidelidade (fillers, falsos inícios, repetições e autocorreções preservados); word timings só existem pela segunda passagem **`whisper-1`** (`verbose_json` + `timestamp_granularities[]`), configurada com `timing_until: "2027-02-26"`; depois do shutdown o worker devolve `words=None` e MLR/pausas internas ficam **não medidos**, mantendo WPM por duração e pausas por VAD | **aceito** (PR #26, 02/12/2026) | Dossiê Q2/A2: o `gpt-transcribe` não devolve timestamps nem tem parâmetro de disfluências — o prompt de fidelidade é o substituto documentado e a segunda passagem é o único caminho OpenAI para timing, com prazo. Nada é estimado: o `transcript_verbatim` continua a ser evidência e `metrics=null` é o estado honesto (§3.7). |
+| ADR-061 | O TTS primário é **`gpt-4o-mini-tts` em `POST /v1/audio/speech`** (MP3, `instructions` até 4096 chars, `speed` 0,25–4,0) para cards, HVPT e episódio; está **depreciado** (shutdown **06/01/2027**) e o seu substituto nomeado `gpt-realtime-2.1-mini` só existe via sessão Realtime, pelo que o `alt` responde `TTSEngineUnavailable` com a nota de migração nesta release | **aceito com dívida datada** (PR #26, 02/12/2026) | Dossiê Q3/A4/S10/S11. O HVPT usa 4 das 13 vozes documentadas e pede o acento US/UK/AU/IN por `instructions` — **best-effort**, sem promessa de acento nativo e sujeito a QA humano (§R4). O preço por minuto é oficial (`US$ 0,015/min`); o preço por caractere do ledger é derivado (`[15, 25]`/1M) até haver medição. |
+| ADR-062 | A **avaliação de pronúncia** fica desligada por configuração (`capt_primary`/`capt_cefr`/`capt_local`: `provider: none`, `enabled: false`); a UI e os relatórios dizem **"não medido"** e nenhuma nota, IPA ou achado fonético é fabricado | **aceito** (PR #26, 02/12/2026) | Materializa P3/R3 no caminho de produção: não há API de pronúncia acústica na OpenAI nem no OpenRouter (dossiê Q7/A3) e um score inventado seria pior do que a ausência. O código Azure/Speechace/SpeaKoach fica para forks que reativem o perfil com um novo §R3; a evidência acústica existente (quando medida) continua validada contra o schema canónico. |
+| ADR-063 | Os catálogos i18n do frontend (`frontend/messages/*.json`, 15 locales) são **recuperados do build publicado do upstream e commitados**, com um teste-guarda; o texto novo do BYOK usa literais PT/EN e **não** edita os catálogos | **aceito** (PR #26, 02/12/2026) | Os catálogos estavam *untracked* no fork e sem eles as páginas `next-intl` não compilavam; recuperá-los do build do upstream é a fonte fiel e o teste-guarda (mesmos namespaces em todos os locales) evita divergência silenciosa. Não editar os catálogos mantém o merge do upstream barato (§0.1). |
+| ADR-064 | Os embeddings do grafo de erros passam a **`text-embedding-3-large` com `dimensions: 1536`** (um modelo por índice), mantendo o contrato `vector(1536)` da ADR-010 | **aceito** (PR #26, 02/12/2026) | Dossiê Q6/S29: melhor recall no **mesmo** índice pgvector; o default 3072 não cabe no índice atual. Preço oficial US$ 0,13/1M tokens. A ADR-010 fica confirmada no contrato de dimensão e substituída no modelo. |
 <!-- END:R3 -->
 
 ## R4. Medições e avaliações
@@ -3829,6 +3915,10 @@ número foi inventado.
 | T8.2 | #15 | 01/12/2026 | `backend/app/ext/cefr/audit.py` (novo): auditoria CEFR mensal A.6 — evidência do mês de até 3 gravações (verbatim filtrado + métricas + CAPT medida + snapshots semanais), painel N examinadores + juiz separado, citação verbatim obrigatória por banda, veredito fundido com plano das 4 semanas gravado em `ep.cefr_snapshots.fusion_audit_md` (marcador `<!-- cefr-audit: YYYY-MM -->`, idempotente, `--force`), recusas tipadas (`disabled`/`no_provider_key`/`month_in_progress`/`no_learner_evidence`/`insufficient_sessions`/`insufficient_evidence`/`no_snapshot_to_attach`), telemetria por chamada, worker `cefr_audit` e CLI `python -m app.ext.cefr.audit {run,show}`. `backend/app/ext/api/progress.py` (novo): `GET /progress` com séries semanais (WPM/MLR/fillers, índice PB→EN, 5 bandas), retenção FSRS real × alvo, tempo por pilar, custo R$/h, Confidence Trend (média móvel de 5 frases da confiança medida, atribuição MIT EchoWise), baseline H1 × H6 por uploads etiquetados, replay das faixas de palavras e "o que mudou" com melhoras e pioras; `GET /progress/cefr.csv`; tela aditiva `/progress/evolution` em SVG puro. **78 testes backend** (47+31) + **38 vitest**; suíte 2213 passed/6 skipped; ruff/mypy/roadmap_sync/validate_schemas verdes. | Sem scheduler: `cefr.audit` não tem produtor — a linha canónica declara `producer: "scheduler (pending)"` e o disparo é por CLI/cron externo, único evento nessa condição; painel default = 1 examinador + juiz porque só `diagnostic_frontier` garante `json_schema` (`panel_profiles` aceita N); baseline H1/H6 sem tabela canónica (etiquetas no `source`/`context` do manifesto da T7.5; sem rota de escrita); fusão só no snapshot semanal mais recente do mês (mês sem snapshot recusa); Confidence Trend depende da confiança medida no `words_json` (sem ela `available:false`); replay das faixas não reaplica o histórico de parâmetros da T8.1; medição live do painel/auditoria não executada (sem chaves/H1) — §R4.9 "não medido"; página aditiva e item de navegação são costura do orquestrador; sem dependências novas. |
 | T9.1 | #22 | 02/12/2026 | `eval/e2e/` (novo, 7 ficheiros): **suíte E2E do ciclo fechado** `python eval/e2e/run_closed_loop.py` — 9 passos (§4) executados pelos módulos reais com provedores offline (verbatim → CAPT → audit_tracker → insights v2 → cards/postprocess → revisão A.4+T6.2 → reinjeção → detector → FSRS) e **6 passos do minigame** (`word_game_loop`: banco → enriquecimento → distratores validados → áudio HVPT → jogo → ranking); **âncoras**: o mesmo `utterance_id` atravessa evidência→insight→review→FSRS (`cited_in_insight=true`, `review_log_utterance_id` igual) e o uso espontâneo move o card usado enquanto o não usado mantém o `due_at`; `python eval/e2e/traps_check.py` verifica as 6 armadilhas do K2 §5 (5 PASS + 1 PENDENTE humano; 1 434 ficheiros de runtime) e alimenta a §R4.6; `--live` exige chaves + gravações H1 e **recusa limpa** sem elas; `backend/tests_ext/test_e2e_closed_loop.py` (5 testes) mantém a suíte no gate; issues abertas **#16** (JWT seam), **#17** (ponte SSE), **#18** (scheduler de ticks), **#19** (reagendar FSRS) e **#20** (latência/custo live + H1). Landou junto com a T9.2 no PR #22. | Sem chaves de provedor e sem gravações H1: p50/p95 por modo, custo/h real e as medições live de verbatim/CAPT/prosódia continuam **"a medir"** (§R4.1/§R4.3/§R4.4), com os comandos exatos e a issue #20. H3/H4 em **"PENDENTE (humano)"**: a estrutura está ativa, a rotina semanal não começou (§R7 vazia, §8 H3/H4 desmarcados). O E2E não exercita a SSE entre processos (issue #17) nem os ticks agendados (issue #18). Medição de suporte do E2E (não é a meta §9): p50 28,0 ms / p95 169,5 ms com provedores falsos. |
 | T9.2 | #22 | 02/12/2026 | `infra/backup/` (novo, 3 scripts Python stdlib + 7 artefatos: plano JSON, env example, crontab e 4 unidades systemd): `backup.py` (dump PostgreSQL `--format=custom` por `docker exec` ou cliente direto, store de áudio por `mc mirror` ou `tar`, manifesto sha256 por objeto, `report.json`, retenção de 14 cópias diárias + 1/semana ISO, verificação PGDMP + `pg_restore --list` no próprio run, `--dry-run`/`--selftest`), `restore.py` (`verify`, `drill` na base descartável `ep_restore_drill` com contagens de verificação, `restore` de produção só com `--allow-production`/`--include-audio`), `verify_restore.py` (o teste **sem Docker**: roundtrip SQLite na forma de `ep.utterances`, manifesto→tar→extract→sha256 com deteção de byte alterado, PGDMP + "skipped" honesto, aritmética de retenção). **Privacidade** `backend/app/ext/privacy/` (retention/worker/CLI/errors) + `api/privacy.py`: retenção configurável (env > `flags.yaml` > 90) com kill switch, varredura idempotente, preservação de `cards/`/`words/`/`scripts/`/`episodes/`/`dossiers/`/`human/` e dos sidecars JSON dos takes, `GET`/`DELETE /api/ext/privacy/audio` (idempotente, 503 em falha do store), takes de drill com o dono na chave e `list_objects`/`delete` aditivos no cache TTS. **Segredos** `.gitleaks.toml` (extend + allowlist só de placeholders) e job `secrets` reforçado: gitleaks-action + binário 8.24.3 fixado por versão+SHA-256 na história inteira (`fetch-depth: 0`). **Deploy diário** `docker-compose.override.yml` reescrito (imagens do fork, `config/`+`content/` ro, MinIO/`EP_SERVICE_TOKEN` obrigatórios, 15 grupos de workers, perfis `ext|voice|capt`, Caddy HTTPS), `infra/docker/backend.Dockerfile`, `infra/caddy/Caddyfile` (novo), `services/capt-local/Dockerfile`, `.dockerignore` e `.env.example`. **107 testes novos** (41 privacy + 36 backup + 10 secrets + 20 deploy). O release `v0.1.0` saiu depois (release PR #10). | Sem Docker nesta máquina (Windows): **não** houve `docker compose up`, `pg_dump`/`pg_restore` reais, `mc` nem boot de contentores — a validação é estática (YAML/JSON) + o drill offline de `verify_restore.py`; o drill humano está na §R6. O job `secrets` (scan do evento + história inteira) passou no CI da PR #22. **Exceção à matriz §6.3:** código backend novo (pacote privacy, router, 1 grupo de workers, 1 campo em settings) e métodos aditivos em `tts/cache.py` + sufixo de dono nos takes de drill (T6.4), tudo documentado. Sem botão de UI: o endpoint tipado é entregue; a tela é do frontend. Sem scheduler: CLI + worker group + cron/systemd; `cefr.audit` continua `scheduler (pending)` e os ticks continuam na issue #18. Takes de drill antigos sem `-u<id>` não são atribuíveis (a retenção por idade cobre); take sem `last_modified` nunca é apagado ("desconhecido ≠ expirado"); `mc mirror` não executado. Anki fora do backup (sem Anki real). `backend/Dockerfile` e workflows `docker-publish*` do upstream intocados — o workflow `Build and publish Docker images` falha em `main` ao publicar em `ghcr.io/artcc/*`, o que não bloqueia o release nem o deploy do fork (ADR-053, §R6). |
+| BYOK-core | #26 | 02/12/2026 | Cofre de chaves de instância: `ep.provider_credentials` como **17.ª tabela** (migração `0065_ep_provider_credentials`, encadeada após `0064_ep_schema`; `pg_dump` da CI compara com o bloco canónico); `app/ext/providers/{crypto,store,keys,validation,service,constants}.py` com AES-256-GCM (`v1.<base64url(nonce12‖ct‖tag16)>`, AAD = provider), chave-mestra `EP_BYOK_SECRET` ou HKDF-SHA256(SECRET_KEY), validação online (OpenAI `GET /v1/models`, OpenRouter `GET /api/v1/key`) e chave efetiva **BD > ambiente** (cache 30 s) consumida por `llm_router`, TTS e verbatim; rotas `GET/POST/PUT/DELETE /api/ext/providers` com rate limit 5/15 min e `GET /internal/providers/keys` (service token); **JWT seam fechado** (401/503; issue #16) e `SyntaxError` herdado do upstream em `app/core/deps.py` corrigido; `cryptography>=46` em `requirements-ext.txt`. **79 testes novos** (29 API + 15 crypto + 20 store + 15 validation); testes do backend atualizados (16→17 tabelas). | Sem chave real: a validação online só correu contra `respx`/transporte falso; os testes `needs_postgres` (cadeia 0064→0065, contagem 17, downgrade) ficam ao job `postgres` da CI — esta máquina não tem Postgres/Docker. O caminho válido do JWT foi coberto pelos seams `_decode_token`/`_load_active_user`, não num backend completo a correr. Rate limit em memória (1 réplica) — reiniciar o backend limpa a janela. Cache de chaves com TTL 30 s: a UI pode demorar até 30 s a refletir uma revogação feita fora dela. |
+| premium-catalogue | #26 | 02/12/2026 | Catálogo só OpenAI+OpenRouter (§3.6): `voice_fast`→claude-haiku-5.5, `voice_nuance`→claude-sonnet-5.5, `voice_openai` (gpt-6.2-sol), `diagnostic_frontier` inalterado, `stt_verbatim`→gpt-transcribe + timing `whisper-1` até 26/02/2027, `tts_reference`/`tts_hvpt`→gpt-4o-mini-tts em `/audio/speech` (2 e 4 vozes, acentos por `instructions`), `embeddings`→text-embedding-3-large@1536, CAPT `provider: none` e `forbidden_models` revisto; adaptadores OpenAI de TTS/verbatim, `llm_router` a ler a chave efetiva e `dimensions` nas embeddings; `test_premium_config.py` (20 testes) fixa o contrato. A suíte da branch fechou **2540 passed / 6 skipped**. | Sem chamadas reais: verbatim/F1, acentos HVPT e naturalidade das vozes **não medidos**; o preço por caractere do TTS (`[15, 25]`/1M) e o preço/min do `gpt-live-transcribe` são **estimativas** (só o preço/min oficial do TTS está no perfil), a medir em §R4; `pcm16` no `/audio/speech` não implementado (o caminho é MP3); a identidade da cache TTS ganhou `provider`, pelo que o 1.º deploy regenera clipes (custo único); `eval_verbatim --live` continua no cliente AssemblyAI (ferramenta de fork, fora dos gates). Calendário de deprecação do TTS/`whisper-1` na §R6. |
+| voice-live | #26 | 02/12/2026 | `services/voice-engine/voice_engine/pipelines/live.py` (novo): ponte LiveKit room ⇄ `wss://api.openai.com/v1/live/sessions` (`session.start` com modelo/instruções A.1b+cauda A.2/voz/PCM16 16 kHz, append do áudio do aluno, deltas de áudio/transcrição, fork T4.2 uma vez por turno, barge-in sem frame de cancel, spans de latência, fim → `session.ended`); `EP_VOICE_ENGINE=auto|live|realtime|cascade` e `select_engine` com preferência live; fallback **Realtime** (`alt: [{model: gpt-realtime-2.1, api: realtime}]`) em falha de handshake, sem `session.ended` duplicado; chaves efetivas via `GET /internal/providers/keys` (cache 30 s, nunca logadas). **38 testes novos** em `tests/test_live.py`; `pytest services/voice-engine` **227 passed** (re-verificado nesta consolidação). | Sem chave real: handshake, nomes exatos de campos/eventos, latência de São Paulo e p50/p95 **não medidos** (spans saem com `measured_from=""`); turnos delimitados localmente (o contrato não tem eventos de VAD do servidor); a cascata antiga continua no código para forks e exige os adaptadores Deepgram/Cartesia; `ep.voice_sessions.engine` mantém `realtime`; custo do Modo B fora do ledger (herdado da T4.1). |
+| byok-ui | #26 | 02/12/2026 | Frontend de primeiro arranque: `frontend/src/features/providers/` (`ByokGate` + `ProvidersForm` + `api`/`useProviders`/`types`), integração no layout `(app)` e página **Configurações › Chaves de IA**; catálogos i18n `frontend/messages/*.json` (15 locales) recuperados do build publicado do upstream e commitados com teste-guarda; máscara `last4`/fonte/data, validação antes do `PUT`, revogação 204 com confirmação e nada da chave em `localStorage`/DOM/URL. **27 testes vitest novos**, `tsc`/eslint verdes na branch; suíte completa da branch 3234 passed + 1 falha conhecida do upstream (`tests/seo.test.ts`, separador `/` vs `\` no Windows). | Sem verificação humana no browser e sem `next build`/Playwright (não pedidos); os testes frontend **não foram re-executados** nesta consolidação (sem `node_modules` no worktree de docs, que só corre os gates Python). O ecrã `/settings/providers` faz bypass do gate de propósito, para desbloquear/consertar uma chave em falta. |
 <!-- END:R5 -->
 
 ## R6. Operação
@@ -3889,6 +3979,8 @@ cp .env.example .env
 #   POSTGRES_PASSWORD, REDIS_PASSWORD, SECRET_KEY   (openssl rand -hex 32)
 #   MINIO_ACCESS_KEY, MINIO_SECRET_KEY              (openssl rand -hex 24)
 #   EP_SERVICE_TOKEN                                (openssl rand -hex 32)
+#   EP_BYOK_SECRET=<>=32 chars>                     (opcional; vazio = HKDF de SECRET_KEY;
+#                                                    NÃO mudar depois de guardar chaves)
 #   EP_SITE_ADDRESS=<o domínio ou o nome Tailscale>
 #   EP_ACME_EMAIL=<email do Let's Encrypt>          (só domínio público)
 #   EP_HTTP_PORT=80  EP_HTTPS_PORT=443              (produção; local: 8080/8443)
@@ -3898,6 +3990,9 @@ docker compose --profile ext ps
 curl -fsS "https://$EP_SITE_ADDRESS/api/ext/health"
 ```
 
+- **Chaves de IA (BYOK):** **não** é preciso pôr `OPENAI_API_KEY`/`OPENROUTER_API_KEY` no `.env`
+  (ficam só como fallback de operação). No primeiro login, o ecrã **Configurações › Chaves de IA**
+  pede as duas chaves, valida-as online e guarda-as cifradas; o app só liberta depois de `ready`.
 - **VPS com domínio:** `EP_SITE_ADDRESS` = domínio com DNS para o VPS e portas 80/443 abertas → o Caddy
   emite o certificado (Let's Encrypt) sozinho.
 - **Local + Tailscale:** `EP_SITE_ADDRESS=<nome>.<tailnet>.ts.net`, `EP_HTTP_PORT=8080`,
@@ -3905,9 +4000,11 @@ curl -fsS "https://$EP_SITE_ADDRESS/api/ext/health"
   há ACME: aceite o certificado interno do Caddy uma vez no browser ou use `tailscale cert` (o
   `infra/caddy/Caddyfile` documenta as duas linhas).
 - **Perfis opcionais:** `--profile voice` sobe o voice-engine local (LiveKit Cloud; em produção ele corre
-  em us-east pelo `infra/livekit/`); `--profile capt` sobe o CAPT local (~3 GB; 1,2 GB de pesos no primeiro
-  uso).
-- **Nunca** há segredo no compose: MinIO e `EP_SERVICE_TOKEN` são obrigatórios por `${VAR:?}`.
+  em us-east pelo `infra/livekit/`, com o motor `live`/GPT-Live por omissão e `realtime` como fallback);
+  `--profile capt` sobe o CAPT local (~3 GB; 1,2 GB de pesos no primeiro uso) — perfil **fork-only**, o
+  catálogo canónico mantém o CAPT desligado.
+- **Nunca** há segredo no compose: MinIO e `EP_SERVICE_TOKEN` são obrigatórios por `${VAR:?}`; as chaves
+  BYOK entram pela UI (cifradas na BD) e o `EP_BYOK_SECRET` vem do `.env`, nunca do repositório.
 
 **Backups (todo dia 04:30 UTC) e restauração** *(T9.2)*
 
@@ -3978,19 +4075,61 @@ como drill. O `restore` de produção só corre com `--allow-production`, em jan
 **Segredos: onde vivem e rotação** *(T9.2)*
 
 - Segredos vivem **só** no `.env` da VPS (`chmod 600`), no `EnvironmentFile` do systemd, no
-  `infra/backup/backup.env` e nos GitHub Secrets do CI. O gitleaks corre no intervalo do PR **e** na
-  história inteira (`--log-opts=--all`, ADR-052); um segredo no histórico resolve-se por **revogação +
-  rotação**, nunca por reescrita.
-- **Chave de provedor** (OpenRouter/OpenAI/Deepgram/AssemblyAI/Cartesia/ElevenLabs/Azure/Speechace): gerar
-  a nova no painel do provedor → colar no `.env` → `docker compose restart backend workers` (e
-  `voice-engine` se aplicável) → sessão de fumo (1 conversa de 1 min + um card com áudio) → só então revogar
-  a chave antiga.
+  `infra/backup/backup.env` e nos GitHub Secrets do CI; as chaves BYOK guardam-se **cifradas** em
+  `ep.provider_credentials` e a chave-mestra fora da base de dados (ver a subsecção BYOK abaixo). O
+  gitleaks corre no intervalo do PR **e** na história inteira (`--log-opts=--all`, ADR-052); um segredo
+  no histórico resolve-se por **revogação + rotação**, nunca por reescrita.
+- **Chave de IA (OpenAI/OpenRouter):** o caminho canónico é a UI (ver **BYOK: chaves, rotação e
+  chave-mestra** abaixo). `OPENAI_API_KEY`/`OPENROUTER_API_KEY` no `.env` são só fallback de operação:
+  nesse caso, gerar a nova no painel do provedor → colar no `.env` → `docker compose restart backend
+  workers` (e `voice-engine` se aplicável) → sessão de fumo (1 conversa de 1 min + um card com áudio) →
+  só então revogar a chave antiga.
 - `SECRET_KEY` (JWT): `openssl rand -hex 32` → `.env` → `docker compose restart backend` (todos fazem login
   de novo). `POSTGRES_PASSWORD`: `ALTER USER ...` → `.env` → `docker compose up -d`. MinIO: par novo →
   atualizar o utilizador `ep` (ou recriar o serviço no mesmo volume) → `.env` → restart.
   `EP_SERVICE_TOKEN`: `openssl rand -hex 32` → `.env` → restart backend + voice-engine.
 - Se uma chave **vazar**: revogar primeiro no provedor, rodar como acima e correr
   `gitleaks git --log-opts=--all`; abrir issue com o ID da tarefa.
+
+**BYOK: chaves, rotação e chave-mestra** *(PR #26)*
+
+- **Onde vivem:** a UI **Configurações › Chaves de IA** (`/settings/providers`) é o caminho canónico.
+  As duas chaves são validadas online e guardadas cifradas em `ep.provider_credentials`
+  (AES-256-GCM, envelope `v1.<base64url(nonce12‖ct‖tag16)>`, AAD = provider); a chave-mestra vive
+  **fora** da base de dados (`EP_BYOK_SECRET`, ou HKDF-SHA256 de `SECRET_KEY` quando está vazio). O
+  browser só vê `last4`, `source` (`db`/`env`) e `validated_at`; a chave nunca volta numa resposta,
+  num log ou num evento. `OPENAI_API_KEY`/`OPENROUTER_API_KEY` no `.env` são apenas fallback e a
+  precedência é **BD > ambiente**.
+- **Rotação e revogação (sem reinício):** colar a chave nova e **Validar e guardar** → valida online,
+  regrava o ciphertext e invalida a cache (a leitura seguinte já serve a chave nova); **Revogar** faz `DELETE`
+  (204 idempotente) e o fallback de ambiente volta a valer. Se revogar sem fallback, o ecrã de
+  primeiro arranque bloqueia o app de novo. A validação/save tem rate limit de **5 tentativas/15 min
+  por utilizador** e o erro é genérico PT (`invalid`, `forbidden`, `quota`, `rate_limited`,
+  `unreachable`, `timeout`, `management_key`, `unknown`), sem corpo cru do provedor.
+- **Chave-mestra (`EP_BYOK_SECRET`):** ≥32 caracteres, base64url ou UTF-8. Mudá-la (ou mudar o
+  `SECRET_KEY` quando ela está vazia) torna as chaves guardadas **ilegíveis**: o `GET /providers`
+  devolve `configured=false` + `error` e o ecrã BYOK pede as chaves outra vez — **não** existe
+  re-cifra automática (`key_version` está reservado para esse caminho). Recomendação: definir
+  `EP_BYOK_SECRET` explícito e estável, de forma a que rodar o `SECRET_KEY` (JWT) não invalide o
+  cofre.
+- **Backup:** o `postgres.dump` inclui `ep.provider_credentials` (ciphertext + metadados), mas um
+  backup **não** restaura chaves utilizáveis sem a chave-mestra. Guarde o `EP_BYOK_SECRET` (ou o
+  `SECRET_KEY`) no gestor de segredos da operação, **separado** do backup da base de dados; ao
+  restaurar noutra instância, use o mesmo valor ou reconfigure as duas chaves na UI. A chave-mestra
+  nunca vai para o Git, para o dump de áudio nem para os relatórios do backup.
+- **Réplica única:** o rate limit da validação é em memória; com duas réplicas passam a existir duas
+  janelas de 5/15 min (e reinícios limpam a janela). Antes de escalar o backend, mover o contador para
+  Redis (não implementado).
+- **Calendário de deprecação (dívida datada):** **06/01/2027** — shutdown do `gpt-4o-mini-tts` em
+  `/v1/audio/speech`; até lá implementar o caminho Realtime texto→áudio (`gpt-realtime-2.1-mini`,
+  PCM16 24 kHz, vozes `marin`/`cedar`) atrás de `tts_reference.api`; sem ele, cards/HVPT/episódio
+  novos ficam sem áudio (o áudio em cache continua a tocar) e o `alt` responde
+  `TTSEngineUnavailable` com a nota de migração. **26/02/2027** — shutdown do `whisper-1`: a segunda
+  passagem de timing desliga por `timing_until` e `words=None` passa a ser o estado normal; WPM por
+  duração e pausas por VAD continuam medidos, MLR/pausas internas passam a **não medidos**. **20/01/2027** —
+  o `gpt-realtime` original já está substituído pelo `gpt-realtime-2.1` (fallback do GPT-Live). Depois
+  das datas, re-adicionar `gpt-4o-mini-tts`/`whisper-1` a `forbidden_models` e atualizar §3.6, §R3 e
+  §R4.
 
 **Atualização a partir do upstream (mensal)** *(T9.2)*
 
@@ -4044,15 +4183,21 @@ seguinte; o FSRS não pune o streak.
   `X-Service-Token` e `docker compose logs -f voice-engine`; sem worker a sessão não abre. Enquanto não
   voltar: **Revisão** (áudio gravado, não precisa de sala), textos upstream e 4/3/2 gravado no telemóvel.
   Não insistir numa sessão nova (cada tentativa reserva token).
-- **CAPT/Azure em baixo ou estourado:** as sessões continuam; a rubrica cai em `fallback_without_capt`
-  (ADR-019) e a UI diz que a pronúncia não foi medida. Segunda defesa: desligar `AZURE_SPEECH_KEY` no
-  `.env` e reiniciar os workers (o CAPT fica "não configurado" em vez de falhar a cada turno); o Speechace
-  já está desligado em lite/elite (ADR-020). Nesse dia não treinar pronúncia como se o feedback fosse medido.
+- **Pronúncia (CAPT):** já está **desligada por configuração** (ADR-062): a rubrica cai sempre em
+  `fallback_without_capt` e a UI diz "não medida" — não é avaria. Para um fork que reative o CAPT
+  Azure/Speechace, a falha do provedor também cai em `fallback_without_capt` (ADR-019) e a pronúncia
+  nunca é apresentada como medida; nesse dia não treinar pronúncia como se o feedback fosse medido.
 - **Provedor de LLM em baixo (OpenRouter/OpenAI):** as sessões e o minigame param, mas o estudo continua
   (revisão com áudio cacheado, shadowing, leitura/escuta upstream). Recusar inventar cards sem evidência;
   reprocessar a sessão quando voltar.
-- **TTS em baixo (Cartesia/ElevenLabs):** os cards que já têm áudio continuam; cards novos nascem sem
-  áudio e o Estúdio avisa. Evitar o minigame com palavras novas (precisa de ≥4 vozes).
+- **TTS em baixo (OpenAI `/v1/audio/speech`):** os cards que já têm áudio continuam; cards novos nascem
+  sem áudio e o Estúdio avisa. Evitar o minigame com palavras novas (precisa de ≥4 vozes). Um `429`/5xx
+  do TTS não bloqueia a sessão de voz (o motor full-duplex traz o próprio áudio); a partir de
+  **06/01/2027** o endpoint desliga de vez (calendário acima).
+- **Chave BYOK inválida, revogada ou com saldo esgotado:** o primeiro sintoma é `GET /providers` com
+  `error`/`configured=false` ou validações `401/402/403/429`; abrir **Configurações › Chaves de IA** e
+  guardar uma chave nova (a validação diz o código). Enquanto faltar uma chave, o app não liberta; se
+  falhar só a OpenRouter, o texto para mas o áudio GPT-Live pode continuar (e vice-versa).
 - **MinIO em baixo:** `docker compose ps minio`; `docker compose logs -f minio`; `df -h`;
   `docker compose restart minio backend workers`. Sem store não há gravação de áudio: não iniciar sessões
   até voltar. A evidência em Postgres não se perde.
@@ -4124,7 +4269,8 @@ seguinte; o FSRS não pune o streak.
   `consent=true`, WAV PCM16 16 kHz) e `GET /api/ext/human-sessions/{id}` para o progresso. Passo a passo em
   `.work/roadmap/T7.5.md` (git-ignored).
 - **Episódio diário:** `GET /api/ext/episode/today` (status/roteiro/custo), `/download` (MP3), `POST /generate`,
-  `GET`/`PUT /episode/notes`; a audição real das 2 vozes está condicionada a `CARTESIA_API_KEY`.
+  `GET`/`PUT /episode/notes`; a audição real das 2 vozes está condicionada à chave OpenAI do TTS
+  (`tts_reference`, voz `ballad` UK + `onyx` US) e à deprecação do `gpt-4o-mini-tts` em 06/01/2027.
 <!-- END:R6 -->
 
 ## R7. Metas e baseline (você)

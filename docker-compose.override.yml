@@ -3,6 +3,10 @@
 # Adds the pieces the fork needs on top of the upstream compose file: the
 # PostgreSQL 16 + pgvector image, MinIO for audio, the event workers, the Caddy
 # HTTPS front door, the voice-engine worker and the optional local CAPT service.
+# AI providers: only OpenAI (direct) and OpenRouter (ROADMAP §3.6, ADR-058).
+# The two provider keys are asked for and validated on the BYOK screen and kept
+# encrypted in `ep.provider_credentials`; OPENAI_API_KEY/OPENROUTER_API_KEY are
+# optional operation fallbacks and every other AI provider key is fork-only.
 # Every service is opt-in through a compose profile so the upstream stack keeps
 # working unchanged:
 #
@@ -20,8 +24,9 @@ services:
   postgres:
     # T2.2 verified: same major 16 as the upstream service, with pgvector 0.8+
     # (HNSW + `hnsw.iterative_scan`) and pgcrypto.  The `ep` schema and its
-    # extensions are created by the Alembic revision `0064_ep_schema`, never by
-    # this file, so replacing the image does not change the data directory layout.
+    # extensions are created by the Alembic revisions `0064_ep_schema` and
+    # `0065_ep_provider_credentials` (17 tables), never by this file, so
+    # replacing the image does not change the data directory layout.
     image: pgvector/pgvector:pg16
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-freelingo}"]
@@ -73,6 +78,13 @@ services:
       # the extension falls back to it.
       EP_ACTIVE_PROFILE: ${EP_ACTIVE_PROFILE:-elite}
       EP_SERVICE_TOKEN: ${EP_SERVICE_TOKEN:?set EP_SERVICE_TOKEN in .env}
+      # BYOK (ROADMAP §3.6/§R6): the two AI keys are optional environment
+      # fallbacks — the site stores them encrypted (DB wins over env). The
+      # master key must stay stable: rotating it makes the stored keys
+      # unreadable, and an empty value derives it from SECRET_KEY.
+      EP_BYOK_SECRET: ${EP_BYOK_SECRET:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       COOKIE_SECURE: ${COOKIE_SECURE:-true}
       CORS_ORIGINS: ${CORS_ORIGINS:-["http://localhost:3000"]}
     volumes:
@@ -113,6 +125,11 @@ services:
       MINIO_BUCKET: ${MINIO_BUCKET:-english-project}
       EP_SERVICE_TOKEN: ${EP_SERVICE_TOKEN:?set EP_SERVICE_TOKEN in .env}
       EP_ACTIVE_PROFILE: ${EP_ACTIVE_PROFILE:-elite}
+      # Same BYOK contract as the backend: env is only a fallback for the
+      # workers (the encrypted keys are the source of truth).
+      EP_BYOK_SECRET: ${EP_BYOK_SECRET:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       EP_AUDIO_RETENTION_ENABLED: ${EP_AUDIO_RETENTION_ENABLED:-true}
     volumes:
       - ./config:/config:ro
@@ -140,6 +157,13 @@ services:
     environment:
       EP_BACKEND_INTERNAL_URL: http://backend:8000
       EP_PROVIDERS_CONFIG: /app/config/providers.yaml
+      # The worker reads the effective BYOK keys from the backend
+      # (GET /internal/providers/keys, X-Service-Token); its own environment is
+      # only a fallback and the live engine is the default (auto → live).
+      EP_SERVICE_TOKEN: ${EP_SERVICE_TOKEN:?set EP_SERVICE_TOKEN in .env}
+      EP_VOICE_ENGINE: ${EP_VOICE_ENGINE:-auto}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
     depends_on:
       backend:
         condition: service_started
@@ -148,6 +172,8 @@ services:
     # Optional offline CAPT (T6.4): CPU-only wav2vec2 + CTC + GOP.  The image is
     # large (~3 GB) and downloads the weights on the first real request, so it
     # is a separate profile.  The backend reaches it over the compose network.
+    # Fork-only: the canonical catalogue disables CAPT (ROADMAP §3.6, ADR-062);
+    # the OpenAI + OpenRouter runtime does not use this service.
     build:
       context: ./services/capt-local
     profiles: ["capt"]

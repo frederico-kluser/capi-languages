@@ -23,7 +23,7 @@ metadata:
 
 spec:
   agent_name: ep-voice-engine
-  framework: pipecat            # LiveKitTransport + the cascade of §3.4
+  framework: pipecat            # LiveKitTransport + legacy cascade; Mode B/Live are own pipelines
   entrypoint: "python -m voice_engine.app start"
   region: us-east               # documented agent-compute region (§R1)
   livekit_cloud:
@@ -48,11 +48,19 @@ spec:
     room_prefix: "ep-"          # room = ep-<session_id> (§3.4 step 1)
     metadata_keys: [session_id, engine, kind]
     max_duration_minutes: 60
+  mode_b:
+    # Full-duplex engine selection (ROADMAP §3.4, ADR-059). `auto` prefers the
+    # GPT-Live adapter when `realtime.api: live` and a provider key is available;
+    # a failed handshake falls back to the Realtime pipeline below.
+    engine: auto                # EP_VOICE_ENGINE=auto|live|realtime|cascade
+    preferred: gpt-live-1.1     # wss://api.openai.com/v1/live/sessions (own protocol)
+    fallback: gpt-realtime-2.1  # /v1/realtime (semantic_vad) — ADR-024
+    keys: backend               # GET /internal/providers/keys (BYOK, encrypted at rest)
   mode_a:
     vad: silero                 # local, before any paid STT (T3.3)
-    stt_profile: stt_stream     # Deepgram Flux, id comes from GET /internal/.../context
+    stt_profile: stt_stream     # legacy cascade: gpt-live-transcribe (fork-only adapters)
     llm_profile_from_context: true
-    tts_profile: tts_reference  # Cartesia Sonic, idem
+    tts_profile: tts_reference  # OpenAI gpt-4o-mini-tts (/audio/speech)
     turn_detection:
       semantic: smart_turn_v3_2
       endpoint_min_silence_ms: 350     # EP_ENDPOINT_MIN_SILENCE_MS
@@ -67,11 +75,13 @@ spec:
       - LIVEKIT_URL
       - LIVEKIT_API_KEY
       - LIVEKIT_API_SECRET
-      - DEEPGRAM_API_KEY
-      - CARTESIA_API_KEY
-      - OPENROUTER_API_KEY
+      # The AI provider keys are NOT required here: the worker resolves the
+      # effective BYOK keys from the backend. These are only env fallbacks.
     optional:
       - EP_PROVIDERS_CONFIG
+      - EP_VOICE_ENGINE
+      - OPENAI_API_KEY
+      - OPENROUTER_API_KEY
       - EP_VAD_THRESHOLD
       - EP_VAD_PREROLL_FRAMES
       - EP_VAD_MIN_SPEECH_FRAMES
