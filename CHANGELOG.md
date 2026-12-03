@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0](https://github.com/frederico-kluser/english-project/compare/v0.1.0...v0.2.0) (2026-12-02)
+
+
+### Features
+
+* BYOK onboarding and OpenAI + OpenRouter-only operation ([#26](https://github.com/frederico-kluser/english-project/issues/26)) ([7ea29d5](https://github.com/frederico-kluser/english-project/commit/7ea29d5ac818cad31f8b0809bf87c861dae6d042))
+
+
+### Documentation
+
+* **roadmap:** close the roadmap with wave 9 and 0.1.0 ([#24](https://github.com/frederico-kluser/english-project/issues/24)) ([e4254d3](https://github.com/frederico-kluser/english-project/commit/e4254d3149b357f6fb1df2548dcbf5d487f5bb0e))
+
 ## 0.1.0 (2026-12-02)
 
 
