@@ -1200,16 +1200,18 @@ async def test_cefr_snapshot_upsert_per_week(session: AsyncSession) -> None:
 
 async def test_fsrs_parameters_keep_one_active_set(session: AsyncSession) -> None:
     older = await repo.save_fsrs_parameters(
-        session, user_id=1, params={"w": [1] * 21}, n_reviews=600, log_loss=0.42
+        session, user_id=1, params=[1.0] * 21, n_reviews=600, log_loss=0.42
     )
     newer = await repo.save_fsrs_parameters(
-        session, user_id=1, params={"w": [2] * 21}, n_reviews=900, preset="spoken"
+        session, user_id=1, params=[2.0] * 21, n_reviews=900, preset="spoken"
     )
     active = await repo.get_active_fsrs_parameters(session, 1)
     assert active is not None and active.id == newer.id
     assert older.is_active is False
     assert await repo.get_active_fsrs_parameters(session, 1, preset="words") is None
-    assert active.params == {"w": [2] * 21}
+    # The canonical column shape is the 21-weight JSON array of ROADMAP §3.5.
+    assert active.params == [2.0] * 21
+    assert older.params == [1.0] * 21
 
 
 async def test_word_bank_and_word_game_flow(session: AsyncSession) -> None:

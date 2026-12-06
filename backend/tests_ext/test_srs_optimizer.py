@@ -23,6 +23,10 @@ required test list:
   and evaluator produce the same split, loss, weights and persisted row;
 * **words preset separation** — the words logs only feed the ``words`` preset and
   each preset has its own active version.
+* **reschedule on activation (issue #19)** — a promotion, a re-activation and a
+  rollback replay the preset's stored cards under the new active weights; only the
+  target user/preset is touched, a card without logs is skipped, an unreadable one
+  is counted and left untouched, and ``reschedule --dry-run`` writes nothing.
 """
 
 from __future__ import annotations
@@ -38,7 +42,7 @@ from typing import Any
 import pytest
 import pytest_asyncio
 import yaml
-from fsrs import Rating, ReviewLog
+from fsrs import Card, Rating, ReviewLog
 from fsrs.scheduler import DEFAULT_PARAMETERS
 from sqlalchemy import event, select
 
@@ -46,7 +50,10 @@ from app.ext.core import config as ext_config
 from app.ext.db.models import FsrsParameters, SpokenCard, SpokenReviewLog, Word, WordReviewLog
 from app.ext.events import Envelope
 from app.ext.srs import optimizer as opt
+from app.ext.srs import reschedule as reschedule_module
 from app.ext.srs import scheduler as srs_scheduler
+from app.ext.srs.cards import as_utc, card_id_for, new_card, parse_utc, store_state
+from app.ext.words.rating import store_word_card
 
 REPO_ROOT = Path(opt.__file__).resolve().parents[4]
 NOW = datetime(2026, 12, 1, 9, 0, tzinfo=UTC)
@@ -526,7 +533,7 @@ async def test_spoken_logs_become_py_fsrs_review_logs(session: Any) -> None:
 
     assert len(logs) == 6
     card_ids = {log.card_id for log in logs}
-    assert card_ids == {opt.card_id_for(card.id) for card in cards}
+    assert card_ids == {card_id_for(card.id) for card in cards}
     for log in logs:
         assert isinstance(log, ReviewLog)
         assert log.rating is Rating.Good
@@ -582,7 +589,7 @@ async def test_word_logs_become_review_logs_of_the_words_preset(session: Any) ->
     logs = await opt.load_training_logs(session, USER, "words")
 
     assert len(logs) == 6
-    assert {log.card_id for log in logs} == {opt.card_id_for(word.id) for word in words}
+    assert {log.card_id for log in logs} == {card_id_for(word.id) for word in words}
     assert all(log.rating is Rating.Good for log in logs)
 
 
@@ -1040,6 +1047,8 @@ def test_the_cli_parser_refuses_an_unknown_preset() -> None:
     with pytest.raises(SystemExit):
         opt.build_parser().parse_args(["rollback", "--user-id", "1", "--preset", "cards"])
     with pytest.raises(SystemExit):
+        opt.build_parser().parse_args(["reschedule", "--user-id", "1", "--preset", "cards"])
+    with pytest.raises(SystemExit):
         opt.build_parser().parse_args(["status"])  # --user-id is required
 
 
@@ -1251,8 +1260,8 @@ async def test_the_words_preset_trains_only_on_word_logs(session: Any) -> None:
 
     assert outcome.status is opt.OptimizationStatus.ACTIVATED
     trained_ids = {log.card_id for batch in captured.seen for log in batch}
-    assert trained_ids == {opt.card_id_for(word.id) for word in words}
-    assert trained_ids.isdisjoint({opt.card_id_for(card.id) for card in spoken_cards})
+    assert trained_ids == {card_id_for(word.id) for word in words}
+    assert trained_ids.isdisjoint({card_id_for(card.id) for card in spoken_cards})
     [row] = (await session.execute(select(FsrsParameters))).scalars().all()
     assert row.preset == "words"
     assert await opt.load_active_parameters(session, USER, preset="words") == CANDIDATE_WEIGHTS
@@ -1424,3 +1433,357 @@ def test_the_optimizer_publishes_no_event() -> None:
     )
     for name in contract["events"]:
         assert "optimiz" not in name and "fsrs" not in name
+
+
+# --------------------------------------------------------------------------- #
+# Rescheduling on activation (issue #19)
+# --------------------------------------------------------------------------- #
+#: A candidate that changes a weight the Good reviews actually use: the initial
+#: stability of Good is ``parameters[2]``, so 10.0 (inside the library bounds)
+#: differs from the 2.3065 default and every replayed stability/interval changes.
+GOOD_WEIGHTS: tuple[float, ...] = tuple(
+    [DEFAULT_PARAMETERS[0], DEFAULT_PARAMETERS[1], 10.0, *DEFAULT_PARAMETERS[3:]]
+)
+
+
+async def stored_spoken_logs(session: Any, card: SpokenCard) -> list[SpokenReviewLog]:
+    """The card's append-only logs, oldest first (as the review path wrote them)."""
+    statement = (
+        select(SpokenReviewLog)
+        .where(SpokenReviewLog.card_id == card.id)
+        .order_by(SpokenReviewLog.review_datetime_utc, SpokenReviewLog.id)
+    )
+    return list((await session.execute(statement)).scalars().all())
+
+
+async def stored_word_logs(session: Any, word: Word) -> list[WordReviewLog]:
+    """The word's append-only logs, oldest first."""
+    statement = (
+        select(WordReviewLog)
+        .where(WordReviewLog.word_id == word.id)
+        .order_by(WordReviewLog.review_datetime_utc, WordReviewLog.id)
+    )
+    return list((await session.execute(statement)).scalars().all())
+
+
+def replay_spoken(
+    logs: Sequence[SpokenReviewLog],
+    weights: Sequence[float] = DEFAULT_PARAMETERS,
+    *,
+    retention: float = 0.90,
+) -> Card:
+    """Replay one card exactly like the seam: production steps, fuzzing off."""
+    fsrs_logs = [
+        srs_scheduler.to_review_log(row.card_id, int(row.rating), row.review_datetime_utc)
+        for row in logs
+    ]
+    engine = srs_scheduler.build_replay_scheduler(weights, desired_retention=retention)
+    return engine.reschedule_card(Card(card_id=card_id_for(logs[0].card_id)), fsrs_logs)
+
+
+def replay_word(
+    logs: Sequence[WordReviewLog], weights: Sequence[float] = DEFAULT_PARAMETERS
+) -> Card:
+    """Replay one word exactly like the seam: production steps, fuzzing off."""
+    fsrs_logs = [
+        srs_scheduler.to_review_log(row.word_id, int(row.rating), row.review_datetime_utc)
+        for row in logs
+    ]
+    engine = srs_scheduler.build_replay_scheduler(weights)
+    return engine.reschedule_card(Card(card_id=card_id_for(logs[0].word_id)), fsrs_logs)
+
+
+async def materialise_spoken_state(
+    session: Any,
+    card: SpokenCard,
+    *,
+    weights: Sequence[float] = DEFAULT_PARAMETERS,
+    retention: float = 0.90,
+) -> Card:
+    """Store the state the review path would have produced under ``weights``."""
+    scheduled = replay_spoken(
+        await stored_spoken_logs(session, card), weights, retention=retention
+    )
+    store_state(card, scheduled)
+    await session.flush()
+    return scheduled
+
+
+async def materialise_word_state(
+    session: Any, word: Word, *, weights: Sequence[float] = DEFAULT_PARAMETERS
+) -> Card:
+    """Store the state the word game would have produced under ``weights``."""
+    scheduled = replay_word(await stored_word_logs(session, word), weights)
+    store_word_card(word, scheduled)
+    await session.flush()
+    return scheduled
+
+
+def state_snapshot(row: Any) -> tuple[dict[str, Any], Any]:
+    """The persisted scheduling state of a card/word, for before/after assertions."""
+    return (
+        dict(row.fsrs_state_json or {}),
+        as_utc(row.due_at) if row.due_at is not None else None,
+    )
+
+
+async def promote_with_good_weights(session: Any, preset: str = "spoken") -> Any:
+    """Run one attempt whose deterministic fakes promote ``GOOD_WEIGHTS``."""
+    return await opt.run_optimization(
+        session,
+        USER,
+        preset,
+        optimizer=CaptureOptimizer(GOOD_WEIGHTS),
+        loss_evaluator=LossTable(GOOD_WEIGHTS, 0.20, 0.30),
+    )
+
+
+async def test_activation_reschedules_the_cards_under_the_promoted_weights(
+    session: Any,
+) -> None:
+    cards = await seed_spoken(session, cards=128, days=(0, 2, 5, 9, 14))
+    target = cards[0]
+    logs = await stored_spoken_logs(session, target)
+    old = await materialise_spoken_state(session, target)
+
+    outcome = await promote_with_good_weights(session)
+
+    assert outcome.status is opt.OptimizationStatus.ACTIVATED
+    report = outcome.reschedule
+    assert report is not None
+    assert (report.scanned, report.rescheduled, report.skipped, report.failed) == (1, 1, 0, 0)
+    assert report.as_dict()["rescheduled"] == 1
+    assert outcome.as_dict()["reschedule"]["rescheduled"] == 1
+
+    expected = replay_spoken(logs, GOOD_WEIGHTS)
+    assert expected.stability != pytest.approx(old.stability), "the new weights replay"
+    assert expected.due != old.due, "the whole preset's due grid moves"
+
+    await session.refresh(target)
+    assert target.fsrs_state_json["stability"] == pytest.approx(expected.stability)
+    assert target.fsrs_state_json["difficulty"] == pytest.approx(expected.difficulty)
+    assert as_utc(target.due_at) == expected.due
+    assert parse_utc(target.fsrs_state_json["due"]) == expected.due
+    assert target.status == "active", "rescheduling never changes the status"
+    assert target.tags == [], "rescheduling never changes the tags"
+
+
+async def test_activation_only_replays_the_target_user_and_preset(session: Any) -> None:
+    target_cards = await seed_spoken(session, user_id=USER, cards=128, days=(0, 2, 5, 9, 14))
+    target = target_cards[0]
+    await materialise_spoken_state(session, target)
+    foreign_cards = await seed_spoken(
+        session, user_id=OTHER_USER, cards=2, days=(0, 2, 5, 9, 14)
+    )
+    foreign = foreign_cards[0]
+    await materialise_spoken_state(session, foreign)
+    [word] = await seed_words(session, user_id=USER, words=1, days=(0, 2, 5, 9, 14))
+    await materialise_word_state(session, word)
+    foreign_before = state_snapshot(foreign)
+    word_before = state_snapshot(word)
+
+    outcome = await promote_with_good_weights(session)
+
+    assert outcome.reschedule is not None
+    assert outcome.reschedule.scanned == 1, "the spoken preset of the target user only"
+    expected = replay_spoken(await stored_spoken_logs(session, target), GOOD_WEIGHTS)
+    await session.refresh(target)
+    await session.refresh(foreign)
+    await session.refresh(word)
+    assert target.fsrs_state_json["stability"] == pytest.approx(expected.stability)
+    assert state_snapshot(foreign) == foreign_before, "another learner is untouched"
+    assert state_snapshot(word) == word_before, "the words preset is untouched"
+
+
+async def test_the_words_preset_is_rescheduled_with_its_own_weights(session: Any) -> None:
+    words = await seed_words(session, words=128, days=(0, 2, 5, 9, 14))
+    target = words[0]
+    logs = await stored_word_logs(session, target)
+    old = await materialise_word_state(session, target)
+
+    outcome = await promote_with_good_weights(session, "words")
+
+    assert outcome.status is opt.OptimizationStatus.ACTIVATED
+    report = outcome.reschedule
+    assert report is not None
+    assert (report.scanned, report.rescheduled, report.failed) == (1, 1, 0)
+    expected = replay_word(logs, GOOD_WEIGHTS)
+    assert expected.stability != pytest.approx(old.stability)
+    await session.refresh(target)
+    assert target.fsrs_state_json["stability"] == pytest.approx(expected.stability)
+    assert as_utc(target.due_at) == expected.due
+    assert await opt.load_active_parameters(session, USER, preset="spoken") is None
+
+
+async def test_a_card_without_review_logs_is_skipped_and_kept(session: Any) -> None:
+    await seed_spoken(session, cards=128, days=(0, 2, 5, 9, 14))
+    orphan = SpokenCard(
+        user_id=USER,
+        source="manual",
+        prompt_cue="pista",
+        target_sentence="I would push back.",
+        status="active",
+        desired_retention=0.90,
+    )
+    session.add(orphan)
+    await session.flush()
+    store_state(orphan, new_card(orphan.id, now=NOW))
+    await session.flush()
+    before = state_snapshot(orphan)
+
+    outcome = await promote_with_good_weights(session)
+
+    report = outcome.reschedule
+    assert report is not None
+    assert (report.scanned, report.rescheduled, report.skipped, report.failed) == (1, 0, 1, 0)
+    assert report.reasons == {reschedule_module.REASON_NO_LOGS: 1}
+    await session.refresh(orphan)
+    assert state_snapshot(orphan) == before, "the state cannot be derived from nothing"
+
+
+async def test_a_corrupt_card_fails_alone_and_the_activation_stands(session: Any) -> None:
+    cards = await seed_spoken(session, cards=128, days=(0, 2, 5, 9, 14))
+    good, corrupt = cards[0], cards[1]
+    await materialise_spoken_state(session, good)
+    logs = await stored_spoken_logs(session, good)
+    corrupt.fsrs_state_json = {"card_id": 7}
+    corrupt.due_at = NOW
+    await session.flush()
+
+    outcome = await promote_with_good_weights(session)
+
+    assert outcome.status is opt.OptimizationStatus.ACTIVATED
+    report = outcome.reschedule
+    assert report is not None
+    assert report.rescheduled == 1
+    assert report.failed == 1
+    assert report.reasons == {reschedule_module.REASON_INVALID_CARD_STATE: 1}
+    await session.refresh(corrupt)
+    assert corrupt.fsrs_state_json == {"card_id": 7}, "the unreadable row is untouched"
+    await session.refresh(good)
+    assert good.fsrs_state_json["stability"] == pytest.approx(
+        replay_spoken(logs, GOOD_WEIGHTS).stability
+    )
+
+
+async def test_activate_parameter_reschedules_with_the_activated_version(session: Any) -> None:
+    [card] = await seed_spoken(session, cards=1, days=(0, 2, 5, 9, 14))
+    logs = await stored_spoken_logs(session, card)
+    await materialise_spoken_state(session, card)
+    version = FsrsParameters(
+        user_id=USER,
+        preset="spoken",
+        params=list(GOOD_WEIGHTS),
+        log_loss=0.20,
+        n_reviews=100,
+        is_active=False,
+    )
+    session.add(version)
+    await session.flush()
+
+    record = await opt.activate_parameter(session, USER, "spoken", int(version.id))
+
+    assert record.reschedule is not None
+    assert record.reschedule.rescheduled == 1
+    assert record.as_dict()["reschedule"]["rescheduled"] == 1
+    expected = replay_spoken(logs, GOOD_WEIGHTS)
+    await session.refresh(card)
+    assert card.fsrs_state_json["stability"] == pytest.approx(expected.stability)
+    assert await opt.load_active_parameters(session, USER, preset="spoken") == GOOD_WEIGHTS
+
+
+async def test_rollback_to_the_library_defaults_reschedules_the_cards(session: Any) -> None:
+    [card] = await seed_spoken(session, cards=1, days=(0, 2, 5, 9, 14))
+    logs = await stored_spoken_logs(session, card)
+    await materialise_spoken_state(session, card, weights=GOOD_WEIGHTS)
+    await seed_active_parameters(session, weights=GOOD_WEIGHTS)
+
+    outcome = await opt.rollback_parameters(session, USER, "spoken")
+
+    assert outcome.target == opt.FALLBACK_KEPT
+    assert outcome.active is None
+    assert outcome.reschedule is not None and outcome.reschedule.rescheduled == 1
+    assert outcome.as_dict()["reschedule"]["rescheduled"] == 1
+    expected = replay_spoken(logs, DEFAULT_PARAMETERS)
+    await session.refresh(card)
+    assert card.fsrs_state_json["stability"] == pytest.approx(expected.stability)
+    assert await opt.load_active_parameters(session, USER, preset="spoken") is None
+
+
+async def test_rollback_to_a_version_reschedules_with_that_version(session: Any) -> None:
+    [card] = await seed_spoken(session, cards=1, days=(0, 2, 5, 9, 14))
+    logs = await stored_spoken_logs(session, card)
+    await materialise_spoken_state(session, card, weights=GOOD_WEIGHTS)
+    old = await seed_active_parameters(session, weights=DEFAULT_PARAMETERS, log_loss=0.30)
+    await seed_active_parameters(session, weights=GOOD_WEIGHTS, log_loss=0.20)
+
+    rolled = await opt.rollback_parameters(
+        session, USER, "spoken", to_parameter_id=int(old.id)
+    )
+
+    assert rolled.target == "version"
+    assert rolled.active is not None and rolled.active.id == int(old.id)
+    assert rolled.reschedule is not None and rolled.reschedule.rescheduled == 1
+    expected = replay_spoken(logs, DEFAULT_PARAMETERS)
+    await session.refresh(card)
+    assert card.fsrs_state_json["stability"] == pytest.approx(expected.stability)
+
+
+async def test_the_cli_reschedule_dry_run_reports_without_writing(
+    session: Any, engine: Any, capsys: pytest.CaptureFixture[str]
+) -> None:
+    [card] = await seed_spoken(session, cards=1, days=(0, 2, 5, 9, 14))
+    await materialise_spoken_state(session, card)
+    await seed_active_parameters(session, weights=GOOD_WEIGHTS)
+    before = state_snapshot(card)
+    statements: list[str] = []
+
+    def capture(conn: Any, cursor: Any, statement: str, *args: Any) -> None:
+        statements.append(statement)
+
+    event.listen(engine.sync_engine, "before_cursor_execute", capture)
+    try:
+        args = opt.build_parser().parse_args(
+            ["reschedule", "--user-id", str(USER), "--preset", "spoken", "--dry-run"]
+        )
+        assert await opt.dispatch(args, session) == 0
+    finally:
+        event.remove(engine.sync_engine, "before_cursor_execute", capture)
+
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["dry_run"] is True
+    assert (payload["scanned"], payload["rescheduled"]) == (1, 1)
+    assert payload["weights"] == [float(weight) for weight in GOOD_WEIGHTS]
+    mutations = [
+        statement
+        for statement in statements
+        if "spoken_cards" in statement
+        and statement.lstrip().upper().split()[0] in {"UPDATE", "INSERT", "DELETE"}
+    ]
+    assert mutations == [], "a dry run writes nothing"
+    await session.refresh(card)
+    assert state_snapshot(card) == before
+
+
+async def test_the_cli_reschedule_applies_the_active_weights(
+    session: Any, capsys: pytest.CaptureFixture[str]
+) -> None:
+    [card] = await seed_spoken(session, cards=1, days=(0, 2, 5, 9, 14))
+    logs = await stored_spoken_logs(session, card)
+    await materialise_spoken_state(session, card)
+    await seed_active_parameters(session, weights=GOOD_WEIGHTS)
+
+    args = opt.build_parser().parse_args(
+        ["reschedule", "--user-id", str(USER), "--preset", "spoken"]
+    )
+    assert await opt.dispatch(args, session) == 0
+
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["dry_run"] is False
+    assert payload["rescheduled"] == 1
+    expected = replay_spoken(logs, GOOD_WEIGHTS)
+    await session.refresh(card)
+    assert card.fsrs_state_json["stability"] == pytest.approx(expected.stability)
+    assert await opt.load_active_parameters(session, USER, preset="spoken") == GOOD_WEIGHTS, (
+        "the CLI never activates anything: it applies the version already active"
+    )

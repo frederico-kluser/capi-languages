@@ -24,14 +24,14 @@ browser as SSE.  Design notes:
   the bus payload only carries ids by contract.  The loader is injectable and a
   failure degrades to the bare payload: the stream never breaks because a DB read
   failed.
-* **Same-process fan-out.**  ``EventBus.subscribe`` is an in-process listener
-  (``app.ext.events.bus``); with ``EP_EVENT_TRANSPORT=redis_streams`` a worker
-  running in *another* container publishes to Redis and cannot reach this
-  listener.  Today that is exactly the test/dev topology (the in-memory bus, one
-  process); deployment needs the bridge described in ``.work/roadmap/T4.2.md``
-  (a worker group that consumes the three events and re-emits them on the
-  backend's local bus) before the session screen can rely on SSE across
-  containers.
+* **Cross-process fan-out.**  ``EventBus.subscribe`` is an in-process listener
+  (``app.ext.events.bus``), and the workers run in another container.  With
+  ``EP_EVENT_TRANSPORT=redis_streams`` the bridge of ADR-027
+  (``app.ext.events.bridge``) consumes the three events with the dedicated
+  ``sse_bridge`` group and hands them to the same local listeners through
+  ``EventBus.dispatch`` — it never re-publishes.  With the in-memory transport
+  the bridge is not installed: the in-process publish is the only path, exactly
+  as in the offline suite.
 
 The public route authenticates with the upstream JWT and checks ownership of the
 session (another learner's session is a 404, like the rest of ``/api/ext``).
