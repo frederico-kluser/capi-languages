@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0](https://github.com/frederico-kluser/english-project/compare/v0.2.0...v0.3.0) (2026-12-06)
+
+
+### Features
+
+* **scheduler:** publish daily, weekly and monthly ticks ([#31](https://github.com/frederico-kluser/english-project/issues/31)) ([4dbc1d9](https://github.com/frederico-kluser/english-project/commit/4dbc1d99175ec38b8057f4ad077ea203bce2ba0c))
+* **srs:** reschedule cards when optimized weights activate ([#33](https://github.com/frederico-kluser/english-project/issues/33)) ([3679843](https://github.com/frederico-kluser/english-project/commit/367984300e1cc57326510f0e11380a0134d0e473))
+
+
+### Bug Fixes
+
+* **sse:** bridge worker events into the session stream ([#32](https://github.com/frederico-kluser/english-project/issues/32)) ([d58d949](https://github.com/frederico-kluser/english-project/commit/d58d9497e9bd59e93288fbc29e681717d1e24f5f))
+
+
+### Documentation
+
+* **roadmap:** record the BYOK migration and 0.2.0 operations ([#28](https://github.com/frederico-kluser/english-project/issues/28)) ([4f558a3](https://github.com/frederico-kluser/english-project/commit/4f558a35ccb7aec6e747652c7c1a1afa18ca81d1))
+* **roadmap:** record the SSE bridge, scheduler and FSRS reschedule ([#34](https://github.com/frederico-kluser/english-project/issues/34)) ([5512ba3](https://github.com/frederico-kluser/english-project/commit/5512ba3c1f279974b27c5b6e8558a9527e4bc0e6))
+
 ## [0.2.0](https://github.com/frederico-kluser/english-project/compare/v0.1.0...v0.2.0) (2026-12-02)
 
 
