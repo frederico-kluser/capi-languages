@@ -28,6 +28,7 @@ update/delete path (the PostgreSQL trigger is the real guard, §3.5).
 from __future__ import annotations
 
 import logging
+import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
@@ -58,6 +59,7 @@ from app.ext.db.models import (
     WordGameSession,
     WordReviewLog,
 )
+from app.ext.srs.scheduler import FSRS_PARAMETER_COUNT
 
 logger = logging.getLogger(__name__)
 
@@ -785,18 +787,52 @@ async def list_cefr_snapshots(
 
 
 # -- FSRS parameters --------------------------------------------------------------
+def _fsrs_weights(values: object) -> list[float]:
+    """Validate the canonical FSRS-6 array before it reaches the JSON column.
+
+    ``ep.fsrs_parameters.params`` is the **21-weight array** of ROADMAP §3.5
+    ("21 pesos FSRS-6"), the same shape :func:`app.ext.srs.scheduler.
+    load_active_parameters` reads back; a mapping or a short/long list can never be
+    persisted, so the round trip cannot drift (issue #19).
+    """
+    if isinstance(values, (str, bytes)) or not isinstance(values, Sequence):
+        raise RepoValidationError(
+            f"params must be a list of {FSRS_PARAMETER_COUNT} FSRS-6 weights, got "
+            f"{type(values).__name__}; ep.fsrs_parameters.params is a JSON array"
+        )
+    if len(values) != FSRS_PARAMETER_COUNT:
+        raise RepoValidationError(
+            f"params must hold {FSRS_PARAMETER_COUNT} weights (FSRS-6), got {len(values)}"
+        )
+    weights: list[float] = []
+    for index, value in enumerate(values):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise RepoValidationError(f"params[{index}] is not a number: {value!r}")
+        number = float(value)
+        if not math.isfinite(number):
+            raise RepoValidationError(f"params[{index}] is not finite: {value!r}")
+        weights.append(number)
+    return weights
+
+
 async def save_fsrs_parameters(
     session: AsyncSession,
     *,
     user_id: int,
-    params: Mapping[str, Any],
+    params: Sequence[float],
     n_reviews: int,
     preset: str = "spoken",
     log_loss: float | None = None,
     is_active: bool = True,
     created_at: datetime | None = None,
 ) -> FsrsParameters:
-    """Version the optimizer output and optionally activate it (T8.1)."""
+    """Version the optimizer output and optionally activate it (T8.1).
+
+    ``params`` is the canonical 21-weight FSRS-6 array, stored as a JSON **list**
+    and read back by :func:`app.ext.srs.scheduler.load_active_parameters`; a
+    mapping is refused instead of silently breaking the scheduling read path.
+    """
+    weights = _fsrs_weights(params)
     if is_active:
         previous = await get_active_fsrs_parameters(session, user_id, preset)
         if previous is not None:
@@ -805,7 +841,7 @@ async def save_fsrs_parameters(
     row = FsrsParameters(
         user_id=user_id,
         preset=preset,
-        params=dict(params),
+        params=list(weights),
         log_loss=log_loss,
         n_reviews=n_reviews,
         is_active=is_active,

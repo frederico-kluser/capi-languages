@@ -25,6 +25,7 @@ from __future__ import annotations
 import logging
 import random
 import re
+import uuid
 from collections.abc import Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, replace
@@ -38,7 +39,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.ext.core.config import flags
 from app.ext.db.models import FsrsParameters
-from app.ext.srs.cards import require_utc
+from app.ext.srs.cards import as_utc, card_id_for, require_utc
 from app.ext.srs.errors import InvalidRatingError, SrsConfigError
 
 logger = logging.getLogger(__name__)
@@ -48,6 +49,9 @@ SRS_CONFIG_PATH = "config/flags.yaml['srs']"
 
 #: Number of FSRS-6 weights, taken from the library (never hardcoded).
 FSRS_PARAMETER_COUNT = len(DEFAULT_PARAMETERS)
+
+#: The library FSRS-6 weights: what a preset with no active version is scheduled with.
+DEFAULT_WEIGHTS: tuple[float, ...] = tuple(float(weight) for weight in DEFAULT_PARAMETERS)
 
 #: ``ep.fsrs_parameters.preset`` values (ROADMAP §3.5, ADR-011).
 PRESETS: tuple[str, ...] = ("spoken", "words")
@@ -186,12 +190,17 @@ def build_scheduler(
     *,
     desired_retention: float | None = None,
     parameters: Sequence[float] | None = None,
+    enable_fuzzing: bool | None = None,
 ) -> Scheduler:
     """Build the FSRS-6 scheduler from config (+ per-card retention / weights).
 
     ``parameters`` is the seam for T8.1: once the optimizer activates a preset of
     ``ep.fsrs_parameters``, the review path rebuilds the scheduler with those 21
     weights, so the next review continues from the stored state under them.
+
+    ``enable_fuzzing`` overrides the canonical flag for one call; the replay paths
+    (:func:`build_replay_scheduler`) pass ``False`` so the same history always
+    resolves to the same instants.
     """
     settings = config if config is not None else load_srs_config()
     retention = (
@@ -199,11 +208,12 @@ def build_scheduler(
         if desired_retention is None
         else _check_retention(desired_retention)
     )
+    fuzzing = settings.enable_fuzzing if enable_fuzzing is None else enable_fuzzing
     kwargs: dict[str, Any] = {
         "desired_retention": retention,
         "learning_steps": settings.learning_steps,
         "relearning_steps": settings.relearning_steps,
-        "enable_fuzzing": settings.enable_fuzzing,
+        "enable_fuzzing": fuzzing,
     }
     if parameters is not None:
         kwargs["parameters"] = _coerce_weights(parameters)
@@ -211,6 +221,26 @@ def build_scheduler(
         return Scheduler(**kwargs)
     except ValueError as error:
         raise SrsConfigError(f"invalid FSRS scheduler configuration: {error}") from error
+
+
+def build_replay_scheduler(
+    weights: Sequence[float],
+    *,
+    config: SrsConfig | None = None,
+    desired_retention: float | None = None,
+) -> Scheduler:
+    """A deterministic scheduler for replaying stored history (fuzzing off).
+
+    The temporal validation of the optimizer (T8.1) and the reschedule step of
+    issue #19 replay the same append-only logs; sharing this constructor keeps both
+    on the production learning steps and makes the replay reproducible.
+    """
+    return build_scheduler(
+        config,
+        desired_retention=desired_retention,
+        parameters=weights,
+        enable_fuzzing=False,
+    )
 
 
 def _coerce_weights(values: object) -> tuple[float, ...]:
@@ -232,6 +262,13 @@ def _coerce_weights(values: object) -> tuple[float, ...]:
         ) from error
 
 
+def check_preset(preset: str) -> str:
+    """Validate an ``ep.fsrs_parameters.preset`` value (ROADMAP §3.5, ADR-011)."""
+    if preset not in PRESETS:
+        raise SrsConfigError(f"unknown fsrs_parameters preset {preset!r}; known: {PRESETS}")
+    return preset
+
+
 async def load_active_parameters(
     session: AsyncSession,
     user_id: int,
@@ -243,8 +280,7 @@ async def load_active_parameters(
     Read-only: T8.1 writes the rows, the scheduler only consumes the one flagged
     ``is_active`` (highest ``id`` wins if the flag was ever duplicated).
     """
-    if preset not in PRESETS:
-        raise SrsConfigError(f"unknown fsrs_parameters preset {preset!r}; known: {PRESETS}")
+    check_preset(preset)
     statement = (
         select(FsrsParameters.params)
         .where(
@@ -268,6 +304,27 @@ def to_rating(value: int) -> Rating:
     if not 1 <= value <= 4:
         raise InvalidRatingError(f"rating must be between 1 (Again) and 4 (Easy), got {value}")
     return Rating(value)
+
+
+def to_review_log(
+    card_id: uuid.UUID,
+    rating: int,
+    review_datetime_utc: datetime,
+    *,
+    review_duration: int | None = None,
+) -> ReviewLog:
+    """One append-only review row as the py-fsrs log the replays consume.
+
+    ``card_id`` is the row id of ``ep.spoken_cards`` / ``ep.words``; py-fsrs works
+    with the deterministic integer of :func:`~app.ext.srs.cards.card_id_for`, the
+    same mapping :func:`~app.ext.srs.cards.load_card` applies to the stored state.
+    """
+    return ReviewLog(
+        card_id=card_id_for(card_id),
+        rating=to_rating(rating),
+        review_datetime=as_utc(review_datetime_utc, field="review_datetime_utc"),
+        review_duration=review_duration,
+    )
 
 
 def schedule(
@@ -300,15 +357,19 @@ def seeded_fuzz(seed: int) -> Iterator[None]:
 
 
 __all__ = [
+    "DEFAULT_WEIGHTS",
     "FSRS_PARAMETER_COUNT",
     "PRESETS",
     "SRS_CONFIG_PATH",
     "SrsConfig",
+    "build_replay_scheduler",
     "build_scheduler",
+    "check_preset",
     "load_active_parameters",
     "load_srs_config",
     "parse_duration",
     "schedule",
     "seeded_fuzz",
+    "to_review_log",
     "to_rating",
 ]

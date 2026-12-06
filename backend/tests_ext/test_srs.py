@@ -30,6 +30,7 @@ from sqlalchemy import event, select, text
 
 from app.ext.core import config as ext_config
 from app.ext.core.clock import frozen_time
+from app.ext.db import repo
 from app.ext.db.models import FsrsParameters, SpokenCard, SpokenReviewLog
 from app.ext.srs import cards as card_state
 from app.ext.srs import migration, queue
@@ -795,6 +796,42 @@ async def test_inactive_or_corrupt_parameters(session: Any) -> None:
     card = await make_card(session, due_at=NOW)
     with pytest.raises(SrsConfigError):
         await queue.review(session, card.id, 3, "active_drill", now=NOW)
+
+
+async def test_save_fsrs_parameters_stores_the_canonical_weight_array(session: Any) -> None:
+    weights = [float(weight) for weight in DEFAULT_PARAMETERS]
+
+    row = await repo.save_fsrs_parameters(
+        session, user_id=USER, params=weights, n_reviews=512, log_loss=0.31
+    )
+
+    await session.refresh(row)
+    assert row.params == weights, "params is the 21-weight JSON array of §3.5, not a mapping"
+    assert isinstance(row.params, list)
+    assert len(row.params) == 21
+    assert await srs_scheduler.load_active_parameters(session, USER) == tuple(weights)
+
+
+async def test_save_fsrs_parameters_refuses_a_mapping_or_a_non_canonical_array(
+    session: Any,
+) -> None:
+    weights = [float(weight) for weight in DEFAULT_PARAMETERS]
+    for bad in (
+        {"w": weights},
+        weights[:-1],
+        [*weights, 0.1],
+        [True, *weights[1:]],
+        [float("nan"), *weights[1:]],
+        "0.212,1.2931",
+    ):
+        with pytest.raises(repo.RepoValidationError):
+            await repo.save_fsrs_parameters(
+                session,
+                user_id=USER,
+                params=bad,  # type: ignore[arg-type]
+                n_reviews=512,
+            )
+    assert (await session.execute(select(FsrsParameters))).scalars().all() == []
 
 
 async def test_review_publishes_review_logged(session: Any, bus: Any) -> None:
