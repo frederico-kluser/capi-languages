@@ -1,6 +1,12 @@
 import '@testing-library/jest-dom/vitest'
 import React from 'react'
 import { vi, afterEach } from 'vitest'
+import { configure } from '@testing-library/react'
+
+// CI runners are slower than a laptop: give findBy*/waitFor a stable budget
+// instead of the 1 s default, so slow React commits are not reported as
+// missing elements (flaky keyboard/queue tests).
+configure({ asyncUtilTimeout: 3000 })
 
 const localStorageMock = (() => {
   let store: Record<string, string> = {}
