@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0](https://github.com/frederico-kluser/capi-languages/compare/v0.5.0...v0.6.0) (2026-12-06)
+
+
+### Features
+
+* present Capi Languages as self-hosted only ([#40](https://github.com/frederico-kluser/capi-languages/issues/40)) ([178e804](https://github.com/frederico-kluser/capi-languages/commit/178e804d59efd663d420752799277cd76c8efb15))
+
 ## [0.5.0](https://github.com/frederico-kluser/capi-languages/compare/v0.4.0...v0.5.0) (2026-12-06)
 
 
