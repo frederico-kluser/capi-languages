@@ -373,13 +373,16 @@ async def test_a_replayed_stream_message_never_reaches_a_subscriber_twice() -> N
     bridge.start()
     try:
         first = await asyncio.wait_for(queue.get(), 2.0)
-        with pytest.raises(TimeoutError):
-            await asyncio.wait_for(queue.get(), 0.1)
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + 2.0
+        while backend.acks.count((stream, "5-0")) < 2 and loop.time() < deadline:
+            await asyncio.sleep(0.01)
     finally:
         await bridge.stop()
 
     assert first.id == "5-0"
     assert backend.acks.count((stream, "5-0")) == 2, "both deliveries were acked"
+    assert queue.empty(), "the replayed delivery was deduplicated"
 
 
 async def test_a_local_publish_and_its_replay_never_duplicate_a_frame() -> None:
