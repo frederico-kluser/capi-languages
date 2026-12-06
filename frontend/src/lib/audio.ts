@@ -65,7 +65,9 @@ const audioQueueLogger = ENABLE_CONVERSATION_AUDIO_DEBUG_LOGS
  */
 export function createAudioQueue(
   ctx: AudioContext,
-  onIdle?: () => void
+  onIdle?: () => void,
+  /** Optional extra sink (e.g. a MediaStream destination) tapped for lipsync. */
+  tap?: AudioNode | null
 ): AudioQueue {
   // nextTime tracks when the next chunk should start (in AudioContext time).
   // Using a closure variable (not module-level) so multiple instances are safe.
@@ -155,6 +157,13 @@ export function createAudioQueue(
       source = ctx.createBufferSource()
       source.buffer = decoded
       source.connect(ctx.destination)
+      if (tap) {
+        try {
+          source.connect(tap)
+        } catch {
+          /* a missing tap must never break playback */
+        }
+      }
     } catch {
       return
     }

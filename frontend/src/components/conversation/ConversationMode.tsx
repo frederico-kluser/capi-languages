@@ -46,7 +46,7 @@ import {
 import { shouldShowVoiceReviewPrompt } from '@/lib/review-prompt-triggers'
 import { MemorySavedToast } from '@/components/memory/MemorySavedToast'
 import { useTransientToast } from '@/hooks/useTransientToast'
-import Avatar3D from '@/components/avatar3d/Avatar3D'
+import { CapiAvatar } from '@/features/capi-avatar'
 
 interface TranscriptEntry {
   id: number
@@ -442,7 +442,9 @@ export default function ConversationMode({
   // ─── Refs ─────────────────────────────────────────────────────────────────
   const wsRef = useRef<WebSocket | null>(null)
   const audioCtxRef = useRef<AudioContext | null>(null)
+  const voiceTapRef = useRef<MediaStreamAudioDestinationNode | null>(null)
   const audioQueueRef = useRef<AudioQueue | null>(null)
+  const [voiceStream, setVoiceStream] = useState<MediaStream | null>(null)
   const transcriptIdRef = useRef(0)
   const transcriptEndRef = useRef<HTMLDivElement | null>(null)
   const activeTurnIdRef = useRef<number | null>(null)
@@ -846,6 +848,15 @@ export default function ConversationMode({
         .catch(() => {})
       audioQueueRef.current?.cancel()
       audioQueueRef.current = null
+      if (voiceTapRef.current) {
+        try {
+          voiceTapRef.current.disconnect()
+        } catch {
+          /* the tap may already be closed with its context */
+        }
+        voiceTapRef.current = null
+      }
+      if (mountedRef.current) setVoiceStream(null)
       if (audioCtxRef.current) {
         void audioCtxRef.current.close().catch(() => {})
         audioCtxRef.current = null
@@ -1380,11 +1391,19 @@ export default function ConversationMode({
       convLogger.warn('audio context resume failed', { error })
     }
     if (!isCurrent()) return
+    let voiceTap: MediaStreamAudioDestinationNode | null = null
+    try {
+      voiceTap = ctx.createMediaStreamDestination()
+      voiceTapRef.current = voiceTap
+      setVoiceStream(voiceTap.stream)
+    } catch (error) {
+      convLogger.warn('audio tap unavailable; the avatar will idle', { error })
+    }
     audioQueueRef.current = createAudioQueue(ctx, () => {
       if (!isCurrent()) return
       assistantSpeakingRef.current = false
       setAssistantSpeaking(false)
-    })
+    }, voiceTap)
 
     cleanEndRef.current = false
     setStatus('connecting')
@@ -1561,14 +1580,6 @@ export default function ConversationMode({
   }, [])
   /* eslint-enable react-hooks/exhaustive-deps */
 
-  const linguAnimation = assistantSpeaking
-    ? 'hablando'
-    : assistantThinking || status === 'warming' || status === 'connecting'
-      ? 'pensando'
-      : userSpeaking || status === 'live'
-        ? 'escuchando'
-        : 'reposo'
-
   // ─── Render ───────────────────────────────────────────────────────────────
   return (
     <div className="mx-auto flex h-full max-w-4xl flex-col overflow-hidden p-4 md:p-6">
@@ -1738,9 +1749,10 @@ export default function ConversationMode({
           </div>
         )}
 
-      <Avatar3D
-        animation={linguAnimation}
-        className="h-[65px] w-[65px] shrink-0 md:h-[200px] md:w-[200px]"
+      <CapiAvatar
+        source={voiceStream}
+        animated={voiceStream !== null}
+        className="h-[92px] w-[115px] shrink-0 md:h-[220px] md:w-[275px]"
       />
 
       {/* Controls */}
