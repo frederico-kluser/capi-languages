@@ -26,6 +26,8 @@ export interface CapiAvatarProps {
   seed?: number
   /** Show the live viseme/mood badge (used by the preview screen). */
   showStatus?: boolean
+  /** Drive the gesture/lipsync clock. Disable it for static or test renders. */
+  animated?: boolean
   /** Accessible title of the stage. */
   title?: string
 }
@@ -45,6 +47,7 @@ export function CapiAvatar({
   className,
   seed = 7,
   showStatus = false,
+  animated = true,
   title = 'Capi',
 }: CapiAvatarProps) {
   const shared = useCapiVoiceOptional()
@@ -54,32 +57,52 @@ export function CapiAvatar({
 
   const [nowMs, setNowMs] = useState(0)
   const [silenceMs, setSilenceMs] = useState(99999)
+  const [reducedMotion, setReducedMotion] = useState(false)
 
   useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setReducedMotion(query.matches)
+    const onChange = () => setReducedMotion(query.matches)
+    query.addEventListener?.('change', onChange)
+    return () => query.removeEventListener?.('change', onChange)
+  }, [])
+
+  const motionEnabled = animated && !reducedMotion
+
+  useEffect(() => {
+    if (!motionEnabled) return
     let raf = 0
     const started = performance.now()
+    let lastTick = -1
     const tick = () => {
-      setNowMs(performance.now() - started)
+      const elapsed = performance.now() - started
+      const tickIndex = Math.floor(elapsed / (1000 / CAPI_LIPSYNC_FPS))
+      if (tickIndex !== lastTick) {
+        lastTick = tickIndex
+        setNowMs(elapsed)
+      }
       raf = window.requestAnimationFrame(tick)
     }
     raf = window.requestAnimationFrame(tick)
     return () => window.cancelAnimationFrame(raf)
-  }, [])
+  }, [motionEnabled])
 
   useEffect(() => {
+    if (!motionEnabled) return
     if (speech.speaking) {
       setSilenceMs(0)
       return
     }
     const id = window.setInterval(() => setSilenceMs((value) => Math.min(value + 250, 60000)), 250)
     return () => window.clearInterval(id)
-  }, [speech.speaking])
+  }, [speech.speaking, motionEnabled])
 
   const mood = moodFor({ speaking: speech.speaking, silenceMs, energy: speech.intensity })
   const planSeed = seed + Math.floor(nowMs / PLAN_ROTATE_MS) * 131
   const plan = useMemo(() => compileGesturePlan({ mood, seed: planSeed }), [mood, planSeed])
   const durationMs = Math.max(1000, plan.durationMs)
-  const timeInPlan = nowMs % durationMs
+  const timeInPlan = motionEnabled ? nowMs % durationMs : 0
   const frame = Math.floor((timeInPlan / 1000) * CAPI_LIPSYNC_FPS)
 
   return (

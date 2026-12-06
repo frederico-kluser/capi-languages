@@ -173,6 +173,36 @@ describe('createAudioQueue playback order', () => {
     return { fallback, play, pause, createUrl, revokeUrl }
   }
 
+  it('connects every scheduled source to the optional lipsync tap', async () => {
+    const { ctx, sources } = audioContext([])
+    const tap = { connect: vi.fn() } as unknown as AudioNode
+    const queue = createAudioQueue(ctx as unknown as AudioContext, undefined, tap)
+    try {
+      await queue.enqueue(new ArrayBuffer(8))
+      expect(sources[0].connect).toHaveBeenCalledWith(ctx.destination)
+      expect(sources[0].connect).toHaveBeenCalledWith(tap)
+    } finally {
+      queue.cancel()
+    }
+  })
+
+  it('keeps playing when the lipsync tap cannot be connected', async () => {
+    const { ctx, sources } = audioContext([])
+    const tap = {
+      connect: vi.fn(() => {
+        throw new Error('tap closed')
+      }),
+    } as unknown as AudioNode
+    const queue = createAudioQueue(ctx as unknown as AudioContext, undefined, tap)
+    try {
+      await queue.enqueue(new ArrayBuffer(8))
+      expect(sources[0].connect).toHaveBeenCalledWith(ctx.destination)
+      expect(sources[0].start).toHaveBeenCalledTimes(1)
+    } finally {
+      queue.cancel()
+    }
+  })
+
   it('schedules decoded chunks contiguously and stays busy until both end', async () => {
     const { ctx, sources } = audioContext([])
     const onIdle = vi.fn()

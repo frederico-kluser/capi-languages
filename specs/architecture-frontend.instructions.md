@@ -232,13 +232,15 @@ language. See `study-plan.instructions.md` for pedagogical, cache, and persisten
 
 ## Capi avatar
 
-Voice conversations show the animated Capi avatar between the transcript and controls, at 65 × 65
-px on mobile and 200 × 200 px on desktop. Its animation follows assistant speech, user speech, and
-response preparation; listening is the idle fallback. Written chat shows a 55 × 55 px avatar in the
-conversation header, switching between thinking while a response is generated and resting otherwise.
-Both use `components/avatar3d/Avatar3D`, which shows a loading indicator while the 3D model loads and
-falls back to static artwork for reduced motion or model-loading failures. All avatar surfaces share
-the rendering configuration described under Streaming and media, independently of interface theme.
+Voice conversations show the animated **Capi SVG avatar** between the transcript and controls, at
+92 × 115 px on mobile and 220 × 275 px on desktop, driven by `features/capi-avatar/`: the tutor TTS
+queue taps its audio into a `MediaStreamAudioDestinationNode`, a 30 fps Web Audio analyser classifies
+the viseme from the playing audio, and a seeded gesture plan supplies poses/expressions. The clock is
+disabled for reduced motion and for static/test renders. Written chat keeps the 3D avatar in its
+55 × 55 px header slot (`components/avatar3d/Avatar3D`, thinking/resting states); the landing bubbles
+and the onboarding tour keep the same 3D component and rendering configuration described under
+Streaming and media. `createAudioQueue(ctx, onIdle, tap)` accepts the optional tap and never lets a
+tap failure break playback.
 
 ## Page loading
 

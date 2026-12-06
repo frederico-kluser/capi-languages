@@ -107,12 +107,15 @@ export function useCapiLipSync(source: CapiAudioSource): CapiLipSyncState {
   useEffect(() => {
     if (typeof window === 'undefined') return
 
-    const attached =
-      source instanceof HTMLMediaElement
-        ? { graph: graphForElement(source), stream: null }
-        : source instanceof MediaStream
-          ? { graph: graphForStream(source), stream: source }
-          : null
+    // jsdom (unit tests) has no MediaStream constructor: guard both globals.
+    const isMediaElement =
+      typeof HTMLMediaElement !== 'undefined' && source instanceof HTMLMediaElement
+    const isStream = typeof MediaStream !== 'undefined' && source instanceof MediaStream
+    const attached = isMediaElement
+      ? { graph: graphForElement(source as HTMLMediaElement), stream: null }
+      : isStream
+        ? { graph: graphForStream(source as MediaStream), stream: source as MediaStream }
+        : null
 
     graphRef.current = attached && attached.graph ? { graph: attached.graph, stream: attached.stream } : null
     if (!attached?.graph) {
