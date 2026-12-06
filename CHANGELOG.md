@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0](https://github.com/frederico-kluser/capi-languages/compare/v0.4.0...v0.5.0) (2026-12-06)
+
+
+### Features
+
+* **capi:** lip-sync the Capi avatar in voice conversations ([#38](https://github.com/frederico-kluser/capi-languages/issues/38)) ([c1b3700](https://github.com/frederico-kluser/capi-languages/commit/c1b370063c9d627f1f208a87a3027a687f7a1237))
+
 ## [0.4.0](https://github.com/frederico-kluser/capi-languages/compare/v0.3.0...v0.4.0) (2026-12-06)
 
 
