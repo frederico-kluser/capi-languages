@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.1](https://github.com/frederico-kluser/capi-languages/compare/v0.6.0...v0.6.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **capi:** keep one fluid gesture plan instead of per-word swaps ([#43](https://github.com/frederico-kluser/capi-languages/issues/43)) ([70524f5](https://github.com/frederico-kluser/capi-languages/commit/70524f58e18cfbd53f1607297818570764a3cbaa))
+
 ## [0.6.0](https://github.com/frederico-kluser/capi-languages/compare/v0.5.0...v0.6.0) (2026-12-06)
 
 
