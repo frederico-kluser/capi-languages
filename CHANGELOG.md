@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0](https://github.com/frederico-kluser/capi-languages/compare/v0.6.1...v0.7.0) (2026-12-06)
+
+
+### Features
+
+* **engine:** update to 1.3.0 and forward BYOK env keys ([#45](https://github.com/frederico-kluser/capi-languages/issues/45)) ([00fcd4c](https://github.com/frederico-kluser/capi-languages/commit/00fcd4c2e7e71250d1c2d9aa43623ee76bfb9e89))
+
 ## [0.6.1](https://github.com/frederico-kluser/capi-languages/compare/v0.6.0...v0.6.1) (2026-12-06)
 
 
