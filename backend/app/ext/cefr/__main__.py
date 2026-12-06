@@ -1,8 +1,8 @@
 """Command line entrypoints of the CEFR evolution job (ROADMAP §7 T7.2).
 
-There is no scheduler in the repository yet (§3.4 describes ``weekly.tick`` but
-nothing produces it), so the weekly job ships with a documented entrypoint and a
-worker handler that consumes ``weekly.tick`` as soon as a scheduler exists:
+The canonical trigger is ``weekly.tick``, published by the ``scheduler`` service
+(§3.3/§3.4, ADR-065); the weekly job also ships with a documented manual entrypoint
+and the worker handler that consumes the tick:
 
 .. code-block:: text
 

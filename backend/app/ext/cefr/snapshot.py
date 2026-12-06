@@ -43,8 +43,8 @@ Refusals (no row is written, so the historical series never contains a guess):
 
 The job is a worker group of ``weekly.tick`` (§3.7: ``weekly.tick`` →
 ``cefr_snapshot``), with :func:`run_weekly_snapshot` as the callable used by the
-CLI (``python -m app.ext.cefr snapshot``) and by tests.  There is no scheduler in
-the repository yet; the wiring proposal is in ``.work/roadmap/T7.2.md``.
+CLI (``python -m app.ext.cefr snapshot``) and by tests.  The producer is the
+``scheduler`` service (ADR-065), which reports the week that just ended.
 """
 
 from __future__ import annotations

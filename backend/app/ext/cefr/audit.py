@@ -38,8 +38,8 @@ Refusals (nothing is written, the series never stores a guess):
 
 The job is a worker group of the ``app.ext.workers`` seam (``cefr_audit``) and
 the CLI is ``python -m app.ext.cefr.audit run --month YYYY-MM``.  Like T7.2's
-weekly snapshot there is no scheduler in the repository yet: the orchestrator
-wires the monthly producer (``cefr.audit``) in ROADMAP §3.7.
+weekly snapshot, the producer is the ``scheduler`` service (ADR-065), which
+publishes ``cefr.audit`` for the month that just closed.
 """
 
 from __future__ import annotations

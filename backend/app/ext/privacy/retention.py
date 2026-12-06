@@ -39,8 +39,8 @@ The sweep is idempotent: the second run finds no row older than the cutoff and
 nothing to delete, so it reports zeros instead of duplicating work or touching
 a preserved family.  The erase call is idempotent the same way.
 
-The job has no scheduler in this checkout (the T7.4/T7.2 gap): the callable is
-:func:`run_retention`, the worker group is ``audio_retention``
+The canonical trigger is ``daily.tick``, published by the ``scheduler`` service
+(§3.3/§3.4): the callable is :func:`run_retention`, the worker group is ``audio_retention``
 (:mod:`app.ext.privacy.worker`, registered in the §6.3 seam
 ``app.ext.workers.__main__.GROUPS``) and the CLI is
 ``python -m app.ext.privacy purge``; ``infra/backup`` ships the cron/unit that
