@@ -26,7 +26,7 @@ import hashlib
 import json
 import time
 import uuid
-from collections import defaultdict
+from collections import OrderedDict, defaultdict
 from collections.abc import Awaitable, Callable, Iterable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -307,6 +307,9 @@ class RedisStreamsBackend:
 class EventBus:
     """Publish/consume API used by the backend and the workers."""
 
+    #: How many recently delivered envelope ids the local fan-out remembers.
+    delivered_window: int = 4_096
+
     def __init__(
         self,
         backend: StreamBackend,
@@ -324,6 +327,9 @@ class EventBus:
         self._idem_ttl = idempotency_ttl_s
         self._consumer_name = consumer_name or f"worker-{uuid.uuid4().hex[:8]}"
         self._listeners: dict[str, list[asyncio.Queue[Envelope]]] = defaultdict(list)
+        #: Bounded FIFO of the envelope ids already fanned out in this process
+        #: (:meth:`dispatch`); the bridge uses it to never deliver a frame twice.
+        self._delivered: OrderedDict[str, None] = OrderedDict()
 
     # -- construction -----------------------------------------------------
     @classmethod
@@ -380,8 +386,7 @@ class EventBus:
             published_at=time.time(),
             stream=stream,
         )
-        for queue in list(self._listeners.get(event, [])):
-            queue.put_nowait(stored)
+        self.dispatch(stored)
         return message_id
 
     # -- consume -----------------------------------------------------------
@@ -459,6 +464,35 @@ class EventBus:
             await self.consume(event_list, group, handler, block_ms=block_ms)
 
     # -- local fan-out (SSE) ----------------------------------------------
+    def dispatch(self, envelope: Envelope) -> int:
+        """Deliver an already-received envelope to the local listeners.
+
+        This is the fan-out half of :meth:`publish` and the entry point of the
+        cross-process bridge (:mod:`app.ext.events.bridge`, ADR-027): the envelope
+        was read from the stream, so **nothing is published again** and the
+        publisher's dedupe/retry/ledger machinery is not involved.  Returns the
+        number of listener queues that received it.
+
+        Delivery is at-most-once per ``(event, envelope id)`` inside a bounded
+        window: the publisher already fanned the frame out locally, so a message
+        replayed by the bridge (Redis redelivery, or the bridge seeing a local
+        publish) must not reach a subscriber twice.
+        """
+        if envelope.id:
+            # Stream ids are only unique inside one stream, so the key carries the
+            # event: a ``verbatim_ready`` and a ``capt_ready`` published in the same
+            # millisecond can share ``<ms>-0`` without being the same frame.
+            frame_id = f"{envelope.event}:{envelope.id}"
+            if frame_id in self._delivered:
+                return 0
+            self._delivered[frame_id] = None
+            while len(self._delivered) > self.delivered_window:
+                self._delivered.popitem(last=False)
+        queues = list(self._listeners.get(envelope.event, []))
+        for queue in queues:
+            queue.put_nowait(envelope)
+        return len(queues)
+
     def subscribe(self, event: str) -> asyncio.Queue[Envelope]:
         """Register an in-process listener (used by the SSE endpoint)."""
         queue: asyncio.Queue[Envelope] = asyncio.Queue()
