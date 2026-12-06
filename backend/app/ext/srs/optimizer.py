@@ -40,6 +40,13 @@ Acceptance criteria implemented here (checklist in ``tests_ext/test_srs_optimize
   ``... activate --parameter-id N`` re-activates any historical version.  The HTTP
   surface stays with T8.2 (§3.7 has no optimizer route); :func:`parameters_status`
   is the read model the panel needs.
+* **The whole preset follows the active version (issue #19).**  A promotion, a
+  re-activation and a rollback replay every stored card of the preset through
+  :func:`app.ext.srs.reschedule.reschedule_preset` (new weights, its own append-only
+  logs, ``Scheduler.reschedule_card``), so ``due_at`` reflects the version that is
+  active.  A card that cannot be replayed is logged and counted, never fatal; the
+  ``reschedule`` subcommand re-syncs a preset with the current active weights and
+  ``--dry-run`` reports the counts without writing.
 * **Words preset optimised separately.**  Same data pipeline, same guard, its own
   rows: ``preset = 'words'`` and its own log table (ADR-011).
 * **Never corrupt the active weights on failure.**  All reads/measurements happen
@@ -79,7 +86,6 @@ from typing import Any
 
 from fsrs import Card, Rating, ReviewLog, Scheduler
 from fsrs.scheduler import (
-    DEFAULT_PARAMETERS,
     LOWER_BOUNDS_PARAMETERS,
     UPPER_BOUNDS_PARAMETERS,
 )
@@ -91,14 +97,19 @@ from app.ext.db.models import FsrsParameters, SpokenReviewLog, WordReviewLog
 from app.ext.db.repo import get_active_fsrs_parameters
 from app.ext.db.session import session_scope
 from app.ext.events import Envelope
-from app.ext.srs.cards import as_utc, card_id_for, require_utc
+from app.ext.srs.cards import as_utc, require_utc
 from app.ext.srs.errors import SrsConfigError, SrsError
+from app.ext.srs.reschedule import RescheduleReport, reschedule_preset
 from app.ext.srs.scheduler import (
+    DEFAULT_WEIGHTS,
     FSRS_PARAMETER_COUNT,
     PRESETS,
     SrsConfig,
+    build_replay_scheduler,
+    check_preset,
     load_active_parameters,
     load_srs_config,
+    to_review_log,
 )
 
 logger = logging.getLogger(__name__)
@@ -155,9 +166,6 @@ VALIDATION_FRACTION = 0.20
 
 #: A measurement over fewer held-out events than this is not a promotion signal.
 MIN_VALIDATION_REVIEWS = 32
-
-#: ``params`` is a JSON array of the 21 FSRS-6 weights (T3.2 reads it as a list).
-DEFAULT_WEIGHTS: tuple[float, ...] = tuple(float(weight) for weight in DEFAULT_PARAMETERS)
 
 #: py-fsrs' optimizer uses a minimum training batch of 512 inter-day reviews; it
 #: returns the library defaults untouched below that.  We cannot import the constant
@@ -289,6 +297,7 @@ class OptimizationOutcome:
     active_log_loss: float | None = None
     parameter_id: int | None = None
     activated: bool = False
+    reschedule: RescheduleReport | None = None
 
     @property
     def decided(self) -> bool:
@@ -315,6 +324,7 @@ class OptimizationOutcome:
             "active_log_loss": self.active_log_loss,
             "parameter_id": self.parameter_id,
             "activated": self.activated,
+            "reschedule": None if self.reschedule is None else self.reschedule.as_dict(),
         }
 
 
@@ -330,9 +340,11 @@ class ParameterRecord:
     n_reviews: int
     is_active: bool
     created_at: datetime | None
+    #: Set only by :func:`activate_parameter`: what the activation rescheduled.
+    reschedule: RescheduleReport | None = None
 
     def as_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "id": self.id,
             "user_id": self.user_id,
             "preset": self.preset,
@@ -342,6 +354,9 @@ class ParameterRecord:
             "is_active": self.is_active,
             "created_at": None if self.created_at is None else _iso(self.created_at),
         }
+        if self.reschedule is not None:
+            payload["reschedule"] = self.reschedule.as_dict()
+        return payload
 
 
 @dataclass(frozen=True, slots=True)
@@ -396,15 +411,19 @@ class RollbackOutcome:
     deactivated: int
     active: ParameterRecord | None
     target: str
+    reschedule: RescheduleReport | None = None
 
     def as_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "user_id": self.user_id,
             "preset": self.preset,
             "target": self.target,
             "deactivated": self.deactivated,
             "active": None if self.active is None else self.active.as_dict(),
         }
+        if self.reschedule is not None:
+            payload["reschedule"] = self.reschedule.as_dict()
+        return payload
 
 
 @dataclass(frozen=True, slots=True)
@@ -565,21 +584,11 @@ def temporal_split(
 
 
 def _spoken_log(row: SpokenReviewLog) -> ReviewLog:
-    return ReviewLog(
-        card_id=card_id_for(row.card_id),
-        rating=Rating(int(row.rating)),
-        review_datetime=as_utc(row.review_datetime_utc),
-        review_duration=None,
-    )
+    return to_review_log(row.card_id, int(row.rating), row.review_datetime_utc)
 
 
 def _word_log(row: WordReviewLog) -> ReviewLog:
-    return ReviewLog(
-        card_id=card_id_for(row.word_id),
-        rating=Rating(int(row.rating)),
-        review_datetime=as_utc(row.review_datetime_utc),
-        review_duration=None,
-    )
+    return to_review_log(row.word_id, int(row.rating), row.review_datetime_utc)
 
 
 async def load_training_logs(
@@ -592,7 +601,7 @@ async def load_training_logs(
     appends a second row), so training on both rows would count one review twice.
     Word logs use :data:`WORD_TRAINING_MODES`.
     """
-    _check_preset(preset)
+    check_preset(preset)
     if preset == "spoken":
         spoken_statement = (
             select(SpokenReviewLog)
@@ -709,15 +718,9 @@ def build_evaluation_scheduler(
     weights: Sequence[float], config: SrsConfig | None = None
 ) -> Scheduler:
     """A deterministic scheduler for the replay: production steps, no fuzzing."""
-    settings = config if config is not None else load_srs_config()
     try:
-        return Scheduler(
-            parameters=tuple(weights),
-            learning_steps=settings.learning_steps,
-            relearning_steps=settings.relearning_steps,
-            enable_fuzzing=False,
-        )
-    except ValueError as error:
+        return build_replay_scheduler(weights, config=config)
+    except SrsConfigError as error:
         raise InvalidCandidateError(f"invalid FSRS-6 weights: {error}") from error
 
 
@@ -788,7 +791,7 @@ async def run_optimization(
     parameters.
     """
     settings = config if config is not None else load_srs_config()
-    _check_preset(preset)
+    check_preset(preset)
     logs = await load_training_logs(session, user_id, preset)
     inter_day = count_inter_day(logs)
     threshold = settings.optimizer_min_reviews
@@ -945,6 +948,13 @@ async def run_optimization(
         n_reviews=inter_day,
         activate=promote,
     )
+    rescheduled = (
+        await _reschedule_after_activation(
+            session, user_id, preset, candidate.weights, settings
+        )
+        if promote
+        else None
+    )
     if commit:
         await session.commit()
     logger.info(
@@ -958,6 +968,15 @@ async def run_optimization(
         candidate_loss.events,
         parameter_id,
     )
+    if rescheduled is not None:
+        logger.info(
+            "fsrs_optimize: user %s preset %s rescheduled=%d skipped=%d failed=%d",
+            user_id,
+            preset,
+            rescheduled.rescheduled,
+            rescheduled.skipped,
+            rescheduled.failed,
+        )
     return replace(
         base,
         status=OptimizationStatus.ACTIVATED if promote else OptimizationStatus.REJECTED,
@@ -970,6 +989,7 @@ async def run_optimization(
         active_log_loss=active_loss.log_loss,
         parameter_id=parameter_id,
         activated=promote,
+        reschedule=rescheduled,
     )
 
 
@@ -1128,6 +1148,36 @@ async def _persist_parameters(
     return int(row.id)
 
 
+async def _reschedule_after_activation(
+    session: AsyncSession,
+    user_id: int,
+    preset: str,
+    weights: Sequence[float],
+    config: SrsConfig | None = None,
+) -> RescheduleReport | None:
+    """Replay the preset's cards under the weights that just became active.
+
+    The replay runs inside a SAVEPOINT: if anything unexpected escapes the seam (a
+    database error while persisting the plan), the savepoint is rolled back and the
+    cards stay as they were, but the activation pointer — written before the
+    savepoint — is kept.  A failure to replay is therefore never a failure to
+    activate (issue #19).
+    """
+    try:
+        async with session.begin_nested():
+            return await reschedule_preset(
+                session, user_id, preset, weights=weights, config=config
+            )
+    except Exception:  # noqa: BLE001 - the promotion must survive a replay failure
+        logger.exception(
+            "fsrs_optimize: rescheduling user %s preset %s failed; "
+            "the active version is kept and the cards are unchanged",
+            user_id,
+            preset,
+        )
+        return None
+
+
 async def parameters_status(
     session: AsyncSession,
     user_id: int,
@@ -1138,7 +1188,7 @@ async def parameters_status(
 ) -> ParameterStatus:
     """The read model of one preset (T8.2's panel: ``dados insuficientes`` etc.)."""
     settings = config if config is not None else load_srs_config()
-    _check_preset(preset)
+    check_preset(preset)
     logs = await load_training_logs(session, user_id, preset)
     inter_day = count_inter_day(logs)
     latest_row = await _latest_parameter_row(session, user_id, preset)
@@ -1174,7 +1224,7 @@ async def activate_parameter(
     commit: bool = True,
 ) -> ParameterRecord:
     """Activate one historical version (the 1-command rollback to a known version)."""
-    _check_preset(preset)
+    check_preset(preset)
     _positive_int(parameter_id, field="parameter_id")
     row = await session.get(FsrsParameters, parameter_id)
     if row is None or int(row.user_id) != user_id or str(row.preset) != preset:
@@ -1182,16 +1232,23 @@ async def activate_parameter(
             f"ep.fsrs_parameters {parameter_id} does not belong to user {user_id} "
             f"and preset {preset!r}"
         )
-    _record(row)  # fail loudly on a corrupt historical row before touching the pointer
+    # Fail loudly on a corrupt historical row before touching the pointer; the
+    # validated weights are what the replay below applies.
+    record = _record(row)
     await _deactivate(session, user_id, preset, keep_id=int(row.id))
     row.is_active = True
     await session.flush()
+    rescheduled = await _reschedule_after_activation(session, user_id, preset, record.params)
     if commit:
         await session.commit()
     logger.info(
-        "fsrs_optimize: user %s preset %s activated version %s", user_id, preset, parameter_id
+        "fsrs_optimize: user %s preset %s activated version %s (rescheduled=%s)",
+        user_id,
+        preset,
+        parameter_id,
+        "n/a" if rescheduled is None else rescheduled.rescheduled,
     )
-    return _record(row)
+    return replace(record, reschedule=rescheduled)
 
 
 async def rollback_parameters(
@@ -1209,7 +1266,7 @@ async def rollback_parameters(
     the py-fsrs defaults.  Passing ``to_parameter_id`` re-activates a historical
     version instead — the same transaction, the same 1-command interface.
     """
-    _check_preset(preset)
+    check_preset(preset)
     if to_parameter_id is not None:
         record = await activate_parameter(
             session, user_id, preset, to_parameter_id, commit=commit
@@ -1220,16 +1277,20 @@ async def rollback_parameters(
             deactivated=1,
             active=record,
             target="version",
+            reschedule=record.reschedule,
         )
     deactivated = await _deactivate(session, user_id, preset)
+    rescheduled = await _reschedule_after_activation(session, user_id, preset, DEFAULT_WEIGHTS)
     if commit:
         await session.commit()
     logger.info(
-        "fsrs_optimize: user %s preset %s rolled back to %s (%d row(s) deactivated)",
+        "fsrs_optimize: user %s preset %s rolled back to %s (%d row(s) deactivated, "
+        "rescheduled=%s)",
         user_id,
         preset,
         FALLBACK_KEPT,
         deactivated,
+        "n/a" if rescheduled is None else rescheduled.rescheduled,
     )
     return RollbackOutcome(
         user_id=user_id,
@@ -1237,6 +1298,7 @@ async def rollback_parameters(
         deactivated=deactivated,
         active=None,
         target=FALLBACK_KEPT,
+        reschedule=rescheduled,
     )
 
 
@@ -1259,7 +1321,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="python -m app.ext.srs.optimizer",
         description=(
             "Personal FSRS-6 optimizer (ROADMAP §7 T8.1): versioned weights, held-out "
-            "log-loss guard, 1-command rollback."
+            "log-loss guard, card rescheduling and 1-command rollback."
         ),
     )
     subcommands = parser.add_subparsers(dest="command", required=True)
@@ -1298,6 +1360,18 @@ def build_parser() -> argparse.ArgumentParser:
     activate_parser.add_argument("--user-id", type=int, required=True)
     activate_parser.add_argument("--preset", choices=TRAINED_PRESETS, required=True)
     activate_parser.add_argument("--parameter-id", type=int, required=True)
+
+    reschedule_parser = subcommands.add_parser(
+        "reschedule",
+        help="replay the preset's cards with the active weights (no activation)",
+    )
+    reschedule_parser.add_argument("--user-id", type=int, required=True)
+    reschedule_parser.add_argument("--preset", choices=TRAINED_PRESETS, required=True)
+    reschedule_parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="report how many cards would be rescheduled without writing",
+    )
     return parser
 
 
@@ -1318,6 +1392,12 @@ async def dispatch(args: argparse.Namespace, session: AsyncSession) -> int:
             session, args.user_id, args.preset, args.parameter_id
         )
         _emit(record.as_dict())
+        return 0
+    if args.command == "reschedule":
+        report = await reschedule_preset(
+            session, args.user_id, args.preset, dry_run=args.dry_run
+        )
+        _emit(report.as_dict())
         return 0
     raise SystemExit(f"unknown command {args.command!r}")  # pragma: no cover - argparse
 
@@ -1359,7 +1439,7 @@ async def _with_session(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """``python -m app.ext.srs.optimizer <run|status|rollback|activate> ...``."""
+    """``python -m app.ext.srs.optimizer <run|status|rollback|activate|reschedule> ...``."""
     parser = build_parser()
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO)
@@ -1377,14 +1457,6 @@ if __name__ == "__main__":  # pragma: no cover - the console entrypoint
 # --------------------------------------------------------------------------- #
 # Small validators and helpers
 # --------------------------------------------------------------------------- #
-def _check_preset(preset: str) -> str:
-    if preset not in PRESETS:
-        raise SrsConfigError(
-            f"unknown fsrs_parameters preset {preset!r}; known: {PRESETS}"
-        )
-    return preset
-
-
 def _finite(value: object, *, field: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise MeasurementError(f"{field} must be a number, got {value!r}")
