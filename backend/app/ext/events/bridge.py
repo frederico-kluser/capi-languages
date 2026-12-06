@@ -29,9 +29,10 @@ Rules this bridge implements, asserted by ``backend/tests_ext/test_stream_bridge
   the source of truth (ADR-030), so a lost frame costs latency, never correctness.
 * **Starts and stops with the app.**  :func:`install_stream_bridge` wraps the
   FastAPI lifespan from the extension seam (``app.ext.api.mount_ext``) and only
-  activates when ``EP_EVENT_TRANSPORT == "redis_streams"``.  With the in-memory
-  transport the backend keeps its single-process behaviour: no bridge task is
-  created.
+  activates when ``EP_EVENT_TRANSPORT == "redis_streams"``; the bridge starts
+  after the upstream startup completes and stops before the upstream shutdown
+  runs.  With the in-memory transport the backend keeps its single-process
+  behaviour: no bridge task is created.
 * **Multi-replica limitation.**  A Redis consumer group distributes messages
   between consumers: with several backend replicas each one sees only a share of
   the events, so cross-container SSE assumes one bridge consumer (today's
@@ -244,7 +245,7 @@ def install_stream_bridge(
     The upstream app passes its lifespan to ``FastAPI(...)`` as a context manager;
     handlers added afterwards would not run, so the seam wraps
     ``app.router.lifespan_context`` instead: the bridge starts after the upstream
-    startup and its tasks are stopped before the upstream shutdown returns.
+    startup completes and its tasks are stopped before the upstream shutdown runs.
 
     Only ``EP_EVENT_TRANSPORT == "redis_streams"`` installs the bridge.  With the
     in-memory transport in-process publishes already reach the listeners, so the
