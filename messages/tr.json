@@ -272,37 +272,11 @@
     "language": "Açıklama dili: {language}"
   },
   "landing": {
-    "freeTrialNote": "Kayıt sırasında kart gerektirmeyen başlangıç Premium erişimi. Abone olmazsanız sonrasında kullanım sınırlarıyla ücretsiz devam edin.",
-    "modes": {
-      "intro": "Kurulum gerektirmeyen bulut hizmetiyle veya kendi sunucunuzda kullanın.",
-      "compare": "Seçenekleri karşılaştırın",
-      "accounts": "Her kurulumun hesapları ve ilerlemesi ayrıdır. Ana düğme bu kurulumu açar; Capi Cloud bağlantısı resmî hizmeti açar.",
-      "title": "Capi Languages'yu kullanmanın iki yolu",
-      "cloud": {
-        "title": "Cloud · Biz yönetiyoruz",
-        "description": "Capi Languages'nun yönetilen hizmetiyle tarayıcınızdan öğrenin.",
-        "setup": "Barındırma, bakım ve güncellemeler dahildir.",
-        "access": "Yapay zekâ ve ses, planınızın kullanım sınırları içinde dahildir.",
-        "cost": "Ücretsiz planla başlayın, daha fazla pratik için Premium'a geçin.",
-        "cta": "Capi Cloud'a erişin"
-      },
-      "selfHosted": {
-        "title": "Kendi sunucunuz · Siz yönetiyorsunuz",
-        "description": "Capi Languages'yu kendi altyapınıza kurun, yapay zekâ ve ses sağlayıcılarınızı seçin.",
-        "setup": "Kurulumu, yapılandırmayı ve veri depolamayı kontrol edin.",
-        "access": "AGPL-3.0 lisanslı, ücretsiz ve açık kaynaklı yazılım.",
-        "cost": "Altyapı, bakım ve olası sağlayıcı maliyetleri size aittir.",
-        "cta": "Kurulum kılavuzu"
-      }
-    },
+    "freeTrialNote": "Bu kurulum, kart olmadan ilk erişim sunabilir; şartlarını kontrol edin.",
     "faq": {
-      "modes": {
-        "question": "Bulut ile kendi sunucumda barındırma arasındaki fark nedir?",
-        "answer": "Capi Cloud, capi-languages.app üzerindeki yönetilen hizmettir: hesap oluşturun ve sunucu yönetmeden öğrenin. Kendi sunucunuzda barındırırken Capi Languages'yu altyapınıza kurar, bakımını yapar, yapay zekâ ve ses hizmetlerini yapılandırırsınız. Kullanılabilir özellikler yapılandırmanıza bağlıdır."
-      },
       "free": {
-        "question": "Ücretsiz başlayabilir miyim? Kart gerekiyor mu?",
-        "answer": "Kayıt için kart gerekmez. Kurulum başlangıç Premium erişimi sunuyorsa kayıtla başlar; abone olmazsanız ardından kullanım sınırlarıyla ücretsiz devam edersiniz. Plan açıkça ek deneme günleri sunmadıkça ücretli abonelik satın alındığında başlar. Bu abonelik denemesi başlangıç döneminden ayrıdır ve ödeme yöntemi gerektirir."
+        "question": "Capi Languages'in bir ücreti var mı? Bir karta ihtiyacım var mı?",
+        "answer": "Hayır. Yazılım, AGPL-3.0 lisansı altında ücretsiz ve açık kaynaklıdır ve proje tarafından herhangi bir ödeme gerekmez. Bir kurulum çalıştırmak, altyapı ve yapay zeka veya ses sağlayıcıları için para gerektirebilir; bu maliyetler, onu çalıştıran kişi veya kuruluş tarafından ödenir."
       },
       "hosting": {
         "question": "Capi Languages'yu kendim barındırmak için ne gerekiyor?",
@@ -310,7 +284,7 @@
       },
       "data": {
         "question": "Verilerim nerede saklanıyor ve işleniyor?",
-        "answer": "Cloud'da Capi Languages ekibi depolamayı yönetir ve yapay zekâ ile ses içeriklerini işlenmek üzere hizmet sağlayıcılarına gönderir. Kendi sunucunuzda depolamayı ve sağlayıcıları siz seçersiniz: harici yapay zekâ veya ses hizmetleri ilgili içerikleri alır. Kendi sunucunuzda barındırma, tüm işlemlerin yerel olduğu anlamına gelmez."
+        "answer": "Kurulumun operatörü verileri depolar ve sağlayıcıları seçer. Yapay zeka ve ses içeriği, o kurulum için yapılandırılmış harici sağlayıcılara, onların politikalarına tabi olarak gönderilir. Kendi kendine barındırma, tüm işlemenin yerel olduğu anlamına gelmez."
       },
       "languages": {
         "question": "Hangi dilleri öğrenebilirim?",
@@ -332,7 +306,7 @@
     "hero": "Bir planla öğrenin. Capi ile pratiğe dökün.",
     "heroSub": "Dil öğrenmek için bir yol: seviyenize uygun dersler, öğrendiklerinizi pekiştiren alıştırmalar ve oyunlar, yapay zekâ öğrenme arkadaşınızla sesli konuşmalar.",
     "startFree": "Ücretsiz öğrenmeye başlayın",
-    "freeNote": "Kart gerekmez. Ücretsiz erişimde kullanım sınırları vardır; Premium ile daha fazlasına erişebilirsiniz.",
+    "freeNote": "Bu kurulumda hesap oluşturmak kart gerektirmez.",
     "seoTitle": "Capi Languages: bir plan ve Capi ile dil öğrenin",
     "seoDescription": "Kişisel çalışma planı, alıştırmalar ve oyunlarla A1'den C2'ye dil öğrenin. Öğrendiklerinizi yapay zekâ eğitmeniniz Capi ile konuşarak kullanın.",
     "journey": {
@@ -349,7 +323,7 @@
     },
     "signIn": "Giriş yap",
     "dashboard": "Devam et",
-    "footer": "Açık kaynak · Ücretsiz olarak kendiniz barındırın veya barındırılan hizmete abone olun",
+    "footer": "Açık kaynak · AGPL-3.0 kapsamında ücretsiz kendi kendine barındırma",
     "navFeatures": "Nasıl çalışır",
     "navReviews": "Yorumlar",
     "navPricing": "Fiyatlandırma",
@@ -774,10 +748,10 @@
   "legal": {
     "terms": {
       "pageTitle": "Hizmet Koşulları",
-      "seoDescription": "Capi Languages dil öğrenme platformunun hesaplar, kabul edilebilir kullanım, ücretsiz erişim ve aboneliklerle ilgili hizmet koşullarını okuyun.",
+      "seoDescription": "Kendi kendine barındırılan yazılımı çalıştırırken hesaplar, kabul edilebilir kullanım ve sorumluluklar için Capi Languages'in hizmet şartlarını okuyun.",
       "updated": "Son güncelleme: Ağustos 2026",
       "s1Title": "1. Capi Languages Hakkında",
-      "s1Body": "Capi Languages, iki şekilde kullanılabilen, yapay zekâ destekli açık kaynaklı bir dil öğrenme platformudur: (1) kendi altyapınızda ücretsiz olarak çalıştırdığınız, kendi kendine barındırılan kurulum ve (2) Capi Languages ekibi tarafından işletilen, ücretsiz plan ve ücretli abonelikler sunan barındırılan hizmet. Bu hizmeti her iki şekilde de kullanarak bu Hizmet Koşulları'nı kabul etmiş olursunuz.",
+      "s1Body": "Capi Languages, AGPL-3.0 lisansı altında dağıtılan açık kaynaklı, yapay zeka destekli bir dil öğrenme platformudur. Kendi kendine barındırılan bir yazılımdır: bir örneği kuran ve çalıştıran (operatör) kişi, kendisinden ve kullanıcılarından sorumludur. Bir kurulumu kullanarak bu Hizmet Şartlarını kabul etmiş olursunuz.",
       "s2Title": "2. Kabul Edilebilir Kullanım",
       "s2Intro": "Capi Languages'yu yalnızca kişisel dil öğrenimi amacıyla kullanabilirsiniz. Aşağıdakileri yapmamayı kabul edersiniz:",
       "s2i1": "Sistemin herhangi bir bölümüne yetkisiz erişim sağlamaya çalışmak.",
@@ -785,19 +759,19 @@
       "s2i3": "Hesap bilgilerinizi üçüncü taraflarla paylaşmak.",
       "s2i4": "Yapay zekâ eğitmenlik özelliklerini kötüye kullanmak için otomatik betikler veya botlar kullanmak.",
       "s3Title": "3. Kullanıcı Hesapları",
-      "s3Body": "Hesap oluşturmak ve Capi Languages'yu kullanmak için en az 16 yaşında olmalısınız. Kaydolarak bu yaş şartını karşıladığınızı onaylarsınız. Bir hesabın 16 yaşından küçük birine ait olduğunu fark edersek, hesabı ve ilişkili tüm verileri bildirimde bulunmadan sileriz. Hesap bilgilerinizin gizliliğini korumaktan ve hesabınız altında gerçekleşen tüm etkinliklerden siz sorumlusunuz. Kurulumun işletmecisi — kendi kendine barındırılan kurulumlarda siz, barındırılan hizmette Capi Languages ekibi — bu koşulları ihlal eden hesapları askıya alabilir veya kapatabilir.",
+      "s3Body": "Hesap oluşturmak ve Capi Languages'i kullanmak için en az 16 yaşında olmalısınız. Kaydolarak bu yaş gereksinimini karşıladığınızı onaylarsınız. 16 yaşından küçük bir kişiye ait bir hesap olduğunu fark edersek, bildirimsiz olarak siler ve ilişkili tüm verileri kaldırırız. Kimlik bilgilerinizin gizliliğini ve hesabınız altındaki tüm etkinlikleri sürdürmekten siz sorumlusunuz. Örneği çalıştıran operatör, bu şartları ihlal eden hesapları askıya alabilir veya sonlandırabilir.",
       "s4Title": "4. İçerik ve Yapay Zekâ Etkileşimleri",
-      "s4Body": "Yapay zekâ eğitmeniyle yaptığınız konuşmalar, öğrenmenin sürekliliği için veritabanında saklanır. Barındırılan hizmette yapay zekâ sohbet ve ses özellikleri OpenAI API'si üzerinden işlenir ve içeriğiniz OpenAI'nin kullanım politikalarına tabidir. Yapay zekâ hatalı yanıtlar üretebilir — her zaman kendi muhakemenizi kullanın. Capi Languages, altta yatan dil modellerinin ürettiği içerikten sorumlu değildir. Yapay zekâ eğitmeninin ürettiği içerik (alıştırmalar, düzeltmeler, açıklamalar ve diğer materyaller) kişisel kullanımınız için size aittir. Capi Languages, konuşmalarınız veya bunlardan üretilen içerik üzerinde mülkiyet iddia etmez.",
-      "s5Title": "5. Hizmet Şekilleri",
-      "s5Body": "Kendi kendine barındırılan kurulumlar ücretsizdir ve işletmeci, verileri ile altyapısı üzerinde tam denetime sahiptir. Capi Languages ekibinin işlettiği barındırılan hizmet, kullanım sınırları olan ücretsiz bir plan ile Premium erişimi sağlayan, aylık veya yıllık olarak alınabilen ücretli abonelikler sunar. Ücretsiz plan, dersler ile yapay zekâ sohbeti için sınırlı günlük kotaların yanı sıra dinleme alıştırmaları, okuma alıştırmaları ve sesli konuşmalar için haftalık kotalar içerir. Sunulduğunda, başlangıç denemesi hesabınızda belirtilen süre boyunca ödeme yöntemi gerektirmeden Premium erişimi sağlar. Ücretli abonelikler ve deneme süresi ücretsiz planın kotalarını kaldırır; yapay zekâ kullanımı ve sesli konuşma sınırları dâhil genel hesap sınırları geçerli olmaya devam eder. Barındırılan hizmette verileriniz Capi Languages ekibinin işlettiği sunucularda saklanır. Hesabınız için geçerli kullanım sınırlarını panonuzda görebilirsiniz.",
-      "s6Title": "6. Abonelik ve Faturalandırma",
-      "s6Body": "Ücretsiz plan, yapay zekâ özelliklerine sınırlı erişim ve sunulduğunda yeni kullanıcılar için ödeme yöntemi gerektirmeyen, hesapta belirtilen süre boyunca geçerli bir başlangıç Premium denemesi sağlar. Premium, ücretsiz planın kotalarını kaldırır; genel hesap sınırları deneme süresinde de geçerli olmaya devam eder. Ücretli abonelikler aylık veya yıllık olarak sunulur ve önceden iptal edilmedikçe otomatik olarak yenilenir. Aboneliğinizi istediğiniz zaman Ayarlar'dan iptal edebilirsiniz; iptal, mevcut dönemin sonunda geçerli olur. İşletmeci de hizmetin değiştirilmesi veya kapatılması durumunda yenilemeleri veya abonelikleri iptal edebilir. Hizmet, ücreti ödenmiş bir dönem bitmeden sona ererse, tüketici mevzuatının gerektirdiği her türlü iade uygulanır. Cayma hakları ve geçerli fiyatlar, yürürlükteki mevzuata uygun olarak gösterilir ve işlenir.",
+      "s4Body": "Yapay zeka öğretmeniyle yapılan konuşmalar, öğrenme sürekliliği için veritabanında saklanır. Yapay zeka sohbet ve ses özellikleri, operatör tarafından yapılandırılan yapay zeka ve ses sağlayıcıları tarafından işlenir ve içeriğiniz onların politikalarına tabidir. Yapay zeka yanlış yanıtlar üretebilir — her zaman kendi muhakemenizi uygulayın. Proje yazarları, altta yatan dil modelleri tarafından oluşturulan içerikten sorumlu değildir. Yapay zeka öğretmeni tarafından oluşturulan içerik (alıştırmalar, düzeltmeler, açıklamalar ve diğer materyaller) kişisel kullanımınız için size aittir. Proje, konuşmalarınız veya bunlardan üretilen içerik üzerinde sahiplik iddia etmez.",
+      "s5Title": "5. Operasyon ve Maliyetler",
+      "s5Body": "Capi Languages, AGPL-3.0 kapsamında ücretsiz, açık kaynaklı bir yazılımdır. Her kurulum bağımsız olarak çalıştırılır: operatörü altyapıyı, yapılandırmayı, yapay zeka ve ses sağlayıcılarını, veri depolamayı ve erişim limitlerini kontrol eder. Bir kurulum çalıştırmak, altyapı ve harici sağlayıcılar için maliyetler oluşturabilir ve bu maliyetler operatörün sorumluluğundadır. Bir kurulumdaki hesaplar, kotalar veya erişim kuralları, proje yazarları tarafından değil, operatörü tarafından tanımlanır.",
+      "s6Title": "6. Proje Tarafından Ücretli Hizmet Yok",
+      "s6Body": "Capi Languages projesi abonelik, ücretli plan veya deneme sürümü satmaz ve ödeme işlemez. Bir operatör kendi kurulumuna ücretli erişim sunarsa, bu kullanıcı ile o operatör arasındaki bir anlaşmadır; proje yazarları bunun bir tarafı değildir ve herhangi bir ödeme almaz.",
       "s7Title": "7. Erişilebilirlik",
-      "s7Body": "Barındırılan hizmet, süreklilik veya erişilebilirlik garantisi olmaksızın sunulur. İşletmeci, teknik, mali veya başka herhangi bir nedenle hizmeti istediği zaman değiştirebilir, askıya alabilir veya kapatabilir. Makul ölçüde mümkün olduğunda, planlanan kapanışlar uygulama üzerinden veya e-postayla duyurulur. Duyurulan tarihten sonra hesaplar ve operasyonel veriler geri getirilemeyecek şekilde silinebilir. Capi Languages bir yedekleme hizmeti veya otomatik dışa aktarma aracı sunmaz.",
+      "s7Body": "Her kurulum, süreklilik veya kullanılabilirlik garantisi olmaksızın sağlanır. Operatörü, teknik, finansal veya diğer nedenlerle, mümkün olan makul bildirimle, herhangi bir zamanda değiştirebilir, askıya alabilir veya kapatabilir. Kapatma sonrasında, hesaplar ve operasyonel veriler kurtarılamadan silinebilir. Proje, bir kurulum için yedekleme hizmeti veya otomatik dışa aktarma aracı sağlamaz.",
       "s8Title": "8. Sorumluluğun Sınırlandırılması",
-      "s8Body": "Capi Languages ve katkıda bulunanları, bu hizmeti kullanmanızdan veya kullanamamanızdan doğan hiçbir doğrudan, dolaylı, arızi veya sonuç olarak ortaya çıkan zarardan sorumlu değildir. Yürürlükteki mevzuatın izin verdiği en geniş ölçüde, toplam sorumluluk, talepten önceki üç ay içinde ödediğiniz tutarı aşamaz. Hizmeti bu koşulları ihlal ederek kullanmanızdan doğan üçüncü taraf taleplerine, zararlara veya masraflara karşı Capi Languages'yu ve katkıda bulunanlarını tazmin etmeyi ve zarardan ari tutmayı kabul edersiniz.",
+      "s8Body": "Capi Languages ve katkıda bulunanları, bu yazılımı kullanmanızdan veya kullanamamanızdan kaynaklanan doğrudan, dolaylı, arızi veya sonuçsal zararlardan sorumlu değildir. Uygulanabilir yasanın izin verdiği azami ölçüde, toplam yükümlülük, talep tarihinden önceki üç ay içinde operatöre ödediğiniz tutarı aşmayacaktır. Capi Languages ve katkıda bulunanlarını, yazılımı bu şartları ihlal ederek kullanmanızdan kaynaklanan üçüncü taraf taleplerine, zararlara veya masraflara karşı tazmin etmeyi ve zarar görmemesini sağlamayı kabul edersiniz.",
       "s9Title": "9. Uygulanacak Hukuk",
-      "s9Body": "Bu koşullar İspanya kanunlarına tabidir. İkamet ettiğiniz ülkedeki emredici tüketici koruma mevzuatı aksini öngörmedikçe, bu koşullardan doğan uyuşmazlıklarda münhasıran İspanya mahkemeleri yetkilidir.",
+      "s9Body": "Bu şartlar, kurulumun operatörünün yargı yetkisi alanındaki geçerli yasalara tabidir. Bu şartlardan kaynaklanan herhangi bir anlaşmazlık, zorunlu tüketici koruma yasası aksi belirtmedikçe, o yargı yetkisindeki mahkemelerin münhasır yargı yetkisine tabi olacaktır.",
       "s10Title": "10. Bu Koşullardaki Değişiklikler",
       "s10Body": "Bu koşullar herhangi bir zamanda güncellenebilir. Önemli değişiklikler, uygun olduğunda hizmet arayüzü üzerinden veya e-postayla bildirilir. Bir değişiklikten sonra hizmeti kullanmaya devam etmeniz, güncellenmiş koşulları kabul ettiğiniz anlamına gelir.",
       "s11Title": "11. Bölünebilirlik",
@@ -805,14 +779,14 @@
       "linkPrivacy": "Gizlilik Politikası",
       "linkBack": "Kayda Dön",
       "linkBackSettings": "Ayarlara Dön",
-      "linkContact": "Bu koşullarla ilgili sorularınız için, erişilebilir olduğu sürece capi-languages.app adresindeki iletişim formunu veya Capi Languages GitHub deposunda yayımlanan iletişim kanalını kullanın."
+      "linkContact": "Bu şartlarla ilgili sorularınız için Capi Languages GitHub deposunda (github.com/frederico-kluser/capi-languages) yayınlanan iletişim kanalını kullanın."
     },
     "privacy": {
       "pageTitle": "Gizlilik Politikası",
       "seoDescription": "Capi Languages'nun kişisel verileri, tarayıcı depolamasını ve anonim istatistikleri nasıl işlediğini ve gizlilik haklarınızı nasıl kullanacağınızı öğrenin.",
       "updated": "Son güncelleme: 10 Ekim 2026",
       "s1Title": "1. Genel Bakış",
-      "s1Body": "Capi Languages, kendi kendine barındırılan bir uygulama ve barındırılan bir hizmet olarak kullanılabilir. Kendi kendine barındırılan kurulumlarda tüm veriler yalnızca işletmecinin sunucusunda saklanır ve Capi Languages proje yazarlarının bu verilere erişimi yoktur. Barındırılan hizmette veri sorumlusu Capi Languages ekibidir ve bu politika, kişisel verilerinizin nasıl toplandığını, kullanıldığını ve korunduğunu açıklar.",
+      "s1Body": "Capi Languages, kendi kendine barındırılan, açık kaynaklı bir yazılımdır. Bir kurulumun verileri, o kurulumun altyapısında saklanır ve operatörü tarafından kontrol edilir; Capi Languages proje yazarlarının bunlara erişimi yoktur ve paylaşılan bir hizmet çalıştırmazlar. Bu politika, yazılımın neyi sakladığını ve operatörün bunu nasıl ele alması gerektiğini açıklar.",
       "s2Title": "2. Topladığımız Veriler",
       "s2Intro": "Capi Languages 16 yaşından küçük çocuklara yönelik değildir. 16 yaşından küçük kimseden bilerek kişisel veri toplamayız. 16 yaşından küçükseniz hesap oluşturmayın ve kişisel veri paylaşmayın. Bir hesap oluşturup Capi Languages'yu kullandığınızda aşağıdaki veriler saklanır:",
       "s2i1": "Kullanıcı adı, görünen ad ve e-posta adresi.",
@@ -822,7 +796,7 @@
       "s2i5": "Yapay zekâ eğitmeniyle yapılan sohbet ve konuşma geçmişi.",
       "s2i6": "Bilgi kartı desteleri, çalışma ilerlemesi ve aralıklı tekrar verileri.",
       "s2i7": "Seviye tespiti sonuçları ve müfredat ilerlemesi.",
-      "s2i8": "Abonelik durumu, plan türü ve Stripe müşteri kimliği (ücretli hizmet aboneleri için).",
+      "s2i8": "Operatör tarafından tanımlanan erişim durumu veya hesap limitleri (yazılım ödeme kartı verilerini saklamaz).",
       "s2i9": "Yapay zekâ eğitmeninin konuşmalar sırasında öğrendiği veya öğrendiğiniz diller genelinde gelecekteki etkileşimleri kişiselleştirmek için sizin elle eklediğiniz genel hesap anıları ve tercihleri.",
       "s2i10": "Geri bildirim panosu üzerinden gönderdiğiniz özellik istekleri, hata bildirimleri, yorumlar ve oylar. Herkese açık olarak yalnızca kullanıcı adınız gösterilir; yayımlanan öneri ve bildirimleri tüm kullanıcılar görebilir.",
       "s3Title": "3. Verilerinizi Nasıl Kullanıyoruz",
@@ -835,15 +809,15 @@
       "s3i6": "Topluluğun özellik isteklerini ve hata bildirimlerini göstermek ve yönetmek.",
       "s3Footer": "Verileriniz hiçbir zaman satılmaz, kiralanmaz veya üçüncü taraf pazarlama hizmetleriyle paylaşılmaz.",
       "s4Title": "4. Harici Yapay Zekâ Hizmetleri",
-      "s4Body": "Barındırılan hizmette yapay zekâ sohbeti, ses sentezi (TTS) ve ses deşifresi (STT) OpenAI API'si üzerinden sağlanır. Konuşma içeriğiniz ve ses kayıtlarınız işlenmek üzere OpenAI'ye gönderilir ve OpenAI Gizlilik Politikası'na (openai.com/privacy) tabidir. Ödeme işlemleri Stripe, Inc. (ABD) tarafından yürütülür; Stripe ödeme verilerini doğrudan işler ve biz kart bilgilerini sunucularımızda saklamayız — işlem verileriniz Stripe Gizlilik Politikası'na (stripe.com/privacy) tabidir. Kendi kendine barındırılan kurulumlarda yapay zekâ sağlayıcısını işletmeci seçer; varsayılan olarak yerel bir Ollama kurulumu kullanılır ve hiçbir veri sunucudan çıkmaz.",
+      "s4Body": "Yapay zeka sohbeti, ses sentezi (TTS) ve ses transkripsiyonu (STT), operatör tarafından yapılandırılmış yapay zeka ve ses sağlayıcıları tarafından işlenir; konuşma içeriğiniz ve sesiniz, gizlilik politikalarına tabi olarak bu sağlayıcılara gönderilir. Yazılım ödeme işlemez; bir operatör tarafından sunulan herhangi bir ödeme, yazılım dışında o operatör tarafından işlenir.",
       "s5Title": "5. Çerezler, Yerel Depolama ve Analiz",
-      "s5Body": "Capi Languages teknik ve tercih çerezleri kullanır: oturumunuzu sürdürmek için refresh_token (httpOnly, varsayılan olarak 30 gün), arayüz dilini hatırlamak ve yönetmek için NEXT_LOCALE ve LOCALE_DETECTED (bir yıla kadar). Tarayıcının yerel depolaması ayrıca arayüz ve ses tercihleri ile bildirim ve kılavuzların durumunu saklar; oturum depolaması ise işlevlerin geçici sürekliliğini sağlar. Yerel değerler uygulama veya siz tarafından silinene kadar kalır; oturum değerleri kullanıldıktan sonra veya sekme kapatıldığında silinir. Barındırılan hizmette, hizmetin kullanımı ve işleyişi hakkında anonim ve toplu istatistikler elde etmek ve öğrenme deneyimini iyileştirmek için Capi Languages ile aynı altyapıda kendi bünyemizde barındırdığımız açık kaynaklı analiz aracı Umami'yi kullanırız. Bu analiz teknik kullanım verilerinden yararlanır, çerez kullanmaz, hesaplarla ilişkilendirilmez ve bireysel profiller oluşturmak veya reklam amacıyla kullanılmaz. Analiz verileri üçüncü taraflara satılmaz, devredilmez veya onlarla paylaşılmaz. Umami istatistikleri otomatik olarak silinmez ve elle silinene kadar saklanır. Kendi kendine barındırılan kurulumlarda analiz yapılandırmasından ilgili kurulumun işletmecisi sorumludur. Çerez bildirimi bilgilendirme amaçlıdır; kapatılması yalnızca kapatıldığını kaydeder.",
+      "s5Body": "Capi Languages, teknik ve tercih çerezleri kullanır: oturumunuzu sürdürmek için refresh_token (httpOnly, varsayılan olarak 30 gün) ve arayüz dilini hatırlamak ve yönetmek için NEXT_LOCALE ve LOCALE_DETECTED (bir yıla kadar). Ayrıca arayüz ve ses tercihleri ile bildirim ve rehberlerin durumu için tarayıcı yerel depolamasını ve özelliklerin geçici sürekliliği için oturum depolamasını kullanır. Yerel değerler, uygulama veya siz bunları kaldırana kadar kalır; oturum değerleri tüketildiğinde veya sekme kapatıldığında kaldırılır. Analitik isteğe bağlıdır ve operatör tarafından yapılandırılır. Etkinleştirildiğinde (örneğin kendi kendine barındırılan bir Umami örneği), anonim, toplu kullanım verileri kullanır, çerez kullanmaz, hesaplarla bağlantılı değildir ve reklam veya bireysel profiller için kullanılmaz. Proje yazarları, kurulumlardan analitik almaz; kendi kendine barındırılan kurulumlarda, analitik yapılandırması örnek operatörünün sorumluluğundadır. Çerez bildirimi bilgilendirme amaçlıdır; kapatılması yalnızca kapatıldığını kaydeder.",
       "s6Title": "6. Haklarınız (GDPR)",
-      "s6Body": "Avrupa Ekonomik Alanı'ndaysanız GDPR kapsamında erişim, düzeltme, silme, itiraz ve veri taşınabilirliği haklarına sahipsiniz. Hesabınızı doğrudan Ayarlar'dan silebilirsiniz. Diğer talepler 8. bölümdeki iletişim kanalı üzerinden elle işlenir; Capi Languages otomatik bir dışa aktarma aracı sunmaz. Verileri hizmeti sunmak için işleriz (GDPR md. 6(1)(b)). OpenAI ve Stripe, uluslararası aktarımlar için geçerli güvenceler kapsamında verileri ABD'de işleyebilir. İspanya Veri Koruma Kurumu'na (aepd.es) veya bulunduğunuz yerdeki denetim makamına şikâyette bulunabilirsiniz.",
+      "s6Body": "Avrupa Ekonomik Alanı'nda bulunuyorsanız, erişim, düzeltme, silme, itiraz ve veri taşınabilirliği konularında GDPR haklarına sahipsiniz. Hesabınızı doğrudan Ayarlar'dan silebilirsiniz. Diğer talepler, 8. bölümdeki iletişim yolu aracılığıyla kurulumun operatörü tarafından manuel olarak ele alınır; yazılım otomatik bir dışa aktarma aracı sağlamaz. Operatör, hizmeti sağlamak için verileri işler (GDPR Madde 6(1)(b)). Operatör tarafından yapılandırılan harici sağlayıcılar, uluslararası transferlere ilişkin güvenceler kapsamında EEA dışındaki verileri işleyebilir. Yerel denetleyici otoritenize şikayette bulunabilirsiniz.",
       "s7Title": "7. Verilerin Saklanması ve Silinmesi",
-      "s7Body": "Operasyonel veriler, hesabınız var olduğu ve barındırılan hizmet faaliyette olduğu sürece saklanır. Anılarınızı, dillerinizi veya hesabınızın tamamını Ayarlar'dan silebilirsiniz. İşletmeci, hizmeti kapatırken mümkün olan makul bildirimi yaptıktan sonra tüm hesapları ve verilerini de silebilir. Silme işlemi geri alınamaz. İşletmecinin denetimindeki sistemler ve kopyalar silindikten sonra Capi Languages kişisel veri saklamaz. Stripe, ödeme ve işlem bilgilerini kendi politikası ve yasal yükümlülükleri çerçevesinde saklayabilir.",
+      "s7Body": "Operasyonel veriler, hesabınız var olduğu sürece veya kurulum aktif kaldığı sürece saklanır. Anıları, dilleri veya tüm hesabınızı Ayarlar'dan silebilirsiniz. Operatör ayrıca, mümkün olan makul bildirimin ardından hizmeti kapattığında tüm hesapları ve verilerini silebilir. Silme işlemi geri alınamaz. Proje yazarları, kurulumlardan kişisel veri saklamaz.",
       "s8Title": "8. İletişim",
-      "s8Body": "Barındırılan hizmetle ilgili gizlilik sorularınız için, erişilebilir olduğu sürece capi-languages.app adresindeki iletişim formunu kullanın. Hizmet kapandıktan sonra Capi Languages GitHub deposunda yayımlanan iletişim kanalını kullanın ve herkese açık issue'larda kişisel veri paylaşmayın. Kendi kendine barındırılan kurulumlar için ilgili kurulumun yöneticisiyle iletişime geçin.",
+      "s8Body": "Bir kurulumla ilgili gizlilik sorularınız için operatörüyle iletişime geçin. Projenin iletişim kanalı Capi Languages GitHub deposunda yayınlanmıştır; lütfen herkese açık sorunlara kişisel veri göndermeyin.",
       "s9Title": "9. Bölünebilirlik",
       "s9Body": "Bu politikanın herhangi bir hükmü geçersiz veya uygulanamaz bulunursa, söz konusu hüküm gereken en az ölçüde sınırlandırılır ve diğer hükümler tüm geçerliliğiyle yürürlükte kalır.",
       "linkTerms": "Hizmet Koşulları",
@@ -2048,7 +2022,7 @@
     "planYearlyStandard": "Yıllık · yıllık €{price} →",
     "checkoutError": "Ödeme başlatılamadı. Lütfen tekrar deneyin.",
     "pricingTitle": "Planlar ve fiyatlar",
-    "pricingContext": "Bu planlar bu kurulum için geçerlidir. Kendi sunucunuzda barındırma Capi Cloud aboneliği gerektirmez; erişim ve sınırları yönetici yapılandırır.",
+    "pricingContext": "Bu planlar, bu tesisin operatörü tarafından tanımlanır. Capi Languages, AGPL-3.0 kapsamında ücretsiz, açık kaynaklı bir yazılımdır; proje abonelik satmaz.",
     "pricingDesc": "Abone olurken ek deneme: {days} gün · kart gerekir · ardından plan ücreti uygulanır",
     "pricingDescTrialUsed": "Satın alma anından itibaren ücretli aylık veya yıllık abonelik. İstediğiniz zaman iptal edin.",
     "planMonthlyName": "Aylık",

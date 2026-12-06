@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Capi Languages: AI-powered language learning</title>
   <meta name="description"
-    content="Learn languages with a personalized plan, exercises, games and conversations with Capi. Use Capi Cloud or self-host the open-source platform on your server." />
+    content="Learn languages with a personalized plan, exercises, games and conversations with Capi. Free, open-source software you self-host on your own server." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://capi-languages.app/" />
   <link rel="icon" href="assets/logo.png" />
@@ -16,14 +16,14 @@
   <meta property="og:site_name" content="Capi Languages" />
   <meta property="og:title" content="Capi Languages: AI-powered language learning" />
   <meta property="og:description"
-    content="A structured path to language learning with Capi: lessons, practice and voice conversations. Available as Capi Cloud or self-hosted on your infrastructure." />
+    content="A structured path to language learning with Capi: lessons, practice and voice conversations. Self-hosted, open-source software under AGPL-3.0." />
   <meta property="og:url" content="https://capi-languages.app/" />
   <meta property="og:image" content="https://capi-languages.app/assets/logo.png" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Capi Languages: AI-powered language learning" />
   <meta name="twitter:description"
-    content="Learn with a plan and practise with Capi. Explore Capi Cloud and self-hosting, with open-source software and multi-language study plans." />
+    content="Learn with a plan and practise with Capi. Open-source software and multi-language study plans, self-hosted on your own server." />
   <meta name="twitter:image" content="https://capi-languages.app/assets/logo.png" />
 
   <script>
@@ -55,9 +55,9 @@
       <div class="nav-actions">
         <div class="nav-links" aria-label="Primary links">
           <a href="#features">Features</a>
-          <a href="#deploy">Cloud &amp; self-hosted</a>
+          <a href="#deploy">Self-host</a>
           <a href="#source">Open Source</a>
-          <a href="https://capi-languages.app" target="_blank" rel="noopener noreferrer">Open Cloud</a>
+          <a href="https://github.com/frederico-kluser/capi-languages" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
     </div>
@@ -74,12 +74,12 @@
             and put it into practice in voice conversations with Capi.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://capi-languages.app" target="_blank" rel="noopener noreferrer">
-              Try Capi Cloud
+            <a class="btn btn-primary" href="https://github.com/frederico-kluser/capi-languages#quick-start" target="_blank" rel="noopener noreferrer">
+              Get started
             </a>
-            <a class="btn btn-secondary" href="#deploy">Self-host Capi Languages</a>
+            <a class="btn btn-secondary" href="#deploy">How self-hosting works</a>
           </div>
-          <p class="hero-options">Available as Capi Cloud, with no installation, or self-hosted on your server.</p>
+          <p class="hero-options">Free and open source under AGPL-3.0. Run it on your own server.</p>
         </div>
         <div class="hero-lingu">
           <img class="hero-lingu-image" src="assets/logo.png" alt="Capi, the Capi Languages tutor" width="300" height="300" />
@@ -169,34 +169,22 @@
 
     <section id="deploy" class="section split" aria-labelledby="deploy-title">
       <div>
-        <p class="eyebrow">Cloud or self-hosted</p>
-        <h2 id="deploy-title">Two ways to use Capi Languages.</h2>
-        <p class="section-intro">Choose a managed service to focus on learning, or run your own installation for control over configuration and infrastructure.</p>
-        <p class="section-intro">Each installation has its own accounts and progress. Cloud links open the official service at capi-languages.app; self-hosting links explain how to set up your own installation.</p>
+        <p class="eyebrow">Self-hosted</p>
+        <h2 id="deploy-title">Your server. Your configuration. Your data.</h2>
+        <p class="section-intro">Capi Languages is self-hosted, open-source software under AGPL-3.0. Each installation has its own accounts and progress, and its operator controls configuration, access limits and storage.</p>
+        <p class="section-intro">There is no managed service sold by the project. You choose the AI and voice providers, run the stack with Docker Compose, and cover your own infrastructure and provider costs.</p>
+        <a class="btn btn-secondary" href="https://github.com/frederico-kluser/capi-languages#quick-start" target="_blank" rel="noopener noreferrer">Installation guide</a>
       </div>
       <div class="stacked-cards">
         <article class="info-card">
-          <span>Capi Cloud</span>
-          <h3>We manage it. You learn.</h3>
-          <p>Learn in your browser without installing or maintaining anything.</p>
+          <span>What you need</span>
+          <h3>A server and your providers.</h3>
           <ul class="mode-details">
-            <li>Hosting, maintenance and updates included.</li>
-            <li>AI and voice included within your plan's usage limits.</li>
-            <li>Start free without a card, with Premium available for more practice.</li>
-          </ul>
-          <a href="https://capi-languages.app" target="_blank" rel="noopener noreferrer">Try Capi Cloud</a>
-        </article>
-        <article class="info-card">
-          <span>Self-hosted</span>
-          <h3>Your infrastructure. Your configuration.</h3>
-          <p>Install Capi Languages on your server and choose your AI and voice providers.</p>
-          <ul class="mode-details">
-            <li>Free, open-source software under AGPL-3.0. No Capi Cloud subscription required; your administrator configures access and limits.</li>
-            <li>You handle setup, updates and backups, and cover infrastructure and provider costs.</li>
-            <li>Requires Docker Compose and configured AI and voice services; hardware and voice-language support depend on your providers.</li>
+            <li>A server with Docker Compose.</li>
+            <li>Your own AI and speech provider keys (BYOK).</li>
+            <li>Setup, updates and backups are yours to run.</li>
           </ul>
           <p>External AI or voice providers receive the content they process. Self-hosting does not automatically make all processing local.</p>
-          <a href="https://github.com/frederico-kluser/capi-languages#quick-start" target="_blank" rel="noopener noreferrer">Installation guide</a>
         </article>
       </div>
     </section>
@@ -225,7 +213,7 @@
       </div>
       <div>
         <span class="footer-label">Product</span>
-        <a href="https://capi-languages.app" target="_blank" rel="noopener noreferrer">Capi Cloud</a>
+        <a href="https://github.com/frederico-kluser/capi-languages" target="_blank" rel="noopener noreferrer">Source code</a>
         <a href="https://github.com/frederico-kluser/capi-languages#quick-start" target="_blank" rel="noopener noreferrer">Installation guide</a>
         <a href="https://github.com/frederico-kluser/capi-languages" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>

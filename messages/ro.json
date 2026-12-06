@@ -272,37 +272,11 @@
     "language": "Explicație în {language}"
   },
   "landing": {
-    "freeTrialNote": "Acces Premium inițial la înregistrare, fără card. Apoi continui gratuit cu limite dacă nu te abonezi.",
-    "modes": {
-      "intro": "Disponibil în cloud, fără instalare, sau găzduit pe propriul server.",
-      "compare": "Compară opțiunile",
-      "accounts": "Fiecare instalare are propriile conturi și progres. Butonul principal deschide această instalare; linkul Capi Cloud deschide serviciul oficial.",
-      "title": "Două moduri de a folosi Capi Languages",
-      "cloud": {
-        "title": "Cloud · Noi îl administrăm",
-        "description": "Învață în browser cu serviciul administrat de Capi Languages.",
-        "setup": "Găzduire, întreținere și actualizări incluse.",
-        "access": "IA și voce incluse în limitele planului tău.",
-        "cost": "Începe cu un plan gratuit și treci la Premium pentru mai multă practică.",
-        "cta": "Accesează Capi Cloud"
-      },
-      "selfHosted": {
-        "title": "Găzduire proprie · Tu îl administrezi",
-        "description": "Instalează Capi Languages pe infrastructura ta și alege furnizorii de IA și voce.",
-        "setup": "Controlează instalarea, configurarea și stocarea datelor.",
-        "access": "Software liber și gratuit sub licența AGPL-3.0.",
-        "cost": "Tu acoperi infrastructura, întreținerea și eventualele costuri ale furnizorilor.",
-        "cta": "Ghid de instalare"
-      }
-    },
+    "freeTrialNote": "Această instalare poate oferi acces inițial fără card; verificați termenii săi.",
     "faq": {
-      "modes": {
-        "question": "Care este diferența dintre cloud și găzduirea proprie?",
-        "answer": "Capi Cloud este serviciul administrat de pe capi-languages.app: creează un cont și învață fără să administrezi un server. Cu găzduirea proprie, instalezi și întreții Capi Languages pe infrastructura ta și configurezi serviciile de IA și voce. Funcționalitățile disponibile depind de configurație."
-      },
       "free": {
-        "question": "Pot începe gratuit? Am nevoie de card?",
-        "answer": "Înregistrarea nu necesită card. Dacă instalarea oferă acces Premium inițial, acesta începe la înregistrare; apoi continui gratuit cu limite dacă nu te abonezi. Abonamentul plătit începe la contractare, cu excepția zilelor suplimentare de probă oferite explicit de plan. Această probă este separată de perioada inițială și necesită o metodă de plată."
+        "question": "Capi Languages costă ceva? Am nevoie de un card?",
+        "answer": "Nu. Software-ul este gratuit și open source sub licența AGPL-3.0 și nu este necesară nicio plată de către proiect. Operarea unei instalări poate genera costuri pentru infrastructură și furnizori de AI sau voce; aceste costuri sunt suportate de persoana sau organizația care o operează."
       },
       "hosting": {
         "question": "De ce am nevoie pentru a găzdui Capi Languages?",
@@ -310,7 +284,7 @@
       },
       "data": {
         "question": "Unde sunt stocate și procesate datele mele?",
-        "answer": "În Cloud, echipa Capi Languages gestionează stocarea și trimite conținutul IA și voce furnizorilor serviciului pentru procesare. Cu găzduirea proprie, controlezi stocarea și furnizorii: serviciile externe de IA sau voce primesc conținutul relevant. Găzduirea proprie nu înseamnă automat că toată procesarea este locală."
+        "answer": "Operatorul instalării stochează datele și alege furnizorii. Conținutul AI și vocal este trimis furnizorilor externi configurați pentru acea instalare, sub politicile acestora. Auto-găzduirea nu înseamnă automat că toată procesarea este locală."
       },
       "languages": {
         "question": "Ce limbi pot învăța?",
@@ -332,7 +306,7 @@
     "hero": "Învață cu un plan. Pune în practică alături de Capi.",
     "heroSub": "Un parcurs pentru învățarea limbilor: lecții la nivelul tău, exerciții și jocuri pentru consolidare și conversații vocale cu partenerul tău de învățare bazat pe IA.",
     "startFree": "Începe să înveți gratuit",
-    "freeNote": "Fără card. Accesul gratuit are limite de utilizare; îl poți extinde cu Premium.",
+    "freeNote": "Crearea unui cont pe această instalare nu necesită un card.",
     "seoTitle": "Capi Languages: învață limbi străine cu un plan și Capi",
     "seoDescription": "Învață limbi străine de la A1 la C2 cu un plan personalizat, exerciții și jocuri. Aplică ce înveți în conversații cu Capi, tutorele tău IA.",
     "journey": {
@@ -349,7 +323,7 @@
     },
     "signIn": "Conectare",
     "dashboard": "Continuă",
-    "footer": "Sursă deschisă · Găzduire proprie gratuită sau abonament la serviciul găzduit",
+    "footer": "Open source · Auto-găzduit gratuit sub AGPL-3.0",
     "navFeatures": "Cum funcționează",
     "navReviews": "Recenzii",
     "navPricing": "Prețuri",
@@ -774,10 +748,10 @@
   "legal": {
     "terms": {
       "pageTitle": "Termeni și condiții",
-      "seoDescription": "Consultă termenii Capi Languages privind conturile, utilizarea acceptabilă, accesul gratuit și abonamentele la platforma de învățare a limbilor.",
+      "seoDescription": "Citiți termenii și condițiile Capi Languages pentru conturi, utilizare acceptabilă și responsabilități la operarea software-ului auto-găzduit.",
       "updated": "Ultima actualizare: august 2026",
       "s1Title": "1. Despre Capi Languages",
-      "s1Body": "Capi Languages este o platformă de învățare a limbilor bazată pe AI, disponibilă în două moduri: (1) auto-găzduită, pe care o poți rula pe propria infrastructură fără costuri, și (2) ca serviciu găzduit gestionat de echipa Capi Languages, cu un plan gratuit și abonamente plătite.",
+      "s1Body": "Capi Languages este o platformă de învățare a limbilor străine, open-source, bazată pe AI, distribuită sub licența AGPL-3.0. Este un software auto-găzduit: oricine instalează și operează o instanță (operatorul) este responsabil pentru aceasta și pentru utilizatorii săi. Prin utilizarea unei instalări, sunteți de acord cu acești Termeni și Condiții.",
       "s2Title": "2. Utilizare permisă",
       "s2Intro": "Poți folosi Capi Languages exclusiv în scopuri personale de învățare a limbilor. Ești de acord să nu:",
       "s2i1": "Încerci să obții acces neautorizat la orice parte a sistemului.",
@@ -785,19 +759,19 @@
       "s2i3": "Partajezi datele de autentificare cu terți.",
       "s2i4": "Folosești scripturi automate sau boți pentru a abuza de funcțiile tutorului AI.",
       "s3Title": "3. Conturi de utilizator",
-      "s3Body": "Trebuie să ai cel puțin 16 ani pentru a crea un cont și a folosi Capi Languages. Prin înregistrare, confirmi că îndeplinești această cerință de vârstă.",
+      "s3Body": "Trebuie să aveți cel puțin 16 ani pentru a crea un cont și a utiliza Capi Languages. Prin înregistrare, confirmați că îndepliniți această cerință de vârstă. Dacă aflăm că un cont aparține unei persoane sub 16 ani, îl vom șterge împreună cu toate datele asociate, fără notificare. Sunteți responsabil pentru menținerea confidențialității credențialelor dvs. și pentru toată activitatea desfășurată sub contul dvs. Operatorul instanței poate suspenda sau rezilia conturile care încalcă acești termeni.",
       "s4Title": "4. Conținut și interacțiuni AI",
-      "s4Body": "Conversațiile cu tutorele AI sunt stocate în baza de date pentru continuitatea învățării. AI poate oferi răspunsuri incorecte — folosește întotdeauna propriul tău raționament. Conținutul generat de tutorele AI (exerciții, corecturi, explicații și alte materiale) îți aparține pentru uz personal. Capi Languages nu revendică drepturi de proprietate asupra conversațiilor tale sau asupra conținutului generat din acestea.",
-      "s5Title": "5. Moduri de serviciu",
-      "s5Body": "Implementările auto-găzduite sunt gratuite. Serviciul găzduit de echipa Capi Languages oferă un plan gratuit cu limite de utilizare și abonamente plătite pentru acces Premium, disponibile lunar sau anual. Planul gratuit are cote zilnice limitate pentru lecții și chat AI, plus cote săptămânale pentru exerciții de ascultare, citire și conversații vocale. Atunci când este oferită, perioada inițială de probă asigură acces Premium fără metodă de plată, pentru durata indicată în contul tău. Abonamentele plătite și perioada de probă elimină cotele planului gratuit, dar limitele generale ale contului, inclusiv cele pentru utilizarea AI și conversațiile vocale, rămân valabile. În serviciul găzduit, datele tale sunt stocate pe servere operate de echipa Capi Languages. Limitele actuale de utilizare pentru contul tău sunt disponibile în tabloul de bord.",
-      "s6Title": "6. Abonament și facturare",
-      "s6Body": "Planul gratuit oferă acces limitat la funcțiile AI și, atunci când este oferită, o perioadă inițială de probă Premium pentru utilizatorii noi fără metodă de plată, pentru durata indicată în contul tău. Premium elimină cotele planului gratuit; limitele generale ale contului rămân valabile, inclusiv în perioada de probă. Abonamentele plătite sunt lunare sau anuale și se reînnoiesc automat dacă nu sunt anulate în prealabil. Le poți anula din Setări, cu efect la sfârșitul perioadei curente. Operatorul poate anula reînnoirile sau abonamentele dacă serviciul este modificat sau închis. Dacă serviciul se încheie înaintea unei perioade plătite, se aplică rambursarea impusă de legislația consumatorilor.",
+      "s4Body": "Conversațiile cu tutorele AI sunt stocate în baza de date pentru continuitatea învățării. Funcțiile de chat AI și voce sunt procesate de furnizorii de AI și voce configurați de operator, iar conținutul dvs. este supus politicilor acestora. AI-ul poate produce răspunsuri inexacte — aplicați întotdeauna propria judecată. Autorii proiectului nu sunt responsabili pentru conținutul generat de modelele lingvistice subiacente. Conținutul generat de tutorele AI (exerciții, corecturi, explicații și alte materiale) vă aparține pentru uz personal. Proiectul nu revendică proprietatea asupra conversațiilor dvs. sau asupra conținutului generat din acestea.",
+      "s5Title": "5. Operare și Costuri",
+      "s5Body": "Capi Languages este un software gratuit, open-source, sub licența AGPL-3.0. Fiecare instanță este operată independent: operatorul său controlează infrastructura, configurația, furnizorii de AI și voce, stocarea datelor și orice limite de acces. Operarea unei instalări poate genera costuri pentru infrastructură și furnizori externi, care sunt responsabilitatea operatorului. Conturile, cotele sau regulile de acces pe o instanță sunt definite de operatorul acesteia, nu de autorii proiectului.",
+      "s6Title": "6. Nicio Serviciu Plătit de către Proiect",
+      "s6Body": "Proiectul Capi Languages nu vinde abonamente, planuri plătite sau perioade de probă și nu procesează plăți. Dacă un operator oferă acces plătit la propria sa instanță, aceasta este un acord între utilizator și acel operator; autorii proiectului nu sunt parte la acesta și nu primesc nicio plată.",
       "s7Title": "7. Disponibilitate",
-      "s7Body": "Serviciul găzduit este oferit fără garanții de continuitate sau disponibilitate. Operatorul îl poate modifica, suspenda sau închide oricând din motive tehnice, financiare sau de altă natură. Când este rezonabil posibil, închiderile planificate vor fi anunțate în aplicație sau prin e-mail. După data anunțată, conturile și datele operaționale pot fi șterse fără recuperare. Capi Languages nu oferă servicii de backup sau un instrument automat de export.",
+      "s7Body": "Fiecare instanță este furnizată fără garanții de continuitate sau disponibilitate. Operatorul său o poate modifica, suspenda sau închide în orice moment din motive tehnice, financiare sau de altă natură, cu o notificare rezonabilă, pe cât posibil. După închidere, conturile și datele operaționale pot fi șterse fără posibilitatea de recuperare. Proiectul nu oferă un serviciu de backup sau un instrument automat de export pentru o instanță.",
       "s8Title": "8. Limitarea răspunderii",
-      "s8Body": "Capi Languages și contribuitorii săi nu sunt răspunzători pentru daune directe, indirecte, incidentale sau consequente rezultate din utilizarea sau incapacitatea de a utiliza acest serviciu. Sunteți de acord să despăgubiți și să exonerați de răspundere Capi Languages și colaboratorii săi față de orice reclamații, daune sau cheltuieli ale terților care decurg din utilizarea de către dvs. a serviciului cu încălcarea acestor termeni.",
+      "s8Body": "Capi Languages și contribuitorii săi nu sunt răspunzători pentru niciun fel de daune directe, indirecte, incidentale sau consecutive care decurg din utilizarea sau incapacitatea de a utiliza acest software. În măsura maximă permisă de legea aplicabilă, răspunderea totală nu va depăși suma plătită de dvs. operatorului instanței în cele trei luni premergătoare cererii, dacă este cazul. Sunteți de acord să despăgubiți și să exonerați de răspundere Capi Languages și contribuitorii săi de orice revendicări, daune sau cheltuieli din partea terților care decurg din utilizarea software-ului în încălcarea acestor termeni.",
       "s9Title": "9. Legea aplicabilă",
-      "s9Body": "Acești termeni sunt guvernați de legea Spaniei. Orice litigiu este supus jurisdicției exclusive a instanțelor din Spania.",
+      "s9Body": "Acești termeni sunt guvernați de legile aplicabile în jurisdicția operatorului instanței. Orice dispute care decurg din acești termeni vor fi supuse jurisdicției exclusive a instanțelor din acea jurisdicție, cu excepția cazului în care legea obligatorie privind protecția consumatorilor din țara dvs. de reședință prevede altfel.",
       "s10Title": "10. Modificări ale acestor termeni",
       "s10Body": "Acești termeni pot fi actualizați în orice moment. Modificările importante vor fi comunicate prin interfață sau e-mail atunci când este cazul. Utilizarea în continuare înseamnă acceptarea termenilor revizuiți.",
       "s11Title": "11. Separabilitate",
@@ -805,14 +779,14 @@
       "linkPrivacy": "Politică de confidențialitate",
       "linkBack": "Înapoi la înregistrare",
       "linkBackSettings": "Înapoi la setări",
-      "linkContact": "Pentru întrebări, folosește formularul capi-languages.app cât timp este disponibil sau canalul de contact publicat în depozitul GitHub Capi Languages."
+      "linkContact": "Pentru întrebări legate de acești termeni, utilizați canalul de contact publicat în depozitul GitHub Capi Languages (github.com/frederico-kluser/capi-languages)."
     },
     "privacy": {
       "pageTitle": "Politică de confidențialitate",
       "seoDescription": "Află cum gestionează Capi Languages datele personale, stocarea în browser și statisticile anonime și cum îți poți exercita drepturile de confidențialitate.",
       "updated": "Ultima actualizare: 10 octombrie 2026",
       "s1Title": "1. Prezentare generală",
-      "s1Body": "Capi Languages este disponibil ca aplicație auto-găzduită și ca serviciu găzduit. Pentru implementările auto-găzduite, toate datele sunt stocate exclusiv pe serverul operatorului.",
+      "s1Body": "Capi Languages este un software auto-găzduit, open-source. Datele unei instanțe sunt stocate pe infrastructura acelei instanțe și controlate de operatorul său; autorii proiectului Capi Languages nu au acces la acestea și nu operează un serviciu partajat. Această politică descrie ce stochează software-ul și cum ar trebui operatorul să le gestioneze.",
       "s2Title": "2. Date pe care le colectăm",
       "s2Intro": "Capi Languages nu este destinat copiilor sub 16 ani. Când creezi un cont și folosești Capi Languages, sunt stocate următoarele date:",
       "s2i1": "Nume de utilizator, nume afișat și adresă de e-mail.",
@@ -822,7 +796,7 @@
       "s2i5": "Istoricul chat-ului și conversațiilor cu tutorele AI.",
       "s2i6": "Seturi de carduri flash, progresul studiului și datele de repetiție spațiată.",
       "s2i7": "Rezultatele evaluărilor și progresul curricular.",
-      "s2i8": "Starea abonamentului, tipul de plan şi identificatorul de client Stripe (pentru abonanţii serviciului plătit).",
+      "s2i8": "Starea accesului sau limitele contului definite de operator (software-ul nu stochează date de card de plată).",
       "s2i9": "Amintiri și preferințe globale ale contului, pe care tutorele AI le învață în conversații sau pe care le adaugi manual pentru a personaliza interacțiunile în toate limbile studiate.",
       "s2i10": "Sugestii, rapoarte de erori, comentarii și voturi pe care le trimiți prin panoul de sugestii. Doar numele tău de utilizator este afișat public; toți utilizatorii pot vedea sugestiile și rapoartele publicate.",
       "s3Title": "3. Cum folosim datele tale",
@@ -835,15 +809,15 @@
       "s3i6": "Afișarea și gestionarea sugestiilor și rapoartelor de erori ale comunității.",
       "s3Footer": "Datele tale nu vor fi niciodată vândute, închiriate sau partajate cu servicii de marketing terțe.",
       "s4Title": "4. Servicii AI externe",
-      "s4Body": "În serviciul găzduit, chat-ul AI, sinteza vocală (TTS) şi transcrierea vocii (STT) sunt furnizate prin API-ul OpenAI. Conţinutul conversaţiilor şi audio-ul sunt trimise către OpenAI pentru procesare, conform Politicii de confidenţialitate a OpenAI (openai.com/privacy). Procesarea plăţilor este gestionată de Stripe, Inc. (SUA); Stripe procesează datele de plată direct şi nu stocăm datele cardului tău pe serverele noastre — datele tale de tranzacţie sunt supuse Politicii de confidenţialitate a Stripe (stripe.com/privacy).",
+      "s4Body": "Chat-ul AI, sinteza vocală (TTS) și transcrierea vocală (STT) sunt procesate de furnizorii de AI și voce configurați de operator; conținutul conversației și audio dvs. sunt trimise acestor furnizori sub politicile lor de confidențialitate. Software-ul nu procesează plăți; orice plată oferită de un operator este gestionată în afara software-ului de către acel operator.",
       "s5Title": "5. Cookie-uri, stocare locală și analiză statistică",
-      "s5Body": "Capi Languages folosește cookie-uri tehnice și de preferințe: refresh_token (httpOnly, implicit 30 de zile) pentru menținerea sesiunii, iar NEXT_LOCALE și LOCALE_DETECTED (până la un an) pentru memorarea și gestionarea limbii interfeței. Stocarea locală a browserului păstrează și preferințele de interfață și voce, precum și starea notificărilor și ghidurilor; stocarea de sesiune asigură continuitatea temporară a funcțiilor. Valorile locale rămân până când sunt șterse de aplicație sau de tine; cele de sesiune sunt eliminate după utilizare sau la închiderea filei. În serviciul găzduit folosim Umami, un instrument de analiză cu sursă deschisă, auto-găzduit pe aceeași infrastructură ca Capi Languages, pentru a obține statistici anonime și agregate despre utilizarea și funcționarea serviciului și pentru a îmbunătăți experiența de învățare. Această analiză folosește date tehnice de utilizare, nu utilizează cookie-uri, nu este legată de conturi și nu servește la crearea de profiluri individuale sau în scopuri publicitare. Datele analitice nu sunt vândute, cedate sau partajate cu terți. Statisticile Umami nu sunt șterse automat și sunt păstrate până la eliminarea manuală. În instalările auto-găzduite, configurarea analizei revine operatorului instanței. Notificarea despre cookie-uri este informativă; închiderea ei salvează doar faptul că a fost închisă.",
+      "s5Body": "Capi Languages utilizează cookie-uri tehnice și de preferință: refresh_token (httpOnly, 30 de zile implicit) pentru a menține sesiunea dvs., și NEXT_LOCALE și LOCALE_DETECTED (până la un an) pentru a reține și gestiona limba interfeței. De asemenea, utilizează stocarea locală a browserului pentru preferințele interfeței și vocale și starea notificărilor și ghidurilor, precum și stocarea sesiunii pentru continuitatea temporară a funcționalităților. Valorile locale rămân până când aplicația sau dvs. le eliminați; valorile sesiunii sunt eliminate la consumare sau la închiderea tab-ului. Analiza este opțională și configurată de operator. Când este activată (de exemplu, o instanță Umami auto-găzduită), utilizează date de utilizare anonime, agregate, nu folosește cookie-uri, nu este legată de conturi și nu este utilizată pentru publicitate sau profiluri individuale. Autorii proiectului nu primesc analize de la instanțe; în instanțele auto-găzduite, configurarea analizei este responsabilitatea operatorului instanței. Notificarea cookie-urilor este informativă; respingerea acesteia înregistrează doar că a fost respinsă.",
       "s6Title": "6. Drepturile tale (GDPR)",
-      "s6Body": "În Spațiul Economic European ai drepturile GDPR de acces, rectificare, ștergere, opoziție și portabilitate. Îți poți șterge contul din Setări. Alte cereri sunt gestionate manual prin contactul din secțiunea 8; Capi Languages nu oferă un instrument automat de export. Datele sunt prelucrate pentru furnizarea serviciului (Art. 6(1)(b) GDPR). OpenAI și Stripe pot prelucra date în SUA cu garanțiile aplicabile transferurilor internaționale. Poți depune o plângere la autoritatea de supraveghere competentă.",
+      "s6Body": "Dacă vă aflați în Spațiul Economic European, aveți drepturile GDPR de acces, rectificare, ștergere, opoziție și portabilitate a datelor. Puteți șterge contul direct din Setări. Alte solicitări sunt gestionate manual de operatorul instanței prin intermediul contactului din secțiunea 8; software-ul nu oferă un instrument automat de export. Operatorul procesează datele pentru a furniza serviciul (Art. 6(1)(b) GDPR). Furnizorii externi configurați de operator pot procesa date în afara SEE sub garanțiile aplicabile transferurilor internaționale. Puteți depune o plângere la autoritatea dvs. de supraveghere locală.",
       "s7Title": "7. Retenția și ștergerea datelor",
-      "s7Body": "Datele operaționale sunt păstrate cât timp există contul și serviciul găzduit este activ. Poți șterge amintiri, limbi sau întregul cont din Setări. La închiderea serviciului, operatorul poate șterge toate conturile și datele după notificarea rezonabil posibilă. Ștergerea este ireversibilă. După ștergerea sistemelor și copiilor aflate sub controlul operatorului, Capi Languages nu va păstra date personale. Stripe poate păstra informații despre plăți și tranzacții conform propriei politici și obligațiilor legale.",
+      "s7Body": "Datele operaționale sunt păstrate cât timp contul dvs. există sau instanța rămâne activă. Puteți șterge amintiri, limbi sau întregul cont din Setări. Operatorul poate, de asemenea, șterge toate conturile și datele acestora la închiderea serviciului, după o notificare rezonabilă, pe cât posibil. Ștergerea nu poate fi anulată. Autorii proiectului nu rețin date personale de la instanțe.",
       "s8Title": "8. Contact",
-      "s8Body": "Pentru întrebări de confidențialitate despre serviciul găzduit, folosește formularul capi-languages.app cât timp este disponibil. După închidere, folosește canalul de contact din depozitul GitHub Capi Languages și nu publica date personale în issue-uri publice. Pentru auto-găzduire, contactează administratorul instanței.",
+      "s8Body": "Pentru întrebări legate de confidențialitate referitoare la o instanță, contactați operatorul acesteia. Canalul de contact al proiectului este publicat în depozitul GitHub Capi Languages; nu postați date personale în probleme publice.",
       "s9Title": "9. Separabilitate",
       "s9Body": "Dacă vreo dispoziție a acestei politici este considerată nulă sau inaplicabilă, aceasta va fi limitată în măsura minimă necesară, iar celelalte vor rămâne în vigoare.",
       "linkTerms": "Termeni și condiții",
@@ -2048,7 +2022,7 @@
     "planYearlyStandard": "Anual · {price}€/an →",
     "checkoutError": "Nu s-a putut iniția plata. Încearcă din nou.",
     "pricingTitle": "Planuri și prețuri",
-    "pricingContext": "Aceste planuri se aplică acestei instalări. Găzduirea proprie nu necesită abonament Capi Cloud; administratorul configurează accesul și limitele.",
+    "pricingContext": "Aceste planuri sunt definite de operatorul acestei instalații. Capi Languages în sine este un software gratuit, open-source sub licența AGPL-3.0; proiectul nu vinde abonamente.",
     "pricingDesc": "Probă suplimentară la abonare: {days} zile · card necesar · apoi se aplică prețul planului",
     "pricingDescTrialUsed": "Abonament lunar sau anual plătit de la contractare. Anulează oricând.",
     "planMonthlyName": "Lunar",
