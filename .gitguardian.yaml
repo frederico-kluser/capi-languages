@@ -1,0 +1,11 @@
+# The three workflows below were inherited from the FreeLingo upstream and are
+# deleted by the identity rebrand. They contained dummy CI-only PostgreSQL
+# credentials (`freelingo_ci`/`freelingo_ci`), not production secrets; the files
+# no longer exist in the tree. Gitleaks (the repository gate) passes on the same
+# range because its allowlist covers upstream placeholders.
+version: 2
+secret:
+  ignored-paths:
+    - .github/workflows/pr-develop-checks.yml
+    - .github/workflows/docker-publish.yml
+    - .github/workflows/docker-publish-develop.yml
