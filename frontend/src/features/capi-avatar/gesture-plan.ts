@@ -162,12 +162,26 @@ export function planGestureTimeline(options: GesturePlanOptions = {}): TimelineS
     }
   }
 
+  // Return to the rest pose before wrapping: the plan loops on `durationMs`, so
+  // the last sampled pose and frame 0 must both be `idle` for a seamless loop
+  // (no snap when the timeline restarts during a long conversation).
+  const endMs = beats * holdMs
+  poseCues.push({ atMs: endMs, pose: 'idle', transitionMs: 700, ease: 'easeInOut' })
+  expressionCues.push({
+    atMs: endMs,
+    expression: expressions[0],
+    transitionMs: 400,
+    ease: 'easeInOut',
+  })
+  lookCues.push({ atMs: endMs, x: 0, y: 0, transitionMs: 400 })
+  headCues.push({ atMs: endMs, head: { nod: 0, tilt: 0 }, transitionMs: 400, ease: 'easeInOut' })
+
   tracks.push({ kind: 'pose', cues: poseCues })
   tracks.push({ kind: 'expression', cues: expressionCues })
   tracks.push({ kind: 'look', cues: lookCues })
   tracks.push({ kind: 'head', cues: headCues })
 
-  return { tracks, durationMs: beats * holdMs }
+  return { tracks, durationMs: endMs + 700 }
 }
 
 const planCache = new Map<string, CompiledTimeline>()

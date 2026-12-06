@@ -18,11 +18,16 @@ describe('Capi gesture plans', () => {
 
   it('builds pose, expression, look and head tracks with a duration', () => {
     const plan = planGestureTimeline({ mood: 'explaining', seed: 3, beats: 8, holdMs: 2000 })
-    expect(plan.durationMs).toBe(16_000)
+    expect(plan.durationMs).toBe(16_700)
     const kinds = plan.tracks.map((track) => track.kind)
     expect(kinds).toEqual(expect.arrayContaining(['pose', 'expression', 'look', 'head']))
     const poseTrack = plan.tracks.find((track) => track.kind === 'pose')
-    expect(poseTrack && 'cues' in poseTrack ? poseTrack.cues.length : 0).toBe(8)
+    expect(poseTrack && 'cues' in poseTrack ? poseTrack.cues.length : 0).toBe(9)
+    if (poseTrack && 'cues' in poseTrack) {
+      const last = poseTrack.cues[poseTrack.cues.length - 1]
+      expect(last.atMs).toBe(16_000)
+      expect(last.pose).toBe('idle')
+    }
   })
 
   it('compiles a memoised engine timeline', () => {

@@ -6,6 +6,9 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   output: 'standalone',
+  // The dev server also answers on 127.0.0.1; allow its HMR/dev resources so
+  // the page hydrates when opened through the IP instead of `localhost`.
+  allowedDevOrigins: ['127.0.0.1'],
   typescript: {
     tsconfigPath: 'tsconfig.build.json',
   },

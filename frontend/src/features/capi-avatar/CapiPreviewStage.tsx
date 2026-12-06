@@ -109,7 +109,8 @@ export function CapiPreviewStage() {
         </h1>
         <p className="text-fl-fg-2 max-w-2xl text-base leading-relaxed">
           A boca da Capi é calculada em tempo real a partir do áudio (30 fps, sem chamadas de rede). O
-          corpo usa planos de gestos com semente que rodam a cada 20 segundos.
+          corpo segue um único plano de gestos com semente — transições suaves, sem trocar de animação a
+          cada palavra.
         </p>
       </div>
 
