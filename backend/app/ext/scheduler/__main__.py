@@ -19,7 +19,10 @@ This entrypoint is the deployment producer (compose service ``scheduler``):
 Modes: ``run`` (default) computes the next scheduled instant, sleeps until it,
 publishes the due ticks, and repeats until SIGINT/SIGTERM; ``--once`` publishes
 the ticks whose scheduled instant has passed in the current period and not yet
-been published, then exits.  Exit codes: ``0`` success (including the disabled
+been published, then exits.  The reported payload is the completed period for
+the weekly/monthly ticks: ``weekly.tick`` publishes the Monday of the week that
+ended and ``cefr.audit`` the month that closed (``daily.tick`` publishes the
+current local date).  Exit codes: ``0`` success (including the disabled
 scheduler, which is a no-op), ``2`` refused configuration (``--once``/``run``
 with the in-memory transport, or an invalid ``EP_SCHEDULER_*`` value) and ``1``
 an unexpected runtime failure.  One JSON object per line goes to stdout, so cron

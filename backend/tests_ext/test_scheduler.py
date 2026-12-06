@@ -39,6 +39,7 @@ from app.ext.scheduler import (
     period_key,
     resolve_timezone,
     scheduled_for,
+    shift_period_start,
     tick_for_event,
 )
 from app.ext.scheduler.__main__ import install_stop_handlers, main
@@ -144,15 +145,17 @@ def test_the_canonical_ticks_match_the_event_contract() -> None:
     catalog = EventCatalog.load()
     assert [spec.event for spec in DEFAULT_TICKS] == ["daily.tick", "weekly.tick", "cefr.audit"]
     expected = {
-        "daily.tick": ("date", 5, 0),
-        "weekly.tick": ("week_start", 4, 0),
-        "cefr.audit": ("month", 4, 0),
+        "daily.tick": ("date", 5, 0, 0),
+        "weekly.tick": ("week_start", 4, 0, 1),
+        "cefr.audit": ("month", 4, 0, 1),
     }
     for spec in DEFAULT_TICKS:
         contract = catalog.get(spec.event)
-        key_field, hour, minute = expected[spec.event]
+        key_field, hour, minute, lookback = expected[spec.event]
         assert spec.key_field == key_field == contract.key
         assert (spec.hour, spec.minute) == (hour, minute)
+        # The weekly/monthly jobs report the period that just ended (see schedule).
+        assert spec.lookback_periods == lookback
         assert payload_for(spec, "2026-12-07") == {key_field: "2026-12-07"}
     assert tick_for_event("weekly.tick") is DEFAULT_TICKS[1]
 
@@ -202,43 +205,55 @@ def test_weekly_tick_fires_on_monday_at_0400() -> None:
     before = local(MONDAY, 3, 0)
     assert next_occurrence(spec, before, TZ) == local(MONDAY, 4, 0)
     assert scheduled_for(spec, before, TZ) == local(MONDAY, 4, 0)
-    assert period_key(spec, before, TZ) == MONDAY
-    assert payload_for(spec, MONDAY) == {"week_start": MONDAY}
+    # The firing instant is the new Monday, but the tick reports the week that
+    # just ended (the snapshot window is [week_start, next Monday)).
+    assert period_key(spec, before, TZ) == "2026-11-30"
+    assert payload_for(spec, "2026-11-30") == {"week_start": "2026-11-30"}
     assert next_occurrence(spec, local(MONDAY, 4, 0), TZ) == local("2026-12-14", 4, 0)
 
 
-def test_weekly_tick_on_a_non_monday_uses_the_monday_of_that_week() -> None:
+def test_weekly_tick_on_a_non_monday_reports_the_week_that_ended() -> None:
     spec = tick_for_event("weekly.tick")
     wednesday = local("2026-12-09", 12, 0)
-    assert period_key(spec, wednesday, TZ) == MONDAY
+    assert period_key(spec, wednesday, TZ) == "2026-11-30"
     assert scheduled_for(spec, wednesday, TZ) == local(MONDAY, 4, 0)
     assert next_occurrence(spec, wednesday, TZ) == local("2026-12-14", 4, 0)
 
 
-def test_weekly_tick_crosses_the_year_boundary() -> None:
+def test_weekly_tick_reports_the_week_that_ended_across_the_year_boundary() -> None:
     spec = tick_for_event("weekly.tick")
-    sunday = local("2027-01-03", 12, 0)
-    # The local ISO week of 2027-01-03 opened on Monday 2026-12-28 (2026-W53).
-    assert period_key(spec, sunday, TZ) == "2026-12-28"
-    assert next_occurrence(spec, sunday, TZ) == local("2027-01-04", 4, 0)
+    monday = local("2027-01-04", 3, 0)
+    # Monday 2027-01-04 fires for the week that opened on 2026-12-28.
+    assert next_occurrence(spec, monday, TZ) == local("2027-01-04", 4, 0)
+    assert period_key(spec, monday, TZ) == "2026-12-28"
+    # Catch-up later in that week keeps reporting the completed week...
+    assert period_key(spec, local("2027-01-07", 12, 0), TZ) == "2026-12-28"
+    # ... and the following Monday reports the week that then closed.
+    assert period_key(spec, local("2027-01-11", 5, 0), TZ) == "2027-01-04"
 
 
 def test_cefr_audit_fires_on_the_first_of_the_month_at_0400() -> None:
     spec = tick_for_event("cefr.audit")
     before = local("2026-12-01", 3, 30)
     assert next_occurrence(spec, before, TZ) == local("2026-12-01", 4, 0)
-    assert period_key(spec, before, TZ) == "2026-12"
+    # The audit refuses a month still in progress: the tick reports November.
+    assert period_key(spec, before, TZ) == "2026-11"
     after = local("2026-12-15", 12, 0)
     assert scheduled_for(spec, after, TZ) == local("2026-12-01", 4, 0)
     assert next_occurrence(spec, after, TZ) == local("2027-01-01", 4, 0)
-    assert payload_for(spec, "2026-12") == {"month": "2026-12"}
+    assert period_key(spec, after, TZ) == "2026-11"
+    assert payload_for(spec, "2026-11") == {"month": "2026-11"}
 
 
 def test_cefr_audit_rolls_from_december_into_january() -> None:
     spec = tick_for_event("cefr.audit")
     last_day = local("2026-12-31", 23, 59)
-    assert period_key(spec, last_day, TZ) == "2026-12"
+    assert period_key(spec, last_day, TZ) == "2026-11"
     assert next_occurrence(spec, last_day, TZ) == local("2027-01-01", 4, 0)
+    # The January 1st firing reports the December that just closed.
+    assert period_key(spec, local("2027-01-01", 5, 0), TZ) == "2026-12"
+    assert period_key(spec, local("2027-01-15", 12, 0), TZ) == "2026-12"
+    assert period_key(spec, local("2027-02-01", 5, 0), TZ) == "2027-01"
 
 
 def test_period_start_and_advance_handle_month_and_year_ends() -> None:
@@ -249,6 +264,15 @@ def test_period_start_and_advance_handle_month_and_year_ends() -> None:
     assert advance("month", date(2026, 1, 1)) == date(2026, 2, 1)
     assert advance("month", date(2026, 12, 1)) == date(2027, 1, 1)
     assert advance("month", date(2028, 1, 1)) == date(2028, 2, 1)
+
+
+def test_shift_period_start_walks_whole_periods_backwards() -> None:
+    assert shift_period_start("day", date(2026, 12, 5), -1) == date(2026, 12, 4)
+    assert shift_period_start("week", date(2026, 12, 7), -1) == date(2026, 11, 30)
+    assert shift_period_start("month", date(2027, 1, 1), -1) == date(2026, 12, 1)
+    assert shift_period_start("month", date(2027, 1, 1), -2) == date(2026, 11, 1)
+    assert shift_period_start("month", date(2026, 12, 1), -12) == date(2025, 12, 1)
+    assert shift_period_start("month", date(2026, 3, 1), -1) == date(2026, 2, 1)
 
 
 # --------------------------------------------------------------------------- #
@@ -310,6 +334,16 @@ def test_scheduler_config_refuses_bad_values() -> None:
         )
     with pytest.raises(SchedulerConfigError):
         TickSpec(event="bad.tick", period="day", hour=5, minute=0, key_field="date", marker_ttl_s=0)
+    with pytest.raises(SchedulerConfigError):
+        TickSpec(
+            event="bad.tick",
+            period="week",
+            hour=4,
+            minute=0,
+            key_field="week_start",
+            marker_ttl_s=100,
+            lookback_periods=-1,
+        )
 
 
 # --------------------------------------------------------------------------- #
@@ -321,12 +355,12 @@ async def test_once_publishes_the_due_ticks_and_never_the_future_ones() -> None:
     published = await service.run_once()
     assert [plan.event for plan in published] == ["weekly.tick", "cefr.audit"]
     assert [(plan.key, plan.payload) for plan in published] == [
-        ("2026-12-07", {"week_start": "2026-12-07"}),
-        ("2026-12", {"month": "2026-12"}),
+        ("2026-11-30", {"week_start": "2026-11-30"}),
+        ("2026-11", {"month": "2026-11"}),
     ]
     assert queues["daily.tick"].empty()  # 05:00 is still in the future
     weekly = queues["weekly.tick"].get_nowait()
-    assert (weekly.key, weekly.payload) == ("2026-12-07", {"week_start": "2026-12-07"})
+    assert (weekly.key, weekly.payload) == ("2026-11-30", {"week_start": "2026-11-30"})
     assert backend.streams_added == ["ep:weekly.tick", "ep:cefr.audit"]
 
 
@@ -342,7 +376,8 @@ async def test_once_after_0500_publishes_all_three_ticks() -> None:
     service, _, backend = recording_service(local(MONDAY, 5, 1))
     published = await service.run_once()
     assert [plan.event for plan in published] == ["daily.tick", "weekly.tick", "cefr.audit"]
-    assert [plan.key for plan in published] == ["2026-12-07", "2026-12-07", "2026-12"]
+    # The daily tick reports today; the weekly/monthly ones the periods that ended.
+    assert [plan.key for plan in published] == ["2026-12-07", "2026-11-30", "2026-11"]
     assert backend.streams_added == ["ep:daily.tick", "ep:weekly.tick", "ep:cefr.audit"]
 
 
@@ -360,8 +395,8 @@ async def test_markers_are_keyed_per_event_and_period_with_their_ttl() -> None:
     markers = {key: ttl for key, ttl in backend.markers if key.startswith("ep:scheduler:")}
     assert markers == {
         "ep:scheduler:daily.tick:2026-12-07": 2 * 86_400,
-        "ep:scheduler:weekly.tick:2026-12-07": 9 * 86_400,
-        "ep:scheduler:cefr.audit:2026-12": 40 * 86_400,
+        "ep:scheduler:weekly.tick:2026-11-30": 9 * 86_400,
+        "ep:scheduler:cefr.audit:2026-11": 40 * 86_400,
     }
     assert all("scheduler" in key for key in markers)  # not the bus' own dedupe key
     assert backend.contains("ep:scheduler:daily.tick:2026-12-07")
@@ -382,6 +417,41 @@ async def test_the_next_period_publishes_again() -> None:
         "ep:cefr.audit",
         "ep:daily.tick",
     ]
+
+
+async def test_a_mid_week_catch_up_reports_the_completed_week_and_month_once() -> None:
+    # Thursday 2026-12-10: the Monday 04:00 tick was missed. It catches up with
+    # the same completed-week key (and the completed month), once.
+    clock = FakeClock(local("2026-12-10", 12, 0))
+    bus, backend = recording_bus()
+    service = SchedulerService(bus, clock=clock)
+    published = await service.run_once()
+    assert [(plan.event, plan.key) for plan in published] == [
+        ("daily.tick", "2026-12-10"),
+        ("weekly.tick", "2026-11-30"),
+        ("cefr.audit", "2026-11"),
+    ]
+    assert await service.run_once() == []  # a restart later that week republishes nothing
+    clock.advance(timedelta(days=4))  # Monday 2026-12-14 12:00: new completed week
+    published = await service.run_once()
+    assert [(plan.event, plan.key) for plan in published] == [
+        ("daily.tick", "2026-12-14"),
+        ("weekly.tick", "2026-12-07"),
+    ]
+    assert backend.streams_added.count("ep:weekly.tick") == 2
+
+
+async def test_a_mid_january_catch_up_reports_the_closed_december() -> None:
+    # Friday 2027-01-15: the January 1st tick was missed; the audit must receive
+    # the December that closed, and the weekly one the week of 2027-01-04.
+    service, _, _ = recording_service(local("2027-01-15", 12, 0))
+    published = await service.run_once()
+    assert [(plan.event, plan.key) for plan in published] == [
+        ("daily.tick", "2027-01-15"),
+        ("weekly.tick", "2027-01-04"),
+        ("cefr.audit", "2026-12"),
+    ]
+    assert await service.run_once() == []
 
 
 # --------------------------------------------------------------------------- #
@@ -497,6 +567,12 @@ async def test_status_reports_state_and_next_instants_without_publishing() -> No
     assert ticks["weekly.tick"]["due"] is True
     assert ticks["cefr.audit"]["due"] is True
     assert ticks["daily.tick"]["key"] == "2026-12-07"
+    assert ticks["weekly.tick"]["key"] == "2026-11-30"
+    assert ticks["cefr.audit"]["key"] == "2026-11"
+    assert ticks["weekly.tick"]["payload"] == {"week_start": "2026-11-30"}
+    assert ticks["cefr.audit"]["payload"] == {"month": "2026-11"}
+    assert ticks["weekly.tick"]["lookback_periods"] == 1
+    assert ticks["daily.tick"]["lookback_periods"] == 0
     assert ticks["weekly.tick"]["next_at"] == local("2026-12-14", 4, 0).isoformat()
     assert ticks["cefr.audit"]["published"] is False
     assert backend.streams_added == [] and backend.markers == []
@@ -529,7 +605,8 @@ def test_cli_once_publishes_the_due_ticks_and_exits_zero(
     assert payload["command"] == "once"
     assert payload["count"] == 2
     assert [item["event"] for item in payload["published"]] == ["weekly.tick", "cefr.audit"]
-    assert payload["published"][0]["payload"] == {"week_start": "2026-12-07"}
+    assert payload["published"][0]["payload"] == {"week_start": "2026-11-30"}
+    assert payload["published"][1]["payload"] == {"month": "2026-11"}
     assert backend.streams_added == ["ep:weekly.tick", "ep:cefr.audit"]
 
 

@@ -4,12 +4,26 @@ The events are declared in ``packages/contracts/events.yaml`` and this module on
 owns **when** each one is due — no bus, no clock, no I/O — so the maths is
 unit-testable across day, week, month and year boundaries:
 
-* ``daily.tick``  — every day at 05:00 ``America/Sao_Paulo``; key = the local date,
-  payload ``{"date": "YYYY-MM-DD"}``;
-* ``weekly.tick`` — every Monday at 04:00 local; key = the Monday of the local ISO
-  week, payload ``{"week_start": "YYYY-MM-DD"}``;
-* ``cefr.audit``  — the 1st of every month at 04:00 local; key = ``YYYY-MM``,
-  payload ``{"month": "YYYY-MM"}``.
+* ``daily.tick``  — every day at 05:00 ``America/Sao_Paulo``; reports the local
+  date (``lookback_periods=0``), payload ``{"date": "YYYY-MM-DD"}``;
+* ``weekly.tick`` — every Monday at 04:00 local; reports the ISO week that just
+  **ended** (the previous Monday, ``lookback_periods=1``), payload
+  ``{"week_start": "YYYY-MM-DD"}``;
+* ``cefr.audit``  — the 1st of every month at 04:00 local; reports the month that
+  just **closed** (``lookback_periods=1``, ``YYYY-MM``), payload
+  ``{"month": "YYYY-MM"}``.
+
+The lookback is not cosmetic.  ``cefr_snapshot`` reads the window
+``[week_start, next Monday)`` from the payload: at Monday 04:00 the new week is
+four hours old, so its key would snapshot a four-hour week — the tick must report
+the week that ended.  ``cefr_audit`` refuses a ``month_in_progress``; its CLI
+default is the previous month, which is the intended semantic the tick mirrors.
+
+The firing instants (``scheduled_for``/``next_occurrence``) do not look back: they
+are always the 05:00/04:00 of the current local day/week/month.  Only the
+reported key/payload and the idempotency marker are of the completed period, so a
+catch-up on Tuesday (or on the 15th) publishes the same completed-period tick
+once, and the next Monday/1st gets a new key.
 
 The contract (event names, keys, payload fields) is not redefined here: the
 ``key_field`` of each :class:`TickSpec` is data, and the three declarations below
@@ -53,6 +67,10 @@ class TickSpec:
     minute: int
     key_field: str
     marker_ttl_s: int
+    #: Whole periods between the firing period and the reported (completed) one:
+    #: 0 = report the current period (the daily date), 1 = report the one that
+    #: just ended (the weekly/monthly jobs).
+    lookback_periods: int = 0
 
     def __post_init__(self) -> None:
         if self.period not in _PERIODS:
@@ -65,6 +83,8 @@ class TickSpec:
             )
         if self.marker_ttl_s <= 0:
             raise SchedulerConfigError(f"tick {self.event!r}: marker TTL must be positive")
+        if self.lookback_periods < 0:
+            raise SchedulerConfigError(f"tick {self.event!r}: lookback_periods cannot be negative")
         if not self.event.strip() or not self.key_field.strip():
             raise SchedulerConfigError("a tick needs an event name and a payload key field")
 
@@ -77,7 +97,13 @@ class TickSpec:
 #: The three canonical triggers, in the order the workers expect them (§3.7).
 DEFAULT_TICKS: tuple[TickSpec, ...] = (
     TickSpec(
-        event="daily.tick", period=DAY, hour=5, minute=0, key_field="date", marker_ttl_s=_TWO_DAYS
+        event="daily.tick",
+        period=DAY,
+        hour=5,
+        minute=0,
+        key_field="date",
+        marker_ttl_s=_TWO_DAYS,
+        lookback_periods=0,
     ),
     TickSpec(
         event="weekly.tick",
@@ -86,6 +112,7 @@ DEFAULT_TICKS: tuple[TickSpec, ...] = (
         minute=0,
         key_field="week_start",
         marker_ttl_s=_NINE_DAYS,
+        lookback_periods=1,
     ),
     TickSpec(
         event="cefr.audit",
@@ -94,6 +121,7 @@ DEFAULT_TICKS: tuple[TickSpec, ...] = (
         minute=0,
         key_field="month",
         marker_ttl_s=_FORTY_DAYS,
+        lookback_periods=1,
     ),
 )
 
@@ -125,9 +153,30 @@ def advance(period: TickPeriod, start: date) -> date:
     return start + timedelta(days=1)
 
 
-def period_key(spec: TickSpec, instant: datetime, zone: tzinfo) -> str:
-    """The event key of the period that contains ``instant`` (§3.7)."""
+def shift_period_start(period: TickPeriod, start: date, offset: int) -> date:
+    """Shift a period start by ``offset`` whole periods (negative = earlier).
+
+    Used with ``-lookback_periods`` to reach the completed day/week/month; the
+    month case does the calendar arithmetic (``2027-01-01`` shifted by ``-1`` is
+    ``2026-12-01``) instead of a fixed 30 days.
+    """
+    if period == WEEK:
+        return start + timedelta(weeks=offset)
+    if period == MONTH:
+        shifted = start.year * 12 + (start.month - 1) + offset
+        return date(shifted // 12, shifted % 12 + 1, 1)
+    return start + timedelta(days=offset)
+
+
+def completed_period_start(spec: TickSpec, instant: datetime, zone: tzinfo) -> date:
+    """First day of the period the tick reports (``lookback_periods`` earlier)."""
     local_start = period_start(spec.period, instant.astimezone(zone).date())
+    return shift_period_start(spec.period, local_start, -spec.lookback_periods)
+
+
+def period_key(spec: TickSpec, instant: datetime, zone: tzinfo) -> str:
+    """The event key of the completed period the tick reports (§3.7)."""
+    local_start = completed_period_start(spec, instant, zone)
     if spec.period == MONTH:
         return local_start.strftime("%Y-%m")
     return local_start.isoformat()
@@ -161,10 +210,12 @@ __all__ = [
     "TickPeriod",
     "TickSpec",
     "advance",
+    "completed_period_start",
     "next_occurrence",
     "payload_for",
     "period_key",
     "period_start",
     "scheduled_for",
+    "shift_period_start",
     "tick_for_event",
 ]

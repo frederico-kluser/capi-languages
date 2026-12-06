@@ -33,11 +33,13 @@ from app.ext.scheduler.errors import SchedulerConfigError, SchedulerError
 from app.ext.scheduler.schedule import (
     DEFAULT_TICKS,
     TickSpec,
+    completed_period_start,
     next_occurrence,
     payload_for,
     period_key,
     period_start,
     scheduled_for,
+    shift_period_start,
     tick_for_event,
 )
 from app.ext.scheduler.service import SchedulerService, TickPlan
@@ -52,11 +54,13 @@ __all__ = [
     "SchedulerService",
     "TickPlan",
     "TickSpec",
+    "completed_period_start",
     "next_occurrence",
     "payload_for",
     "period_key",
     "period_start",
     "resolve_timezone",
     "scheduled_for",
+    "shift_period_start",
     "tick_for_event",
 ]

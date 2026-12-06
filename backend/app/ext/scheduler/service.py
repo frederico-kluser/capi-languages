@@ -9,7 +9,8 @@ Guarantees this module implements, and its tests assert:
 
 * **One tick per period, even across restarts.**  Before publishing, the service
   claims a marker with ``EventBus.backend.set_if_absent`` keyed by
-  ``<prefix>scheduler:<event>:<period key>`` and with a TTL that covers the
+  ``<prefix>scheduler:<event>:<reported period key>`` (the completed day/week/
+  month, see ``TickSpec.lookback_periods``) and with a TTL that covers the
   period (2 days daily, 9 days weekly, 40 days monthly).  A crash and restart, a
   second process or an overlapping ``--once`` therefore cannot publish the same
   tick twice; the marker is claimed *before* the publish, so the only loss window
@@ -19,6 +20,12 @@ Guarantees this module implements, and its tests assert:
   passed and whose marker is missing is published on the next poll (or on the
   first ``--once`` run), even when the process started late: a missed 05:00 is
   recovered at 05:00:30, not on the following day.
+* **The reported period is the completed one.**  The daily tick reports the
+  local day; the Monday 04:00 and the 1st 04:00 ticks report the week/month that
+  just ended (``TickSpec.lookback_periods``), because their consumers window
+  ``[week_start, next Monday)`` and refuse a month still in progress.  A
+  catch-up on Tuesday or on the 15th therefore publishes the same completed-week/
+  month key as the on-time run, and the marker makes it a single publish.
 * **Never a future tick.**  The current period's instant is compared with the
   clock, so at 04:30 the daemon publishes the weekly/monthly catch-up but never
   the 05:00 ``daily.tick``.
@@ -204,7 +211,12 @@ class SchedulerService:
         return None
 
     def status(self, now: datetime | None = None) -> dict[str, Any]:
-        """Cheap state dump of the scheduler (no publish, no Redis command)."""
+        """Cheap state dump of the scheduler (no publish, no Redis command).
+
+        ``key``/``payload`` are the *completed* period the tick would publish
+        (the previous week/month for ``weekly.tick``/``cefr.audit``);
+        ``scheduled_at``/``next_at`` are the firing instants.
+        """
         instant = now or self._clock()
         ticks: list[dict[str, Any]] = []
         for spec in self._config.ticks:
@@ -221,6 +233,7 @@ class SchedulerService:
                     "due": instant >= scheduled,
                     "marker": marker,
                     "marker_ttl_s": spec.marker_ttl_s,
+                    "lookback_periods": spec.lookback_periods,
                     "published": self.marker_state(marker),
                 }
             )
