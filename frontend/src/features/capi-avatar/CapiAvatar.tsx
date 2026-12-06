@@ -5,13 +5,14 @@ import { Anchor } from 'capi-animation-engine/render/Anchor'
 import type { CharacterId } from 'capi-animation-engine/contracts/character'
 import type { OutfitInput } from 'capi-animation-engine/contracts/outfit'
 
-import { compileGesturePlan, moodFor, MOOD_LABEL_PT } from './gesture-plan'
+import { compileGesturePlan } from './gesture-plan'
 import { useCapiVoiceOptional } from './CapiVoiceProvider'
 import { useCapiLipSync, type CapiAudioSource } from './useCapiLipSync'
 import { CAPI_LIPSYNC_FPS } from './useCapiLipSync'
 
-/** Seconds per acting plan; a new seeded plan starts every `PLAN_ROTATE_MS`. */
-const PLAN_ROTATE_MS = 20000
+/** Beats and hold of the single acting plan: ≈77 s, then it loops seamlessly. */
+const PLAN_BEATS = 32
+const PLAN_HOLD_MS = 2400
 
 export interface CapiAvatarProps {
   /** Audio source when used outside <CapiVoiceProvider>. */
@@ -22,9 +23,9 @@ export interface CapiAvatarProps {
   outfit?: OutfitInput
   /** Room for the avatar frame. */
   className?: string
-  /** Deterministic seed of the acting plans; `time` rotation adds variation. */
+  /** Deterministic seed of the acting plan (different sessions can vary it). */
   seed?: number
-  /** Show the live viseme/mood badge (used by the preview screen). */
+  /** Show the live viseme/intensity badge (used by the preview screen). */
   showStatus?: boolean
   /** Drive the gesture/lipsync clock. Disable it for static or test renders. */
   animated?: boolean
@@ -37,8 +38,13 @@ export interface CapiAvatarProps {
  * breathing, blinking) and this component feeds it two independent streams:
  *
  * - **mouth:** the live viseme classified from the playing audio (lipsync.ts);
- * - **body:** a seeded gesture plan (gesture-plan.ts) that changes with the mood
- *   of the scene and rotates every 20 s so the acting never repeats.
+ * - **body:** **one** seeded gesture plan for the whole mount (gesture-plan.ts),
+ *   looped with an idle return beat.
+ *
+ * The plan is deliberately stable. Recompiling it when the instantaneous speech
+ * energy changed made the body snap to a different pose on every word (the
+ * "animation changes all the time" bug); the mouth is the only thing that reacts
+ * per audio frame, while the body keeps its timeline transitions.
  */
 export function CapiAvatar({
   source = null,
@@ -56,7 +62,6 @@ export function CapiAvatar({
   const { frame: speech } = lipSync
 
   const [nowMs, setNowMs] = useState(0)
-  const [silenceMs, setSilenceMs] = useState(99999)
   const [reducedMotion, setReducedMotion] = useState(false)
 
   useEffect(() => {
@@ -88,25 +93,23 @@ export function CapiAvatar({
     return () => window.cancelAnimationFrame(raf)
   }, [motionEnabled])
 
-  useEffect(() => {
-    if (!motionEnabled) return
-    if (speech.speaking) {
-      setSilenceMs(0)
-      return
-    }
-    const id = window.setInterval(() => setSilenceMs((value) => Math.min(value + 250, 60000)), 250)
-    return () => window.clearInterval(id)
-  }, [speech.speaking, motionEnabled])
-
-  const mood = moodFor({ speaking: speech.speaking, silenceMs, energy: speech.intensity })
-  const planSeed = seed + Math.floor(nowMs / PLAN_ROTATE_MS) * 131
-  const plan = useMemo(() => compileGesturePlan({ mood, seed: planSeed }), [mood, planSeed])
+  // One plan per mount: built once, never swapped by speech energy or mood.
+  const plan = useMemo(
+    () =>
+      compileGesturePlan({
+        mood: 'explaining',
+        seed,
+        beats: PLAN_BEATS,
+        holdMs: PLAN_HOLD_MS,
+      }),
+    [seed],
+  )
   const durationMs = Math.max(1000, plan.durationMs)
   const timeInPlan = motionEnabled ? nowMs % durationMs : 0
   const frame = Math.floor((timeInPlan / 1000) * CAPI_LIPSYNC_FPS)
 
   return (
-    <div className={className} data-capi-avatar="true" data-capi-mood={mood}>
+    <div className={className} data-capi-avatar="true" data-capi-plan={seed}>
       <Anchor
         character={character}
         outfit={outfit}
@@ -126,7 +129,7 @@ export function CapiAvatar({
         >
           <span>viseme: {speech.viseme}</span>
           <span>intensidade: {speech.intensity.toFixed(2)}</span>
-          <span>{MOOD_LABEL_PT[mood]}</span>
+          <span>plano: {seed}</span>
         </div>
       ) : null}
     </div>

@@ -160,8 +160,12 @@ export const CAPI_REST_FRAME: CapiSpeechFrame = {
   levelDb: -120,
 }
 
-/** Minimum time a viseme stays on screen, so single-frame noise cannot flicker. */
-export const CAPI_VISEME_HOLD_MS = 60
+/**
+ * Minimum time a viseme stays on screen, so single-frame noise cannot flicker.
+ * Natural speech changes viseme a few times per second; 100 ms keeps the mouth
+ * readable instead of re-shaping it on every DSP frame.
+ */
+export const CAPI_VISEME_HOLD_MS = 100
 
 export interface VisemeHoldState {
   frame: CapiSpeechFrame
