@@ -148,13 +148,13 @@ class EventBridge:
         """Stop the tasks: set the stop event, then cancel what did not finish."""
         self._stop.set()
         tasks = tuple(self._tasks)
-        self._tasks.clear()
         if not tasks:
             return
         _done, pending = await asyncio.wait(tasks, timeout=timeout_s)
         for task in pending:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
+        self._tasks.clear()
 
     # -- consumption -------------------------------------------------------
     async def _consume(self, event: str) -> None:
