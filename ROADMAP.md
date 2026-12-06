@@ -1288,6 +1288,11 @@ não tem timeline utilizável (o caso depois de 26/02/2027, sem a segunda passag
   importa apenas os subpaths `render/Anchor`, `core/speech/dsp` e `core/timeline/compile`). O
   `@testing-library/dom` foi declarado como devDependency por ser peer obrigatório do
   `@testing-library/react` (o `npm install` normal podava-o da árvore).
+- **Atualização do motor (06/12/2026):** `capi-animation-engine@1.3.0`, que traz o lipsync ao vivo
+  (`VoiceLipsync`, `mouthFromVoiceMouth`, `<AnchorMic>`). O núcleo foi validado offline contra a
+  amostra TTS e áudio real, sem reprodução: latência ≈ −30 ms, silêncio e ruído fecham a boca a zero,
+  7,8 mudanças de boca/s e correlação 0,66 entre abertura e RMS. O avatar da conversa mantém o
+  classificador de visemes do projeto; só a dependência mudou.
 - **CI por PR (`ci.yml`):** lint, tipos, unidade, contrato, integração, `roadmap_sync --check`,
   `validate_schemas`, `lint_content` e o job `secrets` com **duas passagens do gitleaks** (intervalo do
   evento via action + história inteira com o binário 8.24.3 fixado por versão/SHA-256, `fetch-depth: 0`,
