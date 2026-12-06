@@ -272,37 +272,11 @@
     "language": "Uitleg in het {language}"
   },
   "landing": {
-    "freeTrialNote": "Eerste periode Premium bij registratie, zonder betaalkaart. Daarna gratis met gebruikslimieten als je geen abonnement neemt.",
-    "modes": {
-      "intro": "Beschikbaar in de cloud, zonder installatie, of zelf gehost op je server.",
-      "compare": "Opties vergelijken",
-      "accounts": "Elke installatie heeft eigen accounts en voortgang. De hoofdknop opent deze installatie; de Capi Cloud-link opent de officiële dienst.",
-      "title": "Twee manieren om Capi Languages te gebruiken",
-      "cloud": {
-        "title": "Cloud · Wij beheren het",
-        "description": "Leer in je browser met de beheerde dienst van Capi Languages.",
-        "setup": "Hosting, onderhoud en updates inbegrepen.",
-        "access": "AI en spraak inbegrepen binnen de gebruikslimieten van je plan.",
-        "cost": "Begin gratis en kies Premium als je meer wilt oefenen.",
-        "cta": "Capi Cloud openen"
-      },
-      "selfHosted": {
-        "title": "Zelf gehost · Jij beheert het",
-        "description": "Installeer Capi Languages op je eigen infrastructuur en kies je AI- en spraakproviders.",
-        "setup": "Beheer installatie, instellingen en gegevensopslag.",
-        "access": "Gratis opensourcesoftware onder AGPL-3.0.",
-        "cost": "Infrastructuur, onderhoud en eventuele providerkosten betaal je zelf.",
-        "cta": "Installatiehandleiding"
-      }
-    },
+    "freeTrialNote": "Deze installatie kan initiële toegang bieden zonder kaart; controleer de voorwaarden.",
     "faq": {
-      "modes": {
-        "question": "Wat is het verschil tussen cloud en zelf hosten?",
-        "answer": "Capi Cloud is de beheerde dienst op capi-languages.app: maak een account en leer zonder een server te beheren. Bij zelf hosten installeer en onderhoud je Capi Languages op je eigen infrastructuur en stel je AI- en spraakdiensten in. De beschikbare functies hangen af van je configuratie."
-      },
       "free": {
-        "question": "Kan ik gratis beginnen? Heb ik een betaalkaart nodig?",
-        "answer": "Registratie vereist geen betaalkaart. Als de installatie een eerste periode Premium aanbiedt, start die bij registratie; daarna blijf je gratis met gebruikslimieten als je geen abonnement neemt. Een betaald abonnement begint bij het afsluiten, tenzij het plan uitdrukkelijk extra proefdagen biedt. Die abonnementsproef staat los van de eerste periode en vereist een betaalmethode."
+        "question": "Is Capi Languages gratis? Heb ik een kaart nodig?",
+        "answer": "Nee. De software is gratis en open source onder AGPL-3.0 en er is geen betaling vereist door het project. Het draaien van een installatie kan kosten met zich meebrengen voor infrastructuur en AI- of spraakaanbieders; deze kosten worden betaald door de persoon of organisatie die deze beheert."
       },
       "hosting": {
         "question": "Wat heb ik nodig om Capi Languages zelf te hosten?",
@@ -310,7 +284,7 @@
       },
       "data": {
         "question": "Waar worden mijn gegevens opgeslagen en verwerkt?",
-        "answer": "In Cloud beheert het Capi Languages-team de opslag en stuurt het AI- en spraakinhoud naar de dienstverleners voor verwerking. Bij zelf hosten bepaal je de opslag en providers: externe AI- of spraakdiensten ontvangen de betreffende inhoud. Zelf hosten betekent niet automatisch dat alle verwerking lokaal is."
+        "answer": "De beheerder van de installatie slaat de gegevens op en kiest de aanbieders. AI- en spraakinhoud wordt verzonden naar de externe aanbieders die voor die installatie zijn geconfigureerd, onder hun beleid. Zelf hosten betekent niet automatisch dat alle verwerking lokaal plaatsvindt."
       },
       "languages": {
         "question": "Welke talen kan ik leren?",
@@ -332,7 +306,7 @@
     "hero": "Leer met een plan. Breng het in praktijk met Capi.",
     "heroSub": "Een pad om talen te leren: lessen op jouw niveau, oefeningen en spellen om je kennis te versterken en gesproken gesprekken met je AI-leerpartner.",
     "startFree": "Begin gratis met leren",
-    "freeNote": "Geen betaalkaart nodig. Gratis toegang heeft gebruikslimieten; met Premium kun je meer doen.",
+    "freeNote": "Het aanmaken van een account op deze installatie vereist geen kaart.",
     "seoTitle": "Capi Languages: leer talen met een plan en Capi",
     "seoDescription": "Leer talen van A1 tot C2 met een persoonlijk leerplan, oefeningen en spellen. Pas het geleerde toe in gesprekken met Capi, je AI-tutor.",
     "journey": {
@@ -349,7 +323,7 @@
     },
     "signIn": "Inloggen",
     "dashboard": "Verdergaan",
-    "footer": "Open source · Zelf hosten gratis of abonneer op de gehoste dienst",
+    "footer": "Open source · Zelf hosten gratis onder AGPL-3.0",
     "navFeatures": "Hoe het werkt",
     "navReviews": "Reviews",
     "navPricing": "Prijzen",
@@ -774,10 +748,10 @@
   "legal": {
     "terms": {
       "pageTitle": "Gebruiksvoorwaarden",
-      "seoDescription": "Lees de voorwaarden van Capi Languages over accounts, toegestaan gebruik, gratis toegang en abonnementen op het platform voor het leren van talen.",
+      "seoDescription": "Lees de gebruiksvoorwaarden van Capi Languages voor accounts, acceptabel gebruik en verantwoordelijkheden bij het draaien van de zelf gehoste software.",
       "updated": "Laatst bijgewerkt: augustus 2026",
       "s1Title": "1. Over Capi Languages",
-      "s1Body": "Capi Languages is een open-source AI-gestuurd taalleerleerplatform dat beschikbaar is in twee modi: (1) zelf gehost, waarbij je het op je eigen infrastructuur uitvoert zonder kosten, en (2) als een gehoste service die wordt beheerd door het Capi Languages-team, met een gratis abonnement en betaalde abonnementen. Door deze service in een van beide modi te gebruiken, ga je akkoord met deze Gebruiksvoorwaarden.",
+      "s1Body": "Capi Languages is een open-source, AI-gestuurd taalplatform dat wordt gedistribueerd onder AGPL-3.0. Het is zelf gehoste software: wie een instantie installeert en beheert (de beheerder) is daarvoor verantwoordelijk en voor de gebruikers ervan. Door een installatie te gebruiken, gaat u akkoord met deze gebruiksvoorwaarden.",
       "s2Title": "2. Toegestaan gebruik",
       "s2Intro": "Je mag Capi Languages uitsluitend gebruiken voor persoonlijke taaleerlerdoeleinden. Je stemt ermee in om niet:",
       "s2i1": "Te proberen ongeautoriseerde toegang te krijgen tot een deel van het systeem.",
@@ -785,19 +759,19 @@
       "s2i3": "Je inloggegevens te delen met derden.",
       "s2i4": "Geautomatiseerde scripts of bots te gebruiken om de AI-tutorfuncties te misbruiken.",
       "s3Title": "3. Gebruikersaccounts",
-      "s3Body": "Je moet minimaal 16 jaar oud zijn om een account aan te maken en Capi Languages te gebruiken. Door je te registreren, bevestig je dat je aan deze leeftijdseis voldoet. Als we ontdekken dat een account toebehoort aan een persoon jonger dan 16 jaar, verwijderen we het account en alle bijbehorende gegevens zonder kennisgeving. Je bent verantwoordelijk voor het vertrouwelijk houden van je inloggegevens en voor alle activiteit op je account.",
+      "s3Body": "U moet minimaal 16 jaar oud zijn om een account aan te maken en Capi Languages te gebruiken. Door u te registreren, bevestigt u dat u aan deze leeftijdsvereiste voldoet. Als we ontdekken dat een account toebehoort aan een persoon onder de 16 jaar, zullen we dit account en alle bijbehorende gegevens zonder kennisgeving verwijderen. U bent verantwoordelijk voor het vertrouwelijk houden van uw inloggegevens en voor alle activiteiten onder uw account. De beheerder van de instantie kan accounts die deze voorwaarden schenden, schorsen of beëindigen.",
       "s4Title": "4. Inhoud en AI-interacties",
-      "s4Body": "Gesprekken met de AI-tutor worden opgeslagen in de database voor leercontinuïteit. In de gehoste service worden AI-chat en spraakfuncties verwerkt via de API van OpenAI en is je inhoud onderworpen aan het gebruiksbeleid van OpenAI. De AI kan onjuiste antwoorden geven — gebruik altijd je eigen oordeel. Capi Languages is niet verantwoordelijk voor inhoud gegenereerd door onderliggende taalmodellen. De door de AI-tutor gegenereerde inhoud (oefeningen, correcties, uitleg en ander materiaal) is van jou voor persoonlijk gebruik. Capi Languages maakt geen aanspraak op eigendom van je gesprekken of de daaruit gegenereerde inhoud.",
-      "s5Title": "5. Servicemodi",
-      "s5Body": "Zelf gehoste implementaties zijn gratis en de operator behoudt volledige controle over zijn gegevens en infrastructuur. De gehoste service die wordt beheerd door het Capi Languages-team biedt een gratis abonnement met gebruikslimieten en betaalde abonnementen voor Premium-toegang, beschikbaar op maandelijkse of jaarlijkse basis. Het gratis abonnement heeft beperkte dagelijkse quota voor lessen en AI-chat, plus wekelijkse quota voor luisteroefeningen, leesoefeningen en spraakgesprekken. Als deze wordt aangeboden, geeft de eerste proefperiode Premium-toegang zonder betaalmethode voor de periode die in je account wordt vermeld. Betaalde abonnementen en de proefperiode heffen de quota van het gratis abonnement op, maar algemene accountlimieten, waaronder die voor AI-gebruik en spraakgesprekken, blijven gelden. In de gehoste service worden je gegevens opgeslagen op servers beheerd door het Capi Languages-team. De huidige gebruikslimieten voor je account zijn beschikbaar op je dashboard.",
-      "s6Title": "6. Abonnement en facturering",
-      "s6Body": "Het gratis abonnement biedt beperkte toegang tot AI-functies en, indien aangeboden, een eerste Premium-proefperiode voor nieuwe gebruikers zonder betaalmethode, voor de periode die in je account wordt vermeld. Premium heft de quota van het gratis abonnement op; algemene accountlimieten blijven gelden, ook tijdens de proefperiode. Betaalde abonnementen zijn maandelijks of jaarlijks en worden automatisch verlengd tenzij ze vooraf worden opgezegd. Je kunt via Instellingen opzeggen aan het einde van de lopende periode. De operator kan verlengingen of abonnementen ook beëindigen als de service wordt gewijzigd of gesloten. Eindigt de service vóór een betaalde periode, dan geldt de terugbetaling die het consumentenrecht vereist.",
+      "s4Body": "Gesprekken met de AI-docent worden opgeslagen in de database voor leercontinuïteit. AI-chat- en spraakfuncties worden verwerkt door de AI- en spraakaanbieders die door de beheerder zijn geconfigureerd, en uw inhoud is onderworpen aan hun beleid. De AI kan onjuiste antwoorden geven - pas altijd uw eigen oordeel toe. De auteurs van het project zijn niet verantwoordelijk voor inhoud die door onderliggende taalmodellen wordt gegenereerd. De inhoud die door de AI-docent wordt gegenereerd (oefeningen, correcties, uitleg en ander materiaal) behoort toe aan u voor persoonlijk gebruik. Het project claimt geen eigendom over uw gesprekken of de inhoud die daaruit wordt gegenereerd.",
+      "s5Title": "5. Beheer en Kosten",
+      "s5Body": "Capi Languages is gratis, open-source software onder AGPL-3.0. Elke installatie wordt onafhankelijk beheerd: de beheerder bepaalt de infrastructuur, configuratie, AI- en spraakaanbieders, gegevensopslag en eventuele toegangsbeperkingen. Het draaien van een installatie kan kosten met zich meebrengen voor infrastructuur en externe aanbieders, waarvoor de beheerder verantwoordelijk is. Accounts, quota's of toegangsregels op een installatie worden bepaald door de beheerder ervan, niet door de projectauteurs.",
+      "s6Title": "6. Geen Betaalde Dienst Door Het Project",
+      "s6Body": "Het Capi Languages-project verkoopt geen abonnementen, betaalde pakketten of proefversies, en verwerkt geen betalingen. Als een beheerder betaalde toegang tot zijn eigen installatie aanbiedt, is dat een overeenkomst tussen de gebruiker en die beheerder; de projectauteurs zijn daar geen partij bij en ontvangen geen betaling.",
       "s7Title": "7. Beschikbaarheid",
-      "s7Body": "De gehoste service wordt zonder garanties voor continuïteit of beschikbaarheid aangeboden. De operator kan deze op elk moment om technische, financiële of andere redenen wijzigen, opschorten of sluiten. Geplande sluitingen worden waar redelijk mogelijk via de applicatie of e-mail aangekondigd. Daarna kunnen accounts en operationele gegevens zonder herstel worden verwijderd. Capi Languages biedt geen back-upservice of automatische exporttool.",
+      "s7Body": "Elke installatie wordt geleverd zonder garanties voor continuïteit of beschikbaarheid. De beheerder kan deze op elk moment wijzigen, opschorten of sluiten om technische, financiële of andere redenen, met een redelijke kennisgeving indien mogelijk. Na sluiting kunnen accounts en operationele gegevens worden verwijderd zonder herstel. Het project biedt geen back-upservice of geautomatiseerde exporttool voor een installatie.",
       "s8Title": "8. Beperking van aansprakelijkheid",
-      "s8Body": "Capi Languages en zijn bijdragers zijn niet aansprakelijk voor directe, indirecte, incidentele of gevolgschade die voortvloeit uit je gebruik van of onvermogen om deze service te gebruiken. Je vrijwaart Capi Languages en zijn bijdragers van alle aanspraken, schade of kosten van derden die voortvloeien uit jouw gebruik van de dienst in strijd met deze voorwaarden.",
+      "s8Body": "Capi Languages en haar bijdragers zijn niet aansprakelijk voor directe, indirecte, incidentele of gevolgschade die voortvloeit uit uw gebruik van, of onvermogen om te gebruiken, deze software. Voor zover maximaal toegestaan door de toepasselijke wetgeving, zal de totale aansprakelijkheid niet meer bedragen dan het bedrag dat u in de drie maanden voorafgaand aan de claim aan de beheerder van de installatie heeft betaald, indien van toepassing. U stemt ermee in Capi Languages en haar bijdragers te vrijwaren van claims, schade of kosten van derden die voortvloeien uit uw gebruik van de software in strijd met deze voorwaarden.",
       "s9Title": "9. Toepasselijk recht",
-      "s9Body": "Deze voorwaarden worden beheerst door het recht van Spanje. Eventuele geschillen die voortvloeien uit deze voorwaarden zijn onderworpen aan de exclusieve jurisdictie van de rechtbanken van Spanje.",
+      "s9Body": "Deze voorwaarden worden beheerst door de wetten die van toepassing zijn in de jurisdictie van de beheerder van de installatie. Geschillen die voortvloeien uit deze voorwaarden vallen onder de exclusieve jurisdictie van de rechtbanken van die jurisdictie, tenzij dwingend consumentenrecht in uw woonland anders bepaalt.",
       "s10Title": "10. Wijzigingen in deze voorwaarden",
       "s10Body": "Deze voorwaarden kunnen op elk moment worden bijgewerkt. Belangrijke wijzigingen worden waar passend via de interface of e-mail gemeld. Voortgezet gebruik geldt als aanvaarding van de herziene voorwaarden.",
       "s11Title": "11. Scheidbaarheid",
@@ -805,14 +779,14 @@
       "linkPrivacy": "Privacybeleid",
       "linkBack": "Terug naar registratie",
       "linkBackSettings": "Terug naar instellingen",
-      "linkContact": "Gebruik voor vragen het formulier op capi-languages.app zolang dit beschikbaar is, of het contactkanaal in de GitHub-repository van Capi Languages."
+      "linkContact": "Voor vragen over deze voorwaarden, gebruik het contactkanaal dat is gepubliceerd in de Capi Languages GitHub-repository (github.com/frederico-kluser/capi-languages)."
     },
     "privacy": {
       "pageTitle": "Privacybeleid",
       "seoDescription": "Lees hoe Capi Languages omgaat met persoonsgegevens, browseropslag en anonieme statistieken en hoe je je privacyrechten kunt uitoefenen.",
       "updated": "Laatst bijgewerkt: 10 oktober 2026",
       "s1Title": "1. Overzicht",
-      "s1Body": "Capi Languages is beschikbaar als zelf gehoste applicatie en als gehoste service. Voor zelf gehoste implementaties worden alle gegevens uitsluitend opgeslagen op de server van de operator en hebben de auteurs van het Capi Languages-project er geen toegang toe.",
+      "s1Body": "Capi Languages is zelf gehoste, open-source software. De gegevens van een installatie worden opgeslagen op de infrastructuur van die installatie en beheerd door de beheerder ervan; de auteurs van het Capi Languages-project hebben er geen toegang toe en beheren geen gedeelde service. Dit beleid beschrijft wat de software opslaat en hoe de beheerder ermee om moet gaan.",
       "s2Title": "2. Gegevens die we verzamelen",
       "s2Intro": "Capi Languages is niet gericht op kinderen onder de 16 jaar. Wanneer je een account aanmaakt en Capi Languages gebruikt, worden de volgende gegevens opgeslagen:",
       "s2i1": "Gebruikersnaam, weergavenaam en e-mailadres.",
@@ -822,7 +796,7 @@
       "s2i5": "Chat- en gespreksgeschiedenis met de AI-tutor.",
       "s2i6": "Flashcard-decks, studievoortgang en spaced-repetition-gegevens.",
       "s2i7": "Beoordelingsresultaten en curriculumvoortgang.",
-      "s2i8": "Abonnementsstatus, plantype en Stripe-klantidentificator (voor abonnees van de betaalde service).",
+      "s2i8": "Toegangsstatus of accountlimieten gedefinieerd door de beheerder (de software slaat geen betalingskaartgegevens op).",
       "s2i9": "Wereldwijde accountherinneringen en voorkeuren die de AI-tutor tijdens gesprekken leert of die je handmatig toevoegt om interacties in al je leertalen te personaliseren.",
       "s2i10": "Functieverzoeken, bugmeldingen, opmerkingen en stemmen die je indient via het feedbackbord. Alleen je gebruikersnaam wordt openbaar getoond; alle gebruikers kunnen gepubliceerde suggesties en meldingen bekijken.",
       "s3Title": "3. Hoe we je gegevens gebruiken",
@@ -835,15 +809,15 @@
       "s3i6": "Weergeven en beheren van functieverzoeken en bugmeldingen van de community.",
       "s3Footer": "Je gegevens worden nooit verkocht, verhuurd of gedeeld met marketingdiensten van derden.",
       "s4Title": "4. Externe AI-diensten",
-      "s4Body": "In de gehoste service worden AI-chat, spraaksynthese (TTS) en spraaktranscriptie (STT) aangeboden via de API van OpenAI. Je gespreksinhoud en audio worden naar OpenAI gestuurd voor verwerking, conform het privacybeleid van OpenAI (openai.com/privacy). Betalingsverwerking wordt uitgevoerd door Stripe, Inc. (VS); Stripe verwerkt betalingsgegevens rechtstreeks en wij slaan geen betaalkaartnummers op onze servers op — je transactiegegevens vallen onder het privacybeleid van Stripe (stripe.com/privacy). Voor zelf gehoste implementaties kiest de operator de AI-provider; standaard wordt een lokale Ollama-instantie gebruikt en verlaat er geen data de server.",
+      "s4Body": "AI-chat, spraaksynthese (TTS) en spraaktranscriptie (STT) worden verwerkt door de AI- en spraakaanbieders die door de beheerder zijn geconfigureerd; uw gespreksinhoud en audio worden naar die aanbieders verzonden onder hun privacybeleid. De software verwerkt geen betalingen; eventuele betalingen die door een beheerder worden aangeboden, worden buiten de software door die beheerder afgehandeld.",
       "s5Title": "5. Cookies, lokale opslag en statistische analyse",
-      "s5Body": "Capi Languages gebruikt technische cookies en voorkeurscookies: refresh_token (httpOnly, standaard 30 dagen) om je sessie te behouden, en NEXT_LOCALE en LOCALE_DETECTED (maximaal één jaar) om de interfacetaal te onthouden en te beheren. Lokale browseropslag bewaart ook interface- en stemvoorkeuren en de status van meldingen en rondleidingen; sessieopslag zorgt voor tijdelijke continuïteit van functies. Lokale waarden blijven bewaard totdat de applicatie of jij ze verwijdert; sessiewaarden worden na gebruik of bij het sluiten van het tabblad verwijderd. In de gehoste service gebruiken we Umami, een open-source analysetool die we zelf op dezelfde infrastructuur als Capi Languages hosten, voor anonieme, geaggregeerde statistieken over het gebruik en de werking van de service en om de leerervaring te verbeteren. Deze analyse gebruikt technische gebruiksgegevens, gebruikt geen cookies, is niet aan accounts gekoppeld en dient niet om individuele profielen te maken of voor reclame. Analysegegevens worden niet verkocht, overgedragen of gedeeld met derden. Umami-statistieken worden niet automatisch verwijderd en blijven bewaard totdat ze handmatig worden verwijderd. Bij zelf gehoste installaties is de beheerder van de instantie verantwoordelijk voor de analyseconfiguratie. De cookiemelding is informatief; sluiten slaat alleen op dat de melding is gesloten.",
+      "s5Body": "Capi Languages gebruikt technische en voorkeurscookies: refresh_token (httpOnly, standaard 30 dagen) om uw sessie te behouden, en NEXT_LOCALE en LOCALE_DETECTED (tot een jaar) om de interface-taal te onthouden en te beheren. Het gebruikt ook browser local storage voor interface- en spraakvoorkeuren en de status van meldingen en handleidingen, evenals session storage voor tijdelijke continuïteit van functies. Lokale waarden blijven bestaan totdat de applicatie of u ze verwijdert; sessiewaarden worden verwijderd wanneer ze worden gebruikt of wanneer het tabblad wordt gesloten. Analytics is optioneel en wordt geconfigureerd door de beheerder. Wanneer ingeschakeld (bijvoorbeeld een zelf gehoste Umami-instantie), gebruikt het anonieme, geaggregeerde gebruiksgegevens, gebruikt het geen cookies, is het niet gekoppeld aan accounts en wordt het niet gebruikt voor advertenties of individuele profielen. De projectauteurs ontvangen geen analytics van installaties; bij zelf gehoste installaties is de configuratie van analytics de verantwoordelijkheid van de beheerder van de instantie. De cookieverklaring is informatief; het sluiten ervan registreert alleen dat deze is gesloten.",
       "s6Title": "6. Jouw rechten (AVG)",
-      "s6Body": "In de Europese Economische Ruimte heb je AVG-rechten op inzage, correctie, verwijdering, bezwaar en overdraagbaarheid. Je kunt je account verwijderen via Instellingen. Andere verzoeken worden handmatig afgehandeld via het contact in sectie 8; Capi Languages biedt geen automatische exporttool. Gegevens worden verwerkt om de service te leveren (Art. 6(1)(b) AVG). OpenAI en Stripe kunnen gegevens in de VS verwerken onder de toepasselijke waarborgen voor internationale doorgiften. Je kunt een klacht indienen bij de bevoegde toezichthouder.",
+      "s6Body": "Als u zich in de Europese Economische Ruimte bevindt, heeft u de GDPR-rechten op toegang, correctie, verwijdering, bezwaar en gegevensportabiliteit. U kunt uw account rechtstreeks verwijderen via Instellingen. Andere verzoeken worden handmatig afgehandeld door de beheerder van de installatie via het contact in sectie 8; de software biedt geen geautomatiseerde exporttool. De beheerder verwerkt gegevens om de service te leveren (Art. 6(1)(b) AVG). Externe aanbieders die door de beheerder zijn geconfigureerd, kunnen gegevens buiten de EER verwerken onder de waarborgen die van toepassing zijn op internationale overdrachten. U kunt een klacht indienen bij uw lokale toezichthoudende autoriteit.",
       "s7Title": "7. Bewaring en verwijdering van gegevens",
-      "s7Body": "Operationele gegevens worden bewaard zolang je account bestaat en de gehoste service actief is. Je kunt herinneringen, talen of je volledige account via Instellingen verwijderen. Bij sluiting kan de operator na een redelijk mogelijke kennisgeving alle accounts en gegevens verwijderen. Verwijdering is onomkeerbaar. Na verwijdering van de systemen en kopieën onder beheer van de operator bewaart Capi Languages geen persoonsgegevens. Stripe kan betalings- en transactiegegevens bewaren volgens het eigen beleid en wettelijke verplichtingen.",
+      "s7Body": "Operationele gegevens worden bewaard zolang uw account bestaat of de installatie actief blijft. U kunt herinneringen, talen of uw volledige account verwijderen via Instellingen. De beheerder kan ook alle accounts en hun gegevens verwijderen bij het sluiten van de service, na een redelijke kennisgeving indien mogelijk. Verwijdering kan niet ongedaan worden gemaakt. De projectauteurs bewaren geen persoonsgegevens van installaties.",
       "s8Title": "8. Contact",
-      "s8Body": "Gebruik voor privacyvragen over de gehoste service het formulier op capi-languages.app zolang dit beschikbaar is. Gebruik na sluiting het contactkanaal in de GitHub-repository van Capi Languages en plaats geen persoonsgegevens in openbare issues. Neem bij zelfhosting contact op met de beheerder van die instantie.",
+      "s8Body": "Voor privacyvragen over een installatie, neem contact op met de beheerder ervan. Het contactkanaal van het project is gepubliceerd in de Capi Languages GitHub-repository; plaats geen persoonlijke gegevens in openbare problemen.",
       "s9Title": "9. Scheidbaarheid",
       "s9Body": "Indien een bepaling van dit beleid ongeldig of niet-afdwingbaar wordt verklaard, wordt die bepaling in de minimaal noodzakelijke mate beperkt en blijven de overige bepalingen van kracht.",
       "linkTerms": "Gebruiksvoorwaarden",
@@ -2048,7 +2022,7 @@
     "planYearlyStandard": "Jaarlijks · €{price}/jaar →",
     "checkoutError": "Betaling kon niet worden gestart. Probeer opnieuw.",
     "pricingTitle": "Plannen en prijzen",
-    "pricingContext": "Deze plannen gelden voor deze installatie. Zelf hosten vereist geen Capi Cloud-abonnement; de beheerder stelt toegang en limieten in.",
+    "pricingContext": "Deze plannen worden gedefinieerd door de beheerder van deze installatie. Capi Languages zelf is gratis, open-source software onder AGPL-3.0; het project verkoopt geen abonnementen.",
     "pricingDesc": "Extra proefperiode bij afsluiten: {days} dagen · betaalkaart vereist · daarna geldt de prijs van het plan",
     "pricingDescTrialUsed": "Maandelijks of jaarlijks betaald abonnement vanaf afsluiten. Altijd opzegbaar.",
     "planMonthlyName": "Maandelijks",

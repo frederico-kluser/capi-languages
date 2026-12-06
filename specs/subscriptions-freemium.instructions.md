@@ -580,7 +580,7 @@ starting another provider synchronization.
 
 Landing pricing exists only when Stripe is enabled and the visitor is not known to be subscribed.
 Its heading is deployment-neutral and its context identifies prices as belonging to the current
-installation. Self-hosting does not require an official Capi Cloud subscription; the operator
+installation. Self-hosting does not require a subscription sold by the project; the operator
 configures access and limits. Stripe being enabled must not label an arbitrary installation as Cloud.
 The anonymous free-signup notes describe initial no-card Premium access when the public
 `freemium_trial_enabled` flag is true, followed by limited free access unless the learner subscribes.

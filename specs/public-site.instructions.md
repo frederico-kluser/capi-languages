@@ -39,19 +39,20 @@ centered, wrapping rows. Each non-interactive label shows a decorative flag and 
 active interface locale and translated names. The heading reuses `onboarding.subtitle`.
 This list renders on the server independently of avatar readiness.
 
-## Cloud and self-hosting
+## Self-hosting
 
-A short hero line links to `#modalities`, whose two cards precede pricing:
+Capi Languages is presented as self-hosted, open-source software: there is no hosted "Cloud"
+offering, no managed-service card and no link to a service operated by the project.
 
-- Capi Cloud describes managed hosting, updates and AI/voice within plan limits. Its link goes
-  explicitly to `https://capi-languages.app/login`, independently of the current instance's registration
-  or session state.
-- Self-hosting identifies AGPL-3.0 software, operator-owned maintenance, and infrastructure/provider
-  costs. Its installation link goes to the repository's `#quick-start`.
+- The landing states that the software is AGPL-3.0 and runs on the operator's server.
+- The installation entry point is the repository's `#quick-start` guide.
+- The FAQ describes the project as free software whose operator controls providers, storage,
+  access limits and costs; it does not promise paid plans, trials or a managed service.
+- A billing/pricing UI appears only when the installation operator configures billing; the project
+  does not sell subscriptions.
 
-The comparison distinguishes the current installation's main action from the official Cloud link and
-states that accounts and progress are installation-specific. Stripe availability is not evidence that
-an installation is the official Cloud service. The cards render without reveal gating.
+Cards render without reveal gating, and the current installation's registration/session state does
+not change the self-hosting explanation.
 
 ## Entry actions and configuration
 
@@ -100,10 +101,9 @@ never raw server error details.
 ## Static project overview
 
 `docs/index.html` is a separate English project site, not another application route. It presents a
-general overview, feature cards, deployment comparison, and open-source/licensing section. It shares
-the landing's Cloud/self-hosted terminology, learning journey, and operational distinctions without
-duplicating dynamic prices or trial durations. Its CTAs lead to Capi Cloud and the repository
-installation guide.
+general overview, feature cards, a self-hosting explanation, and open-source/licensing section. It
+shares the landing's self-hosted terminology and learning journey without duplicating dynamic prices
+or trial durations. Its CTAs lead to the repository installation guide and source code.
 
 Its hero follows the landing's two-column desktop layout and stacked mobile order, with the same
 six fixed greetings. Capi uses the static `assets/logo.png` image, without animation or readiness

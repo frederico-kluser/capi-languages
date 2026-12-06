@@ -398,19 +398,20 @@ describe('Landing Home', () => {
     expect(screen.getAllByText('ctaRegisterTrialUsed')).toHaveLength(3)
   })
 
-  it('keeps Cloud access distinct from closed registration on the current instance', async () => {
+  it('does not advertise a hosted service when registration is closed', async () => {
     config.allow_registration = false
     const { container } = render(await Home())
 
-    const modes = screen.getByRole('region', { name: 'modes.title' })
-    expect(within(modes).getByText('modes.accounts')).toBeInTheDocument()
+    expect(screen.queryByText('modes.title')).toBeNull()
     expect(screen.queryByText('pricingTitle')).toBeNull()
     expect(
-      within(modes).getByRole('link', { name: 'modes.cloud.cta' })
-    ).toHaveAttribute('href', 'https://capi-languages.app/login')
+      container.querySelector(
+        'a[href="https://github.com/frederico-kluser/capi-languages"]'
+      )
+    ).not.toBeNull()
     expect(
-      within(modes).getByRole('link', { name: 'modes.selfHosted.cta' })
-    ).toHaveAttribute('href', 'https://github.com/frederico-kluser/capi-languages#quick-start')
+      container.querySelector('a[href="https://capi-languages.app/login"]')
+    ).toBeNull()
     expect(container.querySelector('a[href^="/register"]')).toBeNull()
   })
 

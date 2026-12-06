@@ -272,37 +272,11 @@
     "language": "Jezik objašnjenja: {language}"
   },
   "landing": {
-    "freeTrialNote": "Početni Premium pristup pri registraciji, bez kartice. Nakon toga besplatno uz ograničenja ako se ne pretplatiš.",
-    "modes": {
-      "intro": "Dostupno u oblaku bez instalacije ili na vlastitom poslužitelju.",
-      "compare": "Usporedi mogućnosti",
-      "accounts": "Svaka instalacija ima vlastite račune i napredak. Glavni gumb otvara ovu instalaciju; poveznica Capi Cloud otvara službenu uslugu.",
-      "title": "Dva načina korištenja FreeLinga",
-      "cloud": {
-        "title": "Cloud · Mi upravljamo",
-        "description": "Uči u pregledniku uz uslugu kojom upravlja Capi Languages.",
-        "setup": "Hosting, održavanje i ažuriranja su uključeni.",
-        "access": "AI i glasovne značajke uključeni su unutar ograničenja tvog plana.",
-        "cost": "Počni besplatno i odaberi Premium za više vježbanja.",
-        "cta": "Otvori Capi Cloud"
-      },
-      "selfHosted": {
-        "title": "Vlastiti poslužitelj · Ti upravljaš",
-        "description": "Instaliraj Capi Languages na vlastitoj infrastrukturi i odaberi pružatelje AI i glasovnih usluga.",
-        "setup": "Kontroliraj instalaciju, konfiguraciju i pohranu podataka.",
-        "access": "Slobodan i besplatan softver pod licencijom AGPL-3.0.",
-        "cost": "Ti pokrivaš infrastrukturu, održavanje i eventualne troškove pružatelja usluga.",
-        "cta": "Vodič za instalaciju"
-      }
-    },
+    "freeTrialNote": "Ova instalacija može ponuditi početni pristup bez kartice; provjerite njezine uvjete.",
     "faq": {
-      "modes": {
-        "question": "Koja je razlika između oblaka i vlastitog poslužitelja?",
-        "answer": "Capi Cloud je upravljana usluga na capi-languages.app: izradi račun i uči bez upravljanja poslužiteljem. Na vlastitom poslužitelju instaliraš i održavaš Capi Languages na svojoj infrastrukturi te konfiguriraš AI i glasovne usluge. Dostupne mogućnosti ovise o konfiguraciji."
-      },
       "free": {
-        "question": "Mogu li početi besplatno? Trebam li karticu?",
-        "answer": "Registracija ne zahtijeva karticu. Ako instalacija nudi početni Premium pristup, on počinje registracijom; nakon toga nastavljaš besplatno uz ograničenja ako se ne pretplatiš. Plaćena pretplata počinje kupnjom, osim ako plan izričito nudi dodatne probne dane. To probno razdoblje odvojeno je od početnog razdoblja i zahtijeva način plaćanja."
+        "question": "Košta li Capi Languages nešto? Trebam li karticu?",
+        "answer": "Ne. Softver je besplatan i otvorenog koda pod licencom AGPL-3.0 i projekt ne zahtijeva nikakvo plaćanje. Pokretanje instalacije može generirati troškove za infrastrukturu i pružatelje usluga umjetne inteligencije ili glasa; te troškove plaća osoba ili organizacija koja upravlja njome."
       },
       "hosting": {
         "question": "Što trebam za vlastiti hosting FreeLinga?",
@@ -310,7 +284,7 @@
       },
       "data": {
         "question": "Gdje se moji podaci pohranjuju i obrađuju?",
-        "answer": "U Cloudu tim Capi Languages upravlja pohranom i šalje AI i glasovne sadržaje pružateljima usluge na obradu. Na vlastitom poslužitelju kontroliraš pohranu i pružatelje: vanjske AI ili glasovne usluge primaju odgovarajući sadržaj. Vlastiti hosting ne znači automatski da je sva obrada lokalna."
+        "answer": "Operator instalacije pohranjuje podatke i bira pružatelje usluga. Sadržaj umjetne inteligencije i glasa šalje se vanjskim pružateljima usluga konfiguriranima za tu instalaciju, u skladu s njihovim pravilima. Samostalno hostiranje ne znači automatski da je sva obrada lokalna."
       },
       "languages": {
         "question": "Koje jezike mogu učiti?",
@@ -332,7 +306,7 @@
     "hero": "Uči uz plan. Primijeni naučeno s Linguom.",
     "heroSub": "Put do učenja jezika: lekcije na tvojoj razini, vježbe i igre za utvrđivanje znanja te glasovni razgovori s tvojim AI partnerom za učenje.",
     "startFree": "Počni učiti besplatno",
-    "freeNote": "Bez platne kartice. Besplatan pristup ima ograničenja korištenja; možeš ga proširiti uz Premium.",
+    "freeNote": "Stvaranje računa na ovoj instalaciji ne zahtijeva karticu.",
     "seoTitle": "Capi Languages: uči jezike uz plan i Lingua",
     "seoDescription": "Uči jezike od A1 do C2 uz osobni plan, vježbe i igre. Primijeni naučeno u razgovorima s Linguom, svojim AI tutorom.",
     "journey": {
@@ -349,7 +323,7 @@
     },
     "signIn": "Prijavi se",
     "dashboard": "Nastavi",
-    "footer": "Otvoreni kod · Besplatno samostalno hostanje ili pretplata na hostiranu uslugu",
+    "footer": "Otvoreni kod · Samostalno hostiranje besplatno pod AGPL-3.0",
     "navFeatures": "Kako funkcionira",
     "navReviews": "Recenzije",
     "navPricing": "Cijene",
@@ -774,10 +748,10 @@
   "legal": {
     "terms": {
       "pageTitle": "Uvjeti korištenja",
-      "seoDescription": "Pročitaj uvjete FreeLinga o računima, dopuštenoj upotrebi, besplatnom pristupu i pretplatama na platformu za učenje jezika.",
+      "seoDescription": "Pročitajte uvjete korištenja Capi Languages za račune, prihvatljivu upotrebu i odgovornosti prilikom pokretanja samostalno hostiranog softvera.",
       "updated": "Posljednje ažuriranje: kolovoz 2026.",
       "s1Title": "1. O FreeLingu",
-      "s1Body": "Capi Languages je platforma otvorenog koda za učenje jezika uz AI, dostupna na dva načina: (1) samostalnim hostanjem, kada je besplatno pokrećeš na vlastitoj infrastrukturi, i (2) kao hostirana usluga kojom upravlja tim Capi Languages, s besplatnim i plaćenim planovima. Korištenjem usluge na bilo koji od tih načina prihvaćaš ove Uvjete korištenja.",
+      "s1Body": "Capi Languages je platforma za učenje jezika otvorenog koda, pokretana umjetnom inteligencijom, distribuirana pod licencom AGPL-3.0. To je softver koji se samostalno hostira: tko god instalira i upravlja instancom (operator) odgovoran je za nju i za njezine korisnike. Korištenjem instalacije prihvaćate ove Uvjete pružanja usluge.",
       "s2Title": "2. Dopuštena upotreba",
       "s2Intro": "Capi Languages smiješ koristiti isključivo za osobno učenje jezika. Obvezuješ se da nećeš:",
       "s2i1": "Pokušati neovlašteno pristupiti bilo kojem dijelu sustava.",
@@ -785,19 +759,19 @@
       "s2i3": "Dijeliti podatke za prijavu s trećim stranama.",
       "s2i4": "Koristiti automatizirane skripte ili botove za zloupotrebu funkcija AI učitelja.",
       "s3Title": "3. Korisnički računi",
-      "s3Body": "Moraš imati najmanje 16 godina da bi stvorio račun i koristio Capi Languages. Registracijom potvrđuješ da ispunjavaš taj dobni uvjet. Ako saznamo da račun pripada osobi mlađoj od 16 godina, izbrisat ćemo ga i sve povezane podatke bez prethodne obavijesti. Odgovoran si za čuvanje svojih pristupnih podataka i sve aktivnosti na računu. Upravitelj instance – ti pri samostalnom hostanju ili tim Capi Languages za hostiranu uslugu – može privremeno ili trajno zatvoriti račune koji krše ove uvjete.",
+      "s3Body": "Morate imati najmanje 16 godina da biste stvorili račun i koristili Capi Languages. Registracijom potvrđujete da ispunjavate ovaj dobni uvjet. Ako postanemo svjesni da račun pripada osobi mlađoj od 16 godina, izbrisat ćemo ga i sve povezane podatke bez najave. Vi ste odgovorni za održavanje povjerljivosti svojih vjerodajnica i za svu aktivnost pod vašim računom. Operator instance može suspendirati ili ukinuti račune koji krše ove uvjete.",
       "s4Title": "4. Sadržaj i interakcije s AI-jem",
-      "s4Body": "Razgovori s AI učiteljem pohranjuju se u bazu podataka radi kontinuiteta učenja. U hostiranoj usluzi AI chat i glasovne funkcije obrađuju se putem OpenAI API-ja, a tvoj sadržaj podliježe pravilima korištenja OpenAI-ja. AI može dati netočne odgovore – uvijek prosuđuj sam. Capi Languages ne odgovara za sadržaj koji stvaraju temeljni jezični modeli. Sadržaj koji stvara AI učitelj (vježbe, ispravci, objašnjenja i drugi materijali) pripada tebi za osobnu upotrebu. Capi Languages ne polaže pravo vlasništva nad tvojim razgovorima ni sadržajem nastalim iz njih.",
-      "s5Title": "5. Načini pružanja usluge",
-      "s5Body": "Samostalno hostane instalacije besplatne su i upravitelj ima potpunu kontrolu nad svojim podacima i infrastrukturom. Hostirana usluga tima Capi Languages nudi besplatan plan s ograničenjima upotrebe i plaćene mjesečne ili godišnje pretplate za Premium pristup. Besplatan plan ima dnevne kvote za lekcije i AI chat te tjedne za vježbe slušanja, čitanja i glasovne razgovore. Kada je ponuđena, početna probna upotreba omogućuje Premium pristup bez načina plaćanja tijekom razdoblja navedenog na tvojem računu. Plaćene pretplate i probna upotreba uklanjaju kvote besplatnog plana, ali opća ograničenja računa, uključujući ona za upotrebu umjetne inteligencije i glasovne razgovore, i dalje vrijede. U hostiranoj usluzi tvoji se podaci čuvaju na poslužiteljima kojima upravlja tim Capi Languages. Trenutačna ograničenja svojeg računa možeš vidjeti na nadzornoj ploči.",
-      "s6Title": "6. Pretplata i naplata",
-      "s6Body": "Besplatan plan pruža ograničen pristup AI funkcijama i, kada je ponuđena, početnu probnu upotrebu Premiuma za nove korisnike bez načina plaćanja, tijekom razdoblja navedenog na tvojem računu. Premium uklanja kvote besplatnog plana; opća ograničenja računa i dalje vrijede, uključujući tijekom probne upotrebe. Plaćene pretplate dostupne su mjesečno ili godišnje i automatski se obnavljaju ako ih prethodno ne otkažeš. Pretplatu možeš otkazati u bilo kojem trenutku u Postavkama; otkazivanje stupa na snagu krajem tekućeg razdoblja. Upravitelj također može otkazati obnove ili pretplate ako se usluga promijeni ili zatvori. Ako usluga prestane prije isteka plaćenog razdoblja, primjenjuje se povrat koji zahtijeva zakon o zaštiti potrošača. Pravo na odustajanje i važeće cijene prikazuju se i obrađuju u skladu s važećim zakonom.",
+      "s4Body": "Razgovori s AI tutorom pohranjuju se u bazu podataka radi kontinuiteta učenja. AI chat i glasovne značajke obrađuju se od strane AI i glasovnih pružatelja usluga konfiguriranih od strane operatora, a vaš sadržaj podliježe njihovim pravilima. AI može generirati netočne odgovore — uvijek primjenjujte vlastiti sud. Autori projekta nisu odgovorni za sadržaj generiran temeljnim jezičnim modelima. Sadržaj generiran od strane AI tutora (vježbe, ispravci, objašnjenja i drugi materijali) pripada vama za vašu osobnu upotrebu. Projekt ne polaže pravo na vlasništvo nad vašim razgovorima ili sadržajem generiranim iz njih.",
+      "s5Title": "5. Rad i troškovi",
+      "s5Body": "Capi Languages je besplatan softver otvorenog koda pod licencom AGPL-3.0. Svaka se instalacija pokreće neovisno: njezin operator kontrolira infrastrukturu, konfiguraciju, AI i glasovne pružatelje usluga, pohranu podataka i sva ograničenja pristupa. Pokretanje instalacije može generirati troškove za infrastrukturu i vanjske pružatelje usluga, koji su odgovornost operatora. Račune, kvote ili pravila pristupa na instalaciji definira njezin operator, a ne autori projekta.",
+      "s6Title": "6. Nema plaćene usluge od strane projekta",
+      "s6Body": "Projekt Capi Languages ne prodaje pretplate, plaćene planove ili probna razdoblja i ne obrađuje plaćanja. Ako operator nudi plaćeni pristup svojoj vlastitoj instalaciji, to je sporazum između korisnika i tog operatora; autori projekta nisu stranka u tome i ne primaju nikakvu naknadu.",
       "s7Title": "7. Dostupnost",
-      "s7Body": "Hostirana usluga pruža se bez jamstva neprekidnog rada ili dostupnosti. Upravitelj je može promijeniti, privremeno obustaviti ili zatvoriti u bilo kojem trenutku zbog tehničkih, financijskih ili drugih razloga. Planirana zatvaranja objavit će se u aplikaciji ili e-poštom kada je to razumno moguće. Nakon objavljenog datuma računi i operativni podaci mogu se nepovratno izbrisati. Capi Languages ne pruža uslugu sigurnosnog kopiranja ni automatizirani alat za izvoz.",
+      "s7Body": "Svaka instalacija pruža se bez jamstava kontinuiteta ili dostupnosti. Njezin operator je može promijeniti, suspendirati ili zatvoriti u bilo kojem trenutku iz tehničkih, financijskih ili drugih razloga, uz moguću razumnu najavu. Nakon zatvaranja, računi i operativni podaci mogu biti izbrisani bez mogućnosti oporavka. Projekt ne pruža uslugu sigurnosnog kopiranja niti alat za automatski izvoz za instalaciju.",
       "s8Title": "8. Ograničenje odgovornosti",
-      "s8Body": "Capi Languages i njegovi suradnici ne odgovaraju za izravnu, neizravnu, slučajnu ili posljedičnu štetu nastalu korištenjem ove usluge ili nemogućnošću njezina korištenja. U najvećoj mjeri dopuštenoj mjerodavnim pravom, ukupna odgovornost ne može biti veća od iznosa koji si platio tijekom tri mjeseca prije podnošenja zahtjeva. Obvezuješ se obeštetiti Capi Languages i njegove suradnike te ih zaštititi od zahtjeva trećih osoba, štete ili troškova proizašlih iz tvojeg korištenja usluge protivno ovim uvjetima.",
+      "s8Body": "Capi Languages i njegovi suradnici nisu odgovorni za bilo kakvu izravnu, neizravnu, slučajnu ili posljedičnu štetu koja proizlazi iz vaše upotrebe ili nemogućnosti korištenja ovog softvera. U najvećoj mogućoj mjeri dopuštenoj primjenjivim zakonom, ukupna odgovornost neće premašiti iznos koji ste platili operatoru instalacije u tri mjeseca prije potraživanja, ako postoji. Slažete se da ćete obeštetiti i osloboditi Capi Languages i njegove suradnike od bilo kakvih potraživanja trećih strana, šteta ili troškova koji proizlaze iz vaše upotrebe softvera na način koji krši ove uvjete.",
       "s9Title": "9. Mjerodavno pravo",
-      "s9Body": "Na ove uvjete primjenjuju se zakoni Španjolske. Za sporove proizašle iz ovih uvjeta isključivo su nadležni sudovi u Španjolskoj, osim ako obvezni propisi o zaštiti potrošača u tvojoj državi prebivališta određuju drukčije.",
+      "s9Body": "Ovi uvjeti regulirani su zakonima primjenjivim u jurisdikciji operatora instalacije. Svi sporovi koji proizlaze iz ovih uvjeta podliježu isključivoj nadležnosti sudova te jurisdikcije, osim ako obvezno pravo zaštite potrošača u vašoj zemlji prebivališta ne predviđa drugačije.",
       "s10Title": "10. Izmjene uvjeta",
       "s10Body": "Ovi se uvjeti mogu ažurirati u bilo kojem trenutku. O važnim izmjenama po potrebi ćemo obavijestiti putem sučelja usluge ili e-poštom. Nastavkom korištenja nakon izmjene prihvaćaš izmijenjene uvjete.",
       "s11Title": "11. Djelomična ništetnost",
@@ -805,14 +779,14 @@
       "linkPrivacy": "Pravila privatnosti",
       "linkBack": "Natrag na registraciju",
       "linkBackSettings": "Natrag na Postavke",
-      "linkContact": "Za pitanja o ovim uvjetima upotrijebi kontaktni obrazac na capi-languages.app dok je dostupan ili kontaktni kanal naveden u Capi Languagesvu repozitoriju na GitHubu."
+      "linkContact": "Za pitanja o ovim uvjetima, koristite kontakt kanal objavljen u GitHub repozitoriju Capi Languages (github.com/frederico-kluser/capi-languages)."
     },
     "privacy": {
       "pageTitle": "Pravila privatnosti",
       "seoDescription": "Saznaj kako Capi Languages obrađuje osobne podatke, pohranu preglednika i anonimnu statistiku te kako ostvariti svoja prava na privatnost.",
       "updated": "Posljednje ažuriranje: 10. listopada 2026.",
       "s1Title": "1. Pregled",
-      "s1Body": "Capi Languages je dostupan kao aplikacija za samostalno hostanje i kao hostirana usluga. Pri samostalnom hostanju svi se podaci pohranjuju isključivo na poslužitelju upravitelja i autori projekta Capi Languages nemaju pristup njima. Za hostiranu uslugu tim Capi Languages voditelj je obrade podataka; ova pravila objašnjavaju kako se tvoji osobni podaci prikupljaju, koriste i štite.",
+      "s1Body": "Capi Languages je samostalno hostiran softver otvorenog koda. Podaci instalacije pohranjuju se na infrastrukturi te instalacije i kontrolira ih njezin operator; autori projekta Capi Languages nemaju pristup njima i ne upravljaju zajedničkom uslugom. Ova politika opisuje što softver pohranjuje i kako bi ga operator trebao rukovati.",
       "s2Title": "2. Podaci koje prikupljamo",
       "s2Intro": "Capi Languages nije namijenjen djeci mlađoj od 16 godina. Ne prikupljamo svjesno osobne podatke osoba mlađih od 16 godina. Ako si mlađi od 16 godina, nemoj stvarati račun ni davati osobne podatke. Kada stvoriš račun i koristiš Capi Languages, pohranjuju se sljedeći podaci:",
       "s2i1": "Korisničko ime, ime za prikaz i adresa e-pošte.",
@@ -822,7 +796,7 @@
       "s2i5": "Povijest chata i razgovora s AI učiteljem.",
       "s2i6": "Kartice, napredak u učenju i podaci za ponavljanje u razmacima.",
       "s2i7": "Rezultati procjene razine i napredak prema nastavnom planu.",
-      "s2i8": "Status pretplate, vrsta plana i Stripeov korisnički identifikator (za pretplatnike plaćene usluge).",
+      "s2i8": "Status pristupa ili ograničenja računa definirana od strane operatora (softver ne pohranjuje podatke o platnim karticama).",
       "s2i9": "Opće uspomene i postavke računa koje AI učitelj nauči tijekom razgovora ili ih samostalno dodaš kako bi prilagodio buduće interakcije na svim jezicima koje učiš.",
       "s2i10": "Prijedlozi značajki, prijave pogrešaka, komentari i glasovi koje šalješ putem ploče za povratne informacije. Javno se prikazuje samo tvoje korisničko ime; svi korisnici mogu vidjeti objavljene prijedloge i prijave.",
       "s3Title": "3. Kako koristimo tvoje podatke",
@@ -835,15 +809,15 @@
       "s3i6": "Za prikaz i upravljanje prijedlozima značajki i prijavama pogrešaka korisnika.",
       "s3Footer": "Tvoji se podaci nikada ne prodaju, ne iznajmljuju niti dijele s uslugama oglašavanja trećih strana.",
       "s4Title": "4. Vanjske AI usluge",
-      "s4Body": "U hostiranoj usluzi AI chat, sinteza govora (TTS) i transkripcija govora (STT) pružaju se putem OpenAI API-ja. Sadržaj tvojih razgovora i zvuk šalju se OpenAI-ju na obradu u skladu s njegovim Pravilima privatnosti (openai.com/privacy). Plaćanja obrađuje Stripe, Inc. (SAD); Stripe izravno obrađuje podatke o plaćanju, a mi ne pohranjujemo podatke o karticama na svojim poslužiteljima – na podatke o transakcijama primjenjuju se Stripeova Pravila privatnosti (stripe.com/privacy). Pri samostalnom hostanju upravitelj bira AI pružatelja; zadano se koristi lokalna instanca Ollame i podaci ne napuštaju poslužitelj.",
+      "s4Body": "AI chat, sinteza glasa (TTS) i transkripcija glasa (STT) obrađuju se od strane AI i glasovnih pružatelja usluga konfiguriranih od strane operatora; vaš sadržaj razgovora i audio šalju se tim pružateljima usluga u skladu s njihovim pravilima o privatnosti. Softver ne obrađuje plaćanja; svako plaćanje koje ponudi operator obrađuje se izvan softvera od strane tog operatora.",
       "s5Title": "5. Kolačići, lokalna pohrana i analitika",
-      "s5Body": "Capi Languages koristi tehničke kolačiće i kolačiće postavki: refresh_token (httpOnly, prema zadanim postavkama 30 dana) za održavanje sesije te NEXT_LOCALE i LOCALE_DETECTED (do jedne godine) za pamćenje i upravljanje jezikom sučelja. Lokalna pohrana preglednika čuva i postavke sučelja i glasa te stanje obavijesti i vodiča, dok pohrana sesije omogućuje privremeni kontinuitet funkcija. Lokalne vrijednosti ostaju dok ih aplikacija ili ti ne izbrišete; vrijednosti sesije uklanjaju se nakon upotrebe ili zatvaranja kartice. U hostiranoj usluzi koristimo Umami, alat za analitiku otvorenog koda koji samostalno hostamo na istoj infrastrukturi kao Capi Languages, kako bismo dobili anonimne, zbirne statistike o upotrebi i radu usluge te poboljšali iskustvo učenja. Analitika koristi tehničke podatke o upotrebi, ne koristi kolačiće, nije povezana s računima i ne služi za izradu pojedinačnih profila ni oglašavanje. Analitički podaci ne prodaju se, ne ustupaju niti dijele s trećim stranama. Statistike Umamija ne brišu se automatski i čuvaju se do ručnog uklanjanja. U samostalno hostanim instalacijama za konfiguraciju analitike odgovoran je upravitelj instance. Obavijest o kolačićima je informativna; njezinim zatvaranjem bilježi se samo da je zatvorena.",
+      "s5Body": "Capi Languages koristi tehničke kolačiće i kolačiće za preferencije: refresh_token (httpOnly, 30 dana prema zadanim postavkama) za održavanje vaše sesije, te NEXT_LOCALE i LOCALE_DETECTED (do jedne godine) za pamćenje i upravljanje jezikom sučelja. Također koristi lokalnu pohranu preglednika za preferencije sučelja i glasa te stanje obavijesti i vodiča, kao i pohranu sesije za privremeni kontinuitet značajki. Lokalni podaci ostaju dok ih aplikacija ili vi ne uklonite; podaci sesije uklanjaju se kada se iskoriste ili kada se kartica zatvori. Analitika je opcionalna i konfigurira je operator. Kada je omogućena (na primjer, samostalno hostirana Umami instanca), koristi anonimne, agregirane podatke o korištenju, ne koristi kolačiće, nije povezana s računima i ne koristi se za oglašavanje ili individualne profile. Autori projekta ne primaju analitiku od instalacija; u samostalno hostiranim instalacijama, konfiguracija analitike je odgovornost operatora instance. Obavijest o kolačićima je informativna; njezino odbacivanje samo bilježi da je odbijena.",
       "s6Title": "6. Tvoja prava (GDPR)",
-      "s6Body": "Ako si u Europskom gospodarskom prostoru, prema GDPR-u imaš pravo na pristup, ispravak, brisanje, prigovor i prenosivost podataka. Račun možeš izbrisati u Postavkama. Ostali zahtjevi obrađuju se ručno putem kontakta iz odjeljka 8; Capi Languages nema automatizirani alat za izvoz. Podatke obrađujemo radi pružanja usluge (čl. 6. st. 1. t. b GDPR-a). OpenAI i Stripe mogu obrađivati podatke u SAD-u uz zaštitne mjere primjenjive na međunarodne prijenose. Možeš podnijeti pritužbu španjolskom tijelu za zaštitu podataka (aepd.es) ili lokalnom nadzornom tijelu.",
+      "s6Body": "Ako se nalazite u Europskom gospodarskom prostoru, imate GDPR prava pristupa, ispravka, brisanja, prigovora i prenosivosti podataka. Svoj račun možete izbrisati izravno iz Postavki. Ostali zahtjevi se ručno obrađuju od strane operatora instalacije putem kontakta u odjeljku 8; softver ne pruža alat za automatski izvoz. Operator obrađuje podatke radi pružanja usluge (čl. 6. st. 1. toč. b GDPR-a). Vanjski pružatelji usluga konfigurirani od strane operatora mogu obrađivati podatke izvan EGP-a pod zaštitama koje se primjenjuju na međunarodne prijenose. Možete se žaliti svom lokalnom nadzornom tijelu.",
       "s7Title": "7. Čuvanje i brisanje podataka",
-      "s7Body": "Operativni podaci čuvaju se dok tvoj račun postoji i hostirana usluga radi. U Postavkama možeš izbrisati uspomene, jezike ili cijeli račun. Upravitelj također može izbrisati sve račune i podatke pri zatvaranju usluge, uz razumnu najavu kada je moguća. Brisanje se ne može poništiti. Nakon brisanja sustava i kopija pod upraviteljevom kontrolom Capi Languages više ne čuva osobne podatke. Stripe može zadržati podatke o plaćanjima i transakcijama u skladu sa svojim pravilima i zakonskim obvezama.",
+      "s7Body": "Operativni podaci čuvaju se dok vaš račun postoji ili dok je instalacija aktivna. Sjećanja, jezike ili cijeli račun možete izbrisati iz Postavki. Operator također može izbrisati sve račune i njihove podatke prilikom zatvaranja usluge, uz moguću razumnu najavu. Brisanje se ne može poništiti. Autori projekta ne zadržavaju osobne podatke iz instalacija.",
       "s8Title": "8. Kontakt",
-      "s8Body": "Za pitanja o privatnosti hostirane usluge upotrijebi kontaktni obrazac na capi-languages.app dok je dostupan. Nakon zatvaranja koristi kontaktni kanal objavljen u Capi Languagesvu repozitoriju na GitHubu i ne objavljuj osobne podatke u javnim prijavama. Za samostalno hostane instalacije obrati se upravitelju te instance.",
+      "s8Body": "Za pitanja o privatnosti u vezi s instalacijom, obratite se njezinu operatoru. Kontakt kanal projekta objavljen je u GitHub repozitoriju Capi Languages; nemojte objavljivati osobne podatke u javnim problemima.",
       "s9Title": "9. Djelomična ništetnost",
       "s9Body": "Ako se utvrdi da je neka odredba ovih pravila nevažeća ili neprovediva, ograničit će se ili ukloniti u najmanjoj potrebnoj mjeri, a ostale odredbe ostat će na snazi.",
       "linkTerms": "Uvjeti korištenja",
@@ -2048,7 +2022,7 @@
     "planYearlyStandard": "Godišnje · €{price}/godišnje →",
     "checkoutError": "Plaćanje nije bilo moguće pokrenuti. Pokušaj ponovno.",
     "pricingTitle": "Planovi i cijene",
-    "pricingContext": "Ovi planovi vrijede za ovu instalaciju. Vlastiti hosting ne zahtijeva pretplatu na Capi Cloud; administrator konfigurira pristup i ograničenja.",
+    "pricingContext": "Ove planove definira operater ove instalacije. Capi Languages je besplatan softver otvorenog koda pod licencom AGPL-3.0; projekt ne prodaje pretplate.",
     "pricingDesc": "Dodatno probno razdoblje pri pretplati: {days} dana · potrebna kartica · zatim vrijedi cijena plana",
     "pricingDescTrialUsed": "Plaćena mjesečna ili godišnja pretplata od kupnje. Otkaži kad god želiš.",
     "planMonthlyName": "Mjesečno",

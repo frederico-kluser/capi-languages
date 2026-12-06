@@ -272,37 +272,11 @@
     "language": "Explication en {language}"
   },
   "landing": {
-    "freeTrialNote": "Accès Premium initial à l'inscription, sans carte. Ensuite, restez gratuitement avec des limites si vous ne vous abonnez pas.",
-    "modes": {
-      "intro": "Disponible dans le cloud, sans installation, ou auto-hébergé sur votre serveur.",
-      "compare": "Comparer les options",
-      "accounts": "Chaque installation possède ses propres comptes et sa progression. Le bouton principal ouvre cette installation ; le lien Capi Cloud ouvre le service officiel.",
-      "title": "Deux façons d'utiliser Capi Languages",
-      "cloud": {
-        "title": "Cloud · Nous le gérons",
-        "description": "Apprenez dans votre navigateur avec le service géré de Capi Languages.",
-        "setup": "Hébergement, maintenance et mises à jour inclus.",
-        "access": "IA et voix incluses dans les limites de votre offre.",
-        "cost": "Commencez gratuitement et passez à Premium pour pratiquer davantage.",
-        "cta": "Accéder à Capi Cloud"
-      },
-      "selfHosted": {
-        "title": "Auto-hébergé · Vous le gérez",
-        "description": "Installez Capi Languages sur votre infrastructure et choisissez vos fournisseurs d'IA et de voix.",
-        "setup": "Contrôlez l'installation, la configuration et le stockage des données.",
-        "access": "Logiciel libre et gratuit sous AGPL-3.0.",
-        "cost": "Infrastructure, maintenance et éventuels frais des fournisseurs sont à votre charge.",
-        "cta": "Guide d'installation"
-      }
-    },
+    "freeTrialNote": "Cette installation peut offrir un accès initial sans carte ; vérifiez ses conditions.",
     "faq": {
-      "modes": {
-        "question": "Quelle différence entre cloud et auto-hébergement ?",
-        "answer": "Capi Cloud est le service géré sur capi-languages.app : créez un compte et apprenez sans gérer de serveur. En auto-hébergement, vous installez et maintenez Capi Languages sur votre infrastructure et configurez les services d'IA et de voix. Les capacités disponibles dépendent de votre configuration."
-      },
       "free": {
-        "question": "Puis-je commencer gratuitement ? Faut-il une carte ?",
-        "answer": "L'inscription ne nécessite pas de carte. Si l'installation propose un accès Premium initial, il commence à l'inscription ; ensuite, vous restez gratuitement avec des limites si vous ne vous abonnez pas. L'abonnement payant commence à la souscription, sauf si l'offre prévoit explicitement des jours d'essai supplémentaires. Cet essai est distinct de la période initiale et nécessite un moyen de paiement."
+        "question": "Capi Languages est-il payant ? Ai-je besoin d'une carte ?",
+        "answer": "Non. Le logiciel est gratuit et open source sous licence AGPL-3.0 et aucun paiement n'est requis par le projet. L'exploitation d'une installation peut entraîner des coûts d'infrastructure et pour les fournisseurs d'IA ou de voix ; ces coûts sont à la charge de la personne ou de l'organisation qui l'exploite."
       },
       "hosting": {
         "question": "Que faut-il pour auto-héberger Capi Languages ?",
@@ -310,7 +284,7 @@
       },
       "data": {
         "question": "Où mes données sont-elles stockées et traitées ?",
-        "answer": "Dans Cloud, l'équipe Capi Languages gère le stockage et transmet les contenus d'IA et de voix aux fournisseurs du service pour traitement. En auto-hébergement, vous contrôlez le stockage et les fournisseurs : les services externes d'IA ou de voix reçoivent les contenus concernés. Auto-héberger ne signifie pas que tout le traitement est local."
+        "answer": "L'opérateur de l'installation stocke les données et choisit les fournisseurs. Le contenu d'IA et vocal est envoyé aux fournisseurs externes configurés pour cette installation, conformément à leurs politiques. L'auto-hébergement ne signifie pas automatiquement que tout le traitement est local."
       },
       "languages": {
         "question": "Quelles langues puis-je apprendre ?",
@@ -332,7 +306,7 @@
     "hero": "Apprenez avec un plan. Passez à la pratique avec Capi.",
     "heroSub": "Un parcours pour apprendre les langues : des leçons à votre niveau, des exercices et des jeux pour consolider vos acquis, et des conversations vocales avec votre compagnon d’apprentissage IA.",
     "startFree": "Commencez à apprendre gratuitement",
-    "freeNote": "Sans carte bancaire. L’accès gratuit est soumis à des limites d’utilisation ; Premium permet d’aller plus loin.",
+    "freeNote": "La création d'un compte sur cette installation ne nécessite pas de carte.",
     "seoTitle": "Capi Languages : apprenez les langues avec un plan et Capi",
     "seoDescription": "Apprenez les langues de A1 à C2 avec un plan personnalisé, des exercices et des jeux. Pratiquez en conversant avec Capi, votre tuteur IA.",
     "journey": {
@@ -349,7 +323,7 @@
     },
     "signIn": "Se connecter",
     "dashboard": "Continuer",
-    "footer": "Open source · Auto-hébergez gratuitement ou abonnez-vous au service hébergé",
+    "footer": "Open source · Auto-hébergement gratuit sous AGPL-3.0",
     "navFeatures": "Comment ça marche",
     "navReviews": "Avis",
     "navPricing": "Tarifs",
@@ -774,10 +748,10 @@
   "legal": {
     "terms": {
       "pageTitle": "Conditions d'utilisation",
-      "seoDescription": "Consultez les conditions de Capi Languages concernant les comptes, les usages autorisés, l'accès gratuit et les abonnements à la plateforme de langues.",
+      "seoDescription": "Lisez les conditions d'utilisation de Capi Languages concernant les comptes, l'utilisation acceptable et les responsabilités lors de l'exécution du logiciel auto-hébergé.",
       "updated": "Dernière mise à jour : août 2026",
       "s1Title": "1. À propos de Capi Languages",
-      "s1Body": "Capi Languages est une plateforme d'apprentissage des langues propulsée par l'IA, disponible en deux modes : (1) auto-hébergé, où vous l'exécutez sur votre propre infrastructure sans frais, et (2) comme service hébergé opéré par l'équipe Capi Languages, avec un forfait gratuit et des abonnements payants. En utilisant ce service dans l'un ou l'autre mode, vous acceptez ces Conditions d'utilisation.",
+      "s1Body": "Capi Languages est une plateforme d'apprentissage des langues open source basée sur l'IA, distribuée sous licence AGPL-3.0. Il s'agit d'un logiciel auto-hébergé : quiconque installe et exploite une instance (l'opérateur) en est responsable, ainsi que de ses utilisateurs. En utilisant une installation, vous acceptez les présentes Conditions d'Utilisation.",
       "s2Title": "2. Utilisation acceptable",
       "s2Intro": "Vous ne pouvez utiliser Capi Languages qu'à des fins personnelles d'apprentissage des langues. Vous acceptez de ne pas :",
       "s2i1": "Tenter d'obtenir un accès non autorisé à toute partie du système.",
@@ -785,19 +759,19 @@
       "s2i3": "Partager vos identifiants de compte avec des tiers.",
       "s2i4": "Utiliser des scripts automatisés ou des bots pour abuser des fonctions de tutorat IA.",
       "s3Title": "3. Comptes utilisateurs",
-      "s3Body": "Vous devez avoir au moins 16 ans pour créer un compte et utiliser Capi Languages. En vous inscrivant, vous confirmez que vous remplissez cette condition d'âge. Si nous apprenons qu'un compte appartient à une personne de moins de 16 ans, nous le supprimerons ainsi que toutes les données associées sans préavis. Vous êtes responsable de la confidentialité de vos identifiants et de toutes les activités effectuées sous votre compte. L'opérateur de l'instance — vous-même pour les déploiements auto-hébergés, ou l'équipe Capi Languages pour le service hébergé — peut suspendre ou résilier les comptes qui enfreignent ces conditions.",
+      "s3Body": "Vous devez avoir au moins 16 ans pour créer un compte et utiliser Capi Languages. En vous inscrivant, vous confirmez que vous remplissez cette condition d'âge. Si nous apprenons qu'un compte appartient à une personne de moins de 16 ans, nous le supprimerons ainsi que toutes les données associées sans préavis. Vous êtes responsable du maintien de la confidentialité de vos identifiants et de toute activité sous votre compte. L'opérateur de l'instance peut suspendre ou résilier les comptes qui enfreignent ces conditions.",
       "s4Title": "4. Contenu et interactions avec l'IA",
-      "s4Body": "Les conversations avec le tuteur IA sont stockées dans la base de données pour la continuité de l'apprentissage. Dans le service hébergé, le chat et les fonctionnalités vocales sont traités via l'API d'OpenAI, et votre contenu est soumis aux politiques d'utilisation d'OpenAI. L'IA peut produire des réponses inexactes — faites toujours preuve de discernement. Capi Languages n'est pas responsable du contenu généré par les modèles de langage sous-jacents. Le contenu généré par le tuteur IA (exercices, corrections, explications et autres supports) vous appartient pour votre usage personnel. Capi Languages ne revendique aucun droit de propriété sur vos conversations ni sur le contenu généré à partir de celles-ci.",
-      "s5Title": "5. Modalités du service",
-      "s5Body": "Les déploiements auto-hébergés sont gratuits et l'opérateur conserve le contrôle total de ses données et de son infrastructure. Le service hébergé opéré par l'équipe Capi Languages propose un forfait gratuit avec des limites d'utilisation et des abonnements payants pour un accès Premium, disponibles en formule mensuelle ou annuelle. Le forfait gratuit comporte des quotas quotidiens limités pour les leçons et le chat IA, ainsi que des quotas hebdomadaires pour les exercices d'écoute, de lecture et les conversations vocales. Lorsqu'il est proposé, l'essai initial donne accès à Premium sans moyen de paiement pendant la période indiquée dans votre compte. Les abonnements payants et l'essai suppriment les quotas du forfait gratuit, mais les limites générales du compte, notamment celles liées à l'utilisation de l'IA et aux conversations vocales, restent applicables. Dans le service hébergé, vos données sont stockées sur des serveurs opérés par l'équipe Capi Languages. Les limites d'utilisation actuelles de votre compte sont disponibles sur votre tableau de bord.",
-      "s6Title": "6. Abonnement et facturation",
-      "s6Body": "Le forfait gratuit offre un accès limité aux fonctions d'IA et, lorsqu'il est proposé, un essai initial de Premium pour les nouveaux utilisateurs sans moyen de paiement, pendant la période indiquée dans votre compte. Premium supprime les quotas du forfait gratuit ; les limites générales du compte restent applicables, y compris pendant l'essai. Les abonnements payants sont mensuels ou annuels et se renouvellent automatiquement sauf annulation préalable. Vous pouvez annuler depuis les paramètres, avec effet à la fin de la période en cours. L'opérateur peut aussi annuler les renouvellements ou abonnements si le service est modifié ou fermé. Si le service prend fin avant une période déjà payée, le remboursement exigé par le droit de la consommation s'applique.",
+      "s4Body": "Les conversations avec le tuteur IA sont stockées dans la base de données pour la continuité de l'apprentissage. Les fonctionnalités de chat IA et vocales sont traitées par les fournisseurs d'IA et de voix configurés par l'opérateur, et votre contenu est soumis à leurs politiques. L'IA peut produire des réponses inexactes — appliquez toujours votre propre jugement. Les auteurs du projet ne sont pas responsables du contenu généré par les modèles de langage sous-jacents. Le contenu généré par le tuteur IA (exercices, corrections, explications et autres matériels) vous appartient pour votre usage personnel. Le projet ne revendique aucune propriété sur vos conversations ou le contenu qui en est généré.",
+      "s5Title": "5. Exploitation et Coûts",
+      "s5Body": "Capi Languages est un logiciel gratuit et open source sous licence AGPL-3.0. Chaque installation est exploitée indépendamment : son opérateur contrôle l'infrastructure, la configuration, les fournisseurs d'IA et de voix, le stockage des données et les éventuelles limites d'accès. L'exploitation d'une installation peut générer des coûts pour l'infrastructure et les fournisseurs externes, qui incombent à l'opérateur. Les comptes, quotas ou règles d'accès sur une installation sont définis par son opérateur, et non par les auteurs du projet.",
+      "s6Title": "6. Aucun Service Payant par le Projet",
+      "s6Body": "Le projet Capi Languages ne vend pas d'abonnements, de forfaits payants ou d'essais, et ne traite pas les paiements. Si un opérateur propose un accès payant à sa propre installation, il s'agit d'un accord entre l'utilisateur et cet opérateur ; les auteurs du projet n'en sont pas partie prenante et ne reçoivent aucun paiement.",
       "s7Title": "7. Disponibilité",
-      "s7Body": "Le service hébergé est fourni sans garantie de continuité ni de disponibilité. L'opérateur peut le modifier, le suspendre ou le fermer à tout moment pour des raisons techniques, économiques ou autres. Dans la mesure du raisonnable, les fermetures planifiées seront annoncées dans l'application ou par e-mail. Après la date annoncée, les comptes et données opérationnelles pourront être supprimés sans récupération. Capi Languages ne fournit ni service de sauvegarde ni outil d'exportation automatique.",
+      "s7Body": "Chaque installation est fournie sans garantie de continuité ou de disponibilité. Son opérateur peut la modifier, la suspendre ou la fermer à tout moment pour des raisons techniques, financières ou autres, avec le préavis raisonnablement possible. Après la fermeture, les comptes et les données opérationnelles peuvent être supprimés sans possibilité de récupération. Le projet ne fournit pas de service de sauvegarde ni d'outil d'exportation automatisé pour une installation.",
       "s8Title": "8. Limitation de responsabilité",
-      "s8Body": "Capi Languages et ses contributeurs ne sont pas responsables des dommages directs, indirects, accessoires ou consécutifs découlant de votre utilisation ou de l'impossibilité d'utiliser ce service. Dans la limite maximale autorisée par la loi applicable, la responsabilité totale ne dépassera pas le montant payé par vous au cours des trois mois précédant la réclamation. Vous acceptez d'indemniser et de dégager de toute responsabilité Capi Languages et ses contributeurs contre toute réclamation, dommage ou dépense de tiers découlant de votre utilisation du service en violation des présentes conditions.",
+      "s8Body": "Capi Languages et ses contributeurs ne sont pas responsables des dommages directs, indirects, accessoires ou consécutifs résultant de votre utilisation ou de votre incapacité à utiliser ce logiciel. Dans la mesure maximale permise par la loi applicable, la responsabilité totale ne dépassera pas le montant que vous avez payé à l'opérateur de l'installation au cours des trois mois précédant la réclamation, le cas échéant. Vous acceptez d'indemniser et de dégager de toute responsabilité Capi Languages et ses contributeurs contre toute réclamation de tiers, dommages ou dépenses découlant de votre utilisation du logiciel en violation des présentes conditions.",
       "s9Title": "9. Droit applicable",
-      "s9Body": "Ces conditions sont régies par le droit espagnol. Tout litige découlant de ces conditions sera soumis à la juridiction exclusive des tribunaux espagnols, sauf si la législation sur la protection des consommateurs de votre pays de résidence prévoit le contraire.",
+      "s9Body": "Les présentes conditions sont régies par les lois applicables dans la juridiction de l'opérateur de l'installation. Tout litige découlant des présentes conditions sera soumis à la juridiction exclusive des tribunaux de cette juridiction, sauf si le droit impératif de protection des consommateurs de votre pays de résidence en dispose autrement.",
       "s10Title": "10. Modifications des conditions",
       "s10Body": "Ces conditions peuvent être mises à jour à tout moment. Les modifications importantes seront communiquées via l'interface ou par e-mail lorsque cela est approprié. La poursuite de l'utilisation vaut acceptation des conditions révisées.",
       "s11Title": "11. Divisibilité",
@@ -805,14 +779,14 @@
       "linkPrivacy": "Politique de confidentialité",
       "linkBack": "Retour à l'inscription",
       "linkBackSettings": "Retour aux paramètres",
-      "linkContact": "Pour toute question, utilisez le formulaire de capi-languages.app tant qu'il est disponible ou le canal de contact publié dans le dépôt GitHub de Capi Languages."
+      "linkContact": "Pour toute question concernant ces conditions, utilisez le canal de contact publié dans le dépôt GitHub de Capi Languages (github.com/frederico-kluser/capi-languages)."
     },
     "privacy": {
       "pageTitle": "Politique de confidentialité",
       "seoDescription": "Découvrez comment Capi Languages traite les données personnelles, le stockage du navigateur et les statistiques anonymes, ainsi que vos droits.",
       "updated": "Dernière mise à jour : 10 octobre 2026",
       "s1Title": "1. Aperçu",
-      "s1Body": "Capi Languages est disponible en tant qu'application auto-hébergée et en tant que service hébergé. Pour les déploiements auto-hébergés, toutes les données sont stockées exclusivement sur le serveur de l'opérateur et les auteurs du projet Capi Languages n'y ont pas accès. Pour le service hébergé, l'équipe Capi Languages agit en tant que responsable du traitement et cette politique décrit comment vos données personnelles sont collectées, utilisées et protégées.",
+      "s1Body": "Capi Languages est un logiciel auto-hébergé et open source. Les données d'une installation sont stockées sur l'infrastructure de cette installation et contrôlées par son opérateur ; les auteurs du projet Capi Languages n'y ont aucun accès et n'exploitent pas de service partagé. Cette politique décrit ce que le logiciel stocke et comment l'opérateur doit le gérer.",
       "s2Title": "2. Données collectées",
       "s2Intro": "Capi Languages ne s'adresse pas aux enfants de moins de 16 ans. Nous ne collectons pas sciemment de données personnelles auprès de personnes de moins de 16 ans. Si vous avez moins de 16 ans, ne créez pas de compte et ne fournissez aucune donnée personnelle. Lorsque vous créez un compte et utilisez Capi Languages, les données suivantes sont stockées :",
       "s2i1": "Nom d'utilisateur, nom d'affichage et adresse e-mail.",
@@ -822,7 +796,7 @@
       "s2i5": "Historique des chats et conversations avec le tuteur IA.",
       "s2i6": "Jeux de flashcards, progression d'étude et données de répétition espacée.",
       "s2i7": "Résultats d'évaluation et progression du programme.",
-      "s2i8": "Statut d'abonnement, type de plan et identifiant client Stripe (pour les abonnés au service payant).",
+      "s2i8": "Statut d'accès ou limites de compte définis par l'opérateur (le logiciel ne stocke pas de données de carte de paiement).",
       "s2i9": "Souvenirs et préférences globaux de votre compte, appris par le tuteur IA pendant les conversations ou ajoutés manuellement, afin de personnaliser les interactions dans toutes vos langues d'apprentissage.",
       "s2i10": "Suggestions, signalements de bugs, commentaires et votes que vous soumettez via le tableau de suggestions. Seul votre nom d'utilisateur est affiché publiquement ; tous les utilisateurs peuvent voir les suggestions et signalements publiés.",
       "s3Title": "3. Utilisation de vos données",
@@ -835,15 +809,15 @@
       "s3i6": "Afficher et gérer les suggestions et signalements de bugs de la communauté.",
       "s3Footer": "Vos données ne sont jamais vendues, louées ou partagées avec des services de marketing tiers.",
       "s4Title": "4. Services IA externes",
-      "s4Body": "Dans le service hébergé, le chat IA, la synthèse vocale (TTS) et la transcription vocale (STT) sont fournis via l'API d'OpenAI. Le contenu de vos conversations et l'audio sont envoyés à OpenAI pour traitement, conformément à la Politique de confidentialité d'OpenAI (openai.com/privacy). Le traitement des paiements est assuré par Stripe, Inc. (États-Unis) ; Stripe traite les données de paiement directement et nous ne stockons pas les données de votre carte bancaire sur nos serveurs — vos données de transaction sont soumises à la Politique de confidentialité de Stripe (stripe.com/privacy). Pour les déploiements auto-hébergés, l'opérateur choisit le fournisseur IA ; par défaut, une instance Ollama locale est utilisée et aucune donnée ne quitte le serveur.",
+      "s4Body": "Le chat IA, la synthèse vocale (TTS) et la transcription vocale (STT) sont traités par les fournisseurs d'IA et de voix configurés par l'opérateur ; le contenu de votre conversation et l'audio sont envoyés à ces fournisseurs conformément à leurs politiques de confidentialité. Le logiciel ne traite pas les paiements ; tout paiement proposé par un opérateur est géré en dehors du logiciel par cet opérateur.",
       "s5Title": "5. Cookies, stockage local et analyse statistique",
-      "s5Body": "Capi Languages utilise des cookies techniques et de préférences : refresh_token (httpOnly, 30 jours par défaut) pour maintenir votre session, et NEXT_LOCALE et LOCALE_DETECTED (jusqu'à un an) pour mémoriser et gérer la langue de l'interface. Le stockage local du navigateur conserve également les préférences d'interface et de voix ainsi que l'état des avis et des guides, tandis que le stockage de session assure la continuité temporaire des fonctionnalités. Les valeurs locales restent enregistrées jusqu'à leur suppression par l'application ou par vous ; les valeurs de session sont supprimées après utilisation ou à la fermeture de l'onglet. Dans le service hébergé, nous utilisons Umami, un outil d'analyse open source auto-hébergé sur la même infrastructure que Capi Languages, pour obtenir des statistiques anonymes et agrégées sur l'utilisation et le fonctionnement du service et améliorer l'expérience d'apprentissage. Cette analyse utilise des données techniques d'utilisation, sans cookies, sans lien avec les comptes et sans création de profils individuels ni finalité publicitaire. Les données d'analyse ne sont ni vendues, ni cédées, ni partagées avec des tiers. Les statistiques Umami ne sont pas supprimées automatiquement et sont conservées jusqu'à leur suppression manuelle. Dans les installations auto-hébergées, la configuration de l'analyse relève de l'opérateur de l'instance. L'avis sur les cookies est informatif ; sa fermeture enregistre uniquement qu'il a été fermé.",
+      "s5Body": "Capi Languages utilise des cookies techniques et de préférence : refresh_token (httpOnly, 30 jours par défaut) pour maintenir votre session, et NEXT_LOCALE et LOCALE_DETECTED (jusqu'à un an) pour mémoriser et gérer la langue de l'interface. Il utilise également le stockage local du navigateur pour les préférences d'interface et vocales, ainsi que l'état des avis et des guides, et le stockage de session pour la continuité temporaire des fonctionnalités. Les valeurs locales persistent jusqu'à ce que l'application ou vous-même les supprimiez ; les valeurs de session sont supprimées lorsqu'elles sont consommées ou lorsque l'onglet est fermé. L'analytique est facultative et configurée par l'opérateur. Lorsqu'elle est activée (par exemple, une instance Umami auto-hébergée), elle utilise des données d'utilisation anonymes et agrégées, n'utilise pas de cookies, n'est pas liée aux comptes et n'est pas utilisée à des fins publicitaires ou de profils individuels. Les auteurs du projet ne reçoivent pas d'analytiques des installations ; dans les installations auto-hébergées, la configuration de l'analytique relève de la responsabilité de l'opérateur de l'instance. L'avis de cookie est informatif ; le rejeter enregistre uniquement qu'il a été rejeté.",
       "s6Title": "6. Vos droits (RGPD)",
-      "s6Body": "Dans l'Espace économique européen, vous disposez des droits RGPD d'accès, de rectification, de suppression, d'opposition et de portabilité. Vous pouvez supprimer votre compte depuis les Paramètres. Les autres demandes sont traitées manuellement via le contact de la section 8 ; Capi Languages ne fournit pas d'outil d'exportation automatique. Les données sont traitées pour fournir le service (art. 6(1)(b) RGPD). OpenAI et Stripe peuvent traiter des données aux États-Unis selon les garanties applicables aux transferts internationaux. Vous pouvez saisir votre autorité de contrôle.",
+      "s6Body": "Si vous vous trouvez dans l'Espace Économique Européen, vous bénéficiez des droits GDPR d'accès, de rectification, de suppression, d'opposition et de portabilité des données. Vous pouvez supprimer votre compte directement depuis les Paramètres. Les autres demandes sont traitées manuellement par l'opérateur de l'installation via le contact indiqué dans la section 8 ; le logiciel ne fournit pas d'outil d'exportation automatisé. L'opérateur traite les données pour fournir le service (Art. 6(1)(b) RGPD). Les fournisseurs externes configurés par l'opérateur peuvent traiter des données en dehors de l'EEE dans le cadre des garanties applicables aux transferts internationaux. Vous pouvez déposer une plainte auprès de votre autorité de contrôle locale.",
       "s7Title": "7. Conservation et suppression des données",
-      "s7Body": "Les données opérationnelles sont conservées tant que votre compte existe et que le service hébergé reste actif. Vous pouvez supprimer des souvenirs, des langues ou tout votre compte depuis les Paramètres. À la fermeture du service, l'opérateur peut supprimer tous les comptes et leurs données après le préavis raisonnablement possible. La suppression est irréversible. Après suppression des systèmes et copies sous le contrôle de l'opérateur, Capi Languages ne conservera aucune donnée personnelle. Stripe pourra conserver les informations de paiement et de transaction selon sa propre politique et ses obligations légales.",
+      "s7Body": "Les données opérationnelles sont conservées tant que votre compte existe ou que l'installation reste active. Vous pouvez supprimer des souvenirs, des langues ou votre compte entier depuis les Paramètres. L'opérateur peut également supprimer tous les comptes et leurs données lors de la fermeture du service, après un préavis raisonnablement possible. La suppression est irréversible. Les auteurs du projet ne conservent aucune donnée personnelle provenant des installations.",
       "s8Title": "8. Contact",
-      "s8Body": "Pour les questions de confidentialité du service hébergé, utilisez le formulaire de capi-languages.app tant qu'il est disponible. Après la fermeture, utilisez le canal de contact publié dans le dépôt GitHub de Capi Languages et ne publiez aucune donnée personnelle dans une issue publique. Pour une installation auto-hébergée, contactez son administrateur.",
+      "s8Body": "Pour les questions de confidentialité concernant une installation, contactez son opérateur. Le canal de contact du projet est publié dans le dépôt GitHub de Capi Languages ; ne publiez pas de données personnelles dans les problèmes publics.",
       "s9Title": "9. Divisibilité",
       "s9Body": "Si une disposition de cette politique est jugée invalide ou inapplicable, cette disposition sera limitée dans la mesure minimale nécessaire et les autres dispositions resteront pleinement en vigueur.",
       "linkTerms": "Conditions d'utilisation",
@@ -2048,7 +2022,7 @@
     "planYearlyStandard": "Annuel · {price}€/an →",
     "checkoutError": "Impossible de lancer le paiement. Veuillez réessayer.",
     "pricingTitle": "Offres et tarifs",
-    "pricingContext": "Ces offres concernent cette installation. Auto-héberger Capi Languages ne nécessite pas d'abonnement à Capi Cloud ; l'administrateur configure l'accès et les limites.",
+    "pricingContext": "Ces plans sont définis par l'opérateur de cette installation. Capi Languages est un logiciel libre et open-source sous licence AGPL-3.0 ; le projet ne vend pas d'abonnements.",
     "pricingDesc": "Essai supplémentaire à la souscription : {days} jours · carte requise · le tarif de l'offre s'applique ensuite",
     "pricingDescTrialUsed": "Abonnement mensuel ou annuel payant dès la souscription. Annulez à tout moment.",
     "planMonthlyName": "Mensuel",

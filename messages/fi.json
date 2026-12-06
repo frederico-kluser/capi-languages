@@ -272,37 +272,11 @@
     "language": "Selityksen kieli: {language}"
   },
   "landing": {
-    "freeTrialNote": "Alkuvaiheen Premium-käyttö rekisteröityessä ilman korttia. Sen jälkeen maksuton käyttö rajoituksin, ellet tilaa.",
-    "modes": {
-      "intro": "Käytä pilvessä ilman asennusta tai omalla palvelimellasi.",
-      "compare": "Vertaa vaihtoehtoja",
-      "accounts": "Jokaisella asennuksella on omat tilit ja edistyminen. Pääpainike avaa tämän asennuksen; Capi Cloud -linkki avaa virallisen palvelun.",
-      "title": "Kaksi tapaa käyttää Capi Languagesa",
-      "cloud": {
-        "title": "Cloud · Me ylläpidämme",
-        "description": "Opiskele selaimessa Capi Languagesn ylläpitämällä palvelulla.",
-        "setup": "Palvelintila, ylläpito ja päivitykset sisältyvät palveluun.",
-        "access": "Tekoäly ja puhetoiminnot sisältyvät tilauksesi käyttörajoihin.",
-        "cost": "Aloita ilmaiseksi ja valitse Premium, kun haluat harjoitella enemmän.",
-        "cta": "Avaa Capi Cloud"
-      },
-      "selfHosted": {
-        "title": "Oma palvelin · Sinä ylläpidät",
-        "description": "Asenna Capi Languages omaan ympäristöösi ja valitse tekoäly- ja puhepalveluntarjoajat.",
-        "setup": "Hallitse asennusta, asetuksia ja tietojen tallennusta.",
-        "access": "Vapaa ja maksuton ohjelmisto AGPL-3.0-lisenssillä.",
-        "cost": "Vastaat infrastruktuurista, ylläpidosta ja mahdollisista palveluntarjoajien kuluista.",
-        "cta": "Asennusohje"
-      }
-    },
+    "freeTrialNote": "Tämä asennus saattaa tarjota alustavan pääsyn ilman korttia; tarkista sen ehdot.",
     "faq": {
-      "modes": {
-        "question": "Mitä eroa pilvellä ja omalla palvelimella on?",
-        "answer": "Capi Cloud on ylläpidetty palvelu osoitteessa capi-languages.app: luo tili ja opiskele ilman palvelimen hallintaa. Omalla palvelimella asennat ja ylläpidät Capi Languagesa omassa ympäristössäsi sekä määrität tekoäly- ja puhepalvelut. Käytettävissä olevat ominaisuudet riippuvat asetuksista."
-      },
       "free": {
-        "question": "Voinko aloittaa ilmaiseksi? Tarvitsenko maksukortin?",
-        "answer": "Rekisteröityminen ei vaadi korttia. Jos asennus tarjoaa alkuvaiheen Premium-käytön, se alkaa rekisteröityessä; sen jälkeen käyttö jatkuu maksutta rajoituksin, ellet tilaa. Maksullinen tilaus alkaa ostosta, ellei siihen nimenomaisesti sisälly lisäkokeilupäiviä. Tämä tilauskokeilu on erillinen alkujaksosta ja vaatii maksutavan."
+        "question": "Maksaako Capi Languages mistään? Tarvitsenko korttia?",
+        "answer": "Ei. Ohjelmisto on ilmainen ja avointa lähdekoodia AGPL-3.0-lisenssillä, eikä projekti vaadi maksua. Asennuksen ylläpito voi aiheuttaa kustannuksia infrastruktuurista ja tekoäly- tai äänipalveluntarjoajista; nämä kustannukset maksaa sen henkilö tai organisaatio, joka sitä ylläpitää."
       },
       "hosting": {
         "question": "Mitä tarvitsen Capi Languagesn ylläpitoon omalla palvelimella?",
@@ -310,7 +284,7 @@
       },
       "data": {
         "question": "Missä tietojani tallennetaan ja käsitellään?",
-        "answer": "Cloudissa Capi Languages-tiimi hallinnoi tallennusta ja lähettää tekoäly- ja puhesisällöt palveluntarjoajille käsittelyä varten. Omalla palvelimella hallitset tallennusta ja palveluntarjoajia: ulkoiset tekoäly- tai puhepalvelut vastaanottavat niille kuuluvan sisällön. Oma palvelin ei tarkoita automaattisesti täysin paikallista käsittelyä."
+        "answer": "Asennuksen ylläpitäjä tallentaa tiedot ja valitsee palveluntarjoajat. Tekoäly- ja äänisisältö lähetetään kyseiseen asennukseen määritellyille ulkoisille palveluntarjoajille heidän käytäntöjensä mukaisesti. Itse isännöinti ei automaattisesti tarkoita, että kaikki käsittely tapahtuu paikallisesti."
       },
       "languages": {
         "question": "Mitä kieliä voin opiskella?",
@@ -332,7 +306,7 @@
     "hero": "Opi suunnitelman mukaan. Harjoittele Lingun kanssa.",
     "heroSub": "Polku kielten oppimiseen: tasollesi sopivat oppitunnit, opittua vahvistavat harjoitukset ja pelit sekä äänikeskustelut tekoälyoppimiskumppanisi kanssa.",
     "startFree": "Aloita oppiminen ilmaiseksi",
-    "freeNote": "Et tarvitse maksukorttia. Ilmaisella käytöllä on käyttörajat; Premium tarjoaa lisää käyttömahdollisuuksia.",
+    "freeNote": "Tälle asennukselle tilin luominen ei vaadi korttia.",
     "seoTitle": "Capi Languages: opi kieliä suunnitelman ja Lingun avulla",
     "seoDescription": "Opi kieliä A1-tasolta C2-tasolle oman opintosuunnitelman, harjoitusten ja pelien avulla. Sovella oppimaasi keskusteluissa tekoälyohjaaja Lingun kanssa.",
     "journey": {
@@ -349,7 +323,7 @@
     },
     "signIn": "Kirjaudu sisään",
     "dashboard": "Jatka",
-    "footer": "Avoin lähdekoodi · Ylläpidä itse ilmaiseksi tai tilaa ylläpidetty palvelu",
+    "footer": "Avointa lähdekoodia · Itse isännöitävissä ilmaiseksi AGPL-3.0-lisenssillä",
     "navFeatures": "Näin se toimii",
     "navReviews": "Arvostelut",
     "navPricing": "Hinnat",
@@ -774,10 +748,10 @@
   "legal": {
     "terms": {
       "pageTitle": "Käyttöehdot",
-      "seoDescription": "Tutustu Capi Languagesn kieltenoppimisalustan käyttöehtoihin: käyttäjätilit, sallittu käyttö, maksuton käyttö ja maksulliset tilaukset.",
+      "seoDescription": "Lue Capi Languagesin käyttöehdot tileihin, hyväksyttävään käyttöön ja vastuisiin itse isännöitävän ohjelmiston käytössä.",
       "updated": "Päivitetty viimeksi: elokuu 2026",
       "s1Title": "1. Tietoa Capi Languagessta",
-      "s1Body": "Capi Languages on avoimen lähdekoodin tekoälypohjainen kieltenoppimisalusta, jota voi käyttää kahdella tavalla: (1) itse ylläpidettynä omassa infrastruktuurissasi maksutta tai (2) Capi Languages-tiimin ylläpitämänä palveluna, jossa on ilmainen suunnitelma ja maksullisia tilauksia. Käyttämällä palvelua kummalla tahansa tavalla hyväksyt nämä käyttöehdot.",
+      "s1Body": "Capi Languages on avoimen lähdekoodin, tekoälypohjainen kieltenoppimisalusta, joka jaetaan AGPL-3.0-lisenssillä. Se on itse isännöitävä ohjelmisto: kuka tahansa, joka asentaa ja ylläpitää instanssia (ylläpitäjä), on vastuussa siitä ja sen käyttäjistä. Käyttämällä asennusta hyväksyt nämä käyttöehdot.",
       "s2Title": "2. Sallittu käyttö",
       "s2Intro": "Saat käyttää Capi Languagesa vain henkilökohtaiseen kielten oppimiseen. Sitoudut olemaan:",
       "s2i1": "Yrittämättä päästä luvatta mihinkään järjestelmän osaan.",
@@ -785,19 +759,19 @@
       "s2i3": "Jakamatta tilisi kirjautumistietoja kolmansille osapuolille.",
       "s2i4": "Käyttämättä automatisoituja komentosarjoja tai botteja AI-opettajan toimintojen väärinkäyttöön.",
       "s3Title": "3. Käyttäjätilit",
-      "s3Body": "Sinun on oltava vähintään 16-vuotias luodaksesi tilin ja käyttääksesi Capi Languagesa. Rekisteröitymällä vahvistat täyttäväsi ikävaatimuksen. Jos saamme tietää tilin kuuluvan alle 16-vuotiaalle, poistamme tilin ja siihen liittyvät tiedot ilmoittamatta siitä etukäteen. Vastaat kirjautumistietojesi salassapidosta ja kaikesta tililläsi tapahtuvasta toiminnasta. Palvelimen ylläpitäjä – itse ylläpidetyssä asennuksessa sinä tai ylläpidetyssä palvelussa Capi Languages-tiimi – voi keskeyttää tai sulkea tilin, joka rikkoo näitä ehtoja.",
+      "s3Body": "Sinun on oltava vähintään 16-vuotias luodaksesi tilin ja käyttääksesi Capi Languagesia. Rekisteröitymällä vahvistat, että täytät tämän ikävaatimuksen. Jos saamme tietää, että tili kuuluu alle 16-vuotiaalle, poistamme sen ja kaikki siihen liittyvät tiedot ilman erillistä ilmoitusta. Olet vastuussa tunnistetietojesi luottamuksellisuuden säilyttämisestä ja kaikesta tilisi alla tapahtuvasta toiminnasta. Instanssin ylläpitäjä voi keskeyttää tai lopettaa tilien käytön, jotka rikkovat näitä ehtoja.",
       "s4Title": "4. Sisältö ja tekoälyvuorovaikutus",
-      "s4Body": "Keskustelut AI-opettajan kanssa tallennetaan tietokantaan, jotta opiskelu voi jatkua myöhemmin. Ylläpidetyssä palvelussa AI-chat ja äänitoiminnot käsitellään OpenAI:n rajapinnan kautta, ja sisältöösi sovelletaan OpenAI:n käyttökäytäntöjä. Tekoäly voi antaa virheellisiä vastauksia – käytä aina omaa harkintaasi. Capi Languages ei vastaa taustalla olevien kielimallien tuottamasta sisällöstä. AI-opettajan luoma sisältö (harjoitukset, korjaukset, selitykset ja muu materiaali) kuuluu sinulle henkilökohtaiseen käyttöösi. Capi Languages ei vaadi omistusoikeutta keskusteluihisi tai niistä tuotettuun sisältöön.",
-      "s5Title": "5. Palvelun käyttötavat",
-      "s5Body": "Itse ylläpidetyt asennukset ovat maksuttomia, ja ylläpitäjä hallitsee täysin tietojaan ja infrastruktuuriaan. Capi Languages-tiimin ylläpitämässä palvelussa on käyttörajoituksia sisältävä ilmainen suunnitelma sekä kuukausittaisia ja vuosittaisia maksullisia Premium-tilauksia. Ilmaisessa suunnitelmassa oppitunneille ja AI-chatille on päivittäiset sekä kuuntelu- ja lukuharjoituksille ja äänikeskusteluille viikoittaiset kiintiöt. Jos aloituskokeilu on tarjolla, se antaa Premium-käyttöoikeuden ilman maksutapaa tililläsi ilmoitetuksi ajaksi. Maksulliset tilaukset ja kokeilu poistavat ilmaisen suunnitelman kiintiöt, mutta tilin yleiset rajoitukset, kuten tekoälyn käytön ja äänikeskustelujen rajat, ovat edelleen voimassa. Ylläpidetyssä palvelussa tietosi tallennetaan Capi Languages-tiimin ylläpitämille palvelimille. Tilisi nykyiset käyttörajat näkyvät koontinäytössä.",
-      "s6Title": "6. Tilaus ja laskutus",
-      "s6Body": "Ilmainen suunnitelma tarjoaa rajoitetun pääsyn tekoälytoimintoihin ja, jos se on tarjolla, uusille käyttäjille Premium-aloituskokeilun ilman maksutapaa tililläsi ilmoitetuksi ajaksi. Premium poistaa ilmaisen suunnitelman kiintiöt; tilin yleiset rajoitukset ovat edelleen voimassa myös kokeilun aikana. Maksulliset tilaukset ovat kuukausittaisia tai vuosittaisia ja uusiutuvat automaattisesti, ellei niitä peruta etukäteen. Voit perua tilauksesi milloin tahansa Asetuksissa; peruutus tulee voimaan nykyisen kauden päättyessä. Ylläpitäjä voi myös päättää tilausten uusiutumisen tai tilaukset, jos palvelu muuttuu tai suljetaan. Jos palvelu päättyy ennen maksetun kauden loppua, kuluttajalainsäädännön vaatima hyvitys maksetaan. Peruuttamisoikeudet ja voimassa olevat hinnat näytetään ja käsitellään sovellettavan lain mukaisesti.",
+      "s4Body": "Keskustelut tekoälytutorin kanssa tallennetaan tietokantaan oppimisen jatkuvuuden varmistamiseksi. Tekoälykeskustelu- ja äänitoiminnot käsitellään ylläpitäjän määrittämien tekoäly- ja äänipalveluntarjoajien toimesta, ja sisältösi on heidän käytäntöjensä alaista. Tekoäly voi tuottaa virheellisiä vastauksia – käytä aina omaa harkintaasi. Projektin tekijät eivät ole vastuussa taustalla olevien kielimallien tuottamasta sisällöstä. Tekoälytutorin tuottama sisältö (harjoitukset, korjaukset, selitykset ja muut materiaalit) kuuluu sinulle henkilökohtaiseen käyttöösi. Projekti ei vaadi omistusoikeutta keskusteluihisi tai niistä tuotettuun sisältöön.",
+      "s5Title": "5. Käyttö ja kustannukset",
+      "s5Body": "Capi Languages on ilmainen, avointa lähdekoodia oleva ohjelmisto AGPL-3.0-lisenssillä. Jokainen asennus toimii itsenäisesti: sen ylläpitäjä hallitsee infrastruktuuria, konfiguraatiota, tekoäly- ja äänipalveluntarjoajia, tietojen tallennusta ja mahdollisia käyttörajoituksia. Asennuksen ylläpito voi aiheuttaa kustannuksia infrastruktuurista ja ulkoisista palveluntarjoajista, jotka ovat ylläpitäjän vastuulla. Tilien, kiintiöiden tai käyttöoikeussääntöjen määrittely asennuksessa kuuluu sen ylläpitäjälle, ei projektin tekijöille.",
+      "s6Title": "6. Ei maksullista palvelua projektilta",
+      "s6Body": "Capi Languages -projekti ei myy tilauksia, maksullisia paketteja tai kokeilujaksoja, eikä se käsittele maksuja. Jos ylläpitäjä tarjoaa maksullisen pääsyn omaan asennukseensa, se on sopimus käyttäjän ja kyseisen ylläpitäjän välillä; projektin tekijät eivät ole osapuolena siinä eivätkä saa maksua.",
       "s7Title": "7. Saatavuus",
-      "s7Body": "Ylläpidetty palvelu tarjotaan ilman takuuta jatkuvuudesta tai saatavuudesta. Ylläpitäjä voi milloin tahansa muuttaa palvelua, keskeyttää sen tai sulkea sen teknisistä, taloudellisista tai muista syistä. Suunnitelluista sulkemisista ilmoitetaan sovelluksessa tai sähköpostitse, kun se on kohtuudella mahdollista. Ilmoitetun päivän jälkeen tilit ja palvelun tiedot voidaan poistaa ilman palautusmahdollisuutta. Capi Languages ei tarjoa varmuuskopiointipalvelua eikä automaattista vientityökalua.",
+      "s7Body": "Jokainen asennus tarjotaan ilman jatkuvuus- tai saatavuustakuita. Sen ylläpitäjä voi muuttaa, keskeyttää tai sulkea sen milloin tahansa teknisistä, taloudellisista tai muista syistä, mahdollisimman kohtuullisella ennakkoilmoituksella. Sulkemisen jälkeen tilit ja operatiiviset tiedot voidaan poistaa palauttamatta. Projekti ei tarjoa varmuuskopiointipalvelua tai automaattista vientityökalua asennukselle.",
       "s8Title": "8. Vastuunrajoitus",
-      "s8Body": "Capi Languages ja sen kehittäjät eivät vastaa suorista, epäsuorista, satunnaisista tai välillisistä vahingoista, jotka aiheutuvat palvelun käytöstä tai siitä, ettei sitä voi käyttää. Sovellettavan lain sallimissa rajoissa kokonaisvastuu on enintään vaatimusta edeltävien kolmen kuukauden aikana maksamasi summa. Sitoudut pitämään Capi Languagesn ja sen kehittäjät vahingoittumattomina kolmansien osapuolten vaatimuksista, vahingoista tai kuluista, jotka aiheutuvat ehtojen vastaisesta palvelun käytöstäsi.",
+      "s8Body": "Capi Languages ja sen avustajat eivät ole vastuussa mistään suorista, epäsuorista, satunnaisista tai välillisistä vahingoista, jotka johtuvat tämän ohjelmiston käytöstäsi tai kyvyttömyydestäsi käyttää sitä. Sovellettavan lain sallimassa enimmäismäärässä kokonaisvastuu ei saa ylittää summaa, jonka olet maksanut asennuksen ylläpitäjälle kolmen kuukauden aikana ennen vaatimusta, jos sellainen on. Suostut korvaamaan ja pitämään Capi Languagesin ja sen avustajat vahingoittumattomina kaikista kolmansien osapuolten vaatimuksista, vahingoista tai kuluista, jotka johtuvat ohjelmiston käytöstäsi näiden ehtojen vastaisesti.",
       "s9Title": "9. Sovellettava laki",
-      "s9Body": "Näihin ehtoihin sovelletaan Espanjan lakia. Ehdoista johtuvat riidat kuuluvat yksinomaan Espanjan tuomioistuinten ratkaistaviksi, ellei asuinmaasi pakottava kuluttajansuojalainsäädäntö määrää toisin.",
+      "s9Body": "Näihin ehtoihin sovelletaan lakeja, jotka ovat voimassa asennuksen ylläpitäjän lainkäyttöalueella. Kaikki näistä ehdoista johtuvat riidat kuuluvat kyseisen lainkäyttöalueen tuomioistuinten yksinomaiseen toimivaltaan, ellei asuinmaasi pakottava kuluttajansuojalainsäädäntö toisin määrää.",
       "s10Title": "10. Ehtojen muutokset",
       "s10Body": "Näitä ehtoja voidaan päivittää milloin tahansa. Olennaisista muutoksista ilmoitetaan palvelun käyttöliittymässä tai tarvittaessa sähköpostitse. Palvelun käytön jatkaminen muutoksen jälkeen merkitsee päivitettyjen ehtojen hyväksymistä.",
       "s11Title": "11. Osittainen pätemättömyys",
@@ -805,14 +779,14 @@
       "linkPrivacy": "Tietosuojakäytäntö",
       "linkBack": "Takaisin rekisteröitymiseen",
       "linkBackSettings": "Takaisin Asetuksiin",
-      "linkContact": "Jos sinulla on kysyttävää ehdoista, käytä osoitteessa capi-languages.app olevaa yhteydenottolomaketta sen ollessa saatavilla tai Capi Languagesn GitHub-arkistossa ilmoitettua yhteystapaa."
+      "linkContact": "Kysymyksiä näistä ehdoista koskien, käytä Capi Languages GitHub -repositoriossa julkaistua yhteydenottokanavaa (github.com/frederico-kluser/capi-languages)."
     },
     "privacy": {
       "pageTitle": "Tietosuojakäytäntö",
       "seoDescription": "Lue, miten Capi Languages käsittelee henkilötietoja, selaimen tallennustilaa ja anonyymejä tilastoja ja miten voit käyttää tietosuojaoikeuksiasi.",
       "updated": "Päivitetty viimeksi: 10. lokakuuta 2026",
       "s1Title": "1. Yleiskatsaus",
-      "s1Body": "Capi Languages on saatavilla itse ylläpidettävänä sovelluksena ja ylläpidettynä palveluna. Itse ylläpidettävässä asennuksessa kaikki tiedot tallennetaan yksinomaan ylläpitäjän palvelimelle eikä Capi Languages-projektin tekijöillä ole pääsyä niihin. Ylläpidetyssä palvelussa Capi Languages-tiimi toimii rekisterinpitäjänä. Tässä käytännössä kuvataan, miten henkilötietojasi kerätään, käytetään ja suojataan.",
+      "s1Body": "Capi Languages on itse isännöitävä, avointa lähdekoodia oleva ohjelmisto. Asennuksen tiedot tallennetaan kyseisen asennuksen infrastruktuuriin ja sen ylläpitäjä hallitsee niitä; Capi Languages -projektin tekijöillä ei ole pääsyä niihin, eikä he ylläpidä jaettua palvelua. Tämä käytäntö kuvaa, mitä ohjelmisto tallentaa ja miten ylläpitäjän tulisi käsitellä sitä.",
       "s2Title": "2. Keräämämme tiedot",
       "s2Intro": "Capi Languagesa ei ole suunnattu alle 16-vuotiaille. Emme tietoisesti kerää henkilötietoja alle 16-vuotiailta. Jos olet alle 16-vuotias, älä luo tiliä tai anna henkilötietoja. Kun luot tilin ja käytät Capi Languagesa, seuraavat tiedot tallennetaan:",
       "s2i1": "Käyttäjänimi, näyttönimi ja sähköpostiosoite.",
@@ -822,7 +796,7 @@
       "s2i5": "Chat- ja keskusteluhistoria AI-opettajan kanssa.",
       "s2i6": "Muistikortit, opiskelun edistyminen ja aikavälikertauksen tiedot.",
       "s2i7": "Tasoarvioiden tulokset ja opintosuunnitelman eteneminen.",
-      "s2i8": "Tilaustila, suunnitelman tyyppi ja Stripen asiakastunnus (maksullisen palvelun tilaajille).",
+      "s2i8": "Ylläpitäjän määrittelemät käyttöoikeustila tai tilirajoitukset (ohjelmisto ei tallenna maksukorttitietoja).",
       "s2i9": "Kaikille kielille yhteiset tilin muistot ja mieltymykset, jotka AI-opettaja oppii keskusteluissa tai jotka lisäät itse tulevien keskustelujen mukauttamiseksi.",
       "s2i10": "Ominaisuusehdotukset, virheraportit, kommentit ja äänet, jotka lähetät palautetaulun kautta. Vain käyttäjänimesi näkyy julkisesti; kaikki käyttäjät näkevät julkaistut ehdotukset ja raportit.",
       "s3Title": "3. Tietojesi käyttö",
@@ -835,15 +809,15 @@
       "s3i6": "Yhteisön ominaisuusehdotusten ja virheraporttien näyttämiseen ja hallintaan.",
       "s3Footer": "Tietojasi ei koskaan myydä, vuokrata tai jaeta kolmansien osapuolten markkinointipalveluille.",
       "s4Title": "4. Ulkoiset tekoälypalvelut",
-      "s4Body": "Ylläpidetyssä palvelussa AI-chat, puhesynteesi (TTS) ja puheen litterointi (STT) toteutetaan OpenAI:n rajapinnan kautta. Keskustelujesi sisältö ja ääni lähetetään OpenAI:lle käsiteltäväksi OpenAI:n tietosuojakäytännön mukaisesti (openai.com/privacy). Maksut käsittelee Stripe, Inc. (Yhdysvallat); Stripe käsittelee maksutiedot suoraan emmekä tallenna maksukorttitietoja palvelimillemme – maksutapahtumiasi koskee Stripen tietosuojakäytäntö (stripe.com/privacy). Itse ylläpidettävässä asennuksessa ylläpitäjä valitsee tekoälypalvelun; oletuksena käytetään paikallista Ollama-asennusta eivätkä tiedot poistu palvelimelta.",
+      "s4Body": "Tekoälykeskustelut, puhesynteesi (TTS) ja puheentunnistus (STT) käsitellään ylläpitäjän määrittämien tekoäly- ja äänipalveluntarjoajien toimesta; keskustelusisältösi ja äänesi lähetetään näille palveluntarjoajille heidän tietosuojakäytäntöjensä mukaisesti. Ohjelmisto ei käsittele maksuja; kaikki ylläpitäjän tarjoamat maksut käsitellään ohjelmiston ulkopuolella kyseisen ylläpitäjän toimesta.",
       "s5Title": "5. Evästeet, paikallinen tallennus ja analytiikka",
-      "s5Body": "Capi Languages käyttää teknisiä evästeitä ja asetusevästeitä: refresh_token (httpOnly, oletuksena 30 päivää) ylläpitää istuntoasi, ja NEXT_LOCALE sekä LOCALE_DETECTED (enintään yksi vuosi) tallentavat ja hallitsevat käyttöliittymän kieltä. Selaimen paikalliseen tallennustilaan tallennetaan myös käyttöliittymä- ja ääniasetukset sekä ilmoitusten ja oppaiden tila, ja istuntotallennus mahdollistaa toimintojen tilapäisen jatkuvuuden. Paikalliset arvot säilyvät, kunnes sovellus tai sinä poistat ne; istuntoarvot poistetaan käytön jälkeen tai välilehden sulkeutuessa. Ylläpidetyssä palvelussa käytämme Umamia, avoimen lähdekoodin analytiikkatyökalua, jota ylläpidämme itse samalla infrastruktuurilla kuin Capi Languagesa, saadaksemme anonyymejä, koottuja tilastoja palvelun käytöstä ja toiminnasta sekä parantaaksemme oppimiskokemusta. Analytiikka hyödyntää teknisiä käyttötietoja, ei käytä evästeitä, ei yhdisty käyttäjätileihin eikä sitä käytetä yksilöllisten profiilien luomiseen tai mainontaan. Analytiikkatietoja ei myydä, luovuteta eikä jaeta kolmansille osapuolille. Umami-tilastoja ei poisteta automaattisesti, vaan ne säilyvät manuaaliseen poistamiseen asti. Itse ylläpidetyissä asennuksissa analytiikan määrityksistä vastaa asennuksen ylläpitäjä. Evästeilmoitus on tiedottava; sen sulkeminen tallentaa vain tiedon siitä, että se on suljettu.",
+      "s5Body": "Capi Languages käyttää teknisiä evästeitä ja mieltymisevästeitä: refresh_token (httpOnly, oletuksena 30 päivää) istuntosi ylläpitämiseen, ja NEXT_LOCALE ja LOCALE_DETECTED (enintään yksi vuosi) käyttöliittymän kielen muistamiseen ja hallintaan. Se käyttää myös selaimen paikallista tallennustilaa käyttöliittymän ja äänen mieltymyksiin sekä ilmoitusten ja oppaiden tilan tallentamiseen, sekä istuntotallennusta ominaisuuksien väliaikaiseen jatkuvuuteen. Paikalliset arvot säilyvät, kunnes sovellus tai sinä poistat ne; istuntoarvot poistetaan, kun ne on käytetty tai kun välilehti suljetaan. Analytiikka on valinnaista ja ylläpitäjän konfiguroimaa. Kun se on käytössä (esimerkiksi itse isännöity Umami-instanssi), se käyttää anonyymejä, aggregoituja käyttötietoja, ei käytä evästeitä, ei ole linkitetty tileihin eikä sitä käytetä mainontaan tai yksittäisiin profiileihin. Projektin tekijät eivät saa analytiikkaa asennuksista; itse isännöidyissä asennuksissa analytiikan konfigurointi on instanssin ylläpitäjän vastuulla. Evästesuostumusilmoitus on tiedoksi; sen sulkeminen tallentaa vain, että se on suljettu.",
       "s6Title": "6. Oikeutesi (GDPR)",
-      "s6Body": "Jos olet Euroopan talousalueella, sinulla on GDPR:n mukaiset oikeudet saada pääsy tietoihisi, oikaista ja poistaa niitä, vastustaa käsittelyä ja siirtää tietoja. Voit poistaa tilisi itse Asetuksissa. Muut pyynnöt käsitellään manuaalisesti kohdassa 8 mainittua yhteystapaa käyttäen; Capi Languages ei tarjoa automaattista vientityökalua. Käsittelemme tietoja palvelun tarjoamiseksi (GDPR:n 6 artiklan 1 kohdan b alakohta). OpenAI ja Stripe voivat käsitellä tietoja Yhdysvalloissa kansainvälisiin siirtoihin sovellettavien suojatoimien mukaisesti. Voit valittaa Espanjan tietosuojaviranomaiselle (aepd.es) tai oman maasi valvontaviranomaiselle.",
+      "s6Body": "Jos olet Euroopan talousalueella, sinulla on GDPR:n mukaiset oikeudet päästä tietoihin, korjata niitä, poistaa ne, vastustaa niiden käsittelyä ja siirtää ne. Voit poistaa tilisi suoraan Asetuksista. Muut pyynnöt käsitellään manuaalisesti asennuksen ylläpitäjän toimesta kohdassa 8 mainitun yhteyshenkilön kautta; ohjelmisto ei tarjoa automaattista vientityökalua. Ylläpitäjä käsittelee tietoja palvelun tarjoamiseksi (GDPR:n 6 artiklan 1 kohdan b alakohta). Ylläpitäjän määrittämät ulkoiset palveluntarjoajat voivat käsitellä tietoja ETA:n ulkopuolella kansainvälisiä siirtoja koskevien suojatoimien mukaisesti. Voit tehdä valituksen paikalliselle valvontaviranomaiselle.",
       "s7Title": "7. Tietojen säilyttäminen ja poistaminen",
-      "s7Body": "Palvelun tietoja säilytetään niin kauan kuin tilisi on olemassa ja ylläpidetty palvelu toimii. Voit poistaa muistoja, kieliä tai koko tilisi Asetuksissa. Ylläpitäjä voi myös poistaa kaikki tilit ja niiden tiedot palvelun sulkemisen yhteydessä ilmoitettuaan siitä kohtuullisesti mahdollisuuksien mukaan. Poistamista ei voi perua. Poistettuaan hallinnassaan olevat järjestelmät ja kopiot Capi Languages ei säilytä henkilötietoja. Stripe voi säilyttää maksu- ja tapahtumatietoja omien käytäntöjensä ja lakisääteisten velvoitteidensa mukaisesti.",
+      "s7Body": "Operatiivisia tietoja säilytetään niin kauan kuin tilisi on olemassa tai asennus on aktiivinen. Voit poistaa muistutuksia, kieliä tai koko tilisi Asetuksista. Ylläpitäjä voi myös poistaa kaikki tilit ja niiden tiedot palvelun sulkemisen yhteydessä, mahdollisimman kohtuullisella ennakkoilmoituksella. Poistoa ei voi peruuttaa. Projektin tekijät eivät säilytä henkilökohtaisia tietoja asennuksista.",
       "s8Title": "8. Yhteydenotto",
-      "s8Body": "Ylläpidetyn palvelun tietosuojaan liittyvissä kysymyksissä käytä osoitteessa capi-languages.app olevaa yhteydenottolomaketta sen ollessa käytettävissä. Palvelun sulkemisen jälkeen käytä Capi Languagesn GitHub-arkistossa ilmoitettua yhteystapaa äläkä julkaise henkilötietoja julkisissa tiketeissä. Itse ylläpidettävässä asennuksessa ota yhteyttä sen ylläpitäjään.",
+      "s8Body": "Tietosuojaan liittyvissä kysymyksissä koskien asennusta, ota yhteyttä sen ylläpitäjään. Projektin yhteydenottokanava on julkaistu Capi Languages GitHub -repositoriossa; älä lähetä henkilökohtaisia tietoja julkisiin ongelmiin.",
       "s9Title": "9. Osittainen pätemättömyys",
       "s9Body": "Jos tämän käytännön jokin määräys todetaan pätemättömäksi tai täytäntöönpanokelvottomaksi, sitä rajoitetaan tai se poistetaan vain välttämättömässä laajuudessa, ja muut määräykset pysyvät täysin voimassa.",
       "linkTerms": "Käyttöehdot",
@@ -2048,7 +2022,7 @@
     "planYearlyStandard": "Vuosittain · €{price}/vuosi →",
     "checkoutError": "Maksua ei voitu aloittaa. Yritä uudelleen.",
     "pricingTitle": "Tilaukset ja hinnat",
-    "pricingContext": "Nämä tilaukset koskevat tätä asennusta. Oma palvelin ei vaadi Capi Cloud -tilausta; ylläpitäjä määrittää pääsyn ja käyttörajat.",
+    "pricingContext": "Nämä suunnitelmat määrittelee tämän laitoksen operaattori. Capi Languages itsessään on vapaa, avoimen lähdekoodin ohjelmisto AGPL-3.0-lisenssillä; projekti ei myy tilauksia.",
     "pricingDesc": "Lisäkokeilu tilauksen yhteydessä: {days} päivää · kortti vaaditaan · sen jälkeen sovelletaan tilauksen hintaa",
     "pricingDescTrialUsed": "Maksullinen kuukausi- tai vuositilaus alkaa ostosta. Peruuta milloin tahansa.",
     "planMonthlyName": "Kuukausittain",
