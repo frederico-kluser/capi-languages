@@ -6,17 +6,17 @@
 #   systemctl daemon-reload && systemctl enable --now ep-backup.timer
 #
 # The environment file is the only place with credentials (mode 0600):
-#   install -m 0600 backup.env.example /etc/english-project/backup.env
+#   install -m 0600 backup.env.example /etc/capi-languages/backup.env
 [Unit]
-Description=english-project daily backup (PostgreSQL + audio store)
-Documentation=file:/opt/english-project/ROADMAP.md
+Description=capi-languages daily backup (PostgreSQL + audio store)
+Documentation=file:/opt/capi-languages/ROADMAP.md
 After=docker.service network-online.target
 Wants=network-online.target
 
 [Service]
 Type=oneshot
-EnvironmentFile=/etc/english-project/backup.env
-ExecStart=/usr/bin/python3 /opt/english-project/infra/backup/backup.py run
+EnvironmentFile=/etc/capi-languages/backup.env
+ExecStart=/usr/bin/python3 /opt/capi-languages/infra/backup/backup.py run
 Nice=10
 IOSchedulingClass=best-effort
 TimeoutStartSec=3600

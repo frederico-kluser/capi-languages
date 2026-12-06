@@ -3,7 +3,7 @@ name: pre-push
 description: Use when the user asks to check before pushing, pre-push, verificar antes de pushear, run all checks, or quiere validar que todo pasa antes de hacer push. Auto-formats code then runs the same checks as CI (pytest, eslint, tsc).
 ---
 
-# Pre-Push Checks — FreeLingo
+# Pre-Push Checks — Capi Languages
 
 Auto-formats code, then runs the principal quality checks from `.github/workflows/pr-develop-checks.yml`
 using the repository-local environment. CI also validates PostgreSQL migrations/concurrency and does

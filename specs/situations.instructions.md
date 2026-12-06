@@ -7,7 +7,7 @@ applyTo: "backend/app/{data,routers,schemas,services}/situations.py, backend/app
 
 ## Purpose and ownership
 
-Situations offers everyday role-play with Lingu through the existing voice conversation flow.
+Situations offers everyday role-play with Capi through the existing voice conversation flow.
 The authenticated `/situations` catalog appears as Everyday situations (localized through
 `nav.situations`) under Practice in the shared desktop/mobile navigation.
 It requires an owned active study plan; the plan supplies the target language and CEFR level.
@@ -97,7 +97,7 @@ Input validation and response errors belong to `api-endpoints.instructions.md`.
 
 ## Role-play guidance
 
-The context identifies the setting, Lingu's role, the learner's role, and a concrete communicative
+The context identifies the setting, Capi's role, the learner's role, and a concrete communicative
 objective. Instructions adapt vocabulary, complexity, and support to the plan's CEFR level and
 resolved target language:
 
@@ -110,7 +110,7 @@ resolved target language:
   perfect grammar is not a prerequisite for resolving the practical objective.
 - Introduce relevant variations when useful without padding or manufacturing obstacles after resolution.
 - Once sufficiently practised and resolved, confirm the agreement or next step, then briefly speak as
-  Lingu with specific feedback from the available conversation and one useful improvement if warranted.
+  Capi with specific feedback from the available conversation and one useful improvement if warranted.
   Do not invent success, pronunciation assessments, or evidence from forgotten turns.
 - If the learner continues, help naturally without repeatedly announcing completion.
 

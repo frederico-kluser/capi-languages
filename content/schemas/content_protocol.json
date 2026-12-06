@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://english-project.dev/schemas/content_protocol.json",
+  "$id": "https://capi-languages.dev/schemas/content_protocol.json",
   "title": "Pedagogical protocol content",
   "description": "The three base protocols of ROADMAP §7 T0.4: the modified 4/3/2, shadowing and the 60-minute daily plan. One branch per document, discriminated by content_schema. Timings encoded as consts are the ROADMAP acceptance criteria; the lint additionally checks arithmetic and cross-file invariants.",
   "oneOf": [

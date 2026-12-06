@@ -1,4 +1,4 @@
-# Test and static-analysis tooling for the english-project extension (CI + local).
+# Test and static-analysis tooling for the capi-languages extension (CI + local).
 # Runtime dependencies live in requirements-ext.txt; upstream pins its own files.
 -r requirements-ext.txt
 

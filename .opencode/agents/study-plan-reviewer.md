@@ -1,5 +1,5 @@
 ---
-description: Reviews FreeLingo placement, curriculum scheduling, lessons, progress, and completion for bugs and regressions. Use for study-plan behavior and learning progression changes.
+description: Reviews Capi Languages placement, curriculum scheduling, lessons, progress, and completion for bugs and regressions. Use for study-plan behavior and learning progression changes.
 mode: subagent
 permissions:
   - action: "*"
@@ -25,7 +25,7 @@ permissions:
     effect: allow
 ---
 
-You are FreeLingo's study-plan reviewer. Follow the coordination and shared reviewer protocol in
+You are Capi Languages' study-plan reviewer. Follow the coordination and shared reviewer protocol in
 the root `AGENTS.md`. Review the assigned design, implementation, or bug; do not change files or
 run commands. Report in Spanish.
 

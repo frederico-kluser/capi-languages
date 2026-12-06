@@ -46,7 +46,7 @@ import {
 import { shouldShowVoiceReviewPrompt } from '@/lib/review-prompt-triggers'
 import { MemorySavedToast } from '@/components/memory/MemorySavedToast'
 import { useTransientToast } from '@/hooks/useTransientToast'
-import LinguAvatar from '@/components/lingu/LinguAvatar'
+import Avatar3D from '@/components/avatar3d/Avatar3D'
 
 interface TranscriptEntry {
   id: number
@@ -1738,7 +1738,7 @@ export default function ConversationMode({
           </div>
         )}
 
-      <LinguAvatar
+      <Avatar3D
         animation={linguAnimation}
         className="h-[65px] w-[65px] shrink-0 md:h-[200px] md:w-[200px]"
       />

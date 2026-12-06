@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Single-source-of-truth generator for english-project (ROADMAP §3.8, ADR-008).
+"""Single-source-of-truth generator for capi-languages (ROADMAP §3.8, ADR-008).
 
 The ROADMAP.md file is the only documentation of this project.  Every artifact that
 must be authored as prose (SQL schema, provider config, feature flags, rubrics,

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://english-project.dev/schemas/content_personas.json",
+  "$id": "https://capi-languages.dev/schemas/content_personas.json",
   "title": "Friction personas",
   "description": "Adversarial role-play personas and the global anti-sycophancy rules of ROADMAP §7 T0.4 (evidence in K1 §1, K1 §2 and K1 §6). Editorial minimums (at least 6 personas, the six required friction types present) are enforced by scripts/lint_content.py.",
   "type": "object",

@@ -5,7 +5,7 @@ import {
   NumberKeyframeTrack,
   Object3D,
 } from 'three'
-import { createLinguPlayback } from '@/lib/lingu-playback'
+import { createAvatar3DPlayback } from '@/lib/avatar3d-playback'
 
 function setup() {
   const model = new Object3D()
@@ -24,7 +24,7 @@ function setup() {
       ),
     ])
   )
-  const playback = createLinguPlayback(actions)
+  const playback = createAvatar3DPlayback(actions)
   const advance = (delta: number) => {
     playback.update(delta)
     mixer.update(delta)
@@ -32,7 +32,7 @@ function setup() {
   return { model, mixer, actions, playback, advance }
 }
 
-describe('Lingu playback transitions', () => {
+describe('Capi playback transitions', () => {
   it('preserves the pose and clip times when reversing an unfinished fade', () => {
     const { model, actions, playback, advance } = setup()
     playback.play('hablando')

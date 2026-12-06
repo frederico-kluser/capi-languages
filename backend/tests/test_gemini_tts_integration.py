@@ -170,7 +170,7 @@ async def test_tour_caches_wav_using_interface_locale_and_voice(
     client, test_user, gemini_service, wav_audio, voice
 ):
     _, headers = test_user
-    body = {"text": "Pratiquez avec Lingu.", "voice": voice}
+    body = {"text": "Pratiquez avec Capi.", "voice": voice}
     first = await client.post("/api/tts/tour/fr/step1", headers=headers, json=body)
     second = await client.post("/api/tts/tour/fr/step1", headers=headers, json=body)
 

@@ -1,4 +1,4 @@
-# ROADMAP — Sistema BYOK de Domínio Oral em Inglês (B2 → C1/C2)
+# ROADMAP — Capi Languages · Sistema BYOK de Domínio Oral em Inglês (B2 → C1/C2)
 
 > **Fonte única de verdade.** Este arquivo é o único documento do projeto. Ele reúne:
 > - o plano;
@@ -12,6 +12,8 @@
 > **Criado em:** 01/12/2026 · **Horizonte:** 12 semanas de engenharia (Ondas 0–9), com a rotina de estudo começando no Dia 1.
 > **Para quem:** um aprendiz brasileiro B2 que quer (1) conversar por voz, (2) ter cards e (3) transformar cada conversa em insights → cards → atividades e (4) treinar vocabulário num minigame de escuta com o próprio banco de palavras, até chegar ao C1.
 > **Precedência em caso de conflito:** Parte II (sobretudo §R1 Verificação e §R3 Decisões) > Parte I (Plano) > Parte III (Base de conhecimento). A Parte III é evidência e histórico, não plano.
+>
+> **Identidade (06/12/2026):** o produto e o repositório chamam-se **Capi Languages** e o tutor de voz é a **Capi**. O projeto é um derivado independente do FreeLingo (`artcc/freelingo`, AGPL-3.0): a licença e a atribuição originais permanecem, mas **não há remote `upstream` nem sincronização automática** (ADR-067). Neste documento, "FreeLingo" refere-se sempre à base técnica histórica — os registos das §R1–§R5 mantêm os nomes da altura em que foram escritos.
 
 ## Sumário
 
@@ -115,7 +117,7 @@
 
 ### 2.1 App a ser clonado (Base-Mãe)
 
-**Decisão: fork do [`artcc/freelingo`](https://github.com/ArtCC/freelingo)** (Next.js 16 + FastAPI + PostgreSQL 16 + Redis 7 + Docker Compose, AGPL-3.0).
+**Decisão original: fork do [`artcc/freelingo`](https://github.com/ArtCC/freelingo)** (Next.js 16 + FastAPI + PostgreSQL 16 + Redis 7 + Docker Compose, AGPL-3.0). Desde 06/12/2026 o repositório é um derivado **independente** (Capi Languages, ADR-067), sem `upstream` configurado.
 
 **Por que ele:**
 - O backend é Python, a mesma linguagem de Pipecat, LiveKit Agents, py-fsrs, Azure Speech SDK e SpeaKoach/OpenPronounce. Não há runtime duplicado.
@@ -239,7 +241,8 @@ english-project/                         repo privado · upstream = artcc/freeli
 │       ├── fluency-432/                 4/3/2 guiado                                             T5.3
 │       ├── progress/                    painel de evolução                                       T8.2
 │       ├── human/                       dossiê, formulário e upload de conversa humana           T7.5
-│       └── words/                       banco de palavras, minigame, ranking                     T3.6 T4.6 T6.5
+│       ├── words/                       banco de palavras, minigame, ranking                     T3.6 T4.6 T6.5
+│       └── capi-avatar/                 avatar Capi: lipsync em tempo real + planos de gestos     PR #35
 ├── backend/                             (upstream) FastAPI
 │   └── app/ext/                         NOSSO backend, registrado no app por 1 router
 │       ├── api/                         routers públicos (/api/ext/*) e internos (/internal/*)
@@ -1273,6 +1276,11 @@ não tem timeline utilizável (o caso depois de 26/02/2027, sem a segunda passag
   AES-256-GCM do cofre de chaves (`app.ext.providers.crypto`; traz o `hkdf` da derivação da
   chave-mestra). É instalada pela imagem de deploy (`infra/docker/backend.Dockerfile` instala
   `requirements-ext.txt`) e pelos jobs de CI; nenhuma outra dependência de runtime entrou.
+- **Dependência nova (avatar Capi, PR #35):** `capi-animation-engine@1.1.0` no `frontend/package.json`
+  (peer `react`/`react-dom` já presentes; o `remotion` opcional **não** é instalado, porque o avatar
+  importa apenas os subpaths `render/Anchor`, `core/speech/dsp` e `core/timeline/compile`). O
+  `@testing-library/dom` foi declarado como devDependency por ser peer obrigatório do
+  `@testing-library/react` (o `npm install` normal podava-o da árvore).
 - **CI por PR (`ci.yml`):** lint, tipos, unidade, contrato, integração, `roadmap_sync --check`,
   `validate_schemas`, `lint_content` e o job `secrets` com **duas passagens do gitleaks** (intervalo do
   evento via action + história inteira com o binário 8.24.3 fixado por versão/SHA-256, `fetch-depth: 0`,
@@ -2372,7 +2380,7 @@ do Apêndice A: edite-os lá e rode roadmap_sync --write.
 **Entregáveis:** tutor do FreeLingo usando `content/prompts` via `llm_router`; ferramentas tipadas; seletor de persona e cenário; evento `session.ended`
 
 **Critérios de aceite**
-- [ ] O tutor (*Lingu*) monta o contexto como prefixo + cauda (T1.1) e usa os perfis do router.
+- [ ] O tutor (*Capi*) monta o contexto como prefixo + cauda (T1.1) e usa os perfis do router.
 - [ ] As ferramentas `readMemory`, `addMemory`, `rewriteAllMemory`, `createUnit` e `readArticle` foram adaptadas do OpenLingo (MIT, com atribuição) e são tipadas e testadas.
 - [ ] A UI de sessão permite escolher persona, cenário (`content/scenarios`) e motor.
 - [ ] Ao encerrar (ou ao dizer "END SESSION"), o tutor gera o relatório e emite `session.ended` com o transcript por *utterance* e metadados.
@@ -3491,7 +3499,7 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 2. **Python 3.14** no upstream (aqui: 3.12 no desenvolvimento local, 3.14 no CI/imagem). O código de `app/ext` é compatível com 3.12+.
 3. **Frontend**: as features ficam em `frontend/src/features/` e as rotas em `frontend/src/app/(app)/`; não existe a pasta `frontend/src/features` no upstream (é criação nossa).
 4. **Sem Docker/PostgreSQL/Redis nesta máquina Windows**: a suíte `backend/tests_ext` roda em SQLite com o schema `ep` anexado (`app.ext.db.session`), eventos em memória. PostgreSQL 16 + pgvector e Redis 7 são validados na CI e no deploy (§R6).
-5. **O tutor do upstream chama-se "Lingu"**; os prompts canônicos do Apêndice A chamam "Coach" e só valem para as sessões criadas por `app.ext` (não substituem o tutor do upstream).
+5. **O tutor do upstream chama-se "Capi"**; os prompts canônicos do Apêndice A chamam "Coach" e só valem para as sessões criadas por `app.ext` (não substituem o tutor do upstream).
 6. **Upstream já tem TTS/STT próprios** (Kokoro/OpenAI/Gemini e Whisper/OpenAI). Os nossos provedores (`app.ext.tts`, `app.ext.verbatim`, `app.ext.capt`) são independentes e controlados por `config/providers.yaml`.
 7. **Repositório público** (ADR-017), embora a §2.1 fale em repo privado: a AGPL-3.0 do upstream permite, não há segredos no histórico e o Scorecard/rulesets só existem em repo público no plano gratuito.
 8. **`specs/` descreve o upstream**, não este fork: é evidência de comportamento, não contrato nosso (§0.1).
@@ -3570,6 +3578,7 @@ A lista vive em `.github/md-allowlist.txt` (58 entradas, uma por linha) e cobre:
 | ADR-064 | Os embeddings do grafo de erros passam a **`text-embedding-3-large` com `dimensions: 1536`** (um modelo por índice), mantendo o contrato `vector(1536)` da ADR-010 | **aceito** (PR #26, 02/12/2026) | Dossiê Q6/S29: melhor recall no **mesmo** índice pgvector; o default 3072 não cabe no índice atual. Preço oficial US$ 0,13/1M tokens. A ADR-010 fica confirmada no contrato de dimensão e substituída no modelo. |
 | ADR-065 | O **scheduler dos ticks** é um processo próprio (`python -m app.ext.scheduler`, serviço `scheduler` no compose, perfil `ext`) que publica `daily.tick` (05:00), `weekly.tick` (segunda 04:00) e `cefr.audit` (1.º dia 04:00) em `America/Sao_Paulo`; cada período tem marcador idempotente (`ep:scheduler:<event>:<chave>`, TTL 2/9/40 dias) reclamado antes do publish e `--once` serve cron/systemd; `weekly.tick` e `cefr.audit` reportam o período **fechado** (semana/mês anterior) | **aceito** (issue #18, PR #31, 05/12/2026) | Sem produtor, `episode`, `audio_retention`, `cefr_snapshot`, `fsrs_optimizer` e `cefr_audit` só corriam por CLI. O lookback não é cosmético: com a semana corrente o `cefr_snapshot` gravaria uma janela de 4 h e o mês corrente é sempre recusado por `month_in_progress`. O marcador antes do publish troca uma possível duplicação por uma janela de perda ("processo morre entre claim e publish"), nunca duplica; o serviço assume uma instância e o CLI recusa o transporte em memória (não faz fan-out entre processos). `EP_SCHEDULER_ENABLED`/`EP_SCHEDULER_POLL_S` controlam-no. O `planner` continua a nascer no primeiro `GET /plan/today` (ADR-039) — não há grupo de worker `planner`. |
 | ADR-066 | Quando um preset de `ep.fsrs_parameters` ganha outra versão ativa (**promoção** do otimizador, `activate` histórico ou **rollback**), o grid é reparado por `reschedule_preset`: relê cada card/word com estado + histórico *append-only*, reconstrói `fsrs.Card`/`ReviewLog` com os helpers existentes e aplica `Scheduler.reschedule_card` sob os pesos ativos, gravando só `fsrs_state_json`+`due_at`; card sem logs é *skipped*, card ilegível é *failed* sem abortar, a ativação corre em SAVEPOINT (falha do replay nunca a desfaz) e `python -m app.ext.srs.optimizer reschedule --user-id N --preset P [--dry-run]` re-sincroniza com os pesos atuais sem ativar | **aceito** (issue #19, PR #33, 05/12/2026) | Antes disto uma promoção só afetava revisões futuras: o `due_at` do grid misturava versões de pesos. O replay usa os logs como evidência (nunca escreve logs, status ou tags) e desliga a fuzz para ser determinístico. `repo.save_fsrs_parameters` passou a guardar o array canónico de 21 pesos (um mapping era incompatível com `load_active_parameters`). Continua **não medido** com dados reais: o extra `fsrs[optimizer]` não está instalado e nenhuma promoção real foi exercitada. |
+| ADR-067 | **Independência do upstream e rebrand para Capi Languages:** o remote `upstream` foi removido, os workflows herdados de build de imagens do FreeLingo foram apagados, o lar `english-project` foi renomeado para `capi-languages` no GitHub, a identidade visual/textual passou a Capi Languages (README, metadata, ícones, e-mails, i18n, imagens), o tutor passou de "Lingu" para **Capi** e o avatar 3D antigo foi renomeado para nomes neutros (`components/avatar3d`, `public/models/capi.glb`). A licença AGPL-3.0 e a atribuição ao FreeLingo/Arturo Carretero Calvo são mantidas em `LICENSE`/`README`/`THIRD_PARTY_NOTICES.txt`; o código continua a poder ser proposto ao projeto original de forma voluntária, mas sem remote nem merge mensal | **aceito** (06/12/2026) | Manter o `upstream` criava merges mensais impossíveis (o fork divergiu com o schema `ep`, o tutor e o avatar) e mantinha workflows que falhavam em todos os pushes (publicação em `ghcr.io/artcc/*`). A independência não elimina a obrigação AGPL: o código derivado continua AGPL e a atribuição fica explícita. As referências históricas ao FreeLingo em §R1–§R5 não são reescritas — são registo do que foi verificado e executado. |
 <!-- END:R3 -->
 
 ## R4. Medições e avaliações
@@ -3941,6 +3950,7 @@ número foi inventado.
 | SSE bridge (#17) | #32 | 05/12/2026 | `app/ext/events/bridge.py`: consumidor do grupo `sse_bridge` (uma task por evento) que lê `utterance.verbatim_ready`/`capt_ready`/`insights.ready` e os entrega ao fan-out local por `EventBus.dispatch` (dedupe por `(evento, id)`, sem republicar); `install_stream_bridge` embrulha `app.router.lifespan_context` no seam `mount_ext` e só instala com `EP_EVENT_TRANSPORT=redis_streams`; **17 testes** em `test_stream_bridge.py` (bridge→SSE real, memória não instala, poison/read failure não matam, stop limpo, sem entrega dupla); suíte 2557 passed/6 skipped. | Sem Redis real nesta máquina; assume **uma réplica** de backend (consumer group distribui); o grupo criado em id `0` reproduz a história retida uma vez no primeiro arranque. |
 | Tick scheduler (#18) | #31 | 05/12/2026 | `app/ext/scheduler/` (schedule/service/CLI): `daily.tick` 05:00, `weekly.tick` seg 04:00 e `cefr.audit` 1.º dia 04:00 em America/Sao_Paulo; `weekly`/`cefr.audit` reportam o período **fechado** (`lookback_periods`/`completed_period_start`) porque `cefr_snapshot` janela a semana e `cefr_audit` recusa `month_in_progress`; marcadores `ep:scheduler:<event>:<chave>` (TTL 2/9/40 d) antes do publish; `run`/`--once`/`status`; serviço `scheduler` no compose + `EP_SCHEDULER_ENABLED`/`EP_SCHEDULER_POLL_S`; **68 testes** (scheduler + deploy); suíte 2588 passed/6 skipped. | Docker indisponível: compose validado estaticamente, não arrancado; transporte em memória recusado no CLI; marcador antes do publish deixa a janela "processo morre entre claim e publish" (nunca duplica); `planner` continua *lazy* (sem grupo de worker). |
 | FSRS reschedule (#19) | #33 | 05/12/2026 | `app/ext/srs/reschedule.py` (`reschedule_preset`/`RescheduleReport`): replay dos cards/words com estado contra os logs append-only (`ReviewLog` por `card_id_for`) e `Scheduler.reschedule_card` sob os pesos ativos; promoção/`activate`/rollback chamam o seam dentro de SAVEPOINT (falha do replay não desfaz a ativação); sem logs é `skipped`, estado/log ilegível é `failed`; CLI `reschedule --dry-run`; `repo.save_fsrs_parameters` grava o array canónico de 21 pesos; **+15 testes** e `test_db.py` atualizado; suíte 2552 passed/6 skipped. | Sem o extra `fsrs[optimizer]` e sem 640 revisões reais: nenhuma promoção/rollback real exercitada; o reagendamento é síncrono na transação de ativação (grid grande alonga a transação); modelos/migrações/contratos intocados. |
+| Capi avatar (#35) | #35 | 06/12/2026 | `frontend/src/features/capi-avatar/`: motor `capi-animation-engine@1.1.0` (subpaths, sem Remotion), classificador DSP→12 visemes (`lipsync.ts`), hook Web Audio 30 fps para `<audio>`/`MediaStream` sem echo (`useCapiLipSync.ts`), planos de gestos com semente compilados no timeline do motor e rodados a cada 20 s (`gesture-plan.ts`), `CapiAvatar`/`CapiVoiceProvider` e rota de pré-visualização `/capi-preview` (amostra TTS, microfone e ficheiro). **12 testes vitest** novos; `tsc`/lint/build verdes. | Sem verificação em iOS/Safari e sem E2E Playwright; o microfone exige gesto do utilizador (autoplay) e não é gravado; o avatar 3D antigo (`components/avatar3d`, `public/models/capi.glb`) ainda não foi substituído pelo novo avatar SVG na conversa — fica para a integração seguinte. |
 <!-- END:R5 -->
 
 ## R6. Operação
@@ -4158,33 +4168,26 @@ como drill. O `restore` de produção só corre com `--allow-production`, em jan
   das datas, re-adicionar `gpt-4o-mini-tts`/`whisper-1` a `forbidden_models` e atualizar §3.6, §R3 e
   §R4.
 
-**Atualização a partir do upstream (mensal)** *(T9.2)*
+**Contribuições para o projeto original (opcional)** *(ADR-067)*
+
+O repositório é independente: **não existe remote `upstream`** nem merge mensal. Para propor uma
+correção ao FreeLingo original, cria-se uma branch a partir do estado atual, extrai-se o patch
+(`git diff`/`git format-patch`) e envia-se voluntariamente para `artcc/freelingo` pela interface do
+GitHub — o que é aceite lá não volta automaticamente para aqui. Regras que continuam válidas:
+nunca rebase/force-push; as costuras (`api/__init__.py`, `workers/__main__.py`, `.env.example`,
+`THIRD_PARTY_NOTICES.txt`) são append-only; a atribuição AGPL não pode ser removida.
+
+Bateria completa antes de qualquer deploy:
 
 ```bash
-# 0. backup do dia (obrigatório antes de merges que trazem migrações)
-sudo env EP_BACKUP_CONFIG=/etc/english-project/backup.env python3 infra/backup/backup.py run
-
-# 1. sincronizar e integrar (merge, NUNCA rebase)
-git fetch upstream
-git switch main
-git merge upstream/main        # conflitos nas costuras (append-only) mantêm os dois lados
-
-# 2. bateria completa
 cd backend && ../.venv/Scripts/python.exe -m pytest tests_ext -o addopts="" -q --strict-markers
 cd .. && python scripts/roadmap_sync.py --check
 python scripts/validate_schemas.py
 python -m ruff check --config packages/ruff-ext.toml backend/app/ext backend/tests_ext packages/llm_router scripts
 python -m mypy backend/app/ext packages/llm_router --ignore-missing-imports
-
-# 3. imagem e deploy
 docker compose --profile ext up -d --build
 curl -fsS "https://$EP_SITE_ADDRESS/api/ext/health"
-
-# 4. se o merge trouxe migração: drill de restauração antes do deploy
 ```
-
-Regras: nunca rebase/force-push; as costuras (`api/__init__.py`, `workers/__main__.py`, `.env.example`,
-`THIRD_PARTY_NOTICES.txt`) são append-only; a documentação do upstream (`specs/`, README) fica intocada.
 
 **A rotina de 60 min, tela a tela (§4.4)** *(T9.2)*
 
@@ -4698,7 +4701,7 @@ Em termos de horizonte temporal, a Cambridge English estima cerca de **200 horas
 
 Mesmo brasileiros com ótima leitura técnica e anos de carreira global mantêm traços persistentes de transferência do português brasileiro (PB) que raramente desaparecem apenas com exposição passiva ou conversas informais77. Mapear esses padrões permite investir os 25% de estudo focado na língua com precisão cirúrgica.
 
-| Dimensão Linguística | Mecanismo de Interferência (PB → Inglês) | Exemplos e Evidência Empírica | Antídoto Técnico Recomendado |
+| Dimensão Capiística | Mecanismo de Interferência (PB → Inglês) | Exemplos e Evidência Empírica | Antídoto Técnico Recomendado |
 | :---- | :---- | :---- | :---- |
 | **Epêntese vocálica (\[i\])** | O PB restringe a posição de coda silábica a quatro consoantes (/l, N, r, s/) e proíbe encontros iniciais /s/ \+ consoante; o falante insere \[i\] para quebrar sílabas ilícitas77. | *Sky* → \[is'kaj\]; *story* → \[i\]story; *tape* → \['tejpi\]; morfema *\-ed* como \[id\]77. John e Cardoso (53 brasileiros) registraram maior epêntese antes de /n/ e em leitura em voz alta82. | Treino de codas oclusivas sem soltura vocálica \+ pares silábicos \+ CAPT fonético (ELSA/BoldVoice/OpenPronounce). |
 | **Palatalização de /t, d/** | A palatalização de /t, d/ antes de /i/ no PB transfere-se ao inglês, inclusive em finais de palavra84. | *About* → abou\[tʃɪ\]; *two* → \[tʃju\]. Correlação forte com a palatalização no idioleto do PB do falante (r \= 0,776, p \= 0,023)77. | Consciência articulatória alveolar (língua no alvéolo, sem chiado) \+ feedback visual articulatório (BoldVoice / CHIMERA). |
@@ -4766,7 +4769,7 @@ Entre 2024 e o fim de 2026, o ecossistema de código aberto deixou de ser um nic
 
 | Projeto (GitHub) | Licença | Arquitetura e Execução | Diferenciais Pedagógicos para Conversação | Limitações e Requisitos |
 | :---- | :---- | :---- | :---- | :---- |
-| **artcc/freelingo** (\~327★)13 | AGPL-3.013 | Docker Compose (Next.js \+ FastAPI \+ Postgres 16 \+ Redis 7); 100% local (Ollama \+ faster-whisper \+ Kokoro) ou cloud (OpenAI, Anthropic, DeepSeek, Gemini)13. | Currículo CEFR estruturado (A1–C2) em 20 variantes linguísticas, nivelamento determinístico, tutor de voz (*Lingu*) com memória controlada pelo usuário e flashcards SRS ligados às aulas13. | Exige Docker e HTTPS para microfone em produção; GPU NVIDIA recomendada para fala local (ou CPU adaptada / APIs cloud)13. |
+| **artcc/freelingo** (\~327★)13 | AGPL-3.013 | Docker Compose (Next.js \+ FastAPI \+ Postgres 16 \+ Redis 7); 100% local (Ollama \+ faster-whisper \+ Kokoro) ou cloud (OpenAI, Anthropic, DeepSeek, Gemini)13. | Currículo CEFR estruturado (A1–C2) em 20 variantes linguísticas, nivelamento determinístico, tutor de voz (*Capi*) com memória controlada pelo usuário e flashcards SRS ligados às aulas13. | Exige Docker e HTTPS para microfone em produção; GPU NVIDIA recomendada para fala local (ou CPU adaptada / APIs cloud)13. |
 | **mauroturner/local-ai-english-tutor**12 | Open Source (GitHub) | 100% offline em PC Windows: Whisper \+ Ollama \+ voz Piper12. | **Transcrição estritamente literal** (jamais reescrita pelo LLM, combatendo a normalização por intenção), máximo de 1 erro crítico por turno \+ relatório final, contador de muletas (um/uh), sugestão *"More natural:"*, drills de shadowing e pares mínimos (*ship/sheep*) e **exportação de erros ao Anki**12. | Voltado para Windows; explicações nativas opcionais inicialmente em espanhol (fáceis de adaptar via código/prompt); opera por tecla pressionada (*push-to-talk*)12. |
 | **pretzelai/openlingo**116 | MIT116 | Next.js 16 \+ React 19 \+ Postgres 16 \+ Bun \+ BYOK (OpenAI/Anthropic/Google \+ Whisper \+ GPT-4o-mini-tts)116. | Tutor com ferramentas nativas (addMemory, srs, createUnit, readArticle), dicionários de frequência CEFR em 15+ idiomas, 9 tipos de exercícios e SRS SM-2116. | Emprega SM-2 (menos eficiente que FSRS-6 em baralhos grandes) e depende de chaves de API para áudio116. |
 | **speaktosi/ai-english-tutor** (*SpeakTosi Mini*)117 | MIT117 | Electron no Windows \+ **MuseTalk** (avatar fotorrealista com sincronia labial pelo áudio real) \+ **CosyVoice2** local \+ LLM local ou BYOK117. | Simula tutoria 1:1 face a face com memória local de longo prazo e revisão de sessão (*o que foi bem, uma frase mais natural, o que praticar*)117. | A edição enxuta traz 2 tutores (reempacotamento amplia para 13); exige GPU local compatível para MuseTalk \+ CosyVoice2117. |
@@ -5342,7 +5345,7 @@ Com a base ativa, você adiciona suporte de primeira classe ao OpenRouter manten
 
 > 1. **Implementar o adaptador OpenRouterClient no backend FastAPI:** Como todas as chamadas de IA no FreeLingo são centralizadas no backend (mantendo credenciais fora do navegador)2, crie um cliente compatível apontando para https\://openrouter.ai/api/v177 com três perfis selecionáveis na UI: voice\_fast (google/gemini-3.1-flash-lite Priority ou anthropic/claude-haiku-5.5), voice\_nuance (anthropic/claude-sonnet-4.6 com session\_id sticky e preferred\_max\_latency: {"p90": 1.2}) e diagnostic\_frontier (anthropic/claude-fable-5.2 ou openai/gpt-6.2-astra com response\_format: json\_schema e provider.require\_parameters: true)29.  
 > 2. **Preservar o provedor nativo OpenAI lado a lado:** Mantenha a integração direta com a OpenAI (Responses API para gpt-6.2-sol / gpt-6.2-astra e WebSocket /realtime para gpt-realtime-2.1) com um seletor de motor na tela de sessão2.  
-> 3. **Instalar prompts anti-bajulação e autorreparo:** Reescreva as instruções do tutor Lingu aplicando os achados de Lyster & Saito e o guia de prompting em tempo real1: personas com fricção realista (diretor cético, cliente ocupado, entrevistador técnico), limite de 2–3 frases por turno, proibição de *recasts* silenciosos e elogios genéricos, obrigatoriedade de **prompts de autorreparo** restritos a **no máximo 1 erro crítico por turno** (regra do *Local AI English Tutor*) e proibição expressa de o LLM inventar notas ou comentários fonéticos sem receber evidência do bloco \[ACOUSTIC\_EVIDENCE\]1.  
+> 3. **Instalar prompts anti-bajulação e autorreparo:** Reescreva as instruções do tutor Capi aplicando os achados de Lyster & Saito e o guia de prompting em tempo real1: personas com fricção realista (diretor cético, cliente ocupado, entrevistador técnico), limite de 2–3 frases por turno, proibição de *recasts* silenciosos e elogios genéricos, obrigatoriedade de **prompts de autorreparo** restritos a **no máximo 1 erro crítico por turno** (regra do *Local AI English Tutor*) e proibição expressa de o LLM inventar notas ou comentários fonéticos sem receber evidência do bloco \[ACOUSTIC\_EVIDENCE\]1.  
 > 4. **Transplantar ferramentas agênticas do OpenLingo:** Adicione chamadas de ferramenta tipadas (readMemory, addMemory, rewriteAllMemory, createUnit, readArticle) para que o tutor gerencie contexto persistente e monte aulas instantâneas a partir de artigos reais da sua área profissional3.  
 > 5. **Critério de validação (*Definition of Done*):** Alternância OpenRouter↔OpenAI sem reiniciar serviços e taxa de *cache hit* ≥75% nas sessões de 15+ turnos no painel do OpenRouter29.
 

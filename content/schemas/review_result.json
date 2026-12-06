@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://english-project.dev/schemas/review_result.json",
+  "$id": "https://capi-languages.dev/schemas/review_result.json",
   "title": "ReviewResult",
   "description": "Semantic comparison of a spoken answer with the card target (prompt A.4, T4.3). Never judges pronunciation.",
   "type": "object",

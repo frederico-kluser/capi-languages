@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://english-project.dev/schemas/content_pragmatics.json",
+  "$id": "https://capi-languages.dev/schemas/content_pragmatics.json",
   "title": "Corporate pragmatics scenarios",
   "description": "Role-play scenarios for the six corporate speech acts of ROADMAP §7 T0.4 (evidence in K1 §1 and K1 §2). Editorial minimums (at least 20 scenarios, every speech act covered) are enforced by scripts/lint_content.py, which also checks that every persona exists in content/personas.yaml.",
   "type": "object",

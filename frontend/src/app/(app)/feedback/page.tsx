@@ -275,7 +275,7 @@ function DetailView({
       .then((r) => {
         if (r.ok) {
           onEntryRead(entry.id)
-          window.dispatchEvent(new Event('freelingo:feedback-read'))
+          window.dispatchEvent(new Event('capi:feedback-read'))
         }
       })
       .catch(() => {})

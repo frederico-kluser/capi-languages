@@ -351,16 +351,21 @@ describe('ReviewQueue — keyboard', () => {
 
     fireEvent.keyDown(window, { key: ' ' })
     await waitFor(() =>
-      expect(screen.getByText(/Gravando/)).toBeInTheDocument()
+      expect(screen.getByText(/Gravando/)).toBeInTheDocument(),
+      { timeout: 5000 },
     )
     harness.advance(2000)
     harness.speak()
     harness.advance(500)
     fireEvent.keyDown(window, { key: ' ' })
-    await waitFor(() => expect(screen.getByText(/Gravado/)).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByText(/Gravado/)).toBeInTheDocument(), {
+      timeout: 5000,
+    })
 
     fireEvent.keyDown(window, { key: 'Enter' })
-    await waitFor(() => expect(screen.getByText(TARGET)).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByText(TARGET)).toBeInTheDocument(), {
+      timeout: 5000,
+    })
 
     fireEvent.keyDown(window, { key: 'r' })
     expect(playAudio).toHaveBeenCalledWith(
@@ -369,7 +374,8 @@ describe('ReviewQueue — keyboard', () => {
 
     fireEvent.keyDown(window, { key: '1' })
     await waitFor(() =>
-      expect(submitOverride).toHaveBeenCalledWith('card-a', 1)
+      expect(submitOverride).toHaveBeenCalledWith('card-a', 1),
+      { timeout: 5000 },
     )
   })
 

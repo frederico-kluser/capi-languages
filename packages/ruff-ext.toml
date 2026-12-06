@@ -1,6 +1,6 @@
-# Lint policy for the english-project extension (backend/app/ext, packages, services,
+# Lint policy for the capi-languages extension (backend/app/ext, packages, services,
 # scripts, tests_ext). Compiled explicitly with `ruff check --config`, so it never
-# interferes with the upstream backend/pyproject.toml rules used by the FreeLingo CI.
+# interferes with the upstream backend/pyproject.toml rules used by the Capi Languages CI.
 
 line-length = 100
 target-version = "py312"

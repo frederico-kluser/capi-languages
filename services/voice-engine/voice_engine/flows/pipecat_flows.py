@@ -219,7 +219,7 @@ def node_specs(flow: FourThreeTwoFlow) -> tuple[FlowNodeSpec, ...]:
         name="topic_choice",
         phase=Phase.TOPIC,
         role=(
-            "You run the modified 4/3/2 protocol of the english-project. The theme is "
+            "You run the modified 4/3/2 protocol of the capi-languages. The theme is "
             "the learner's professional domain and nothing new is introduced: the "
             "fluency strand only uses vocabulary and structures the learner already owns."
         ),

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://english-project.dev/schemas/session_insights.json",
+  "$id": "https://capi-languages.dev/schemas/session_insights.json",
   "title": "SessionInsights",
   "description": "Output of the insights synthesizer (ROADMAP §4.1, prompt A.3). Every claim cites an utterance_id; pronunciation findings require acoustic evidence.",
   "type": "object",

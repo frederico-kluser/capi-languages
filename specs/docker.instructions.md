@@ -11,9 +11,9 @@ applyTo: "docker-compose*.yml, .env.example, .env.dev, backend/Dockerfile, front
 
 - `postgres`: PostgreSQL 16 with authenticated health check.
 - `redis`: Redis 7 with password and authenticated health check.
-- `backend`: published FreeLingo image; waits for PostgreSQL and Redis, applies existing Alembic
+- `backend`: published Capi Languages image; waits for PostgreSQL and Redis, applies existing Alembic
   revisions, then starts Uvicorn.
-- `frontend`: published FreeLingo image; its `ports` mapping exposes HTTP and private `BACKEND_URL`
+- `frontend`: published Capi Languages image; its `ports` mapping exposes HTTP and private `BACKEND_URL`
   selects backend connectivity.
 - `kokoro`: local TTS GPU image, required only when `TTS_PROVIDER=local`.
 - `whisper`: local STT GPU image, required only when `STT_PROVIDER=local`.
@@ -170,7 +170,7 @@ data-dependent upgrades of existing deployments. See `testing.instructions.md`.
 
 Production Compose declares NVIDIA reservations for Kokoro and Whisper. CPU-only operation requires
 an appropriate upstream CPU image and removal of the GPU reservation; exact upstream tags are not a
-stable FreeLingo contract.
+stable Capi Languages contract.
 
 When TTS uses OpenAI or Gemini, Kokoro is unnecessary; when STT uses OpenAI, Whisper is unnecessary.
 Selecting a cloud provider does not automatically remove Compose service blocks or GPU reservations.

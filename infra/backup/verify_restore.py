@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Backup plan, dump and audio-manifest verification of english-project (T9.2).
+"""Backup plan, dump and audio-manifest verification of capi-languages (T9.2).
 
 This module is the *offline* half of ``infra/backup``: it needs no Docker, no
 Postgres client and no MinIO client to prove that the backup plan is coherent and
@@ -120,8 +120,8 @@ def load_config(path: Path | None = None, *, environ: Mapping[str, str] | None =
         candidate = env.get("EP_BACKUP_CONFIG") or env.get("EP_BACKUP_ENV_FILE")
         if candidate:
             resolved = Path(candidate)
-        elif Path("/etc/english-project/backup.env").is_file():
-            resolved = Path("/etc/english-project/backup.env")
+        elif Path("/etc/capi-languages/backup.env").is_file():
+            resolved = Path("/etc/capi-languages/backup.env")
         else:
             resolved = SCRIPT_DIR / "backup.env"
     values: dict[str, str] = {}

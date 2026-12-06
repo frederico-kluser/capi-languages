@@ -17,7 +17,7 @@ vi.mock('next-intl', () => ({
       }
       if (key === 'learningLanguage') return `Learning ${values?.language}`
       if (key === 'starsLabel') return `${values?.rating} out of 5 stars`
-      if (key === 'ratingOnly') return 'Verified FreeLingo rating.'
+      if (key === 'ratingOnly') return 'Verified Capi Languages rating.'
       if (key === 'averageLabel')
         return `${values?.average}/5 · ${values?.count} ratings`
       if (key === 'ratingCount') return `${values?.count} ratings`
@@ -181,7 +181,7 @@ describe('LandingReviewsCarousel', () => {
         ]}
       />
     )
-    expect(screen.getByText('Verified FreeLingo rating.')).toBeDefined()
+    expect(screen.getByText('Verified Capi Languages rating.')).toBeDefined()
   })
 
   it.each([null, { total: 0, average_rating: null }])(

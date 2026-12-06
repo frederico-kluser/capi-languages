@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daily backup of the english-project deployment (ROADMAP §7 T9.2).
+"""Daily backup of the capi-languages deployment (ROADMAP §7 T9.2).
 
 One run produces, under ``$BACKUP_DIR/YYYY-MM-DD``:
 
@@ -33,7 +33,7 @@ Offline self-test (no Docker; the automated restore drill)::
 
     python3 infra/backup/backup.py selftest
 
-Configuration comes from ``/etc/english-project/backup.env`` (see
+Configuration comes from ``/etc/capi-languages/backup.env`` (see
 ``backup.env.example``); every value stays out of git.
 """
 

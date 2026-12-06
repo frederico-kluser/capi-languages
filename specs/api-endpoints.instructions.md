@@ -1,9 +1,9 @@
 ---
-description: "Complete API reference for FreeLingo: all REST endpoints and the WebSocket voice conversation endpoint, grouped by router."
+description: "Complete API reference for Capi Languages: all REST endpoints and the WebSocket voice conversation endpoint, grouped by router."
 applyTo: "backend/**"
 ---
 
-# API Endpoints — FreeLingo
+# API Endpoints — Capi Languages
 
 Most REST endpoints are prefixed under `/api`. The public health check is at `/health`. The WebSocket endpoint is at `/ws/conversation`.
 
@@ -17,8 +17,8 @@ behavior; `umami.instructions.md` owns analytics event semantics, privacy, dedup
 
 ## Postman templates and maintenance
 
-The project owner's private **Proyectos** Postman workspace contains the **FreeLingo** collection and
-the **FreeLingo — Development** environment for backend exploration, manual testing, and native
+The project owner's private **Proyectos** Postman workspace contains the **Capi Languages** collection and
+the **Capi Languages — Development** environment for backend exploration, manual testing, and native
 iOS/Android integration. These resources belong to the project owner and are not publicly accessible
 or included with the open-source repository. The identifiers below are maintainer references, not
 public access links. External contributors can use the backend contract and this specification
@@ -484,7 +484,7 @@ Chat endpoints require authentication and maintenance/access policy. Conversatio
 - **POST `/conversations`** — Rate limit: 60/min. Creates a new conversation.
 - **DELETE `/conversations/{id}`** — Rate limit: 60/min. Deletes a conversation and its messages (CASCADE).
 - **GET `/conversations/{id}/messages`** — Rate limit: 60/min. Returns messages for a conversation.
-- **POST `/api/chat`** — Rate limit: 30/min. Sends a message and streams Lingu's response as SSE. Events can contain `conversation_id`, `token`, `memory_updated`, `response_reset`, `done`, or `error`. `response_reset=true` instructs the client to discard text already emitted for the current assistant turn before consuming a complete no-tools fallback. A confirmed committed memory can emit `memory_updated=true` before a later reset or terminal error. Only non-empty completed responses are persisted as assistant history.
+- **POST `/api/chat`** — Rate limit: 30/min. Sends a message and streams Capi's response as SSE. Events can contain `conversation_id`, `token`, `memory_updated`, `response_reset`, `done`, or `error`. `response_reset=true` instructs the client to discard text already emitted for the current assistant turn before consuming a complete no-tools fallback. A confirmed committed memory can emit `memory_updated=true` before a later reset or terminal error. Only non-empty completed responses are persisted as assistant history.
 - **GET `/history`** — Rate limit: 60/min. Returns the authenticated user's chat history.
 
 Written assistant responses may contain optional Markdown bold, italics, bullet/numbered lists and

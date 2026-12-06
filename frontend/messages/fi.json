@@ -1,7 +1,7 @@
 {
   "situations": {
     "title": "Harjoittele tosielämän tilanteita",
-    "description": "Valitse tilanne ja harjoittele puhumista Lingun kanssa. Lingu esittää keskustelukumppaniasi.",
+    "description": "Valitse tilanne ja harjoittele puhumista Lingun kanssa. Capi esittää keskustelukumppaniasi.",
     "search": "Etsi tilanteita",
     "allCategories": "Kaikki kategoriat",
     "noResults": "Hakuasi vastaavia tilanteita ei löytynyt.",
@@ -21,7 +21,7 @@
     "items": {
       "bakery_purchase": {
         "title": "Asioi leipomossa",
-        "description": "Lingu esittää leipomon myyjää. Pyydä leipää tai aamupalaa, kerro haluamasi määrä ja kysy hintaa."
+        "description": "Capi esittää leipomon myyjää. Pyydä leipää tai aamupalaa, kerro haluamasi määrä ja kysy hintaa."
       },
       "clothes_shopping": {
         "title": "Osta vaatteita",
@@ -29,11 +29,11 @@
       },
       "cafe_order": {
         "title": "Tilaa kahvilassa",
-        "description": "Lingu esittää kahvilan tarjoilijaa. Tilaa juoma ja jotain syötävää."
+        "description": "Capi esittää kahvilan tarjoilijaa. Tilaa juoma ja jotain syötävää."
       },
       "haircut_appointment": {
         "title": "Käy parturissa tai kampaajalla",
-        "description": "Lingu esittää parturi-kampaajaa. Pyydä yksinkertaista hiustenleikkausta ja kerro toiveistasi."
+        "description": "Capi esittää parturi-kampaajaa. Pyydä yksinkertaista hiustenleikkausta ja kerro toiveistasi."
       },
       "supermarket_help": {
         "title": "Kysy apua ruokakaupassa",
@@ -41,11 +41,11 @@
       },
       "buy_ticket": {
         "title": "Osta matkalippu",
-        "description": "Lingu työskentelee lipunmyynnissä. Kerro määränpääsi, kysy lähtöaikoja ja hintaa ja osta lippu."
+        "description": "Capi työskentelee lipunmyynnissä. Kerro määränpääsi, kysy lähtöaikoja ja hintaa ja osta lippu."
       },
       "hotel_check_in": {
         "title": "Kirjaudu hotelliin",
-        "description": "Lingu esittää vastaanottovirkailijaa. Vahvista varauksesi ja kysy majoittumisen perustietoja."
+        "description": "Capi esittää vastaanottovirkailijaa. Vahvista varauksesi ja kysy majoittumisen perustietoja."
       },
       "taxi_ride": {
         "title": "Tilaa taksi",
@@ -57,11 +57,11 @@
       },
       "local_recommendations": {
         "title": "Kysy käyntikohteista",
-        "description": "Lingu esittää paikallista asukasta. Kerro kiinnostuksenkohteistasi ja pyydä vinkkejä sopivista käyntikohteista."
+        "description": "Capi esittää paikallista asukasta. Kerro kiinnostuksenkohteistasi ja pyydä vinkkejä sopivista käyntikohteista."
       },
       "congratulate_friend": {
         "title": "Onnittele ystävää",
-        "description": "Lingu esittää ystävää, jolla on syntymäpäivä tai iloisia uutisia. Onnittele ja juttele hetki."
+        "description": "Capi esittää ystävää, jolla on syntymäpäivä tai iloisia uutisia. Onnittele ja juttele hetki."
       },
       "hobbies_chat": {
         "title": "Puhu harrastuksista",
@@ -69,11 +69,11 @@
       },
       "family_chat": {
         "title": "Puhu perheestä",
-        "description": "Lingu esittää tuttavaa. Kerro perheestäsi ja kysy Lingun perheestä."
+        "description": "Capi esittää tuttavaa. Kerro perheestäsi ja kysy Lingun perheestä."
       },
       "invite_friend": {
         "title": "Kutsu ystävä mukaan",
-        "description": "Kutsu ystävää esittävä Lingu syömään tai juomaan jotain ja sopikaa tapaamisaika."
+        "description": "Kutsu ystävää esittävä Capi syömään tai juomaan jotain ja sopikaa tapaamisaika."
       },
       "choose_gift": {
         "title": "Valitse lahja",
@@ -93,11 +93,11 @@
       },
       "colleague_help": {
         "title": "Pyydä työkaverilta apua",
-        "description": "Lingu esittää työkaveriasi. Kerro, mihin tarvitset apua, ja pyydä neuvoja."
+        "description": "Capi esittää työkaveriasi. Kerro, mihin tarvitset apua, ja pyydä neuvoja."
       },
       "break_chat": {
         "title": "Juttele tauolla",
-        "description": "Lingu esittää työkaveriasi. Juttele rennosti arkisista asioista työtauolla."
+        "description": "Capi esittää työkaveriasi. Juttele rennosti arkisista asioista työtauolla."
       },
       "recount_day": {
         "title": "Kerro päivästäsi",
@@ -105,27 +105,27 @@
       },
       "weather_chat": {
         "title": "Puhu säästä",
-        "description": "Lingu esittää naapuriasi. Jutelkaa säästä ja siitä, mitä aiotte tehdä."
+        "description": "Capi esittää naapuriasi. Jutelkaa säästä ja siitä, mitä aiotte tehdä."
       },
       "daily_routine": {
         "title": "Puhu arkirutiineista",
-        "description": "Lingu esittää tuttavaa. Kuvaile tavallista päivääsi ja kysy Lingun arkirutiineista."
+        "description": "Capi esittää tuttavaa. Kuvaile tavallista päivääsi ja kysy Lingun arkirutiineista."
       },
       "household_chores": {
         "title": "Sovi kotitöistä",
-        "description": "Lingu esittää kämppäkaveriasi. Jakakaa kotityöt ja sopikaa, milloin teette ne."
+        "description": "Capi esittää kämppäkaveriasi. Jakakaa kotityöt ja sopikaa, milloin teette ne."
       },
       "plan_dinner": {
         "title": "Suunnittele päivällinen",
-        "description": "Lingu esittää kämppäkaveriasi. Päättäkää, mitä kokkaatte, ja käykää läpi, mitä aineksia on valmiina ja mitä puuttuu."
+        "description": "Capi esittää kämppäkaveriasi. Päättäkää, mitä kokkaatte, ja käykää läpi, mitä aineksia on valmiina ja mitä puuttuu."
       },
       "medical_appointment": {
         "title": "Varaa lääkäriaika",
-        "description": "Soita lääkäriasemalle. Lingu hoitaa ajanvarauksen: kerro käynnin syy ja sovi sopiva aika."
+        "description": "Soita lääkäriasemalle. Capi hoitaa ajanvarauksen: kerro käynnin syy ja sovi sopiva aika."
       },
       "neighbour_problem": {
         "title": "Keskustele naapurin kanssa",
-        "description": "Lingu esittää naapuriasi. Kerro kotona kokemastasi häiriöstä ja etsikää yhdessä toiset huomioiva ratkaisu."
+        "description": "Capi esittää naapuriasi. Kerro kotona kokemastasi häiriöstä ja etsikää yhdessä toiset huomioiva ratkaisu."
       },
       "flat_viewing": {
         "title": "Käy asuntonäytössä",
@@ -133,7 +133,7 @@
       },
       "school_meeting": {
         "title": "Tapaaminen koulussa",
-        "description": "Lingu esittää lapsesi opettajaa. Keskustelkaa koulun käytännöistä ja sopikaa, miten tuette lapsen oppimista."
+        "description": "Capi esittää lapsesi opettajaa. Keskustelkaa koulun käytännöistä ja sopikaa, miten tuette lapsen oppimista."
       },
       "household_repair": {
         "title": "Sovi korjauksesta",
@@ -145,7 +145,7 @@
       },
       "hotel_problem": {
         "title": "Ongelma hotellissa",
-        "description": "Lingu työskentelee vastaanotossa. Kerro huoneesi ongelmasta ja pyydä sopivaa ratkaisua."
+        "description": "Capi työskentelee vastaanotossa. Kerro huoneesi ongelmasta ja pyydä sopivaa ratkaisua."
       },
       "ask_directions": {
         "title": "Kysy tietä",
@@ -165,7 +165,7 @@
       },
       "restaurant_order": {
         "title": "Tilaa ravintolassa",
-        "description": "Lingu esittää tarjoilijaasi. Kysy annoksista, kerro toiveistasi ja tee tilaus."
+        "description": "Capi esittää tarjoilijaasi. Kysy annoksista, kerro toiveistasi ja tee tilaus."
       },
       "phone_contract": {
         "title": "Valitse puhelinliittymä",
@@ -173,7 +173,7 @@
       },
       "bank_appointment": {
         "title": "Tapaaminen pankissa",
-        "description": "Lingu esittää pankkivirkailijaa. Kerro, mitä asiaa hoidat, ja kysy tarvittavista asiakirjoista ja seuraavista vaiheista."
+        "description": "Capi esittää pankkivirkailijaa. Kerro, mitä asiaa hoidat, ja kysy tarvittavista asiakirjoista ja seuraavista vaiheista."
       },
       "delivery_problem": {
         "title": "Ongelma toimituksessa",
@@ -181,7 +181,7 @@
       },
       "meet_someone": {
         "title": "Tutustu uuteen ihmiseen",
-        "description": "Lingu esittää henkilöä, jonka juuri tapasit tilaisuudessa. Esittele itsesi ja etsikää yhteisiä kiinnostuksenkohteita."
+        "description": "Capi esittää henkilöä, jonka juuri tapasit tilaisuudessa. Esittele itsesi ja etsikää yhteisiä kiinnostuksenkohteita."
       },
       "make_plans": {
         "title": "Suunnitelkaa yhteistä tekemistä",
@@ -189,7 +189,7 @@
       },
       "decline_invitation": {
         "title": "Kieltäydy kutsusta",
-        "description": "Lingu esittää ystävää, joka kutsuu sinut mukaan. Kieltäydy ystävällisesti ja ehdota toista tapaamiskertaa."
+        "description": "Capi esittää ystävää, joka kutsuu sinut mukaan. Kieltäydy ystävällisesti ja ehdota toista tapaamiskertaa."
       },
       "resolve_misunderstanding": {
         "title": "Selvitä väärinkäsitys",
@@ -197,11 +197,11 @@
       },
       "host_visitors": {
         "title": "Ota vieraita vastaan",
-        "description": "Lingu esittää vierasta kotonasi. Toivota hänet tervetulleeksi, tarjoa juotavaa ja kerro suunnitelmistasi."
+        "description": "Capi esittää vierasta kotonasi. Toivota hänet tervetulleeksi, tarjoa juotavaa ja kerro suunnitelmistasi."
       },
       "introduce_yourself": {
         "title": "Esittäydy työpaikalla",
-        "description": "Lingu esittää uutta työkaveria. Esittele itsesi, kerro tehtävästäsi ja kysy tiimistä."
+        "description": "Capi esittää uutta työkaveria. Esittele itsesi, kerro tehtävästäsi ja kysy tiimistä."
       },
       "explain_task": {
         "title": "Selitä työtehtävä",
@@ -209,7 +209,7 @@
       },
       "clarify_instructions": {
         "title": "Tarkenna ohjeita",
-        "description": "Lingu esittää esihenkilöäsi. Kysy epäselvistä ohjeista ja varmista, mitä sinun pitää tehdä."
+        "description": "Capi esittää esihenkilöäsi. Kysy epäselvistä ohjeista ja varmista, mitä sinun pitää tehdä."
       },
       "negotiate_deadline": {
         "title": "Neuvottele määräajasta",
@@ -276,19 +276,19 @@
     "modes": {
       "intro": "Käytä pilvessä ilman asennusta tai omalla palvelimellasi.",
       "compare": "Vertaa vaihtoehtoja",
-      "accounts": "Jokaisella asennuksella on omat tilit ja edistyminen. Pääpainike avaa tämän asennuksen; FreeLingo Cloud -linkki avaa virallisen palvelun.",
-      "title": "Kaksi tapaa käyttää FreeLingoa",
+      "accounts": "Jokaisella asennuksella on omat tilit ja edistyminen. Pääpainike avaa tämän asennuksen; Capi Cloud -linkki avaa virallisen palvelun.",
+      "title": "Kaksi tapaa käyttää Capi Languagesa",
       "cloud": {
         "title": "Cloud · Me ylläpidämme",
-        "description": "Opiskele selaimessa FreeLingon ylläpitämällä palvelulla.",
+        "description": "Opiskele selaimessa Capi Languagesn ylläpitämällä palvelulla.",
         "setup": "Palvelintila, ylläpito ja päivitykset sisältyvät palveluun.",
         "access": "Tekoäly ja puhetoiminnot sisältyvät tilauksesi käyttörajoihin.",
         "cost": "Aloita ilmaiseksi ja valitse Premium, kun haluat harjoitella enemmän.",
-        "cta": "Avaa FreeLingo Cloud"
+        "cta": "Avaa Capi Cloud"
       },
       "selfHosted": {
         "title": "Oma palvelin · Sinä ylläpidät",
-        "description": "Asenna FreeLingo omaan ympäristöösi ja valitse tekoäly- ja puhepalveluntarjoajat.",
+        "description": "Asenna Capi Languages omaan ympäristöösi ja valitse tekoäly- ja puhepalveluntarjoajat.",
         "setup": "Hallitse asennusta, asetuksia ja tietojen tallennusta.",
         "access": "Vapaa ja maksuton ohjelmisto AGPL-3.0-lisenssillä.",
         "cost": "Vastaat infrastruktuurista, ylläpidosta ja mahdollisista palveluntarjoajien kuluista.",
@@ -298,19 +298,19 @@
     "faq": {
       "modes": {
         "question": "Mitä eroa pilvellä ja omalla palvelimella on?",
-        "answer": "FreeLingo Cloud on ylläpidetty palvelu osoitteessa freelingo.app: luo tili ja opiskele ilman palvelimen hallintaa. Omalla palvelimella asennat ja ylläpidät FreeLingoa omassa ympäristössäsi sekä määrität tekoäly- ja puhepalvelut. Käytettävissä olevat ominaisuudet riippuvat asetuksista."
+        "answer": "Capi Cloud on ylläpidetty palvelu osoitteessa capi-languages.app: luo tili ja opiskele ilman palvelimen hallintaa. Omalla palvelimella asennat ja ylläpidät Capi Languagesa omassa ympäristössäsi sekä määrität tekoäly- ja puhepalvelut. Käytettävissä olevat ominaisuudet riippuvat asetuksista."
       },
       "free": {
         "question": "Voinko aloittaa ilmaiseksi? Tarvitsenko maksukortin?",
         "answer": "Rekisteröityminen ei vaadi korttia. Jos asennus tarjoaa alkuvaiheen Premium-käytön, se alkaa rekisteröityessä; sen jälkeen käyttö jatkuu maksutta rajoituksin, ellet tilaa. Maksullinen tilaus alkaa ostosta, ellei siihen nimenomaisesti sisälly lisäkokeilupäiviä. Tämä tilauskokeilu on erillinen alkujaksosta ja vaatii maksutavan."
       },
       "hosting": {
-        "question": "Mitä tarvitsen FreeLingon ylläpitoon omalla palvelimella?",
+        "question": "Mitä tarvitsen Capi Languagesn ylläpitoon omalla palvelimella?",
         "answer": "Tarvitset palvelimen, Docker Composen sekä määritetyt tekoäly- ja puhepalvelut. Vastaat asennuksesta, päivityksistä ja varmuuskopioista. AGPL-3.0-ohjelmisto on maksuton; infrastruktuuri ja ulkoiset palvelut voivat maksaa. Laitteistovaatimukset ja tuetut puhekielet riippuvat valituista palveluntarjoajista."
       },
       "data": {
         "question": "Missä tietojani tallennetaan ja käsitellään?",
-        "answer": "Cloudissa FreeLingo-tiimi hallinnoi tallennusta ja lähettää tekoäly- ja puhesisällöt palveluntarjoajille käsittelyä varten. Omalla palvelimella hallitset tallennusta ja palveluntarjoajia: ulkoiset tekoäly- tai puhepalvelut vastaanottavat niille kuuluvan sisällön. Oma palvelin ei tarkoita automaattisesti täysin paikallista käsittelyä."
+        "answer": "Cloudissa Capi Languages-tiimi hallinnoi tallennusta ja lähettää tekoäly- ja puhesisällöt palveluntarjoajille käsittelyä varten. Omalla palvelimella hallitset tallennusta ja palveluntarjoajia: ulkoiset tekoäly- tai puhepalvelut vastaanottavat niille kuuluvan sisällön. Oma palvelin ei tarkoita automaattisesti täysin paikallista käsittelyä."
       },
       "languages": {
         "question": "Mitä kieliä voin opiskella?",
@@ -322,21 +322,21 @@
       }
     },
     "microDemo": {
-      "title": "Näin Lingu auttaa sinua",
+      "title": "Näin Capi auttaa sinua",
       "exampleLabel": "Kirjallinen esimerkki englannin harjoittelusta",
-      "questionLabel": "Lingu · Kysymys",
+      "questionLabel": "Capi · Kysymys",
       "answerLabel": "Sinä · Vastaus",
-      "correctionLabel": "Lingu · Korjaus",
+      "correctionLabel": "Capi · Korjaus",
       "explanation": "Kun puhut eilisestä, käytä muotoa 'went', joka on verbin 'go' mennyt aikamuoto."
     },
     "hero": "Opi suunnitelman mukaan. Harjoittele Lingun kanssa.",
     "heroSub": "Polku kielten oppimiseen: tasollesi sopivat oppitunnit, opittua vahvistavat harjoitukset ja pelit sekä äänikeskustelut tekoälyoppimiskumppanisi kanssa.",
     "startFree": "Aloita oppiminen ilmaiseksi",
     "freeNote": "Et tarvitse maksukorttia. Ilmaisella käytöllä on käyttörajat; Premium tarjoaa lisää käyttömahdollisuuksia.",
-    "seoTitle": "FreeLingo: opi kieliä suunnitelman ja Lingun avulla",
+    "seoTitle": "Capi Languages: opi kieliä suunnitelman ja Lingun avulla",
     "seoDescription": "Opi kieliä A1-tasolta C2-tasolle oman opintosuunnitelman, harjoitusten ja pelien avulla. Sovella oppimaasi keskusteluissa tekoälyohjaaja Lingun kanssa.",
     "journey": {
-      "title": "Näin FreeLingo toimii",
+      "title": "Näin Capi Languages toimii",
       "learnTitle": "Opi omaan tahtiisi",
       "learnDesc": "Selvitä tasosi arvioinnilla ja aloita sinulle sopiva suunnitelma. Etene oppitunti kerrallaan jäsennellyn opetussuunnitelman mukaan tasolta A1 tasolle C2.",
       "practiceTitle": "Harjoittele ja vahvista taitojasi",
@@ -344,7 +344,7 @@
       "speakTitle": "Puhu Lingun kanssa",
       "speakDesc": "Pue oppimasi sanoiksi. Harjoittele puhumista tekoälykumppanisi Lingun kanssa ja tuo oppituntiesi sisältö keskusteluun.",
       "contextTitle": "Oppituntisi on keskustelun lähtökohta.",
-      "contextDesc": "Aloita puheharjoitus suoritetusta oppitunnista. Lingu voi käyttää sen sisältöä ja vastauksiasi keskustelun ohjaamiseen, kysymyksiin vastaamiseen ja virheiden korjaamisessa auttamiseen.",
+      "contextDesc": "Aloita puheharjoitus suoritetusta oppitunnista. Capi voi käyttää sen sisältöä ja vastauksiasi keskustelun ohjaamiseen, kysymyksiin vastaamiseen ja virheiden korjaamisessa auttamiseen.",
       "support": "Kertaa oppituntien välillä sanastoa aikavälikertauksella ja seuraa edistymistäsi XP-pisteiden ja putkien avulla."
     },
     "signIn": "Kirjaudu sisään",
@@ -402,7 +402,7 @@
     "start": "Aloita",
     "retry": "Yritä uudelleen",
     "or": "tai",
-    "appName": "FreeLingo",
+    "appName": "Capi Languages",
     "days": "päivää",
     "logout": "Kirjaudu ulos",
     "logoutConfirmTitle": "Kirjaudu ulos",
@@ -428,7 +428,7 @@
     "wordSaveError": "Jokin meni pieleen",
     "selectWordHint": "Valitse sana tallentaaksesi sen sanastoosi",
     "noActivePlan": "Aktiivista opintosuunnitelmaa ei löytynyt",
-    "memorySavedToast": "Lingu tallensi uuden muiston. Voit tarkastella sitä Asetuksissa.",
+    "memorySavedToast": "Capi tallensi uuden muiston. Voit tarkastella sitä Asetuksissa.",
     "removeLanguageConfirmTitle": "Poista kieli",
     "removeLanguageConfirmMessage": "Kaikki kielikohtaiset tiedot (opintosuunnitelma, edistyminen, muistikortit ja keskustelut) poistetaan pysyvästi. Tilisi muistot säilyvät. Toimintoa ei voi perua.",
     "removeLanguageConfirmLabel": "Poista",
@@ -447,7 +447,7 @@
   },
   "detective": {
     "title": "Virhe-etsivä",
-    "rules": "Viisi lyhyttä haastetta ilman aikarajaa. Etsi virheellinen osa ja valitse korjaus. Yksi yritys vaihetta kohti; Lingu selittää vastauksen.",
+    "rules": "Viisi lyhyttä haastetta ilman aikarajaa. Etsi virheellinen osa ja valitse korjaus. Yksi yritys vaihetta kohti; Capi selittää vastauksen.",
     "review": "Kertaa oppimaasi",
     "prepare": "Valmistaudu seuraavaan oppituntiin",
     "free": "Vapaa harjoittelu",
@@ -464,7 +464,7 @@
     "completed": "Peli suoritettu",
     "failed": "Luonti epäonnistui",
     "abandoned": "Peli keskeytetty",
-    "generatingDescription": "Lingu valmistelee ja tarkistaa viisi haastetta. Voit poistua sivulta ja palata myöhemmin.",
+    "generatingDescription": "Capi valmistelee ja tarkistaa viisi haastetta. Voit poistua sivulta ja palata myöhemmin.",
     "failedDescription": "Emme voineet valmistella peliä. Sitä ei lasketa pelirajaasi. Palaa valikkoon ja yritä uudelleen.",
     "contextChanged": "Oppimiskontekstisi muuttui tai tila ei ole käytettävissä. Päivitä ennen aloittamista.",
     "challenge": "Haaste {current}/{total}",
@@ -485,7 +485,7 @@
   },
   "sentenceOrder": {
     "title": "Järjestä lause",
-    "rules": "Järjestä osat vihjeen mukaan viidessä haasteessa ilman aikarajaa. Yksi vastaus haastetta kohti; Lingu selittää ratkaisun, ja voit kuunnella oikean lauseen.",
+    "rules": "Järjestä osat vihjeen mukaan viidessä haasteessa ilman aikarajaa. Yksi vastaus haastetta kohti; Capi selittää ratkaisun, ja voit kuunnella oikean lauseen.",
     "instructions": "Napauta osia järjestyksessä. Palauta sijoitettu osa napauttamalla sitä ja tarkista sitten valmis lause.",
     "yourSentence": "Oma lauseesi",
     "emptySentence": "Aloita valitsemalla osa.",
@@ -665,7 +665,7 @@
     "confirmPasswordPlaceholder": "Kirjoita uusi salasana uudelleen",
     "bio": "Kerro Lingulle itsestäsi",
     "bioPlaceholder": "Esimerkiksi: Olen ohjelmistokehittäjä ja matkustan usein työni vuoksi...",
-    "bioHint": "Lingu mukauttaa keskustelut sinulle sopiviksi näiden tietojen avulla.",
+    "bioHint": "Capi mukauttaa keskustelut sinulle sopiviksi näiden tietojen avulla.",
     "saveChanges": "Tallenna muutokset",
     "saving": "Tallennetaan...",
     "saved": "Profiili päivitetty.",
@@ -722,14 +722,14 @@
     "quotaLoading": "Ladataan...",
     "quotaHint": "Käyttömäärät nollautuvat viikoittain (keskustelut ja minuutit) ja kuukausittain (tokenit).",
     "sectionMemory": "Muistot",
-    "memoryEmpty": "Muistoja ei ole vielä tallennettu. Lingu tallentaa tänne hyödyllisiä yksityiskohtia keskusteluistanne.",
+    "memoryEmpty": "Muistoja ei ole vielä tallennettu. Capi tallentaa tänne hyödyllisiä yksityiskohtia keskusteluistanne.",
     "memoryClearAll": "Tyhjennä kaikki muistot",
     "memoryClearAllTitle": "Tyhjennä kaikki muistot",
     "memoryClearAllMessage": "Kaikki tallennetut muistot poistetaan pysyvästi. Toimintoa ei voi perua.",
     "memoryClearAllConfirm": "Tyhjennä kaikki",
     "memoryManage": "Hallitse muistoja",
     "memoryBreadcrumb": "Muistiasetukset",
-    "memoryDescription": "Muistot ovat yhteisiä kaikille opiskelemillesi kielille. Lingu voi tallentaa hyödyllisiä tietoja keskustelujen aikana, ja voit lisätä tai poistaa niitä täällä.",
+    "memoryDescription": "Muistot ovat yhteisiä kaikille opiskelemillesi kielille. Capi voi tallentaa hyödyllisiä tietoja keskustelujen aikana, ja voit lisätä tai poistaa niitä täällä.",
     "memoryInputLabel": "Lisää muisto",
     "memoryInputPlaceholder": "Esimerkiksi: Pidän lyhyistä selityksistä.",
     "memoryInputHint": "Enintään {max} merkkiä",
@@ -760,7 +760,7 @@
     "cardProductReview": "Tuotearvostelu",
     "cardLegalDocuments": "Oikeudelliset asiakirjat",
     "sectionReview": "Arvostelu",
-    "reviewDescription": "Kerro kokemuksestasi FreeLingossa. Jos muokkaat jo hyväksyttyä arvostelua, se tarkistetaan uudelleen ennen julkista näyttämistä.",
+    "reviewDescription": "Kerro kokemuksestasi Capi Languagesssa. Jos muokkaat jo hyväksyttyä arvostelua, se tarkistetaan uudelleen ennen julkista näyttämistä.",
     "reviewPending": "Odottaa hyväksyntää",
     "reviewUpdate": "Päivitä",
     "reviewSaved": "Arvostelu tallennettu.",
@@ -774,28 +774,28 @@
   "legal": {
     "terms": {
       "pageTitle": "Käyttöehdot",
-      "seoDescription": "Tutustu FreeLingon kieltenoppimisalustan käyttöehtoihin: käyttäjätilit, sallittu käyttö, maksuton käyttö ja maksulliset tilaukset.",
+      "seoDescription": "Tutustu Capi Languagesn kieltenoppimisalustan käyttöehtoihin: käyttäjätilit, sallittu käyttö, maksuton käyttö ja maksulliset tilaukset.",
       "updated": "Päivitetty viimeksi: elokuu 2026",
-      "s1Title": "1. Tietoa FreeLingosta",
-      "s1Body": "FreeLingo on avoimen lähdekoodin tekoälypohjainen kieltenoppimisalusta, jota voi käyttää kahdella tavalla: (1) itse ylläpidettynä omassa infrastruktuurissasi maksutta tai (2) FreeLingo-tiimin ylläpitämänä palveluna, jossa on ilmainen suunnitelma ja maksullisia tilauksia. Käyttämällä palvelua kummalla tahansa tavalla hyväksyt nämä käyttöehdot.",
+      "s1Title": "1. Tietoa Capi Languagessta",
+      "s1Body": "Capi Languages on avoimen lähdekoodin tekoälypohjainen kieltenoppimisalusta, jota voi käyttää kahdella tavalla: (1) itse ylläpidettynä omassa infrastruktuurissasi maksutta tai (2) Capi Languages-tiimin ylläpitämänä palveluna, jossa on ilmainen suunnitelma ja maksullisia tilauksia. Käyttämällä palvelua kummalla tahansa tavalla hyväksyt nämä käyttöehdot.",
       "s2Title": "2. Sallittu käyttö",
-      "s2Intro": "Saat käyttää FreeLingoa vain henkilökohtaiseen kielten oppimiseen. Sitoudut olemaan:",
+      "s2Intro": "Saat käyttää Capi Languagesa vain henkilökohtaiseen kielten oppimiseen. Sitoudut olemaan:",
       "s2i1": "Yrittämättä päästä luvatta mihinkään järjestelmän osaan.",
       "s2i2": "Lataamatta haitallista sisältöä tai häiritsemättä palvelun toimintaa.",
       "s2i3": "Jakamatta tilisi kirjautumistietoja kolmansille osapuolille.",
       "s2i4": "Käyttämättä automatisoituja komentosarjoja tai botteja AI-opettajan toimintojen väärinkäyttöön.",
       "s3Title": "3. Käyttäjätilit",
-      "s3Body": "Sinun on oltava vähintään 16-vuotias luodaksesi tilin ja käyttääksesi FreeLingoa. Rekisteröitymällä vahvistat täyttäväsi ikävaatimuksen. Jos saamme tietää tilin kuuluvan alle 16-vuotiaalle, poistamme tilin ja siihen liittyvät tiedot ilmoittamatta siitä etukäteen. Vastaat kirjautumistietojesi salassapidosta ja kaikesta tililläsi tapahtuvasta toiminnasta. Palvelimen ylläpitäjä – itse ylläpidetyssä asennuksessa sinä tai ylläpidetyssä palvelussa FreeLingo-tiimi – voi keskeyttää tai sulkea tilin, joka rikkoo näitä ehtoja.",
+      "s3Body": "Sinun on oltava vähintään 16-vuotias luodaksesi tilin ja käyttääksesi Capi Languagesa. Rekisteröitymällä vahvistat täyttäväsi ikävaatimuksen. Jos saamme tietää tilin kuuluvan alle 16-vuotiaalle, poistamme tilin ja siihen liittyvät tiedot ilmoittamatta siitä etukäteen. Vastaat kirjautumistietojesi salassapidosta ja kaikesta tililläsi tapahtuvasta toiminnasta. Palvelimen ylläpitäjä – itse ylläpidetyssä asennuksessa sinä tai ylläpidetyssä palvelussa Capi Languages-tiimi – voi keskeyttää tai sulkea tilin, joka rikkoo näitä ehtoja.",
       "s4Title": "4. Sisältö ja tekoälyvuorovaikutus",
-      "s4Body": "Keskustelut AI-opettajan kanssa tallennetaan tietokantaan, jotta opiskelu voi jatkua myöhemmin. Ylläpidetyssä palvelussa AI-chat ja äänitoiminnot käsitellään OpenAI:n rajapinnan kautta, ja sisältöösi sovelletaan OpenAI:n käyttökäytäntöjä. Tekoäly voi antaa virheellisiä vastauksia – käytä aina omaa harkintaasi. FreeLingo ei vastaa taustalla olevien kielimallien tuottamasta sisällöstä. AI-opettajan luoma sisältö (harjoitukset, korjaukset, selitykset ja muu materiaali) kuuluu sinulle henkilökohtaiseen käyttöösi. FreeLingo ei vaadi omistusoikeutta keskusteluihisi tai niistä tuotettuun sisältöön.",
+      "s4Body": "Keskustelut AI-opettajan kanssa tallennetaan tietokantaan, jotta opiskelu voi jatkua myöhemmin. Ylläpidetyssä palvelussa AI-chat ja äänitoiminnot käsitellään OpenAI:n rajapinnan kautta, ja sisältöösi sovelletaan OpenAI:n käyttökäytäntöjä. Tekoäly voi antaa virheellisiä vastauksia – käytä aina omaa harkintaasi. Capi Languages ei vastaa taustalla olevien kielimallien tuottamasta sisällöstä. AI-opettajan luoma sisältö (harjoitukset, korjaukset, selitykset ja muu materiaali) kuuluu sinulle henkilökohtaiseen käyttöösi. Capi Languages ei vaadi omistusoikeutta keskusteluihisi tai niistä tuotettuun sisältöön.",
       "s5Title": "5. Palvelun käyttötavat",
-      "s5Body": "Itse ylläpidetyt asennukset ovat maksuttomia, ja ylläpitäjä hallitsee täysin tietojaan ja infrastruktuuriaan. FreeLingo-tiimin ylläpitämässä palvelussa on käyttörajoituksia sisältävä ilmainen suunnitelma sekä kuukausittaisia ja vuosittaisia maksullisia Premium-tilauksia. Ilmaisessa suunnitelmassa oppitunneille ja AI-chatille on päivittäiset sekä kuuntelu- ja lukuharjoituksille ja äänikeskusteluille viikoittaiset kiintiöt. Jos aloituskokeilu on tarjolla, se antaa Premium-käyttöoikeuden ilman maksutapaa tililläsi ilmoitetuksi ajaksi. Maksulliset tilaukset ja kokeilu poistavat ilmaisen suunnitelman kiintiöt, mutta tilin yleiset rajoitukset, kuten tekoälyn käytön ja äänikeskustelujen rajat, ovat edelleen voimassa. Ylläpidetyssä palvelussa tietosi tallennetaan FreeLingo-tiimin ylläpitämille palvelimille. Tilisi nykyiset käyttörajat näkyvät koontinäytössä.",
+      "s5Body": "Itse ylläpidetyt asennukset ovat maksuttomia, ja ylläpitäjä hallitsee täysin tietojaan ja infrastruktuuriaan. Capi Languages-tiimin ylläpitämässä palvelussa on käyttörajoituksia sisältävä ilmainen suunnitelma sekä kuukausittaisia ja vuosittaisia maksullisia Premium-tilauksia. Ilmaisessa suunnitelmassa oppitunneille ja AI-chatille on päivittäiset sekä kuuntelu- ja lukuharjoituksille ja äänikeskusteluille viikoittaiset kiintiöt. Jos aloituskokeilu on tarjolla, se antaa Premium-käyttöoikeuden ilman maksutapaa tililläsi ilmoitetuksi ajaksi. Maksulliset tilaukset ja kokeilu poistavat ilmaisen suunnitelman kiintiöt, mutta tilin yleiset rajoitukset, kuten tekoälyn käytön ja äänikeskustelujen rajat, ovat edelleen voimassa. Ylläpidetyssä palvelussa tietosi tallennetaan Capi Languages-tiimin ylläpitämille palvelimille. Tilisi nykyiset käyttörajat näkyvät koontinäytössä.",
       "s6Title": "6. Tilaus ja laskutus",
       "s6Body": "Ilmainen suunnitelma tarjoaa rajoitetun pääsyn tekoälytoimintoihin ja, jos se on tarjolla, uusille käyttäjille Premium-aloituskokeilun ilman maksutapaa tililläsi ilmoitetuksi ajaksi. Premium poistaa ilmaisen suunnitelman kiintiöt; tilin yleiset rajoitukset ovat edelleen voimassa myös kokeilun aikana. Maksulliset tilaukset ovat kuukausittaisia tai vuosittaisia ja uusiutuvat automaattisesti, ellei niitä peruta etukäteen. Voit perua tilauksesi milloin tahansa Asetuksissa; peruutus tulee voimaan nykyisen kauden päättyessä. Ylläpitäjä voi myös päättää tilausten uusiutumisen tai tilaukset, jos palvelu muuttuu tai suljetaan. Jos palvelu päättyy ennen maksetun kauden loppua, kuluttajalainsäädännön vaatima hyvitys maksetaan. Peruuttamisoikeudet ja voimassa olevat hinnat näytetään ja käsitellään sovellettavan lain mukaisesti.",
       "s7Title": "7. Saatavuus",
-      "s7Body": "Ylläpidetty palvelu tarjotaan ilman takuuta jatkuvuudesta tai saatavuudesta. Ylläpitäjä voi milloin tahansa muuttaa palvelua, keskeyttää sen tai sulkea sen teknisistä, taloudellisista tai muista syistä. Suunnitelluista sulkemisista ilmoitetaan sovelluksessa tai sähköpostitse, kun se on kohtuudella mahdollista. Ilmoitetun päivän jälkeen tilit ja palvelun tiedot voidaan poistaa ilman palautusmahdollisuutta. FreeLingo ei tarjoa varmuuskopiointipalvelua eikä automaattista vientityökalua.",
+      "s7Body": "Ylläpidetty palvelu tarjotaan ilman takuuta jatkuvuudesta tai saatavuudesta. Ylläpitäjä voi milloin tahansa muuttaa palvelua, keskeyttää sen tai sulkea sen teknisistä, taloudellisista tai muista syistä. Suunnitelluista sulkemisista ilmoitetaan sovelluksessa tai sähköpostitse, kun se on kohtuudella mahdollista. Ilmoitetun päivän jälkeen tilit ja palvelun tiedot voidaan poistaa ilman palautusmahdollisuutta. Capi Languages ei tarjoa varmuuskopiointipalvelua eikä automaattista vientityökalua.",
       "s8Title": "8. Vastuunrajoitus",
-      "s8Body": "FreeLingo ja sen kehittäjät eivät vastaa suorista, epäsuorista, satunnaisista tai välillisistä vahingoista, jotka aiheutuvat palvelun käytöstä tai siitä, ettei sitä voi käyttää. Sovellettavan lain sallimissa rajoissa kokonaisvastuu on enintään vaatimusta edeltävien kolmen kuukauden aikana maksamasi summa. Sitoudut pitämään FreeLingon ja sen kehittäjät vahingoittumattomina kolmansien osapuolten vaatimuksista, vahingoista tai kuluista, jotka aiheutuvat ehtojen vastaisesta palvelun käytöstäsi.",
+      "s8Body": "Capi Languages ja sen kehittäjät eivät vastaa suorista, epäsuorista, satunnaisista tai välillisistä vahingoista, jotka aiheutuvat palvelun käytöstä tai siitä, ettei sitä voi käyttää. Sovellettavan lain sallimissa rajoissa kokonaisvastuu on enintään vaatimusta edeltävien kolmen kuukauden aikana maksamasi summa. Sitoudut pitämään Capi Languagesn ja sen kehittäjät vahingoittumattomina kolmansien osapuolten vaatimuksista, vahingoista tai kuluista, jotka aiheutuvat ehtojen vastaisesta palvelun käytöstäsi.",
       "s9Title": "9. Sovellettava laki",
       "s9Body": "Näihin ehtoihin sovelletaan Espanjan lakia. Ehdoista johtuvat riidat kuuluvat yksinomaan Espanjan tuomioistuinten ratkaistaviksi, ellei asuinmaasi pakottava kuluttajansuojalainsäädäntö määrää toisin.",
       "s10Title": "10. Ehtojen muutokset",
@@ -805,16 +805,16 @@
       "linkPrivacy": "Tietosuojakäytäntö",
       "linkBack": "Takaisin rekisteröitymiseen",
       "linkBackSettings": "Takaisin Asetuksiin",
-      "linkContact": "Jos sinulla on kysyttävää ehdoista, käytä osoitteessa freelingo.app olevaa yhteydenottolomaketta sen ollessa saatavilla tai FreeLingon GitHub-arkistossa ilmoitettua yhteystapaa."
+      "linkContact": "Jos sinulla on kysyttävää ehdoista, käytä osoitteessa capi-languages.app olevaa yhteydenottolomaketta sen ollessa saatavilla tai Capi Languagesn GitHub-arkistossa ilmoitettua yhteystapaa."
     },
     "privacy": {
       "pageTitle": "Tietosuojakäytäntö",
-      "seoDescription": "Lue, miten FreeLingo käsittelee henkilötietoja, selaimen tallennustilaa ja anonyymejä tilastoja ja miten voit käyttää tietosuojaoikeuksiasi.",
+      "seoDescription": "Lue, miten Capi Languages käsittelee henkilötietoja, selaimen tallennustilaa ja anonyymejä tilastoja ja miten voit käyttää tietosuojaoikeuksiasi.",
       "updated": "Päivitetty viimeksi: 10. lokakuuta 2026",
       "s1Title": "1. Yleiskatsaus",
-      "s1Body": "FreeLingo on saatavilla itse ylläpidettävänä sovelluksena ja ylläpidettynä palveluna. Itse ylläpidettävässä asennuksessa kaikki tiedot tallennetaan yksinomaan ylläpitäjän palvelimelle eikä FreeLingo-projektin tekijöillä ole pääsyä niihin. Ylläpidetyssä palvelussa FreeLingo-tiimi toimii rekisterinpitäjänä. Tässä käytännössä kuvataan, miten henkilötietojasi kerätään, käytetään ja suojataan.",
+      "s1Body": "Capi Languages on saatavilla itse ylläpidettävänä sovelluksena ja ylläpidettynä palveluna. Itse ylläpidettävässä asennuksessa kaikki tiedot tallennetaan yksinomaan ylläpitäjän palvelimelle eikä Capi Languages-projektin tekijöillä ole pääsyä niihin. Ylläpidetyssä palvelussa Capi Languages-tiimi toimii rekisterinpitäjänä. Tässä käytännössä kuvataan, miten henkilötietojasi kerätään, käytetään ja suojataan.",
       "s2Title": "2. Keräämämme tiedot",
-      "s2Intro": "FreeLingoa ei ole suunnattu alle 16-vuotiaille. Emme tietoisesti kerää henkilötietoja alle 16-vuotiailta. Jos olet alle 16-vuotias, älä luo tiliä tai anna henkilötietoja. Kun luot tilin ja käytät FreeLingoa, seuraavat tiedot tallennetaan:",
+      "s2Intro": "Capi Languagesa ei ole suunnattu alle 16-vuotiaille. Emme tietoisesti kerää henkilötietoja alle 16-vuotiailta. Jos olet alle 16-vuotias, älä luo tiliä tai anna henkilötietoja. Kun luot tilin ja käytät Capi Languagesa, seuraavat tiedot tallennetaan:",
       "s2i1": "Käyttäjänimi, näyttönimi ja sähköpostiosoite.",
       "s2i2": "Tiivisteenä tallennettu salasana (bcrypt – salasanaasi ei koskaan tallenneta selväkielisenä).",
       "s2i3": "Äidinkielivalinta ja opiskeluasetukset.",
@@ -826,7 +826,7 @@
       "s2i9": "Kaikille kielille yhteiset tilin muistot ja mieltymykset, jotka AI-opettaja oppii keskusteluissa tai jotka lisäät itse tulevien keskustelujen mukauttamiseksi.",
       "s2i10": "Ominaisuusehdotukset, virheraportit, kommentit ja äänet, jotka lähetät palautetaulun kautta. Vain käyttäjänimesi näkyy julkisesti; kaikki käyttäjät näkevät julkaistut ehdotukset ja raportit.",
       "s3Title": "3. Tietojesi käyttö",
-      "s3Intro": "Tietojasi käytetään ainoastaan FreeLingon oppimiskokemuksen tarjoamiseen:",
+      "s3Intro": "Tietojasi käytetään ainoastaan Capi Languagesn oppimiskokemuksen tarjoamiseen:",
       "s3i1": "Henkilöllisyytesi varmistamiseen ja istuntosi ylläpitämiseen.",
       "s3i2": "Opintosuunnitelmasi ja keskustelujesi mukauttamiseen.",
       "s3i3": "Oppimisesi edistymisen seuraamiseen.",
@@ -837,13 +837,13 @@
       "s4Title": "4. Ulkoiset tekoälypalvelut",
       "s4Body": "Ylläpidetyssä palvelussa AI-chat, puhesynteesi (TTS) ja puheen litterointi (STT) toteutetaan OpenAI:n rajapinnan kautta. Keskustelujesi sisältö ja ääni lähetetään OpenAI:lle käsiteltäväksi OpenAI:n tietosuojakäytännön mukaisesti (openai.com/privacy). Maksut käsittelee Stripe, Inc. (Yhdysvallat); Stripe käsittelee maksutiedot suoraan emmekä tallenna maksukorttitietoja palvelimillemme – maksutapahtumiasi koskee Stripen tietosuojakäytäntö (stripe.com/privacy). Itse ylläpidettävässä asennuksessa ylläpitäjä valitsee tekoälypalvelun; oletuksena käytetään paikallista Ollama-asennusta eivätkä tiedot poistu palvelimelta.",
       "s5Title": "5. Evästeet, paikallinen tallennus ja analytiikka",
-      "s5Body": "FreeLingo käyttää teknisiä evästeitä ja asetusevästeitä: refresh_token (httpOnly, oletuksena 30 päivää) ylläpitää istuntoasi, ja NEXT_LOCALE sekä LOCALE_DETECTED (enintään yksi vuosi) tallentavat ja hallitsevat käyttöliittymän kieltä. Selaimen paikalliseen tallennustilaan tallennetaan myös käyttöliittymä- ja ääniasetukset sekä ilmoitusten ja oppaiden tila, ja istuntotallennus mahdollistaa toimintojen tilapäisen jatkuvuuden. Paikalliset arvot säilyvät, kunnes sovellus tai sinä poistat ne; istuntoarvot poistetaan käytön jälkeen tai välilehden sulkeutuessa. Ylläpidetyssä palvelussa käytämme Umamia, avoimen lähdekoodin analytiikkatyökalua, jota ylläpidämme itse samalla infrastruktuurilla kuin FreeLingoa, saadaksemme anonyymejä, koottuja tilastoja palvelun käytöstä ja toiminnasta sekä parantaaksemme oppimiskokemusta. Analytiikka hyödyntää teknisiä käyttötietoja, ei käytä evästeitä, ei yhdisty käyttäjätileihin eikä sitä käytetä yksilöllisten profiilien luomiseen tai mainontaan. Analytiikkatietoja ei myydä, luovuteta eikä jaeta kolmansille osapuolille. Umami-tilastoja ei poisteta automaattisesti, vaan ne säilyvät manuaaliseen poistamiseen asti. Itse ylläpidetyissä asennuksissa analytiikan määrityksistä vastaa asennuksen ylläpitäjä. Evästeilmoitus on tiedottava; sen sulkeminen tallentaa vain tiedon siitä, että se on suljettu.",
+      "s5Body": "Capi Languages käyttää teknisiä evästeitä ja asetusevästeitä: refresh_token (httpOnly, oletuksena 30 päivää) ylläpitää istuntoasi, ja NEXT_LOCALE sekä LOCALE_DETECTED (enintään yksi vuosi) tallentavat ja hallitsevat käyttöliittymän kieltä. Selaimen paikalliseen tallennustilaan tallennetaan myös käyttöliittymä- ja ääniasetukset sekä ilmoitusten ja oppaiden tila, ja istuntotallennus mahdollistaa toimintojen tilapäisen jatkuvuuden. Paikalliset arvot säilyvät, kunnes sovellus tai sinä poistat ne; istuntoarvot poistetaan käytön jälkeen tai välilehden sulkeutuessa. Ylläpidetyssä palvelussa käytämme Umamia, avoimen lähdekoodin analytiikkatyökalua, jota ylläpidämme itse samalla infrastruktuurilla kuin Capi Languagesa, saadaksemme anonyymejä, koottuja tilastoja palvelun käytöstä ja toiminnasta sekä parantaaksemme oppimiskokemusta. Analytiikka hyödyntää teknisiä käyttötietoja, ei käytä evästeitä, ei yhdisty käyttäjätileihin eikä sitä käytetä yksilöllisten profiilien luomiseen tai mainontaan. Analytiikkatietoja ei myydä, luovuteta eikä jaeta kolmansille osapuolille. Umami-tilastoja ei poisteta automaattisesti, vaan ne säilyvät manuaaliseen poistamiseen asti. Itse ylläpidetyissä asennuksissa analytiikan määrityksistä vastaa asennuksen ylläpitäjä. Evästeilmoitus on tiedottava; sen sulkeminen tallentaa vain tiedon siitä, että se on suljettu.",
       "s6Title": "6. Oikeutesi (GDPR)",
-      "s6Body": "Jos olet Euroopan talousalueella, sinulla on GDPR:n mukaiset oikeudet saada pääsy tietoihisi, oikaista ja poistaa niitä, vastustaa käsittelyä ja siirtää tietoja. Voit poistaa tilisi itse Asetuksissa. Muut pyynnöt käsitellään manuaalisesti kohdassa 8 mainittua yhteystapaa käyttäen; FreeLingo ei tarjoa automaattista vientityökalua. Käsittelemme tietoja palvelun tarjoamiseksi (GDPR:n 6 artiklan 1 kohdan b alakohta). OpenAI ja Stripe voivat käsitellä tietoja Yhdysvalloissa kansainvälisiin siirtoihin sovellettavien suojatoimien mukaisesti. Voit valittaa Espanjan tietosuojaviranomaiselle (aepd.es) tai oman maasi valvontaviranomaiselle.",
+      "s6Body": "Jos olet Euroopan talousalueella, sinulla on GDPR:n mukaiset oikeudet saada pääsy tietoihisi, oikaista ja poistaa niitä, vastustaa käsittelyä ja siirtää tietoja. Voit poistaa tilisi itse Asetuksissa. Muut pyynnöt käsitellään manuaalisesti kohdassa 8 mainittua yhteystapaa käyttäen; Capi Languages ei tarjoa automaattista vientityökalua. Käsittelemme tietoja palvelun tarjoamiseksi (GDPR:n 6 artiklan 1 kohdan b alakohta). OpenAI ja Stripe voivat käsitellä tietoja Yhdysvalloissa kansainvälisiin siirtoihin sovellettavien suojatoimien mukaisesti. Voit valittaa Espanjan tietosuojaviranomaiselle (aepd.es) tai oman maasi valvontaviranomaiselle.",
       "s7Title": "7. Tietojen säilyttäminen ja poistaminen",
-      "s7Body": "Palvelun tietoja säilytetään niin kauan kuin tilisi on olemassa ja ylläpidetty palvelu toimii. Voit poistaa muistoja, kieliä tai koko tilisi Asetuksissa. Ylläpitäjä voi myös poistaa kaikki tilit ja niiden tiedot palvelun sulkemisen yhteydessä ilmoitettuaan siitä kohtuullisesti mahdollisuuksien mukaan. Poistamista ei voi perua. Poistettuaan hallinnassaan olevat järjestelmät ja kopiot FreeLingo ei säilytä henkilötietoja. Stripe voi säilyttää maksu- ja tapahtumatietoja omien käytäntöjensä ja lakisääteisten velvoitteidensa mukaisesti.",
+      "s7Body": "Palvelun tietoja säilytetään niin kauan kuin tilisi on olemassa ja ylläpidetty palvelu toimii. Voit poistaa muistoja, kieliä tai koko tilisi Asetuksissa. Ylläpitäjä voi myös poistaa kaikki tilit ja niiden tiedot palvelun sulkemisen yhteydessä ilmoitettuaan siitä kohtuullisesti mahdollisuuksien mukaan. Poistamista ei voi perua. Poistettuaan hallinnassaan olevat järjestelmät ja kopiot Capi Languages ei säilytä henkilötietoja. Stripe voi säilyttää maksu- ja tapahtumatietoja omien käytäntöjensä ja lakisääteisten velvoitteidensa mukaisesti.",
       "s8Title": "8. Yhteydenotto",
-      "s8Body": "Ylläpidetyn palvelun tietosuojaan liittyvissä kysymyksissä käytä osoitteessa freelingo.app olevaa yhteydenottolomaketta sen ollessa käytettävissä. Palvelun sulkemisen jälkeen käytä FreeLingon GitHub-arkistossa ilmoitettua yhteystapaa äläkä julkaise henkilötietoja julkisissa tiketeissä. Itse ylläpidettävässä asennuksessa ota yhteyttä sen ylläpitäjään.",
+      "s8Body": "Ylläpidetyn palvelun tietosuojaan liittyvissä kysymyksissä käytä osoitteessa capi-languages.app olevaa yhteydenottolomaketta sen ollessa käytettävissä. Palvelun sulkemisen jälkeen käytä Capi Languagesn GitHub-arkistossa ilmoitettua yhteystapaa äläkä julkaise henkilötietoja julkisissa tiketeissä. Itse ylläpidettävässä asennuksessa ota yhteyttä sen ylläpitäjään.",
       "s9Title": "9. Osittainen pätemättömyys",
       "s9Body": "Jos tämän käytännön jokin määräys todetaan pätemättömäksi tai täytäntöönpanokelvottomaksi, sitä rajoitetaan tai se poistetaan vain välttämättömässä laajuudessa, ja muut määräykset pysyvät täysin voimassa.",
       "linkTerms": "Käyttöehdot",
@@ -1199,7 +1199,7 @@
     "vocabularyPrev": "Edellinen",
     "vocabularyNext": "Seuraava",
     "backToFlashcards": "Muistikortit",
-    "noCardsHint": "Valitse + Luo, niin Lingu valmistelee ensimmäiset korttisi.",
+    "noCardsHint": "Valitse + Luo, niin Capi valmistelee ensimmäiset korttisi.",
     "tapToHide": "piilota napauttamalla",
     "tapToReveal": "näytä napauttamalla",
     "interval": "Aikaväli",
@@ -1266,7 +1266,7 @@
     "contextChanged": "Kieli tai opintosuunnitelma muuttui. Tarkista sanasto ennen kuin lisäät sen uudelleen."
   },
   "chat": {
-    "title": "Lingu, oma opettajasi",
+    "title": "Capi, oma opettajasi",
     "subtitle": "{language} – kysy mitä vain",
     "placeholder": "Kirjoita viesti...",
     "send": "Lähetä",
@@ -1657,7 +1657,7 @@
     "workflowStep5": "Harjoittele sanastoa muistikorteilla samalla",
     "workflowStep6": "Harjoittele vapaata keskustelua Lingun kanssa",
     "q_language": "Mitä kieltä voin oppia?",
-    "a_language": "FreeLingo tukee tällä hetkellä useita kieliä ({languages}), ja lisäämme kieliä ajan mittaan. Kun uusi kieli tulee saataville, löydät sen kohdasta Asetukset → Omat kielet – lisää se ja aloita opiskelu heti.",
+    "a_language": "Capi Languages tukee tällä hetkellä useita kieliä ({languages}), ja lisäämme kieliä ajan mittaan. Kun uusi kieli tulee saataville, löydät sen kohdasta Asetukset → Omat kielet – lisää se ja aloita opiskelu heti.",
     "q_assessment": "Mikä tasoarvio on?",
     "a_assessment": "Mukautuva testi, jossa on enintään 15 kysymystä opiskelukielen omasta kysymyspankista. Se kattaa kieliopin, sanaston ja luetun ymmärtämisen tasoilla A1–C2. Tulos arvioi CEFR-tasosi ja näyttää vahvuudet ja harjoittelukohteet; voit muuttaa ehdotettua tasoa ennen suunnitelman luomista.",
     "q_studyPlan": "Mikä opintosuunnitelma on ja miten luon sellaisen?",
@@ -1667,16 +1667,16 @@
     "q_flashcards": "Mihin muistikortteja käytetään?",
     "a_flashcards": "Kertaa sanastoa <strong>SM-2</strong>-aikavälikertauksella: vastauksesi määräävät, milloin kortti näytetään uudelleen. Voit luoda kortteja, tallentaa sanoja teksteistä tai lisätä sanastokokoelmia. Kortit ja kertaukset kuuluvat kielensä opintosuunnitelmaan, mutta voit kerrata niitä etenemättä oppitunneilla.",
     "q_vocabulary": "Miten lisään sanoja sanastooni?",
-    "a_vocabulary": "Voit tallentaa sanoja kahdella tavalla: (1) Valitse sana hiirellä oppituntia tai kuunteluharjoitusta lukiessasi tai chatissa ja valitse ilmestyvästä valikosta <strong>Tallenna</strong>. Lingu valmistelee sanalle määritelmän, esimerkkilauseen ja käännöksen äidinkielellesi. (2) Siirry <strong>Sanastoon</strong>, avaa tasoasi vastaava sanakokoelma ja valitse <strong>Lisää kaikki</strong> tuodaksesi koko kokoelman. Tallennetut sanat näkyvät muistikorttien <strong>Omassa sanastossa</strong>.",
+    "a_vocabulary": "Voit tallentaa sanoja kahdella tavalla: (1) Valitse sana hiirellä oppituntia tai kuunteluharjoitusta lukiessasi tai chatissa ja valitse ilmestyvästä valikosta <strong>Tallenna</strong>. Capi valmistelee sanalle määritelmän, esimerkkilauseen ja käännöksen äidinkielellesi. (2) Siirry <strong>Sanastoon</strong>, avaa tasoasi vastaava sanakokoelma ja valitse <strong>Lisää kaikki</strong> tuodaksesi koko kokoelman. Tallennetut sanat näkyvät muistikorttien <strong>Omassa sanastossa</strong>.",
     "q_tutor": "Miten voin harjoitella Lingun kanssa?",
-    "a_tutor": "Lingu mukauttaa vastaukset aktiiviseen opiskelukieleesi ja suunnitelmasi sisältöön. Kysy kieliopista, pyydä selityksiä, harjoittele kirjoittamista kyseisellä kielellä tai keskustele. Keskustelut tallennetaan kielittäin, ja niitä voi jatkaa historiasta.",
+    "a_tutor": "Capi mukauttaa vastaukset aktiiviseen opiskelukieleesi ja suunnitelmasi sisältöön. Kysy kieliopista, pyydä selityksiä, harjoittele kirjoittamista kyseisellä kielellä tai keskustele. Keskustelut tallennetaan kielittäin, ja niitä voi jatkaa historiasta.",
     "q_voice": "Miten äänikeskustelu toimii?",
-    "a_voice": "Paina <strong>Äänikeskustelussa</strong> Aloita ja salli mikrofonin käyttö. Sovellus tunnistaa, milloin puhut, ja Lingu vastaa puheella. Odota, että Lingu lopettaa, ennen kuin puhut uudelleen: opettajan päälle puhuminen ei keskeytä vastausta. <settingsLink>Asetuksissa</settingsLink> voit säätää taukoa ennen puheenvuorosi lähettämistä, istunnon kestoa ja toimettomuuden aikarajaa. Istunto päättyy, kun painat Pysäytä tai jokin sovellettava raja täyttyy.",
+    "a_voice": "Paina <strong>Äänikeskustelussa</strong> Aloita ja salli mikrofonin käyttö. Sovellus tunnistaa, milloin puhut, ja Capi vastaa puheella. Odota, että Capi lopettaa, ennen kuin puhut uudelleen: opettajan päälle puhuminen ei keskeytä vastausta. <settingsLink>Asetuksissa</settingsLink> voit säätää taukoa ennen puheenvuorosi lähettämistä, istunnon kestoa ja toimettomuuden aikarajaa. Istunto päättyy, kun painat Pysäytä tai jokin sovellettava raja täyttyy.",
     "q_listening": "Miten kuunteluharjoitukset toimivat?",
-    "a_listening": "<strong>Kuuntelu</strong>-osiossa Lingu valmistelee CEFR-tasoosi sopivia kuunteluharjoituksia. Kuuntele äänite ja vastaa sitten viiteen ymmärtämiskysymykseen. Lähetettyäsi vastaukset voit tarkastella pistemäärääsi (0–5), ansaittuja XP-pisteitä, oikeita vastauksia ja koko litterointia. Valitse <strong>Miksi tämä vastaus</strong> pyytääksesi äidinkielelläsi selityksen, jota tukee ote litteroinnista. Voit pyytää uusia harjoituksia tilisi käyttörajojen puitteissa.",
+    "a_listening": "<strong>Kuuntelu</strong>-osiossa Capi valmistelee CEFR-tasoosi sopivia kuunteluharjoituksia. Kuuntele äänite ja vastaa sitten viiteen ymmärtämiskysymykseen. Lähetettyäsi vastaukset voit tarkastella pistemäärääsi (0–5), ansaittuja XP-pisteitä, oikeita vastauksia ja koko litterointia. Valitse <strong>Miksi tämä vastaus</strong> pyytääksesi äidinkielelläsi selityksen, jota tukee ote litteroinnista. Voit pyytää uusia harjoituksia tilisi käyttörajojen puitteissa.",
     "q_reading": "Miten lukuharjoitukset toimivat?",
-    "a_reading": "<strong>Lukeminen</strong>-osiossa Lingu valmistelee CEFR-tasoosi sopivia tekstejä, kuten ilmoituksia, sähköposteja ja artikkeleita. Lue teksti ja vastaa viiteen monivalintakysymykseen. Lähetettyäsi vastaukset voit tarkastella pistemäärääsi (0–5), ansaittuja XP-pisteitä ja oikeita vastauksia. Valitse <strong>Miksi tämä vastaus</strong> pyytääksesi äidinkielelläsi selityksen, jota tukee ote tekstistä. Voit pyytää uusia harjoituksia tilisi käyttörajojen puitteissa.",
-    "q_providers": "Mitä tekoälypalveluita FreeLingo tukee?",
+    "a_reading": "<strong>Lukeminen</strong>-osiossa Capi valmistelee CEFR-tasoosi sopivia tekstejä, kuten ilmoituksia, sähköposteja ja artikkeleita. Lue teksti ja vastaa viiteen monivalintakysymykseen. Lähetettyäsi vastaukset voit tarkastella pistemäärääsi (0–5), ansaittuja XP-pisteitä ja oikeita vastauksia. Valitse <strong>Miksi tämä vastaus</strong> pyytääksesi äidinkielelläsi selityksen, jota tukee ote tekstistä. Voit pyytää uusia harjoituksia tilisi käyttörajojen puitteissa.",
+    "q_providers": "Mitä tekoälypalveluita Capi Languages tukee?",
     "a_providers_intro": "Määritä tiedostossa <code>.env</code> asetuksella <code>LLM_PROVIDER</code>:",
     "provider_ollama": "Paikallinen ja maksuton. Ollaman on oltava käynnissä palvelimella. Suositeltu malli: gemma4:e4b. Ilman GPU:ta toiminta voi olla hidasta.",
     "provider_openai": "OpenAI-palvelu ylläpitäjän määrittämällä mallilla. Vaatii OPENAI_API_KEY-avaimen ja voi aiheuttaa käyttökuluja.",
@@ -1700,8 +1700,8 @@
     "a_quotas": "Käyttökiintiöt kuuluvat tilillesi ja ovat yhteisiä kaikille opiskelukielillesi. Ilmaisen paketin päiväkiintiöt uusiutuvat klo 00:00 UTC ja viikkokiintiöt maanantaisin klo 00:00 UTC. Näet jäljellä olevan kiintiön kussakin toiminnossa ja tilisi yleiset rajat kohdassa <billingLink>Asetukset</billingLink>. Vain Premiumiin kuuluvat ominaisuudet eivät avaudu odottamalla kiintiön uusiutumista, ja tilin yleiset rajat koskevat myös Premiumia ja kokeilujaksoja.",
     "q_cancelSubscription": "Miten peruutan tilaukseni uusiutumisen?",
     "a_cancelSubscription": "Siirry kohtaan <billingLink>Asetukset → Paketti ja tilaus</billingLink>, valitse <strong>Hallitse tilausta</strong> ja viimeistele peruutus avautuvassa portaalissa. Jos peruutat uusiutumisen nykyisen kauden loppuun, käyttöoikeutesi säilyy kauden päättymiseen asti. Tilin poistaminen ei peruuta laskutusta: sinun on ensin peruutettava uusiutuminen.",
-    "q_memories": "Mitä Lingu muistaa minusta ja miten voin poistaa muistot?",
-    "a_memories": "Lingu voi tallentaa hyödyllisiä henkilökohtaisia tietoja teksti- ja äänikeskusteluista mukauttaakseen tulevia vastauksia. Nämä muistot ovat yhteisiä kaikille opiskelukielillesi. Kohdassa <memoriesLink>Asetukset → Muistot</memoriesLink> voit tarkastella niitä, lisätä omia sekä poistaa yksittäisiä muistoja tai ne kaikki.",
+    "q_memories": "Mitä Capi muistaa minusta ja miten voin poistaa muistot?",
+    "a_memories": "Capi voi tallentaa hyödyllisiä henkilökohtaisia tietoja teksti- ja äänikeskusteluista mukauttaakseen tulevia vastauksia. Nämä muistot ovat yhteisiä kaikille opiskelukielillesi. Kohdassa <memoriesLink>Asetukset → Muistot</memoriesLink> voit tarkastella niitä, lisätä omia sekä poistaa yksittäisiä muistoja tai ne kaikki.",
     "q_feedback": "Miten ehdotan uutta ominaisuutta tai ilmoitan virheestä?",
     "a_feedback": "Käytä sivupalkin <feedbackLink>Palaute</feedbackLink>-osiota. Voit ehdottaa uusia ominaisuuksia tai raportoida virheistä. Äänestä muiden ideoita, jätä kommentteja ja seuraa pyyntöjen tilaa. Kaikki ilmoitukset ovat julkisia ja ylläpitäjä tarkistaa ne."
   },
@@ -1748,7 +1748,7 @@
     "errorServicesDisabled": "Äänikeskustelut eivät ole käytettävissä. Ota yhteyttä tukeen, jos tarvitset apua.",
     "errorConnection": "Yhteysvirhe. Yritä uudelleen.",
     "errorTranscription": "Puhettasi ei voitu muuntaa tekstiksi. Yritä puhua uudelleen.",
-    "errorResponse": "Lingu ei voinut vastata. Yritä uudelleen.",
+    "errorResponse": "Capi ei voinut vastata. Yritä uudelleen.",
     "errorSpeech": "Lingun vastausta ei voitu muuntaa puheeksi. Yritä uudelleen.",
     "errorUnauthorized": "Istunto on vanhentunut. Päivitä sivu.",
     "errorMic": "Emme voi käyttää mikrofonia. Tarkista selaimen käyttöoikeudet ja yritä uudelleen.",
@@ -1768,7 +1768,7 @@
     "quotaExceededWeekly": "Olet käyttänyt kaiken tämän viikon puheaikasi.",
     "tapToStart": "Puhu, kun olet valmis",
     "you": "Sinä",
-    "assistant": "Lingu",
+    "assistant": "Capi",
     "quotaSessions": "Keskustelut tällä viikolla",
     "quotaMinutes": "Minuutit tänään",
     "quotaUnlimited": "Rajaton",
@@ -1952,7 +1952,7 @@
     "trialHeadline": "Ilmainen kokeilu",
     "trialHeadlineTrialUsed": "Premium",
     "trialTitle": "Aloita {days} päivän ilmaisella kokeilulla",
-    "trialTitleTrialUsed": "Ota FreeLingo Premium käyttöön",
+    "trialTitleTrialUsed": "Ota Capi Languages Premium käyttöön",
     "trialDesc": "Kokeile Premium-käyttöoikeutta harjoitteluun Lingun kanssa sekä puhe-, kuuntelu- ja lukuharjoituksiin ennen ensimmäistä maksua.",
     "trialDescTrialUsed": "Valitse tilaus ja harjoittele enemmän Lingun kanssa sekä puhe-, kuuntelu- ja lukuharjoituksilla.",
     "trialCtaMonthly": "Kokeile ilmaiseksi, sitten €{price}/kk",
@@ -1983,8 +1983,8 @@
     "audioError": "Ääntä ei voitu toistaa. Voit yrittää uudelleen.",
     "step1": {
       "label": "Tervetuloa",
-      "title": "Tervetuloa FreeLingoon",
-      "desc": "Hei! Olen Lingu, kieltenopiskelukaverisi. Näytän sinulle, miten voimme oppia yhdessä."
+      "title": "Tervetuloa Capi Languageson",
+      "desc": "Hei! Olen Capi, kieltenopiskelukaverisi. Näytän sinulle, miten voimme oppia yhdessä."
     },
     "step2": {
       "label": "Opintosuunnitelma",
@@ -2026,7 +2026,7 @@
     "paywallGamesTitle": "Jatka harjoittelua peleillä",
     "paywallGamesDesc": "Ilmainen pelikiintiösi on käytetty tai pelit vaativat Premiumin. Voit jatkaa olemassa olevia pelejä.",
     "paywallLabel": "Premium vaaditaan",
-    "paywallTitle": "Avaa FreeLingo Premium",
+    "paywallTitle": "Avaa Capi Languages Premium",
     "paywallDesc": "Aloita {days} päivän ilmainen kokeilu ja harjoittele enemmän Premiumilla ennen ensimmäistä maksua.",
     "paywallDescTrialUsed": "Harjoittele enemmän Premiumilla ja tarkista summa ennen vahvistamista.",
     "paywallChatTitle": "Lisää harjoittelua Lingun kanssa",
@@ -2048,7 +2048,7 @@
     "planYearlyStandard": "Vuosittain · €{price}/vuosi →",
     "checkoutError": "Maksua ei voitu aloittaa. Yritä uudelleen.",
     "pricingTitle": "Tilaukset ja hinnat",
-    "pricingContext": "Nämä tilaukset koskevat tätä asennusta. Oma palvelin ei vaadi FreeLingo Cloud -tilausta; ylläpitäjä määrittää pääsyn ja käyttörajat.",
+    "pricingContext": "Nämä tilaukset koskevat tätä asennusta. Oma palvelin ei vaadi Capi Cloud -tilausta; ylläpitäjä määrittää pääsyn ja käyttörajat.",
     "pricingDesc": "Lisäkokeilu tilauksen yhteydessä: {days} päivää · kortti vaaditaan · sen jälkeen sovelletaan tilauksen hintaa",
     "pricingDescTrialUsed": "Maksullinen kuukausi- tai vuositilaus alkaa ostosta. Peruuta milloin tahansa.",
     "planMonthlyName": "Kuukausittain",
@@ -2081,7 +2081,7 @@
       "l5": "7 päivän täyden käyttöoikeuden kokeilu"
     },
     "successLabel": "Tilaus vahvistettu",
-    "successTitle": "Tervetuloa FreeLingo Premiumiin!",
+    "successTitle": "Tervetuloa Capi Languages Premiumiin!",
     "successDesc": "Tilauksesi on nyt aktiivinen. Käytä Premiumia tilisi yleisten rajoitusten puitteissa.",
     "successCheckingLabel": "Vahvistetaan tilausta",
     "successCheckingTitle": "Tarkistetaan tilaustasi",
@@ -2186,7 +2186,7 @@
   "lessonPractice": {
     "action": "Harjoittele tätä oppituntia Lingun kanssa",
     "title": "Harjoitus: <topic>{title}</topic>",
-    "description": "Harjoittele tämän oppitunnin sisältöä puhumalla. Lingu esittää kysymyksiä ja auttaa sinua käyttämään oppimaasi. Päätät itse, milloin lopetat.",
+    "description": "Harjoittele tämän oppitunnin sisältöä puhumalla. Capi esittää kysymyksiä ja auttaa sinua käyttämään oppimaasi. Päätät itse, milloin lopetat.",
     "start": "Aloita harjoitus",
     "cancel": "Ei nyt",
     "unavailable": "Harjoitusta ei voitu valmistella. Tarkista, että oppitunti on suoritettu, ja yritä uudelleen.",
@@ -2204,8 +2204,8 @@
     "scope": "Palkinnot kuuluvat nykyiseen opiskelusuunnitelmaasi. Päivärajat määräytyvät UTC-ajan mukaan. XP palkitsee osallistumista ja suorituksia, ei mittaa kielitaitoa.",
     "lessons": "Oppitunnit: 20 XP suorittamisesta. Jokainen oppitunnin harjoitus antaa 5 XP oikeasta tai 1 XP väärästä vastauksesta.",
     "flashcards": "Muistikortit: 2 XP kertauksesta.",
-    "voice": "Puhe Lingu-tuutorin kanssa: 20 XP, kun olet saanut vastauksen 3 erilaiseen puheenvuoroon samassa keskustelussa saman päivän aikana, kerran keskustelua ja päivää kohti. Enintään 60 XP päivässä, myös oppituntien puheharjoittelu mukaan lukien.",
-    "chat": "Chat Lingu-tuutorin kanssa: 10 XP jokaista 5 erilaista vastattua viestiä kohti samassa keskustelussa saman päivän aikana. Enintään 30 XP päivässä.",
+    "voice": "Puhe Capi-tuutorin kanssa: 20 XP, kun olet saanut vastauksen 3 erilaiseen puheenvuoroon samassa keskustelussa saman päivän aikana, kerran keskustelua ja päivää kohti. Enintään 60 XP päivässä, myös oppituntien puheharjoittelu mukaan lukien.",
+    "chat": "Chat Capi-tuutorin kanssa: 10 XP jokaista 5 erilaista vastattua viestiä kohti samassa keskustelussa saman päivän aikana. Enintään 30 XP päivässä.",
     "comprehension": "Lukeminen ja kuuntelu: 10 XP oikeasta vastauksesta ensimmäisellä yrityksellä. Kertaus antaa 5 XP kerran harjoitusta ja päivää kohti, jos yritit harjoitusta aiempana UTC-päivänä; muuten 0 XP.",
     "games": "Pelit: enintään 15 XP suoritetusta pelistä. Kaikkien pelien yhteinen päiväkohtainen enimmäismäärä on 45 XP.",
     "milestones": "Virstanpylväät: 30 XP kerran suoritettua osiota kohti. Kaikkien suunniteltujen oppituntien ja tason lopputestin suorittaminen antaa 100 XP kerran testituloksesta riippumatta."
@@ -2236,7 +2236,7 @@
     "cta": "Selvä",
     "entry1": {
       "label": "Harjoittele arjen keskusteluja",
-      "desc": "Valmistaudu tosielämän tilanteisiin 50 skenaariolla, jotka käsittelevät arkea, matkailua, ostoksia, sosiaalista elämää ja työtä. Harjoittele puhumista Lingun kanssa. Lingu esittää keskustelukumppaniasi ja mukauttaa keskustelun tasollesi."
+      "desc": "Valmistaudu tosielämän tilanteisiin 50 skenaariolla, jotka käsittelevät arkea, matkailua, ostoksia, sosiaalista elämää ja työtä. Harjoittele puhumista Lingun kanssa. Capi esittää keskustelukumppaniasi ja mukauttaa keskustelun tasollesi."
     },
     "entry2": {
       "label": "Suunnitelmasi, askel askeleelta",
@@ -2248,7 +2248,7 @@
     },
     "entry6": {
       "label": "Sujuvampi käyttökokemus",
-      "desc": "Korjasimme myös pieniä virheitä ja hioimme yksityiskohtia, jotta FreeLingolla oppiminen olisi joka päivä entistä mukavampaa."
+      "desc": "Korjasimme myös pieniä virheitä ja hioimme yksityiskohtia, jotta Capi Languageslla oppiminen olisi joka päivä entistä mukavampaa."
     }
   },
   "contact": {
@@ -2271,7 +2271,7 @@
     "questionsLabel": "Kysymykset",
     "submit": "Lähetä vastaukset",
     "generating": "Luodaan harjoitusta...",
-    "generatingDesc": "Lingu valmistelee sinulle uutta harjoitusta.",
+    "generatingDesc": "Capi valmistelee sinulle uutta harjoitusta.",
     "generatingLong": "Kestää odotettua kauemmin...",
     "noExercises": "Tasolle ei ole saatavilla harjoituksia.",
     "generate": "Luo harjoitus",
@@ -2305,7 +2305,7 @@
     "questionsLabel": "Kysymykset",
     "submit": "Lähetä vastaukset",
     "generating": "Luodaan harjoitusta...",
-    "generatingDesc": "Lingu valmistelee sinulle uutta harjoitusta.",
+    "generatingDesc": "Capi valmistelee sinulle uutta harjoitusta.",
     "generatingLong": "Kestää odotettua kauemmin...",
     "noExercises": "Tasolle ei ole saatavilla harjoituksia.",
     "generate": "Luo harjoitus",
@@ -2385,7 +2385,7 @@
     "statusError": "Arvostelusi tilaa ei voitu tarkistaa. Yritä myöhemmin uudelleen.",
     "ratingRequiredError": "Valitse arvosana ennen lähettämistä.",
     "saveError": "Arvosteluasi ei voitu tallentaa. Yritä uudelleen.",
-    "eyebrow": "Arvostele FreeLingo",
+    "eyebrow": "Arvostele Capi Languages",
     "title": "Millainen kokemuksesi oli?",
     "closeLabel": "Sulje arvostelukehote",
     "checking": "Tarkistetaan arvostelun tilaa...",
@@ -2401,7 +2401,7 @@
   "landingReviews": {
     "eyebrow": "Oppijoiden tarinoita",
     "title": "Oppiminen tuntuu todemmalta, kun kerrot siitä itse",
-    "subtitle": "Arvosteluja oppijoilta, jotka harjoittelevat jo Lingun kanssa FreeLingossa.",
+    "subtitle": "Arvosteluja oppijoilta, jotka harjoittelevat jo Lingun kanssa Capi Languagesssa.",
     "averageLabel": "{average}/5 · {count, plural, one {# arvio} other {# arviota}}",
     "ratingCount": "{count, plural, one {# arvio} other {# arviota}}",
     "carouselLabel": "Opiskelijoiden arvostelut",
@@ -2413,7 +2413,7 @@
     "readLess": "Näytä vähemmän",
     "learningLanguage": "Opiskelee: {language}",
     "starsLabel": "{rating}/5 tähteä",
-    "ratingOnly": "Vahvistettu FreeLingo-arvosana."
+    "ratingOnly": "Vahvistettu Capi Languages-arvosana."
   },
   "adminReviews": {
     "title": "Arvostelut",

@@ -126,7 +126,7 @@ async def lifespan(app: FastAPI):  # noqa: ANN201
     yield
 
 
-app = FastAPI(title="FreeLingo API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="Capi Languages API", version="0.1.0", lifespan=lifespan)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
@@ -188,7 +188,7 @@ app.include_router(languages.router)
 app.include_router(health_router.router)
 app.include_router(vocabulary.router)
 
-# english-project extension (ROADMAP §3.2): one registration point, nothing else.
+# capi-languages extension (ROADMAP §3.2): one registration point, nothing else.
 mount_ext(app)
 
 if settings.STRIPE_ENABLED:

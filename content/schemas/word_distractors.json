@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://english-project.dev/schemas/word_distractors.json",
+  "$id": "https://capi-languages.dev/schemas/word_distractors.json",
   "title": "WordDistractors",
   "description": "Output of the distractor prompt (ROADMAP §4.5, Appendix A.9, T3.6). Candidate wrong options for the two steps of a word-game round, each with its kind and confusability, plus the model's own exactly-one-correct check for each proposed set. The backend validates every candidate again with a pure function; a model set that fails is discarded, never saved.",
   "type": "object",

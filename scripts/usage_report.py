@@ -105,7 +105,7 @@ def render_text(report: UsageReport) -> str:
     cap = report.cap
     lines = [
         (
-            f"FreeLingo usage report — {window.from_utc.isoformat()} → "
+            f"Capi Languages usage report — {window.from_utc.isoformat()} → "
             f"{window.to_utc.isoformat()} ({window.days} days)"
         ),
         (

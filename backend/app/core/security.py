@@ -8,7 +8,7 @@ from app.core.config import settings
 
 # Pre-computed dummy hash used in login to prevent user-enumeration via timing.
 # Computed once at startup so bcrypt is initialized before any request.
-_DUMMY_HASH: bytes = bcrypt.hashpw(b"freelingo_dummy_placeholder", bcrypt.gensalt())
+_DUMMY_HASH: bytes = bcrypt.hashpw(b"capi_dummy_placeholder", bcrypt.gensalt())
 
 
 def hash_password(password: str) -> str:
@@ -21,7 +21,7 @@ def verify_password(plain: str, hashed: str) -> bool:
 
 def dummy_verify() -> None:
     """Run a no-op bcrypt verify to keep constant timing when user is not found."""
-    bcrypt.checkpw(b"freelingo_dummy_placeholder", _DUMMY_HASH)
+    bcrypt.checkpw(b"capi_dummy_placeholder", _DUMMY_HASH)
 
 
 def create_access_token(user_id: int, role: str) -> str:

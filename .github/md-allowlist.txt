@@ -3,7 +3,7 @@
 # replace the upstream ones in this fork. Add a path here only with an ADR in
 # ROADMAP §R3; never add project documentation — it belongs in ROADMAP.md.
 # ROADMAP.md is the single source of truth. The entries below are either
-# upstream FreeLingo documents kept untouched (ROADMAP §0.1, §3.2) or the
+# upstream Capi Languages documents kept untouched (ROADMAP §0.1, §3.2) or the
 .github/ISSUE_TEMPLATE/bug_report.md
 .github/ISSUE_TEMPLATE/feature_request.md
 .github/PULL_REQUEST_TEMPLATE.md
@@ -19,9 +19,7 @@ blender/README.md
 CHANGELOG.md
 CLAUDE.md
 CODE_OF_CONDUCT.md
-COMMERCIAL_LICENSE.md
 CONTRIBUTING.md
-CONTRIBUTOR_LICENSE_AGREEMENT.md
 DEVELOPMENT.md
 README.md
 ROADMAP.md

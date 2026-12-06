@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Restore procedure of english-project (ROADMAP §7 T9.2).
+"""Restore procedure of capi-languages (ROADMAP §7 T9.2).
 
 The drill restores a backup into a **disposable database** (``EP_RESTORE_DATABASE``,
 ``ep_restore_drill`` by default), never into the production one, and proves the
@@ -9,7 +9,7 @@ procedure with ``--allow-production``; it refuses to run otherwise.
 Commands::
 
     # 1. verify the backup of a day (dump integrity + audio manifest hashes)
-    python3 infra/backup/restore.py verify --backup-dir /opt/docker/freelingo/backups/2026-12-02
+    python3 infra/backup/restore.py verify --backup-dir /opt/docker/capi/backups/2026-12-02
 
     # 2. print the exact drill commands (no change, no credential in the output)
     python3 infra/backup/restore.py drill
@@ -321,7 +321,7 @@ def _run(command: Sequence[str], *, env: Mapping[str, str]) -> dict[str, str]:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="restore.py",
-        description="Restore and restore-drill of the english-project backup (T9.2).",
+        description="Restore and restore-drill of the capi-languages backup (T9.2).",
     )
     parser.add_argument(
         "command",

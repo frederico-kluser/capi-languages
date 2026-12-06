@@ -230,13 +230,13 @@ during regeneration. Unmount cancels the request; obsolete responses cannot publ
 loading state into a different context. Responses must match both the source question and native
 language. See `study-plan.instructions.md` for pedagogical, cache, and persistence rules.
 
-## Lingu avatar
+## Capi avatar
 
-Voice conversations show the animated Lingu avatar between the transcript and controls, at 65 × 65
+Voice conversations show the animated Capi avatar between the transcript and controls, at 65 × 65
 px on mobile and 200 × 200 px on desktop. Its animation follows assistant speech, user speech, and
 response preparation; listening is the idle fallback. Written chat shows a 55 × 55 px avatar in the
 conversation header, switching between thinking while a response is generated and resting otherwise.
-Both use `components/lingu/LinguAvatar`, which shows a loading indicator while the 3D model loads and
+Both use `components/avatar3d/Avatar3D`, which shows a loading indicator while the 3D model loads and
 falls back to static artwork for reduced motion or model-loading failures. All avatar surfaces share
 the rendering configuration described under Streaming and media, independently of interface theme.
 
@@ -276,7 +276,7 @@ Resource errors, retries, cancellation, and request deadlines belong to their co
 the viewport never declares a pending operation successful or starts a request.
 
 Reading and Listening share `components/ui/exercise-generation-loading.tsx` for their generation
-screens, using static Lingu artwork. Each page supplies localized status, description, and delay
+screens, using static Capi artwork. Each page supplies localized status, description, and delay
 warning text. Generation participates in the same presentation cycle and mounted loading-counter
 lifecycle as `PageLoading`. See `reading.instructions.md` and `listening.instructions.md` for
 generation behavior.
@@ -391,8 +391,8 @@ Public configuration includes the selected TTS provider and logical `openai_tts_
 `gemini_tts_voice` defaults. Shared
 `lib/tts-voice.ts` resolves provider-specific voice preferences: OpenAI uses browser storage key
 `tts_voice`; Gemini uses `gemini_tts_voice`, both with only `female`/`male` choices. Settings shows the active
-provider's selector and previews under the localized “Lingu's voice” heading, with an invitation to
-choose how Lingu sounds and a “Listen” preview action. Both cloud providers use localized “Female voice”
+provider's selector and previews under the localized “Capi's voice” heading, with an invitation to
+choose how Capi sounds and a “Listen” preview action. Both cloud providers use localized “Female voice”
 and “Male voice” labels, with a shared “Warm and friendly” description associated with the selector
 for assistive technology. Audio players, tour, Listening generation, and conversation reuse
 that resolution; local TTS uses its configured backend voice. The preference keys remain separate
@@ -519,7 +519,7 @@ Desktop and mobile share the same navigation order:
 
 - Home.
 - My learning: My Plan, Progress, Level assessment.
-- Practice: Chat with Lingu, Flashcards, Games, Listening, Reading, Situations, Voice conversation.
+- Practice: Chat with Capi, Flashcards, Games, Listening, Reading, Situations, Voice conversation.
 - Resources: Grammar, Phrasebook, Vocabulary.
 - Help: Contact (opens the contact modal), Feedback, Frequently asked questions.
 - A separate block after Help: Settings for everyone and Admin only for administrators.
@@ -595,11 +595,11 @@ or validation cases to friendly catalog messages and use a localized fallback fo
 Raw server `detail`, provider messages, and browser media exception text are not interpolated into
 those error surfaces. Voice diagnostics remain separate from learner-facing copy.
 
-Product copy names Lingu when describing the tutor's actions, conversations, and exercise preparation.
+Product copy names Capi when describing the tutor's actions, conversations, and exercise preparation.
 References to AI remain appropriate for technology, providers, and usage; this editorial convention
 does not replace disclosures in privacy policies or terms. Apply wording consistently by meaning
 across all fifteen UI catalogs, preserving translation keys, interpolation variables, and rich-text
-tags. Reading and Listening generation descriptions name Lingu without promising a fixed wait time.
+tags. Reading and Listening generation descriptions name Capi without promising a fixed wait time.
 
 Authenticated FAQ copy in `faq` describes the selected study language, optional beginner entry at A1,
 the adaptive static-bank placement quiz and plan creation on level/duration confirmation. Flashcards
@@ -607,7 +607,7 @@ belong to their language's study plan even though review does not require advanc
 guidance follows the active language and plan context; provider copy refers to operator configuration
 rather than a fixed model name. The public FAQ has its own catalog and scope in `public-site.instructions.md`.
 The authenticated page groups questions into getting started and languages, resources and practice,
-conversations with Lingu, plans and usage limits, account and help, and administration. The plans
+conversations with Capi, plans and usage limits, account and help, and administration. The plans
 section appears only after configuration confirms billing is enabled; administration remains visible
 only to administrators. Stable question IDs preserve the open answer when conditional sections change.
 One answer is expanded at a time across all sections, with semantic headings, labeled answer regions,
@@ -629,38 +629,38 @@ surrounding answer, not a duplicated language inventory.
 ## Streaming and media
 
 The dashboard's `components/tour/OnboardingTour.tsx` is a native modal with seven localized screens.
-It keeps one `components/lingu/LinguAvatar.tsx` mounted across steps. The avatar dynamically loads
-`LinguScene.tsx` and Three.js only when visible and motion is allowed. The fixed-camera scene frames
+It keeps one `components/avatar3d/Avatar3D.tsx` mounted across steps. The avatar dynamically loads
+`Avatar3DScene.tsx` and Three.js only when visible and motion is allowed. The fixed-camera scene frames
 sampled animation bounds, cross-fades clips, caps pixel ratio, pauses animation updates in hidden tabs,
 and disposes its renderer, geometry, materials, and requests on unmount. A loading indicator remains
-visible until the first rendered frame; static Lingu artwork is used for reduced motion and
+visible until the first rendered frame; static Capi artwork is used for reduced motion and
 renderer/model failures. The optional `onReady` callback signals the first rendered animation frame or
 the resolved static fallback, after the browser's motion preference is known.
 
-All `LinguAvatar` consumers share the rendering configuration in `components/lingu/LinguScene.tsx`:
+All `Avatar3D` consumers share the rendering configuration in `components/avatar3d/Avatar3DScene.tsx`:
 
 - `NeutralToneMapping` with exposure `1.0` and a transparent canvas.
 - Hemisphere light with white sky, blue-gray ground (`0x527080`), and intensity `2`.
 - White directional key light with intensity `4` at `(5, 12, 10)`.
 - Pale-blue (`0xc5e4ff`) directional fill light with intensity `3` at `(-6, 7, 4)`.
 
-`lib/lingu-playback.ts` manages the 250 ms transitions using the current effective weights of all
+`lib/avatar3d-playback.ts` manages the 250 ms transitions using the current effective weights of all
 contributing actions. Interrupted fades preserve contributing clip times and poses; actions that
 finish fading out are stopped. Loop overrides preserve the current clip time when changing modes.
 
-`scripts/export-lingu-model.py` derives `public/models/lingu.glb` from `blender/lingu.glb`, retaining
+`scripts/export-capi-model.py` derives `public/models/capi.glb` from `blender/capi.glb`, retaining
 all thirteen clips, omitting rest-equivalent animation tracks, and repacking referenced buffers.
 It preserves mesh geometry, materials, skinning, and original Blender assets. `three` is the runtime
 renderer; `@types/three` supplies development types.
 
-`lib/lingu.ts` declares the reusable `LinguAnimation` type and playback defaults from
-`blender/lingu.animations.json`. `reposo`, `pensando`, `hablando`, and `escuchando` repeat. `saludo`,
+`lib/avatar3d.ts` declares the reusable `Avatar3DAnimation` type and playback defaults from
+`blender/capi.animations.json`. `reposo`, `pensando`, `hablando`, and `escuchando` repeat. `saludo`,
 `celebracion`, `acierto`, `animando`, `explicando_l`, `explicando_r`, `tu_turno`, `despedida`, and
-`six_seven` play once and notify the caller through the optional `onFinished` callback. `LinguAvatar`
+`six_seven` play once and notify the caller through the optional `onFinished` callback. `Avatar3D`
 accepts any of these animations independently of the tour. Its optional `loop` prop overrides the
 catalog playback default for that instance. The tour currently selects only its five contextual animations.
 
-The landing's `LanguageBubbles` reuses `LinguAvatar` in a centered 220 × 220 px slot, increasing to
+The landing's `LanguageBubbles` reuses `Avatar3D` in a centered 220 × 220 px slot, increasing to
 300 × 300 px from the small-screen breakpoint, and repeats `saludo` with `loop`. Its transparent
 canvas lets the landing's light/dark background show through. The avatar and six greeting bubbles
 remain transparent and hidden from assistive technology until `onReady`, then fade in together
@@ -673,7 +673,7 @@ CSS offsets and do not float or depend on the full language catalog.
 Greetings render through `TargetLanguageText`. Flag images use fixed 18 × 13 px boxes matching
 their declared image dimensions, with flex shrinking disabled and centered `object-cover` cropping
 to keep a uniform size without stretching the artwork. Reduced motion disables the entrance
-transition; reduced motion and loading failures reveal the group with static Lingu artwork.
+transition; reduced motion and loading failures reveal the group with static Capi artwork.
 `public-site.instructions.md` owns the hero layout, greeting selection, and separate server-rendered
 language list, which remains visible independently of this component's readiness.
 An optional `className` overrides the avatar's default responsive dimensions so other surfaces

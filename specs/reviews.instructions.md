@@ -135,7 +135,7 @@ When the prompt opens, it requests `/api/reviews/me`:
 - a failed lookup shows an error-only state and prevents submission.
 
 Closing or cancelling never creates a review. It records client-only dismissal state under
-`freelingo:reviewPromptDismissed`:
+`capi:reviewPromptDismissed`:
 
 - 14-day cooldown from the latest dismissal;
 - maximum three dismissals;

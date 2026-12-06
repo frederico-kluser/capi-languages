@@ -57,7 +57,7 @@ export function sanitizeUmamiPageview(
   )
     return null
   try {
-    const url = new URL(input.url, 'https://freelingo.invalid')
+    const url = new URL(input.url, 'https://capi.invalid')
     if (!['http:', 'https:'].includes(url.protocol)) return null
     const path = PUBLIC_PATHS.find(
       (path) =>

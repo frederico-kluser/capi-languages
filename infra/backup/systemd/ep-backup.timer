@@ -5,8 +5,8 @@
 # installations without changing the day directory (the date is taken from the
 # clock at run time).
 [Unit]
-Description=Daily english-project backup
-Documentation=file:/opt/english-project/ROADMAP.md
+Description=Daily capi-languages backup
+Documentation=file:/opt/capi-languages/ROADMAP.md
 
 [Timer]
 OnCalendar=*-*-* 04:30:00 UTC

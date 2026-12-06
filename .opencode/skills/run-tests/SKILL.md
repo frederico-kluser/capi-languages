@@ -3,7 +3,7 @@ name: run-tests
 description: Use when the user asks to run tests, ejecutar tests, lanzar tests, pytest, vitest, check types, typecheck, lint, or verify the codebase. Runs backend pytest, frontend vitest, frontend tsc/eslint/prettier, and backend ruff/black.
 ---
 
-# Run Tests — FreeLingo
+# Run Tests — Capi Languages
 
 ## Backend tests (pytest)
 

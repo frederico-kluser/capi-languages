@@ -47,18 +47,18 @@ const themeScript = `(function(){try{var t='system';var s=localStorage.getItem('
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'FreeLingo',
-    template: '%s | FreeLingo',
+    default: 'Capi Languages',
+    template: '%s | Capi Languages',
   },
   // Public content opts in at its own route; private and account pages stay out.
   robots: { index: false, follow: true },
   authors: [
     {
-      name: 'Arturo Carretero Calvo',
-      url: 'https://www.arturocarreterocalvo.com',
+      name: 'Capi Languages',
+      url: 'https://github.com/frederico-kluser/capi-languages',
     },
   ],
-  creator: 'Arturo Carretero Calvo',
+  creator: 'Capi Languages',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },

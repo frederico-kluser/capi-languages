@@ -1,5 +1,5 @@
 ---
-description: "Guidelines for maintaining FreeLingo's README.md: purpose, structure, deployment entry points, and update rules."
+description: "Guidelines for maintaining Capi Languages' README.md: purpose, structure, deployment entry points, and update rules."
 applyTo: "**/README.md"
 ---
 
@@ -8,7 +8,7 @@ applyTo: "**/README.md"
 ## Purpose
 
 The README is the public entry point for users, self-hosters, and contributors. It should explain what
-FreeLingo is, how to start it, and where to find detailed documentation. It is not a release ledger,
+Capi Languages is, how to start it, and where to find detailed documentation. It is not a release ledger,
 implementation inventory, or exhaustive operations manual.
 
 ## Structure
@@ -17,8 +17,8 @@ Keep these sections in this order:
 
 1. **Title, badges, and logo** — project identity and current version/runtime badges.
 2. **Overview** — deployment modes, core learning flow, and major user-facing capabilities.
-3. **Hosted service** — link to `freelingo.app` and distinction from AGPL self-hosting.
-4. **For businesses** — deployment and commercial-licence options.
+3. **Capi avatar and real-time lipsync** — short contract of the frontend pipeline.
+4. **Development** — toolchain entry points and validation commands.
 5. **Architecture** — brief system boundary with links to authoritative specs.
 6. **Repository** — top-level directory tree.
 7. **Stack** — concise layer-to-technology list.
@@ -33,8 +33,8 @@ Keep these sections in this order:
 - Keep language factual and concise.
 - Keep the architecture summary short and delegate structure to `architecture.instructions.md`.
 - List only top-level directories and relevant root files in the repository tree.
-- Link to `https://freelingo.app` for the hosted service and to `COMMERCIAL_LICENSE.md` for commercial
-  licensing.
+- `capi-languages.app` is only the deployment-origin placeholder (`NEXT_PUBLIC_SITE_URL` overrides it);
+  there is no hosted-service or commercial-licensing offering, only AGPL-3.0 self-hosting.
 - Cover both CLI and Portainer deployment in Quick start.
 - Keep required deployment variables and host prerequisites explicit.
 - Delegate CI, dependency installation, provider contracts, model matrices, voice catalogs, and full
@@ -55,7 +55,7 @@ Update the README for:
 - supported technology or deployment changes;
 - new top-level directories or relevant root files;
 - version badges;
-- commercial, licensing, hosted-service, or operational requirement changes;
+- licensing, attribution, or operational requirement changes;
 - development or contribution entry-point changes.
 
 Do not update it for internal refactors, files added inside existing modules, tests, implementation

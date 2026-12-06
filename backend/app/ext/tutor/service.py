@@ -97,7 +97,7 @@ ENDING_REQUEST = (
 SESSION_ENDED_EVENT = "session.ended"
 
 #: Namespace of the deterministic utterance ids of the ``session.ended`` payload.
-_UTTERANCE_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "english-project/tutor/utterance")
+_UTTERANCE_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "capi-languages/tutor/utterance")
 
 #: Characters per token used to *estimate* streaming usage (no tokenizer here).
 CHARS_PER_TOKEN = 4

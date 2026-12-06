@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ep-capt-local"
 version = "0.1.0"
-description = "Offline CAPT service of the english-project roadmap (CTC forced alignment + GOP, ROADMAP T6.4)"
+description = "Offline CAPT service of the capi-languages roadmap (CTC forced alignment + GOP, ROADMAP T6.4)"
 readme = { text = "See ROADMAP.md §3.2 and .work/roadmap/T6.4.md; this project has no README by design.", content-type = "text/plain" }
 requires-python = ">=3.12"
 license = { text = "AGPL-3.0-only" }

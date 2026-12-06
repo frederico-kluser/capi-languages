@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:
-    source = (ROOT / "blender/lingu.glb").read_bytes()
+    source = (ROOT / "blender/capi.glb").read_bytes()
     json_size, _ = struct.unpack_from("<II", source, 12)
     document = json.loads(source[20 : 20 + json_size])
     binary_size, _ = struct.unpack_from("<II", source, 20 + json_size)
@@ -105,7 +105,7 @@ def main() -> None:
     document["accessors"] = kept_accessors
     document["bufferViews"] = kept_views
     document["buffers"] = [{"byteLength": len(packed)}]
-    document["asset"]["generator"] = "FreeLingo Lingu web export"
+    document["asset"]["generator"] = "Capi Languages Capi web export"
     encoded = json.dumps(document, separators=(",", ":"), ensure_ascii=False).encode()
     encoded += b" " * (-len(encoded) % 4)
     packed.extend(b"\0" * (-len(packed) % 4))
@@ -116,10 +116,10 @@ def main() -> None:
         + struct.pack("<II", len(packed), 0x004E4942)
         + packed
     )
-    destination = ROOT / "frontend/public/models/lingu.glb"
+    destination = ROOT / "frontend/public/models/capi.glb"
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_bytes(result)
-    print(f"Lingu GLB: {len(source):,} → {len(result):,} bytes; {len(animations)} clips")
+    print(f"Capi GLB: {len(source):,} → {len(result):,} bytes; {len(animations)} clips")
 
 
 if __name__ == "__main__":

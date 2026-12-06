@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lingu Lighting Preview</title>
+  <title>Capi Lighting Preview</title>
   <style>
     :root {
       color-scheme: dark;
@@ -318,7 +318,7 @@
   <main class="page">
     <header>
       <div>
-        <h1>Lingu Lighting Preview</h1>
+        <h1>Capi Lighting Preview</h1>
         <p class="subtitle">Preview the GLB model with the app's lighting setup—without changing the app.</p>
       </div>
       <div class="theme-switch" aria-label="Interface theme">
@@ -328,7 +328,7 @@
     </header>
 
     <div class="layout">
-      <section class="stage" aria-label="3D preview of Lingu">
+      <section class="stage" aria-label="3D preview of Capi">
         <div id="scene"></div>
         <div class="stage-footer">
           <span id="message">Loading model...</span>
@@ -374,7 +374,7 @@
             value="#ffffff" /></div>
         <div class="color-row"><label for="fill-color">Fill light color</label><input id="fill-color" type="color"
             value="#c5e4ff" /></div>
-        <p class="hint">Theme backgrounds match FreeLingo: dark <code>#0c1316</code> and light <code>#f2f6f7</code>.
+        <p class="hint">Theme backgrounds match Capi Languages: dark <code>#0c1316</code> and light <code>#f2f6f7</code>.
           Lighting controls affect the model only.</p>
       </aside>
     </div>
@@ -544,7 +544,7 @@
     updateLights()
 
     try {
-      const gltf = await new GLTFLoader().loadAsync('/frontend/public/models/lingu.glb')
+      const gltf = await new GLTFLoader().loadAsync('/frontend/public/models/capi.glb')
       model = gltf.scene
       mixer = new AnimationMixer(model)
       scene.add(model)

@@ -59,7 +59,7 @@ below apply to both counts; completing two actions on the same day does not qual
   without appearing as a completed game here.
 - Grammar Practice: accepted answers by their individual `answered_at`, including answers in
   sessions that were later abandoned.
-- Lingu chat and voice: answered turns by the timestamp and recorded modality of the reply.
+- Capi chat and voice: answered turns by the timestamp and recorded modality of the reply.
   Count an explicitly linked nonblank learner/assistant pair from the same account, conversation,
   and modality. Greetings, unanswered messages, and legacy turns without pairing or modality are
   excluded. Voice volume counts answered turns, not microphone time.

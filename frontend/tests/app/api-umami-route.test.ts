@@ -21,7 +21,7 @@ const pageview = (url: string) => ({
 
 function send(body: unknown, endpoint = 'send') {
   return POST(
-    new Request('https://freelingo.app/umami/api/send', {
+    new Request('https://capi-languages.app/umami/api/send', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -67,7 +67,7 @@ describe('anonymous browser collection boundary', () => {
         type: 'event',
         payload: {
           website,
-          hostname: 'freelingo.app',
+          hostname: 'capi-languages.app',
           url: expected,
           title: expected,
           referrer: '',

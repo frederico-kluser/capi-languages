@@ -1,4 +1,4 @@
-# Docker build context of the english-project images (ROADMAP §7 T9.2).
+# Docker build context of the capi-languages images (ROADMAP §7 T9.2).
 #
 # The backend/frontend build from the repository root, so without this file the
 # context would carry the virtualenv, the git history and any local `.env` into

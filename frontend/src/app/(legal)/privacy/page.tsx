@@ -77,14 +77,14 @@ export default function PrivacyPage() {
         <Link href="/">
           <Image
             src="/logo.png"
-            alt="FreeLingo"
+            alt="Capi Languages"
             width={48}
             height={48}
             className="mb-3"
           />
         </Link>
         <p className="text-fl-fg font-code text-xl font-bold tracking-widest uppercase">
-          FreeLingo
+          Capi Languages
         </p>
         <p className="text-fl-caption text-fl-muted-2 mt-1 font-mono tracking-widest uppercase">
           {tCommon('tagline')}

@@ -31,7 +31,7 @@ drag our scheduler into the fork seam that §3.1/§3.5 keep clean.
 
 Consequences
 ------------
-* SM-2 keeps working for the FreeLingo vocabulary UI — nothing is disabled or
+* SM-2 keeps working for the Capi Languages vocabulary UI — nothing is disabled or
   rewired upstream, so merges stay cheap (ADR-007/ADR-008).
 * ``ep`` cards never read ``flashcards``; the module is only able to *count* the
   upstream rows (:func:`inspect_upstream_sm2`, read-only) so the decision stays
@@ -92,7 +92,7 @@ DECISION_CONTEXT_PT = (
     "o card upstream é um item de vocabulário (`word`/`definition`/`translation` por "
     "`study_plan`), não um card falado (`prompt_cue` + `target_sentence`). Migrar também "
     "escreveria estado FSRS em tabela do upstream, acoplando nosso escalonador à costura do "
-    "fork (§3.1). Consequência: o SM-2 continua ativo no vocabulário do FreeLingo, nenhuma "
+    "fork (§3.1). Consequência: o SM-2 continua ativo no vocabulário do Capi Languages, nenhuma "
     "tabela ou rota do upstream é tocada, os dois agendadores nunca se cruzam (ADR-011 já "
     "separa o preset `words`) e o caminho honesto para trazer vocabulário antigo é recriá-lo "
     "como card `proposed` via insights/mineração (T3.5, T7.3)."

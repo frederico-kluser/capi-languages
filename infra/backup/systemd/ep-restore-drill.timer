@@ -3,8 +3,8 @@
 # Sunday 06:00 UTC, after the 04:30 backup of the day.  The drill does not touch
 # the production database; a failed drill is visible in `systemctl --failed`.
 [Unit]
-Description=Weekly english-project restore drill
-Documentation=file:/opt/english-project/ROADMAP.md
+Description=Weekly capi-languages restore drill
+Documentation=file:/opt/capi-languages/ROADMAP.md
 
 [Timer]
 OnCalendar=Sun *-*-* 06:00:00 UTC

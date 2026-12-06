@@ -1,4 +1,8 @@
-# Development
+# Development — Capi Languages
+
+> The commands below use macOS conventions. The same Compose stack runs on Windows with
+> Docker Desktop + WSL 2 (or Linux with Docker Engine) and on a small VPS; use `.env` instead
+> of `.env.dev` there and set `EP_SITE_ADDRESS` for HTTPS.
 
 ## Run the application on macOS
 
@@ -28,13 +32,13 @@ unless you have configured separate Kokoro or Whisper services. See
 Create the credentials in macOS Keychain from the terminal:
 
 ```bash
-security add-generic-password -U -a anthropic -s freelingo -w
-security add-generic-password -U -a deepseek  -s freelingo -w
-security add-generic-password -U -a gemini    -s freelingo -w
-security add-generic-password -U -a openai    -s freelingo -w
-security add-generic-password -U -a postgres  -s freelingo -w
-security add-generic-password -U -a redis     -s freelingo -w
-security add-generic-password -U -a secretkey -s freelingo -w
+security add-generic-password -U -a anthropic -s capi -w
+security add-generic-password -U -a deepseek  -s capi -w
+security add-generic-password -U -a gemini    -s capi -w
+security add-generic-password -U -a openai    -s capi -w
+security add-generic-password -U -a postgres  -s capi -w
+security add-generic-password -U -a redis     -s capi -w
+security add-generic-password -U -a secretkey -s capi -w
 ```
 
 Each command prompts for the secret. `-U` updates an existing entry, and placing `-w` last keeps

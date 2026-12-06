@@ -191,10 +191,10 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
     }
 
     loadFeedbackUnreadCount()
-    window.addEventListener('freelingo:feedback-read', loadFeedbackUnreadCount)
+    window.addEventListener('capi:feedback-read', loadFeedbackUnreadCount)
     return () => {
       window.removeEventListener(
-        'freelingo:feedback-read',
+        'capi:feedback-read',
         loadFeedbackUnreadCount
       )
     }
@@ -345,7 +345,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
         <div className="border-fl-border flex shrink-0 items-center gap-2 border-b px-5 py-5">
           <span className="text-fl-label text-fl-muted-2">●</span>
           <span className="text-fl-fg font-code text-sm font-bold tracking-widest uppercase">
-            FreeLingo
+            Capi Languages
           </span>
         </div>
 
@@ -439,7 +439,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
       <div className="border-fl-border bg-fl-bg fixed top-0 right-0 left-0 z-50 border-b md:hidden">
         <div className="flex items-center justify-between gap-3 px-4 py-3">
           <span className="text-fl-fg font-code text-xs font-bold tracking-widest uppercase">
-            FreeLingo
+            Capi Languages
           </span>
           {showPremiumAction && (
             <Link

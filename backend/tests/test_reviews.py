@@ -44,7 +44,7 @@ async def test_create_review_valid(client, test_user_with_plan):
 
     response = await client.post(
         "/api/reviews",
-        json={"rating": 5, "comment": "FreeLingo helps me practice every day."},
+        json={"rating": 5, "comment": "Capi Languages helps me practice every day."},
         headers=headers,
     )
 
@@ -54,7 +54,7 @@ async def test_create_review_valid(client, test_user_with_plan):
     assert data["user_display_name"] == "Test User"
     assert data["target_language"] == "en-US"
     assert data["rating"] == 5
-    assert data["comment"] == "FreeLingo helps me practice every day."
+    assert data["comment"] == "Capi Languages helps me practice every day."
     assert data["is_approved"] is False
 
 

@@ -1,4 +1,4 @@
-"""Runtime settings for the english-project extension (ROADMAP §3.9).
+"""Runtime settings for the capi-languages extension (ROADMAP §3.9).
 
 The extension deliberately does **not** import ``app.core.config``: upstream owns
 its own settings object, and coupling to it would turn every upstream refactor
@@ -103,7 +103,7 @@ class ExtSettings(BaseSettings):
     MINIO_ENDPOINT: str = "localhost:9000"
     MINIO_ACCESS_KEY: str = "minioadmin"
     MINIO_SECRET_KEY: str = "minioadmin"  # noqa: S105 - local dev default only
-    MINIO_BUCKET: str = "english-project"
+    MINIO_BUCKET: str = "capi-languages"
     MINIO_SECURE: bool = False
     EP_SIGNED_URL_TTL_S: int = Field(default=900, ge=60)
 

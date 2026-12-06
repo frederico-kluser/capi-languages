@@ -1,7 +1,7 @@
 {
   "situations": {
     "title": "Gerçek yaşam durumlarını çalış",
-    "description": "Bir senaryo seç ve konuşman gereken kişiyi canlandıracak Lingu ile sesli pratik yap.",
+    "description": "Bir senaryo seç ve konuşman gereken kişiyi canlandıracak Capi ile sesli pratik yap.",
     "search": "Durum ara",
     "allCategories": "Tüm kategoriler",
     "noResults": "Aramana uygun durum bulunamadı.",
@@ -21,210 +21,210 @@
     "items": {
       "bakery_purchase": {
         "title": "Fırından alışveriş yap",
-        "description": "Lingu fırındaki satış görevlisi olacak. Ekmek veya kahvaltılık bir şey iste, ne kadar istediğini belirt ve fiyatını sor."
+        "description": "Capi fırındaki satış görevlisi olacak. Ekmek veya kahvaltılık bir şey iste, ne kadar istediğini belirt ve fiyatını sor."
       },
       "clothes_shopping": {
         "title": "Kıyafet alışverişi yap",
-        "description": "Mağaza görevlisini canlandıran Lingu ile beden ve renk hakkında konuş ve kıyafeti deneyip deneyemeyeceğini sor."
+        "description": "Mağaza görevlisini canlandıran Capi ile beden ve renk hakkında konuş ve kıyafeti deneyip deneyemeyeceğini sor."
       },
       "cafe_order": {
         "title": "Kafede sipariş ver",
-        "description": "Lingu kafedeki garson olacak. Bir içecek ve yiyecek bir şey sipariş et."
+        "description": "Capi kafedeki garson olacak. Bir içecek ve yiyecek bir şey sipariş et."
       },
       "haircut_appointment": {
         "title": "Kuaföre git",
-        "description": "Lingu kuaförün olacak. Basit bir saç kesimi iste ve saçını nasıl istediğini anlat."
+        "description": "Capi kuaförün olacak. Basit bir saç kesimi iste ve saçını nasıl istediğini anlat."
       },
       "supermarket_help": {
         "title": "Markette yardım iste",
-        "description": "Market çalışanını canlandıran Lingu'ya aradığın ürünleri nerede bulabileceğini sor."
+        "description": "Market çalışanını canlandıran Capi'ya aradığın ürünleri nerede bulabileceğini sor."
       },
       "buy_ticket": {
         "title": "Bilet al",
-        "description": "Lingu gişe görevlisi olacak. Gideceğin yeri söyle, kalkış saatini ve fiyatı sor ve bir bilet al."
+        "description": "Capi gişe görevlisi olacak. Gideceğin yeri söyle, kalkış saatini ve fiyatı sor ve bir bilet al."
       },
       "hotel_check_in": {
         "title": "Otele giriş yap",
-        "description": "Lingu resepsiyon görevlisi olacak. Rezervasyonunu teyit et ve konaklamanla ilgili temel bilgileri sor."
+        "description": "Capi resepsiyon görevlisi olacak. Rezervasyonunu teyit et ve konaklamanla ilgili temel bilgileri sor."
       },
       "taxi_ride": {
         "title": "Taksi çağır",
-        "description": "Taksi çağrı merkezi görevlisini canlandıran Lingu'yu ara. Alınacağın yeri ve varış noktanı söyle ve taksinin ne zaman geleceğini sor."
+        "description": "Taksi çağrı merkezi görevlisini canlandıran Capi'yu ara. Alınacağın yeri ve varış noktanı söyle ve taksinin ne zaman geleceğini sor."
       },
       "collect_key": {
         "title": "Anahtarı teslim al",
-        "description": "Tatil için kiraladığın dairenin anahtarını ev sahibini canlandıran Lingu'dan al ve daireye nasıl gireceğini sor."
+        "description": "Tatil için kiraladığın dairenin anahtarını ev sahibini canlandıran Capi'dan al ve daireye nasıl gireceğini sor."
       },
       "local_recommendations": {
         "title": "Gezilecek yerleri sor",
-        "description": "Lingu bölge sakinini canlandıracak. İlgi alanlarını anlat ve ziyaret edebileceğin yerler için öneri iste."
+        "description": "Capi bölge sakinini canlandıracak. İlgi alanlarını anlat ve ziyaret edebileceğin yerler için öneri iste."
       },
       "congratulate_friend": {
         "title": "Arkadaşını kutla",
-        "description": "Lingu doğum günü olan veya güzel bir haber paylaşan arkadaşın olacak. Onu kutla ve biraz sohbet edin."
+        "description": "Capi doğum günü olan veya güzel bir haber paylaşan arkadaşın olacak. Onu kutla ve biraz sohbet edin."
       },
       "hobbies_chat": {
         "title": "Hobiler hakkında konuş",
-        "description": "Arkadaşını canlandıran Lingu ile boş zamanlarınızda neler yapmayı sevdiğinizi konuşun ve ortak ilgi alanları bulun."
+        "description": "Arkadaşını canlandıran Capi ile boş zamanlarınızda neler yapmayı sevdiğinizi konuşun ve ortak ilgi alanları bulun."
       },
       "family_chat": {
         "title": "Aile hakkında konuş",
-        "description": "Lingu bir tanıdığını canlandıracak. Ailenden bahset ve onun ailesini sor."
+        "description": "Capi bir tanıdığını canlandıracak. Ailenden bahset ve onun ailesini sor."
       },
       "invite_friend": {
         "title": "Arkadaşını davet et",
-        "description": "Arkadaşını canlandıran Lingu'yu birlikte bir şeyler yemeye veya içmeye davet et ve bir saat belirleyin."
+        "description": "Arkadaşını canlandıran Capi'yu birlikte bir şeyler yemeye veya içmeye davet et ve bir saat belirleyin."
       },
       "choose_gift": {
         "title": "Hediye seç",
-        "description": "Arkadaşını canlandıran Lingu ile ortak bir hediye seç. Hediye alacağınız kişinin neleri sevdiğini konuşun ve birlikte karar verin."
+        "description": "Arkadaşını canlandıran Capi ile ortak bir hediye seç. Hediye alacağınız kişinin neleri sevdiğini konuşun ve birlikte karar verin."
       },
       "late_arrival": {
         "title": "Geç kalacağını haber ver",
-        "description": "İş arkadaşını canlandıran Lingu'ya geç kalacağını haber ver ve yaklaşık ne zaman varacağını söyle."
+        "description": "İş arkadaşını canlandıran Capi'ya geç kalacağını haber ver ve yaklaşık ne zaman varacağını söyle."
       },
       "work_update": {
         "title": "Ne üzerinde çalıştığını anlat",
-        "description": "İş arkadaşını canlandıran Lingu'ya günlük bir iş görevini ve ne kadar ilerlediğini anlat."
+        "description": "İş arkadaşını canlandıran Capi'ya günlük bir iş görevini ve ne kadar ilerlediğini anlat."
       },
       "arrange_meeting": {
         "title": "Toplantı ayarla",
-        "description": "İş arkadaşını canlandıran Lingu ile bir toplantı planla ve ikinize de uyan bir gün ve saat belirleyin."
+        "description": "İş arkadaşını canlandıran Capi ile bir toplantı planla ve ikinize de uyan bir gün ve saat belirleyin."
       },
       "colleague_help": {
         "title": "İş arkadaşından yardım iste",
-        "description": "Lingu iş arkadaşın olacak. Hangi konuda yardıma ihtiyacın olduğunu açıkla ve yol göstermesini iste."
+        "description": "Capi iş arkadaşın olacak. Hangi konuda yardıma ihtiyacın olduğunu açıkla ve yol göstermesini iste."
       },
       "break_chat": {
         "title": "Molada sohbet et",
-        "description": "Lingu iş arkadaşın olacak. İş molasında günlük konular üzerine rahatça sohbet edin."
+        "description": "Capi iş arkadaşın olacak. İş molasında günlük konular üzerine rahatça sohbet edin."
       },
       "recount_day": {
         "title": "Gününün nasıl geçtiğini anlat",
-        "description": "Arkadaşını canlandıran Lingu'ya bugün neler yaptığını ve gün içinde yaşadığın bir olayı anlat."
+        "description": "Arkadaşını canlandıran Capi'ya bugün neler yaptığını ve gün içinde yaşadığın bir olayı anlat."
       },
       "weather_chat": {
         "title": "Hava hakkında konuş",
-        "description": "Lingu komşun olacak. Hava ve planlarınız hakkında konuşun."
+        "description": "Capi komşun olacak. Hava ve planlarınız hakkında konuşun."
       },
       "daily_routine": {
         "title": "Günlük rutinini anlat",
-        "description": "Lingu bir tanıdığını canlandıracak. Sıradan bir gününün nasıl geçtiğini anlat ve onun rutinini sor."
+        "description": "Capi bir tanıdığını canlandıracak. Sıradan bir gününün nasıl geçtiğini anlat ve onun rutinini sor."
       },
       "household_chores": {
         "title": "Ev işlerini paylaş",
-        "description": "Lingu ev arkadaşın olacak. Hangi ev işini kimin yapacağını ve ne zaman yapacağınızı kararlaştırın."
+        "description": "Capi ev arkadaşın olacak. Hangi ev işini kimin yapacağını ve ne zaman yapacağınızı kararlaştırın."
       },
       "plan_dinner": {
         "title": "Akşam yemeğini planla",
-        "description": "Lingu ev arkadaşın olacak. Ne pişireceğinize karar verin ve elinizdeki malzemelerle eksik olanları konuşun."
+        "description": "Capi ev arkadaşın olacak. Ne pişireceğinize karar verin ve elinizdeki malzemelerle eksik olanları konuşun."
       },
       "medical_appointment": {
         "title": "Doktor randevusu al",
-        "description": "Bir kliniği ara. Lingu danışma görevlisi olacak: ziyaret nedenini açıkla ve uygun bir tarih belirle."
+        "description": "Bir kliniği ara. Capi danışma görevlisi olacak: ziyaret nedenini açıkla ve uygun bir tarih belirle."
       },
       "neighbour_problem": {
         "title": "Bir komşuyla konuş",
-        "description": "Lingu komşunu canlandıracak. Evde yaşadığın rahatsızlığı açıkla ve karşılıklı saygıyla bir çözüm bulun."
+        "description": "Capi komşunu canlandıracak. Evde yaşadığın rahatsızlığı açıkla ve karşılıklı saygıyla bir çözüm bulun."
       },
       "flat_viewing": {
         "title": "Bir daireyi gez",
-        "description": "Emlak danışmanını canlandıran Lingu ile bir daireyi gez. Kira, masraflar ve koşullar hakkında sorular sor."
+        "description": "Emlak danışmanını canlandıran Capi ile bir daireyi gez. Kira, masraflar ve koşullar hakkında sorular sor."
       },
       "school_meeting": {
         "title": "Okulda bir görüşme",
-        "description": "Lingu çocuğunun öğretmeni olacak. Okul düzenini konuşun ve çocuğunun öğrenmesini nasıl destekleyeceğinizi kararlaştırın."
+        "description": "Capi çocuğunun öğretmeni olacak. Okul düzenini konuşun ve çocuğunun öğrenmesini nasıl destekleyeceğinizi kararlaştırın."
       },
       "household_repair": {
         "title": "Tamir randevusu ayarla",
-        "description": "Evdeki bir arızayı teknisyeni canlandıran Lingu'ya anlat. Ücreti sor ve ziyaret için bir zaman belirle."
+        "description": "Evdeki bir arızayı teknisyeni canlandıran Capi'ya anlat. Ücreti sor ve ziyaret için bir zaman belirle."
       },
       "change_reservation": {
         "title": "Rezervasyonu değiştir",
-        "description": "Rezervasyon görevlisi olan Lingu ile konuş. Neyi değiştirmek istediğini açıkla ve yeni koşulları teyit et."
+        "description": "Rezervasyon görevlisi olan Capi ile konuş. Neyi değiştirmek istediğini açıkla ve yeni koşulları teyit et."
       },
       "hotel_problem": {
         "title": "Otelde bir sorun",
-        "description": "Lingu resepsiyon görevlisi olacak. Odanla ilgili bir sorunu açıkla ve uygun bir çözüm iste."
+        "description": "Capi resepsiyon görevlisi olacak. Odanla ilgili bir sorunu açıkla ve uygun bir çözüm iste."
       },
       "ask_directions": {
         "title": "Yol tarifi iste",
-        "description": "Bölge sakinini canlandıran Lingu'ya gideceğin yere nasıl ulaşacağını sor ve güzergâhı doğru anladığından emin ol."
+        "description": "Bölge sakinini canlandıran Capi'ya gideceğin yere nasıl ulaşacağını sor ve güzergâhı doğru anladığından emin ol."
       },
       "missed_connection": {
         "title": "Aktarmayı kaçır",
-        "description": "Aktarmanı kaçırdın. Ulaşım görevlisini canlandıran Lingu ile konuşarak gideceğin yere ulaşmanın başka bir yolunu bul."
+        "description": "Aktarmanı kaçırdın. Ulaşım görevlisini canlandıran Capi ile konuşarak gideceğin yere ulaşmanın başka bir yolunu bul."
       },
       "lost_luggage": {
         "title": "Kayıp bagaj",
-        "description": "Bavulun gelmedi. Bagaj masasındaki Lingu'ya bavulunu tarif et ve nasıl geri alabileceğini sor."
+        "description": "Bavulun gelmedi. Bagaj masasındaki Capi'ya bavulunu tarif et ve nasıl geri alabileceğini sor."
       },
       "return_purchase": {
         "title": "Bir ürünü iade et",
-        "description": "Mağaza görevlisini canlandıran Lingu'ya ürünü neden iade etmek istediğini açıkla ve para iadesini sor."
+        "description": "Mağaza görevlisini canlandıran Capi'ya ürünü neden iade etmek istediğini açıkla ve para iadesini sor."
       },
       "restaurant_order": {
         "title": "Restoranda sipariş ver",
-        "description": "Lingu garsonun olacak. Yemekler hakkında sorular sor, tercihlerini açıkla ve siparişini ver."
+        "description": "Capi garsonun olacak. Yemekler hakkında sorular sor, tercihlerini açıkla ve siparişini ver."
       },
       "phone_contract": {
         "title": "Bir mobil tarife seç",
-        "description": "Telefon operatörü danışmanını canlandıran Lingu ile konuş. Tarifeleri karşılaştır ve karar vermeden önce ücretleri ve koşulları netleştir."
+        "description": "Telefon operatörü danışmanını canlandıran Capi ile konuş. Tarifeleri karşılaştır ve karar vermeden önce ücretleri ve koşulları netleştir."
       },
       "bank_appointment": {
         "title": "Bankada bir randevu",
-        "description": "Lingu banka görevlisi olacak. Yapmak istediğin işlemi açıkla, gerekli belgeleri ve sonraki adımları sor."
+        "description": "Capi banka görevlisi olacak. Yapmak istediğin işlemi açıkla, gerekli belgeleri ve sonraki adımları sor."
       },
       "delivery_problem": {
         "title": "Bir teslimat sorunu",
-        "description": "Müşteri hizmetleri görevlisi olan Lingu ile iletişime geç. Paketinle ilgili sorunu açıkla ve bir çözüm üzerinde anlaşın."
+        "description": "Müşteri hizmetleri görevlisi olan Capi ile iletişime geç. Paketinle ilgili sorunu açıkla ve bir çözüm üzerinde anlaşın."
       },
       "meet_someone": {
         "title": "Yeni biriyle tanış",
-        "description": "Lingu bir buluşmada yeni tanıştığın kişiyi canlandıracak. Kendini tanıt ve ortak ilgi alanlarınızı keşfedin."
+        "description": "Capi bir buluşmada yeni tanıştığın kişiyi canlandıracak. Kendini tanıt ve ortak ilgi alanlarınızı keşfedin."
       },
       "make_plans": {
         "title": "Birlikte plan yapın",
-        "description": "Arkadaşını canlandıran Lingu ile bir gezi planla. Etkinlikler öner, nerede ve ne zaman buluşacağınızı kararlaştırın."
+        "description": "Arkadaşını canlandıran Capi ile bir gezi planla. Etkinlikler öner, nerede ve ne zaman buluşacağınızı kararlaştırın."
       },
       "decline_invitation": {
         "title": "Bir daveti reddet",
-        "description": "Lingu seni dışarı davet eden bir arkadaşın olacak. Daveti nazikçe reddet ve başka bir zaman buluşmayı öner."
+        "description": "Capi seni dışarı davet eden bir arkadaşın olacak. Daveti nazikçe reddet ve başka bir zaman buluşmayı öner."
       },
       "resolve_misunderstanding": {
         "title": "Yanlış anlaşılmayı gider",
-        "description": "Yanlış anlaşılan bir mesajı arkadaşını canlandıran Lingu ile açıklığa kavuştur ve yeniden samimi bir sohbet kur."
+        "description": "Yanlış anlaşılan bir mesajı arkadaşını canlandıran Capi ile açıklığa kavuştur ve yeniden samimi bir sohbet kur."
       },
       "host_visitors": {
         "title": "Misafir ağırla",
-        "description": "Lingu evine gelen bir misafir olacak. Onu karşıla, içecek ikram et ve planlarını anlat."
+        "description": "Capi evine gelen bir misafir olacak. Onu karşıla, içecek ikram et ve planlarını anlat."
       },
       "introduce_yourself": {
         "title": "Ekibe kendini tanıt",
-        "description": "Lingu yeni bir iş arkadaşın olacak. Kendini tanıt, görevini açıkla ve ekip hakkında sorular sor."
+        "description": "Capi yeni bir iş arkadaşın olacak. Kendini tanıt, görevini açıkla ve ekip hakkında sorular sor."
       },
       "explain_task": {
         "title": "Bir görevi açıkla",
-        "description": "İş arkadaşını canlandıran Lingu'ya bir görevi açıkla. Adımları anlat ve açıklamanın anlaşıldığından emin ol."
+        "description": "İş arkadaşını canlandıran Capi'ya bir görevi açıkla. Adımları anlat ve açıklamanın anlaşıldığından emin ol."
       },
       "clarify_instructions": {
         "title": "Talimatları netleştir",
-        "description": "Lingu yöneticin olacak. Belirsiz talimatlar hakkında sorular sor ve ne yapman gerektiğini teyit et."
+        "description": "Capi yöneticin olacak. Belirsiz talimatlar hakkında sorular sor ve ne yapman gerektiğini teyit et."
       },
       "negotiate_deadline": {
         "title": "Teslim tarihini görüş",
-        "description": "Proje yöneticisini canlandıran Lingu ile konuş. Bir zorluğu açıkla ve gerçekçi bir teslim tarihi üzerinde anlaşın."
+        "description": "Proje yöneticisini canlandıran Capi ile konuş. Bir zorluğu açıkla ve gerçekçi bir teslim tarihi üzerinde anlaşın."
       },
       "share_proposal": {
         "title": "Bir öneri sun",
-        "description": "Ekip arkadaşını canlandıran Lingu'ya bir iyileştirme fikri sun. Faydalarını açıkla ve sorularını yanıtla."
+        "description": "Ekip arkadaşını canlandıran Capi'ya bir iyileştirme fikri sun. Faydalarını açıkla ve sorularını yanıtla."
       }
     }
   },
   "grammarPractice": {
     "retryCreation": "İlk isteği yeniden dene",
     "voiceAction": "Bu dil bilgisi konusunu sesli çalış",
-    "voiceDescription": "Bu konu ve tamamladığın alıştırmalar hakkında Lingu ile sesli sohbet başlat. Mikrofon erişimi gerekir ve sesli kullanım sınırları geçerlidir.",
+    "voiceDescription": "Bu konu ve tamamladığın alıştırmalar hakkında Capi ile sesli sohbet başlat. Mikrofon erişimi gerekir ve sesli kullanım sınırları geçerlidir.",
     "title": "Dil bilgisi pratiği",
     "description": "Kaynaklardan konular kaydedip beşli setlerle çalış: üç çoktan seçmeli soru ve iki boşluk doldurma. İlerleme kaydedilir; XP verilmez.",
     "add": "Pratik yap",
@@ -276,19 +276,19 @@
     "modes": {
       "intro": "Kurulum gerektirmeyen bulut hizmetiyle veya kendi sunucunuzda kullanın.",
       "compare": "Seçenekleri karşılaştırın",
-      "accounts": "Her kurulumun hesapları ve ilerlemesi ayrıdır. Ana düğme bu kurulumu açar; FreeLingo Cloud bağlantısı resmî hizmeti açar.",
-      "title": "FreeLingo'yu kullanmanın iki yolu",
+      "accounts": "Her kurulumun hesapları ve ilerlemesi ayrıdır. Ana düğme bu kurulumu açar; Capi Cloud bağlantısı resmî hizmeti açar.",
+      "title": "Capi Languages'yu kullanmanın iki yolu",
       "cloud": {
         "title": "Cloud · Biz yönetiyoruz",
-        "description": "FreeLingo'nun yönetilen hizmetiyle tarayıcınızdan öğrenin.",
+        "description": "Capi Languages'nun yönetilen hizmetiyle tarayıcınızdan öğrenin.",
         "setup": "Barındırma, bakım ve güncellemeler dahildir.",
         "access": "Yapay zekâ ve ses, planınızın kullanım sınırları içinde dahildir.",
         "cost": "Ücretsiz planla başlayın, daha fazla pratik için Premium'a geçin.",
-        "cta": "FreeLingo Cloud'a erişin"
+        "cta": "Capi Cloud'a erişin"
       },
       "selfHosted": {
         "title": "Kendi sunucunuz · Siz yönetiyorsunuz",
-        "description": "FreeLingo'yu kendi altyapınıza kurun, yapay zekâ ve ses sağlayıcılarınızı seçin.",
+        "description": "Capi Languages'yu kendi altyapınıza kurun, yapay zekâ ve ses sağlayıcılarınızı seçin.",
         "setup": "Kurulumu, yapılandırmayı ve veri depolamayı kontrol edin.",
         "access": "AGPL-3.0 lisanslı, ücretsiz ve açık kaynaklı yazılım.",
         "cost": "Altyapı, bakım ve olası sağlayıcı maliyetleri size aittir.",
@@ -298,19 +298,19 @@
     "faq": {
       "modes": {
         "question": "Bulut ile kendi sunucumda barındırma arasındaki fark nedir?",
-        "answer": "FreeLingo Cloud, freelingo.app üzerindeki yönetilen hizmettir: hesap oluşturun ve sunucu yönetmeden öğrenin. Kendi sunucunuzda barındırırken FreeLingo'yu altyapınıza kurar, bakımını yapar, yapay zekâ ve ses hizmetlerini yapılandırırsınız. Kullanılabilir özellikler yapılandırmanıza bağlıdır."
+        "answer": "Capi Cloud, capi-languages.app üzerindeki yönetilen hizmettir: hesap oluşturun ve sunucu yönetmeden öğrenin. Kendi sunucunuzda barındırırken Capi Languages'yu altyapınıza kurar, bakımını yapar, yapay zekâ ve ses hizmetlerini yapılandırırsınız. Kullanılabilir özellikler yapılandırmanıza bağlıdır."
       },
       "free": {
         "question": "Ücretsiz başlayabilir miyim? Kart gerekiyor mu?",
         "answer": "Kayıt için kart gerekmez. Kurulum başlangıç Premium erişimi sunuyorsa kayıtla başlar; abone olmazsanız ardından kullanım sınırlarıyla ücretsiz devam edersiniz. Plan açıkça ek deneme günleri sunmadıkça ücretli abonelik satın alındığında başlar. Bu abonelik denemesi başlangıç döneminden ayrıdır ve ödeme yöntemi gerektirir."
       },
       "hosting": {
-        "question": "FreeLingo'yu kendim barındırmak için ne gerekiyor?",
+        "question": "Capi Languages'yu kendim barındırmak için ne gerekiyor?",
         "answer": "Bir sunucu, Docker Compose ve yapılandırılmış yapay zekâ ile ses hizmetleri gerekir. Kurulum, güncellemeler ve yedeklemeler sizin sorumluluğunuzdadır. AGPL-3.0 yazılımı ücretsizdir; altyapı ve harici sağlayıcılar ücretli olabilir. Donanım gereksinimleri ve desteklenen ses dilleri seçtiğiniz sağlayıcılara bağlıdır."
       },
       "data": {
         "question": "Verilerim nerede saklanıyor ve işleniyor?",
-        "answer": "Cloud'da FreeLingo ekibi depolamayı yönetir ve yapay zekâ ile ses içeriklerini işlenmek üzere hizmet sağlayıcılarına gönderir. Kendi sunucunuzda depolamayı ve sağlayıcıları siz seçersiniz: harici yapay zekâ veya ses hizmetleri ilgili içerikleri alır. Kendi sunucunuzda barındırma, tüm işlemlerin yerel olduğu anlamına gelmez."
+        "answer": "Cloud'da Capi Languages ekibi depolamayı yönetir ve yapay zekâ ile ses içeriklerini işlenmek üzere hizmet sağlayıcılarına gönderir. Kendi sunucunuzda depolamayı ve sağlayıcıları siz seçersiniz: harici yapay zekâ veya ses hizmetleri ilgili içerikleri alır. Kendi sunucunuzda barındırma, tüm işlemlerin yerel olduğu anlamına gelmez."
       },
       "languages": {
         "question": "Hangi dilleri öğrenebilirim?",
@@ -318,33 +318,33 @@
       },
       "start": {
         "question": "Öğrenmeye nasıl başlarım?",
-        "answer": "Öğrenmek istediğiniz dili seçin, seviyenizi değerlendirin ve kişisel planınızı oluşturun. Derslerle ilerleyin, alıştırma ve oyunlarla öğrendiklerinizi pekiştirin ve tamamladığınız dersleri de temel alarak Lingu ile konuşma pratiği yapın."
+        "answer": "Öğrenmek istediğiniz dili seçin, seviyenizi değerlendirin ve kişisel planınızı oluşturun. Derslerle ilerleyin, alıştırma ve oyunlarla öğrendiklerinizi pekiştirin ve tamamladığınız dersleri de temel alarak Capi ile konuşma pratiği yapın."
       }
     },
     "microDemo": {
-      "title": "Lingu size şöyle yardımcı olur",
+      "title": "Capi size şöyle yardımcı olur",
       "exampleLabel": "Yazılı İngilizce pratik örneği",
-      "questionLabel": "Lingu · Soru",
+      "questionLabel": "Capi · Soru",
       "answerLabel": "Siz · Cevap",
-      "correctionLabel": "Lingu · Düzeltme",
+      "correctionLabel": "Capi · Düzeltme",
       "explanation": "Dün hakkında konuşmak için 'go' fiilinin geçmiş zaman hâli olan 'went' kullanılır."
     },
-    "hero": "Bir planla öğrenin. Lingu ile pratiğe dökün.",
+    "hero": "Bir planla öğrenin. Capi ile pratiğe dökün.",
     "heroSub": "Dil öğrenmek için bir yol: seviyenize uygun dersler, öğrendiklerinizi pekiştiren alıştırmalar ve oyunlar, yapay zekâ öğrenme arkadaşınızla sesli konuşmalar.",
     "startFree": "Ücretsiz öğrenmeye başlayın",
     "freeNote": "Kart gerekmez. Ücretsiz erişimde kullanım sınırları vardır; Premium ile daha fazlasına erişebilirsiniz.",
-    "seoTitle": "FreeLingo: bir plan ve Lingu ile dil öğrenin",
-    "seoDescription": "Kişisel çalışma planı, alıştırmalar ve oyunlarla A1'den C2'ye dil öğrenin. Öğrendiklerinizi yapay zekâ eğitmeniniz Lingu ile konuşarak kullanın.",
+    "seoTitle": "Capi Languages: bir plan ve Capi ile dil öğrenin",
+    "seoDescription": "Kişisel çalışma planı, alıştırmalar ve oyunlarla A1'den C2'ye dil öğrenin. Öğrendiklerinizi yapay zekâ eğitmeniniz Capi ile konuşarak kullanın.",
     "journey": {
-      "title": "FreeLingo nasıl çalışır?",
+      "title": "Capi Languages nasıl çalışır?",
       "learnTitle": "Kendi hızınızda öğrenin",
       "learnDesc": "Bir değerlendirmeyle seviyenizi keşfedin ve size uygun bir plana başlayın. A1’den C2’ye yapılandırılmış bir müfredatla ders ders ilerleyin.",
       "practiceTitle": "Pratik yapın ve pekiştirin",
       "practiceDesc": "Öğrendiklerinizi okuma, dinleme ve kelime alıştırmalarıyla pekiştirin. Şu oyunlarla pratik yapmaya devam edin:",
-      "speakTitle": "Lingu ile konuşun",
-      "speakDesc": "Öğrendiklerinizi kelimelere dökün. Yapay zekâ arkadaşınız Lingu ile sesli pratik yapın ve derslerinizin içeriğini konuşmaya taşıyın.",
+      "speakTitle": "Capi ile konuşun",
+      "speakDesc": "Öğrendiklerinizi kelimelere dökün. Yapay zekâ arkadaşınız Capi ile sesli pratik yapın ve derslerinizin içeriğini konuşmaya taşıyın.",
       "contextTitle": "Dersiniz, konuşmanın başlangıç noktasıdır.",
-      "contextDesc": "Tamamladığınız bir dersten sesli pratik başlatın. Lingu, konuşmaya rehberlik etmek, soruları yanıtlamak ve hataları düzeltmenize yardımcı olmak için ders içeriğini ve yanıtlarınızı kullanabilir.",
+      "contextDesc": "Tamamladığınız bir dersten sesli pratik başlatın. Capi, konuşmaya rehberlik etmek, soruları yanıtlamak ve hataları düzeltmenize yardımcı olmak için ders içeriğini ve yanıtlarınızı kullanabilir.",
       "support": "Dersler arasında aralıklı tekrarla kelime çalışın, XP ve serilerle ilerlemenizi takip edin."
     },
     "signIn": "Giriş yap",
@@ -402,7 +402,7 @@
     "start": "Başla",
     "retry": "Tekrar dene",
     "or": "veya",
-    "appName": "FreeLingo",
+    "appName": "Capi Languages",
     "days": "gün",
     "logout": "Çıkış yap",
     "logoutConfirmTitle": "Çıkış Yap",
@@ -428,7 +428,7 @@
     "wordSaveError": "Bir şeyler ters gitti",
     "selectWordHint": "Kelime dağarcığınıza kaydetmek için bir kelime seçin",
     "noActivePlan": "Etkin bir çalışma planı bulunamadı",
-    "memorySavedToast": "Lingu yeni bir anı kaydetti. Ayarlar'dan inceleyebilirsiniz.",
+    "memorySavedToast": "Capi yeni bir anı kaydetti. Ayarlar'dan inceleyebilirsiniz.",
     "removeLanguageConfirmTitle": "Dili kaldır",
     "removeLanguageConfirmMessage": "Bu dile ait tüm veriler (çalışma planı, ilerleme, bilgi kartları ve konuşmalar) kalıcı olarak silinecek. Hesabınıza ait anılar korunacak. Bu işlem geri alınamaz.",
     "removeLanguageConfirmLabel": "Kaldır",
@@ -447,7 +447,7 @@
   },
   "detective": {
     "title": "Hata Dedektifi",
-    "rules": "Süre sınırı olmayan beş kısa görev. Hatalı parçayı bul ve düzeltmesini seç. Her adımda tek deneme; Lingu yanıtı açıklar.",
+    "rules": "Süre sınırı olmayan beş kısa görev. Hatalı parçayı bul ve düzeltmesini seç. Her adımda tek deneme; Capi yanıtı açıklar.",
     "review": "Öğrendiklerini tekrar et",
     "prepare": "Sonraki derse hazırlan",
     "free": "Serbest pratik",
@@ -464,13 +464,13 @@
     "completed": "Oyun tamamlandı",
     "failed": "Oluşturma başarısız",
     "abandoned": "Oyun bırakıldı",
-    "generatingDescription": "Lingu beş görev hazırlayıp kontrol ediyor. Bu sayfadan ayrılıp daha sonra dönebilirsin.",
+    "generatingDescription": "Capi beş görev hazırlayıp kontrol ediyor. Bu sayfadan ayrılıp daha sonra dönebilirsin.",
     "failedDescription": "Oyun hazırlanamadı. Bu oyun, oyun sınırına dâhil edilmez. Yeniden denemek için menüye dön.",
     "contextChanged": "Öğrenme bağlamın değişti veya bu mod kullanılamıyor. Başlamadan önce yenile.",
     "challenge": "Görev {current}/{total}",
     "detect": "Hatayı içeren parçayı seç.",
     "chooseCorrection": "Hatalı parçanın altı çizili. Düzeltmesini seç.",
-    "explanation": "Lingu’nun açıklaması",
+    "explanation": "Capi’nun açıklaması",
     "correct": "Doğru",
     "incorrect": "Yanlış",
     "detectionResult": "Tespit",
@@ -485,7 +485,7 @@
   },
   "sentenceOrder": {
     "title": "Cümleyi sırala",
-    "rules": "Süre sınırı olmadan beş görevde parçaları ipucuna göre sırala. Her görevde bir yanıt gönderilir; Lingu çözümü açıklar ve doğru cümleyi dinleyebilirsin.",
+    "rules": "Süre sınırı olmadan beş görevde parçaları ipucuna göre sırala. Her görevde bir yanıt gönderilir; Capi çözümü açıklar ve doğru cümleyi dinleyebilirsin.",
     "instructions": "Parçalara sırayla dokun. Yerleştirdiğin bir parçayı geri almak için ona dokun, ardından tamamlanan cümleyi kontrol et.",
     "yourSentence": "Cümlen",
     "emptySentence": "Başlamak için bir parça seç.",
@@ -536,7 +536,7 @@
     "myPlan": "Planım",
     "progress": "İlerleme",
     "flashcards": "Bilgi Kartları",
-    "tutor": "Lingu ile sohbet",
+    "tutor": "Capi ile sohbet",
     "assessment": "Seviye Tespiti",
     "resources": "Kaynaklar",
     "grammar": "Dil Bilgisi",
@@ -663,9 +663,9 @@
     "newPasswordPlaceholder": "Değiştirmemek için boş bırakın",
     "confirmPassword": "Parolayı Onayla",
     "confirmPasswordPlaceholder": "Yeni parolayı tekrar girin",
-    "bio": "Lingu'ya kendinizden bahsedin",
+    "bio": "Capi'ya kendinizden bahsedin",
     "bioPlaceholder": "ör. İş nedeniyle sık sık seyahat eden bir yazılım geliştiricisiyim...",
-    "bioHint": "Lingu, konuşmaları size uyarlamak için bu bilgileri kullanır.",
+    "bioHint": "Capi, konuşmaları size uyarlamak için bu bilgileri kullanır.",
     "saveChanges": "Değişiklikleri Kaydet",
     "saving": "Kaydediliyor...",
     "saved": "Profil güncellendi.",
@@ -707,10 +707,10 @@
     "deleteAccountMessage": "Bu işlem hesabınızı ve tüm verilerinizi kalıcı olarak silecek. Bu işlem geri alınamaz.",
     "deleteAccountConfirm": "Hesabı Sil",
     "sectionUsageLimits": "Kullanım Sınırları",
-    "sectionVoice": "Lingu'nun sesi",
+    "sectionVoice": "Capi'nun sesi",
     "voiceFemale": "Kadın sesi",
     "voiceMale": "Erkek sesi",
-    "voiceHint": "Lingu'yu nasıl duymak istediğinizi seçin.",
+    "voiceHint": "Capi'yu nasıl duymak istediğinizi seçin.",
     "voiceCharacter": "Sıcak ve samimi",
     "voicePlay": "Dinle",
     "voiceStop": "Durdur",
@@ -722,14 +722,14 @@
     "quotaLoading": "Yükleniyor...",
     "quotaHint": "Kullanım haftalık (oturumlar ve dakikalar) ve aylık (token'lar) olarak sıfırlanır.",
     "sectionMemory": "Anılar",
-    "memoryEmpty": "Henüz kaydedilmiş anı yok. Lingu, konuşmalarınızdaki yararlı ayrıntıları buraya kaydedecek.",
+    "memoryEmpty": "Henüz kaydedilmiş anı yok. Capi, konuşmalarınızdaki yararlı ayrıntıları buraya kaydedecek.",
     "memoryClearAll": "Tüm Anıları Temizle",
     "memoryClearAllTitle": "Tüm Anıları Temizle",
     "memoryClearAllMessage": "Bu işlem kaydedilmiş tüm anıları kalıcı olarak silecek. Bu işlem geri alınamaz.",
     "memoryClearAllConfirm": "Tümünü Temizle",
     "memoryManage": "Anıları yönet",
     "memoryBreadcrumb": "Anı ayarları",
-    "memoryDescription": "Anılar, öğrendiğiniz tüm diller arasında paylaşılır. Lingu konuşmalar sırasında faydalı ayrıntıları kaydedebilir; siz de buradan anı ekleyip kaldırabilirsiniz.",
+    "memoryDescription": "Anılar, öğrendiğiniz tüm diller arasında paylaşılır. Capi konuşmalar sırasında faydalı ayrıntıları kaydedebilir; siz de buradan anı ekleyip kaldırabilirsiniz.",
     "memoryInputLabel": "Anı ekle",
     "memoryInputPlaceholder": "Örneğin: Kısa ve öz açıklamaları tercih ederim.",
     "memoryInputHint": "En fazla {max} karakter",
@@ -755,12 +755,12 @@
     "cardSessionSecurity": "Oturum ve güvenlik",
     "cardTheme": "Tema",
     "cardConversationTiming": "Konuşma zamanlaması",
-    "cardTutorVoice": "Lingu'nun sesi",
+    "cardTutorVoice": "Capi'nun sesi",
     "cardCurrentUsage": "Mevcut kullanım",
     "cardProductReview": "Ürün yorumu",
     "cardLegalDocuments": "Yasal belgeler",
     "sectionReview": "Yorum",
-    "reviewDescription": "FreeLingo deneyiminizi paylaşın. Onaylanmış bir yorumu düzenlerseniz, herkese açık olarak görünmeden önce tekrar incelemeye gönderilir.",
+    "reviewDescription": "Capi Languages deneyiminizi paylaşın. Onaylanmış bir yorumu düzenlerseniz, herkese açık olarak görünmeden önce tekrar incelemeye gönderilir.",
     "reviewPending": "Onay bekliyor",
     "reviewUpdate": "Güncelle",
     "reviewSaved": "Yorum kaydedildi.",
@@ -774,28 +774,28 @@
   "legal": {
     "terms": {
       "pageTitle": "Hizmet Koşulları",
-      "seoDescription": "FreeLingo dil öğrenme platformunun hesaplar, kabul edilebilir kullanım, ücretsiz erişim ve aboneliklerle ilgili hizmet koşullarını okuyun.",
+      "seoDescription": "Capi Languages dil öğrenme platformunun hesaplar, kabul edilebilir kullanım, ücretsiz erişim ve aboneliklerle ilgili hizmet koşullarını okuyun.",
       "updated": "Son güncelleme: Ağustos 2026",
-      "s1Title": "1. FreeLingo Hakkında",
-      "s1Body": "FreeLingo, iki şekilde kullanılabilen, yapay zekâ destekli açık kaynaklı bir dil öğrenme platformudur: (1) kendi altyapınızda ücretsiz olarak çalıştırdığınız, kendi kendine barındırılan kurulum ve (2) FreeLingo ekibi tarafından işletilen, ücretsiz plan ve ücretli abonelikler sunan barındırılan hizmet. Bu hizmeti her iki şekilde de kullanarak bu Hizmet Koşulları'nı kabul etmiş olursunuz.",
+      "s1Title": "1. Capi Languages Hakkında",
+      "s1Body": "Capi Languages, iki şekilde kullanılabilen, yapay zekâ destekli açık kaynaklı bir dil öğrenme platformudur: (1) kendi altyapınızda ücretsiz olarak çalıştırdığınız, kendi kendine barındırılan kurulum ve (2) Capi Languages ekibi tarafından işletilen, ücretsiz plan ve ücretli abonelikler sunan barındırılan hizmet. Bu hizmeti her iki şekilde de kullanarak bu Hizmet Koşulları'nı kabul etmiş olursunuz.",
       "s2Title": "2. Kabul Edilebilir Kullanım",
-      "s2Intro": "FreeLingo'yu yalnızca kişisel dil öğrenimi amacıyla kullanabilirsiniz. Aşağıdakileri yapmamayı kabul edersiniz:",
+      "s2Intro": "Capi Languages'yu yalnızca kişisel dil öğrenimi amacıyla kullanabilirsiniz. Aşağıdakileri yapmamayı kabul edersiniz:",
       "s2i1": "Sistemin herhangi bir bölümüne yetkisiz erişim sağlamaya çalışmak.",
       "s2i2": "Kötü amaçlı içerik yüklemek veya hizmeti aksatmaya çalışmak.",
       "s2i3": "Hesap bilgilerinizi üçüncü taraflarla paylaşmak.",
       "s2i4": "Yapay zekâ eğitmenlik özelliklerini kötüye kullanmak için otomatik betikler veya botlar kullanmak.",
       "s3Title": "3. Kullanıcı Hesapları",
-      "s3Body": "Hesap oluşturmak ve FreeLingo'yu kullanmak için en az 16 yaşında olmalısınız. Kaydolarak bu yaş şartını karşıladığınızı onaylarsınız. Bir hesabın 16 yaşından küçük birine ait olduğunu fark edersek, hesabı ve ilişkili tüm verileri bildirimde bulunmadan sileriz. Hesap bilgilerinizin gizliliğini korumaktan ve hesabınız altında gerçekleşen tüm etkinliklerden siz sorumlusunuz. Kurulumun işletmecisi — kendi kendine barındırılan kurulumlarda siz, barındırılan hizmette FreeLingo ekibi — bu koşulları ihlal eden hesapları askıya alabilir veya kapatabilir.",
+      "s3Body": "Hesap oluşturmak ve Capi Languages'yu kullanmak için en az 16 yaşında olmalısınız. Kaydolarak bu yaş şartını karşıladığınızı onaylarsınız. Bir hesabın 16 yaşından küçük birine ait olduğunu fark edersek, hesabı ve ilişkili tüm verileri bildirimde bulunmadan sileriz. Hesap bilgilerinizin gizliliğini korumaktan ve hesabınız altında gerçekleşen tüm etkinliklerden siz sorumlusunuz. Kurulumun işletmecisi — kendi kendine barındırılan kurulumlarda siz, barındırılan hizmette Capi Languages ekibi — bu koşulları ihlal eden hesapları askıya alabilir veya kapatabilir.",
       "s4Title": "4. İçerik ve Yapay Zekâ Etkileşimleri",
-      "s4Body": "Yapay zekâ eğitmeniyle yaptığınız konuşmalar, öğrenmenin sürekliliği için veritabanında saklanır. Barındırılan hizmette yapay zekâ sohbet ve ses özellikleri OpenAI API'si üzerinden işlenir ve içeriğiniz OpenAI'nin kullanım politikalarına tabidir. Yapay zekâ hatalı yanıtlar üretebilir — her zaman kendi muhakemenizi kullanın. FreeLingo, altta yatan dil modellerinin ürettiği içerikten sorumlu değildir. Yapay zekâ eğitmeninin ürettiği içerik (alıştırmalar, düzeltmeler, açıklamalar ve diğer materyaller) kişisel kullanımınız için size aittir. FreeLingo, konuşmalarınız veya bunlardan üretilen içerik üzerinde mülkiyet iddia etmez.",
+      "s4Body": "Yapay zekâ eğitmeniyle yaptığınız konuşmalar, öğrenmenin sürekliliği için veritabanında saklanır. Barındırılan hizmette yapay zekâ sohbet ve ses özellikleri OpenAI API'si üzerinden işlenir ve içeriğiniz OpenAI'nin kullanım politikalarına tabidir. Yapay zekâ hatalı yanıtlar üretebilir — her zaman kendi muhakemenizi kullanın. Capi Languages, altta yatan dil modellerinin ürettiği içerikten sorumlu değildir. Yapay zekâ eğitmeninin ürettiği içerik (alıştırmalar, düzeltmeler, açıklamalar ve diğer materyaller) kişisel kullanımınız için size aittir. Capi Languages, konuşmalarınız veya bunlardan üretilen içerik üzerinde mülkiyet iddia etmez.",
       "s5Title": "5. Hizmet Şekilleri",
-      "s5Body": "Kendi kendine barındırılan kurulumlar ücretsizdir ve işletmeci, verileri ile altyapısı üzerinde tam denetime sahiptir. FreeLingo ekibinin işlettiği barındırılan hizmet, kullanım sınırları olan ücretsiz bir plan ile Premium erişimi sağlayan, aylık veya yıllık olarak alınabilen ücretli abonelikler sunar. Ücretsiz plan, dersler ile yapay zekâ sohbeti için sınırlı günlük kotaların yanı sıra dinleme alıştırmaları, okuma alıştırmaları ve sesli konuşmalar için haftalık kotalar içerir. Sunulduğunda, başlangıç denemesi hesabınızda belirtilen süre boyunca ödeme yöntemi gerektirmeden Premium erişimi sağlar. Ücretli abonelikler ve deneme süresi ücretsiz planın kotalarını kaldırır; yapay zekâ kullanımı ve sesli konuşma sınırları dâhil genel hesap sınırları geçerli olmaya devam eder. Barındırılan hizmette verileriniz FreeLingo ekibinin işlettiği sunucularda saklanır. Hesabınız için geçerli kullanım sınırlarını panonuzda görebilirsiniz.",
+      "s5Body": "Kendi kendine barındırılan kurulumlar ücretsizdir ve işletmeci, verileri ile altyapısı üzerinde tam denetime sahiptir. Capi Languages ekibinin işlettiği barındırılan hizmet, kullanım sınırları olan ücretsiz bir plan ile Premium erişimi sağlayan, aylık veya yıllık olarak alınabilen ücretli abonelikler sunar. Ücretsiz plan, dersler ile yapay zekâ sohbeti için sınırlı günlük kotaların yanı sıra dinleme alıştırmaları, okuma alıştırmaları ve sesli konuşmalar için haftalık kotalar içerir. Sunulduğunda, başlangıç denemesi hesabınızda belirtilen süre boyunca ödeme yöntemi gerektirmeden Premium erişimi sağlar. Ücretli abonelikler ve deneme süresi ücretsiz planın kotalarını kaldırır; yapay zekâ kullanımı ve sesli konuşma sınırları dâhil genel hesap sınırları geçerli olmaya devam eder. Barındırılan hizmette verileriniz Capi Languages ekibinin işlettiği sunucularda saklanır. Hesabınız için geçerli kullanım sınırlarını panonuzda görebilirsiniz.",
       "s6Title": "6. Abonelik ve Faturalandırma",
       "s6Body": "Ücretsiz plan, yapay zekâ özelliklerine sınırlı erişim ve sunulduğunda yeni kullanıcılar için ödeme yöntemi gerektirmeyen, hesapta belirtilen süre boyunca geçerli bir başlangıç Premium denemesi sağlar. Premium, ücretsiz planın kotalarını kaldırır; genel hesap sınırları deneme süresinde de geçerli olmaya devam eder. Ücretli abonelikler aylık veya yıllık olarak sunulur ve önceden iptal edilmedikçe otomatik olarak yenilenir. Aboneliğinizi istediğiniz zaman Ayarlar'dan iptal edebilirsiniz; iptal, mevcut dönemin sonunda geçerli olur. İşletmeci de hizmetin değiştirilmesi veya kapatılması durumunda yenilemeleri veya abonelikleri iptal edebilir. Hizmet, ücreti ödenmiş bir dönem bitmeden sona ererse, tüketici mevzuatının gerektirdiği her türlü iade uygulanır. Cayma hakları ve geçerli fiyatlar, yürürlükteki mevzuata uygun olarak gösterilir ve işlenir.",
       "s7Title": "7. Erişilebilirlik",
-      "s7Body": "Barındırılan hizmet, süreklilik veya erişilebilirlik garantisi olmaksızın sunulur. İşletmeci, teknik, mali veya başka herhangi bir nedenle hizmeti istediği zaman değiştirebilir, askıya alabilir veya kapatabilir. Makul ölçüde mümkün olduğunda, planlanan kapanışlar uygulama üzerinden veya e-postayla duyurulur. Duyurulan tarihten sonra hesaplar ve operasyonel veriler geri getirilemeyecek şekilde silinebilir. FreeLingo bir yedekleme hizmeti veya otomatik dışa aktarma aracı sunmaz.",
+      "s7Body": "Barındırılan hizmet, süreklilik veya erişilebilirlik garantisi olmaksızın sunulur. İşletmeci, teknik, mali veya başka herhangi bir nedenle hizmeti istediği zaman değiştirebilir, askıya alabilir veya kapatabilir. Makul ölçüde mümkün olduğunda, planlanan kapanışlar uygulama üzerinden veya e-postayla duyurulur. Duyurulan tarihten sonra hesaplar ve operasyonel veriler geri getirilemeyecek şekilde silinebilir. Capi Languages bir yedekleme hizmeti veya otomatik dışa aktarma aracı sunmaz.",
       "s8Title": "8. Sorumluluğun Sınırlandırılması",
-      "s8Body": "FreeLingo ve katkıda bulunanları, bu hizmeti kullanmanızdan veya kullanamamanızdan doğan hiçbir doğrudan, dolaylı, arızi veya sonuç olarak ortaya çıkan zarardan sorumlu değildir. Yürürlükteki mevzuatın izin verdiği en geniş ölçüde, toplam sorumluluk, talepten önceki üç ay içinde ödediğiniz tutarı aşamaz. Hizmeti bu koşulları ihlal ederek kullanmanızdan doğan üçüncü taraf taleplerine, zararlara veya masraflara karşı FreeLingo'yu ve katkıda bulunanlarını tazmin etmeyi ve zarardan ari tutmayı kabul edersiniz.",
+      "s8Body": "Capi Languages ve katkıda bulunanları, bu hizmeti kullanmanızdan veya kullanamamanızdan doğan hiçbir doğrudan, dolaylı, arızi veya sonuç olarak ortaya çıkan zarardan sorumlu değildir. Yürürlükteki mevzuatın izin verdiği en geniş ölçüde, toplam sorumluluk, talepten önceki üç ay içinde ödediğiniz tutarı aşamaz. Hizmeti bu koşulları ihlal ederek kullanmanızdan doğan üçüncü taraf taleplerine, zararlara veya masraflara karşı Capi Languages'yu ve katkıda bulunanlarını tazmin etmeyi ve zarardan ari tutmayı kabul edersiniz.",
       "s9Title": "9. Uygulanacak Hukuk",
       "s9Body": "Bu koşullar İspanya kanunlarına tabidir. İkamet ettiğiniz ülkedeki emredici tüketici koruma mevzuatı aksini öngörmedikçe, bu koşullardan doğan uyuşmazlıklarda münhasıran İspanya mahkemeleri yetkilidir.",
       "s10Title": "10. Bu Koşullardaki Değişiklikler",
@@ -805,16 +805,16 @@
       "linkPrivacy": "Gizlilik Politikası",
       "linkBack": "Kayda Dön",
       "linkBackSettings": "Ayarlara Dön",
-      "linkContact": "Bu koşullarla ilgili sorularınız için, erişilebilir olduğu sürece freelingo.app adresindeki iletişim formunu veya FreeLingo GitHub deposunda yayımlanan iletişim kanalını kullanın."
+      "linkContact": "Bu koşullarla ilgili sorularınız için, erişilebilir olduğu sürece capi-languages.app adresindeki iletişim formunu veya Capi Languages GitHub deposunda yayımlanan iletişim kanalını kullanın."
     },
     "privacy": {
       "pageTitle": "Gizlilik Politikası",
-      "seoDescription": "FreeLingo'nun kişisel verileri, tarayıcı depolamasını ve anonim istatistikleri nasıl işlediğini ve gizlilik haklarınızı nasıl kullanacağınızı öğrenin.",
+      "seoDescription": "Capi Languages'nun kişisel verileri, tarayıcı depolamasını ve anonim istatistikleri nasıl işlediğini ve gizlilik haklarınızı nasıl kullanacağınızı öğrenin.",
       "updated": "Son güncelleme: 10 Ekim 2026",
       "s1Title": "1. Genel Bakış",
-      "s1Body": "FreeLingo, kendi kendine barındırılan bir uygulama ve barındırılan bir hizmet olarak kullanılabilir. Kendi kendine barındırılan kurulumlarda tüm veriler yalnızca işletmecinin sunucusunda saklanır ve FreeLingo proje yazarlarının bu verilere erişimi yoktur. Barındırılan hizmette veri sorumlusu FreeLingo ekibidir ve bu politika, kişisel verilerinizin nasıl toplandığını, kullanıldığını ve korunduğunu açıklar.",
+      "s1Body": "Capi Languages, kendi kendine barındırılan bir uygulama ve barındırılan bir hizmet olarak kullanılabilir. Kendi kendine barındırılan kurulumlarda tüm veriler yalnızca işletmecinin sunucusunda saklanır ve Capi Languages proje yazarlarının bu verilere erişimi yoktur. Barındırılan hizmette veri sorumlusu Capi Languages ekibidir ve bu politika, kişisel verilerinizin nasıl toplandığını, kullanıldığını ve korunduğunu açıklar.",
       "s2Title": "2. Topladığımız Veriler",
-      "s2Intro": "FreeLingo 16 yaşından küçük çocuklara yönelik değildir. 16 yaşından küçük kimseden bilerek kişisel veri toplamayız. 16 yaşından küçükseniz hesap oluşturmayın ve kişisel veri paylaşmayın. Bir hesap oluşturup FreeLingo'yu kullandığınızda aşağıdaki veriler saklanır:",
+      "s2Intro": "Capi Languages 16 yaşından küçük çocuklara yönelik değildir. 16 yaşından küçük kimseden bilerek kişisel veri toplamayız. 16 yaşından küçükseniz hesap oluşturmayın ve kişisel veri paylaşmayın. Bir hesap oluşturup Capi Languages'yu kullandığınızda aşağıdaki veriler saklanır:",
       "s2i1": "Kullanıcı adı, görünen ad ve e-posta adresi.",
       "s2i2": "Özetlenmiş (hash) parola (bcrypt — parolanız hiçbir zaman düz metin olarak saklanmaz).",
       "s2i3": "Ana dil tercihi ve öğrenme ayarları.",
@@ -826,7 +826,7 @@
       "s2i9": "Yapay zekâ eğitmeninin konuşmalar sırasında öğrendiği veya öğrendiğiniz diller genelinde gelecekteki etkileşimleri kişiselleştirmek için sizin elle eklediğiniz genel hesap anıları ve tercihleri.",
       "s2i10": "Geri bildirim panosu üzerinden gönderdiğiniz özellik istekleri, hata bildirimleri, yorumlar ve oylar. Herkese açık olarak yalnızca kullanıcı adınız gösterilir; yayımlanan öneri ve bildirimleri tüm kullanıcılar görebilir.",
       "s3Title": "3. Verilerinizi Nasıl Kullanıyoruz",
-      "s3Intro": "Verileriniz yalnızca FreeLingo öğrenme deneyimini sunmak için kullanılır:",
+      "s3Intro": "Verileriniz yalnızca Capi Languages öğrenme deneyimini sunmak için kullanılır:",
       "s3i1": "Kimliğinizi doğrulamak ve oturumunuzu sürdürmek.",
       "s3i2": "Çalışma planınızı ve eğitmen etkileşimlerinizi kişiselleştirmek.",
       "s3i3": "Öğrenme ilerlemenizi zaman içinde takip etmek.",
@@ -837,13 +837,13 @@
       "s4Title": "4. Harici Yapay Zekâ Hizmetleri",
       "s4Body": "Barındırılan hizmette yapay zekâ sohbeti, ses sentezi (TTS) ve ses deşifresi (STT) OpenAI API'si üzerinden sağlanır. Konuşma içeriğiniz ve ses kayıtlarınız işlenmek üzere OpenAI'ye gönderilir ve OpenAI Gizlilik Politikası'na (openai.com/privacy) tabidir. Ödeme işlemleri Stripe, Inc. (ABD) tarafından yürütülür; Stripe ödeme verilerini doğrudan işler ve biz kart bilgilerini sunucularımızda saklamayız — işlem verileriniz Stripe Gizlilik Politikası'na (stripe.com/privacy) tabidir. Kendi kendine barındırılan kurulumlarda yapay zekâ sağlayıcısını işletmeci seçer; varsayılan olarak yerel bir Ollama kurulumu kullanılır ve hiçbir veri sunucudan çıkmaz.",
       "s5Title": "5. Çerezler, Yerel Depolama ve Analiz",
-      "s5Body": "FreeLingo teknik ve tercih çerezleri kullanır: oturumunuzu sürdürmek için refresh_token (httpOnly, varsayılan olarak 30 gün), arayüz dilini hatırlamak ve yönetmek için NEXT_LOCALE ve LOCALE_DETECTED (bir yıla kadar). Tarayıcının yerel depolaması ayrıca arayüz ve ses tercihleri ile bildirim ve kılavuzların durumunu saklar; oturum depolaması ise işlevlerin geçici sürekliliğini sağlar. Yerel değerler uygulama veya siz tarafından silinene kadar kalır; oturum değerleri kullanıldıktan sonra veya sekme kapatıldığında silinir. Barındırılan hizmette, hizmetin kullanımı ve işleyişi hakkında anonim ve toplu istatistikler elde etmek ve öğrenme deneyimini iyileştirmek için FreeLingo ile aynı altyapıda kendi bünyemizde barındırdığımız açık kaynaklı analiz aracı Umami'yi kullanırız. Bu analiz teknik kullanım verilerinden yararlanır, çerez kullanmaz, hesaplarla ilişkilendirilmez ve bireysel profiller oluşturmak veya reklam amacıyla kullanılmaz. Analiz verileri üçüncü taraflara satılmaz, devredilmez veya onlarla paylaşılmaz. Umami istatistikleri otomatik olarak silinmez ve elle silinene kadar saklanır. Kendi kendine barındırılan kurulumlarda analiz yapılandırmasından ilgili kurulumun işletmecisi sorumludur. Çerez bildirimi bilgilendirme amaçlıdır; kapatılması yalnızca kapatıldığını kaydeder.",
+      "s5Body": "Capi Languages teknik ve tercih çerezleri kullanır: oturumunuzu sürdürmek için refresh_token (httpOnly, varsayılan olarak 30 gün), arayüz dilini hatırlamak ve yönetmek için NEXT_LOCALE ve LOCALE_DETECTED (bir yıla kadar). Tarayıcının yerel depolaması ayrıca arayüz ve ses tercihleri ile bildirim ve kılavuzların durumunu saklar; oturum depolaması ise işlevlerin geçici sürekliliğini sağlar. Yerel değerler uygulama veya siz tarafından silinene kadar kalır; oturum değerleri kullanıldıktan sonra veya sekme kapatıldığında silinir. Barındırılan hizmette, hizmetin kullanımı ve işleyişi hakkında anonim ve toplu istatistikler elde etmek ve öğrenme deneyimini iyileştirmek için Capi Languages ile aynı altyapıda kendi bünyemizde barındırdığımız açık kaynaklı analiz aracı Umami'yi kullanırız. Bu analiz teknik kullanım verilerinden yararlanır, çerez kullanmaz, hesaplarla ilişkilendirilmez ve bireysel profiller oluşturmak veya reklam amacıyla kullanılmaz. Analiz verileri üçüncü taraflara satılmaz, devredilmez veya onlarla paylaşılmaz. Umami istatistikleri otomatik olarak silinmez ve elle silinene kadar saklanır. Kendi kendine barındırılan kurulumlarda analiz yapılandırmasından ilgili kurulumun işletmecisi sorumludur. Çerez bildirimi bilgilendirme amaçlıdır; kapatılması yalnızca kapatıldığını kaydeder.",
       "s6Title": "6. Haklarınız (GDPR)",
-      "s6Body": "Avrupa Ekonomik Alanı'ndaysanız GDPR kapsamında erişim, düzeltme, silme, itiraz ve veri taşınabilirliği haklarına sahipsiniz. Hesabınızı doğrudan Ayarlar'dan silebilirsiniz. Diğer talepler 8. bölümdeki iletişim kanalı üzerinden elle işlenir; FreeLingo otomatik bir dışa aktarma aracı sunmaz. Verileri hizmeti sunmak için işleriz (GDPR md. 6(1)(b)). OpenAI ve Stripe, uluslararası aktarımlar için geçerli güvenceler kapsamında verileri ABD'de işleyebilir. İspanya Veri Koruma Kurumu'na (aepd.es) veya bulunduğunuz yerdeki denetim makamına şikâyette bulunabilirsiniz.",
+      "s6Body": "Avrupa Ekonomik Alanı'ndaysanız GDPR kapsamında erişim, düzeltme, silme, itiraz ve veri taşınabilirliği haklarına sahipsiniz. Hesabınızı doğrudan Ayarlar'dan silebilirsiniz. Diğer talepler 8. bölümdeki iletişim kanalı üzerinden elle işlenir; Capi Languages otomatik bir dışa aktarma aracı sunmaz. Verileri hizmeti sunmak için işleriz (GDPR md. 6(1)(b)). OpenAI ve Stripe, uluslararası aktarımlar için geçerli güvenceler kapsamında verileri ABD'de işleyebilir. İspanya Veri Koruma Kurumu'na (aepd.es) veya bulunduğunuz yerdeki denetim makamına şikâyette bulunabilirsiniz.",
       "s7Title": "7. Verilerin Saklanması ve Silinmesi",
-      "s7Body": "Operasyonel veriler, hesabınız var olduğu ve barındırılan hizmet faaliyette olduğu sürece saklanır. Anılarınızı, dillerinizi veya hesabınızın tamamını Ayarlar'dan silebilirsiniz. İşletmeci, hizmeti kapatırken mümkün olan makul bildirimi yaptıktan sonra tüm hesapları ve verilerini de silebilir. Silme işlemi geri alınamaz. İşletmecinin denetimindeki sistemler ve kopyalar silindikten sonra FreeLingo kişisel veri saklamaz. Stripe, ödeme ve işlem bilgilerini kendi politikası ve yasal yükümlülükleri çerçevesinde saklayabilir.",
+      "s7Body": "Operasyonel veriler, hesabınız var olduğu ve barındırılan hizmet faaliyette olduğu sürece saklanır. Anılarınızı, dillerinizi veya hesabınızın tamamını Ayarlar'dan silebilirsiniz. İşletmeci, hizmeti kapatırken mümkün olan makul bildirimi yaptıktan sonra tüm hesapları ve verilerini de silebilir. Silme işlemi geri alınamaz. İşletmecinin denetimindeki sistemler ve kopyalar silindikten sonra Capi Languages kişisel veri saklamaz. Stripe, ödeme ve işlem bilgilerini kendi politikası ve yasal yükümlülükleri çerçevesinde saklayabilir.",
       "s8Title": "8. İletişim",
-      "s8Body": "Barındırılan hizmetle ilgili gizlilik sorularınız için, erişilebilir olduğu sürece freelingo.app adresindeki iletişim formunu kullanın. Hizmet kapandıktan sonra FreeLingo GitHub deposunda yayımlanan iletişim kanalını kullanın ve herkese açık issue'larda kişisel veri paylaşmayın. Kendi kendine barındırılan kurulumlar için ilgili kurulumun yöneticisiyle iletişime geçin.",
+      "s8Body": "Barındırılan hizmetle ilgili gizlilik sorularınız için, erişilebilir olduğu sürece capi-languages.app adresindeki iletişim formunu kullanın. Hizmet kapandıktan sonra Capi Languages GitHub deposunda yayımlanan iletişim kanalını kullanın ve herkese açık issue'larda kişisel veri paylaşmayın. Kendi kendine barındırılan kurulumlar için ilgili kurulumun yöneticisiyle iletişime geçin.",
       "s9Title": "9. Bölünebilirlik",
       "s9Body": "Bu politikanın herhangi bir hükmü geçersiz veya uygulanamaz bulunursa, söz konusu hüküm gereken en az ölçüde sınırlandırılır ve diğer hükümler tüm geçerliliğiyle yürürlükte kalır.",
       "linkTerms": "Hizmet Koşulları",
@@ -899,8 +899,8 @@
     "performanceInProgress": "Gelişiyor",
     "performanceStrong": "Güçlü",
     "premiumBannerTitle": "Konuşma, dinleme ve okumada daha fazla pratik yapın",
-    "premiumBannerDesc": "Ücretsiz denemeyle başlayın ve seviyenize uyarlanmış yazılı sohbet, sesli konuşma ve alıştırmalarla Lingu ile pratik yapın.",
-    "premiumBannerDescTrialUsed": "Lingu ile yazılı sohbet, sesli konuşma, okuma ve dinlemede daha fazla pratik için Premium'u etkinleştirin.",
+    "premiumBannerDesc": "Ücretsiz denemeyle başlayın ve seviyenize uyarlanmış yazılı sohbet, sesli konuşma ve alıştırmalarla Capi ile pratik yapın.",
+    "premiumBannerDescTrialUsed": "Capi ile yazılı sohbet, sesli konuşma, okuma ve dinlemede daha fazla pratik için Premium'u etkinleştirin.",
     "premiumBannerCta": "Ücretsiz deneme",
     "premiumBannerCtaTrialUsed": "Planları görüntüle",
     "premiumBannerPastDueTitle": "Ödeme bekleniyor",
@@ -1037,12 +1037,12 @@
     "startMyPlan": "Planımı başlat",
     "voiceTrialLabel": "Sesli deneme",
     "voiceTrialTitle": "Hemen gerçek bir konuşma deneyin",
-    "voiceTrialDesc": "Lingu ile {minutes} dakika ücretsiz konuşun. Eğitmeniniz yeni açtığınız seviyeye uyum sağlayacak.",
+    "voiceTrialDesc": "Capi ile {minutes} dakika ücretsiz konuşun. Eğitmeniniz yeni açtığınız seviyeye uyum sağlayacak.",
     "voiceTrialStart": "Ücretsiz konuşmayı başlat",
     "voiceFreeAction": "Ücretsiz süremi kullan: {duration}",
     "voiceFreeDemoSaved": "Önce ücretsiz sesli konuşma süreniz kullanılır. Tek seferlik deneme hakkınız saklı kalır.",
     "voiceIncludedDemoSaved": "Mevcut erişiminize sesli konuşmalar da dahildir. Tek seferlik deneme hakkınız saklı kalır.",
-    "voiceDemoOffer": "Tek seferlik denemenizde Lingu ile en fazla {duration} konuşabilirsiniz.",
+    "voiceDemoOffer": "Tek seferlik denemenizde Capi ile en fazla {duration} konuşabilirsiniz.",
     "voiceOfferCheck": "Başlamadan önce sesli konuşma için ne kadar süreniz olduğunu kontrol edin.",
     "voiceOpen": "Sesli konuşmayı aç",
     "voiceTrialSkip": "Şimdilik atla"
@@ -1199,7 +1199,7 @@
     "vocabularyPrev": "Önceki",
     "vocabularyNext": "Sonraki",
     "backToFlashcards": "Bilgi Kartları",
-    "noCardsHint": "Lingu'nun ilk kartlarınızı hazırlaması için + Oluştur'a tıklayın.",
+    "noCardsHint": "Capi'nun ilk kartlarınızı hazırlaması için + Oluştur'a tıklayın.",
     "tapToHide": "gizlemek için dokunun",
     "tapToReveal": "görmek için dokunun",
     "interval": "Aralık",
@@ -1266,7 +1266,7 @@
     "contextChanged": "Dil veya çalışma planı değişti. Tekrar eklemeden önce kelime setini kontrol et."
   },
   "chat": {
-    "title": "Lingu, eğitmeniniz",
+    "title": "Capi, eğitmeniniz",
     "subtitle": "{language} — İstediğinizi sorun",
     "placeholder": "Bir mesaj yazın...",
     "send": "Gönder",
@@ -1643,7 +1643,7 @@
     "subtitle": "Sıkça Sorulan Sorular",
     "sectionGettingStarted": "İlk adımlar ve diller",
     "sectionPractice": "Kaynaklar ve pratik",
-    "sectionLingu": "Lingu ile konuşmalar",
+    "sectionLingu": "Capi ile konuşmalar",
     "sectionSubscription": "Planlar ve kullanım sınırları",
     "sectionAccount": "Hesap ve yardım",
     "sectionAdmin": "Yönetim",
@@ -1655,9 +1655,9 @@
     "workflowStep3": "Çalışma Planınızı oluşturmak için seviyeyi ve süreyi onaylayın",
     "workflowStep4": "Günlük derslerinizi tamamlayın (Pano'daki BAŞLA düğmesi)",
     "workflowStep5": "Kelime bilginizi geliştirmek için paralel olarak Bilgi Kartlarını kullanın",
-    "workflowStep6": "Lingu ile serbest konuşma pratiği yapın",
+    "workflowStep6": "Capi ile serbest konuşma pratiği yapın",
     "q_language": "Hangi dili öğreneceğim?",
-    "a_language": "FreeLingo şu anda birçok dili destekliyor ({languages}) ve zamanla yenilerini eklemeye devam edeceğiz. Yeni bir dil kullanıma sunulduğunda onu Ayarlar → Dillerim bölümünde bulacaksınız — ekleyin ve hemen öğrenmeye başlayın.",
+    "a_language": "Capi Languages şu anda birçok dili destekliyor ({languages}) ve zamanla yenilerini eklemeye devam edeceğiz. Yeni bir dil kullanıma sunulduğunda onu Ayarlar → Dillerim bölümünde bulacaksınız — ekleyin ve hemen öğrenmeye başlayın.",
     "q_assessment": "Seviye Tespiti nedir?",
     "a_assessment": "Öğrendiğiniz dile özel soru bankasından en fazla 15 soruluk uyarlanabilir bir testtir. A1–C2 düzeylerinde dil bilgisi, kelime bilgisi ve okuduğunu anlamayı kapsar. Sonuç CEFR seviyenizi tahmin eder, güçlü yönleri ve pratik gerektiren alanları gösterir; planı oluşturmadan önce önerilen seviyeyi değiştirebilirsiniz.",
     "q_studyPlan": "Çalışma Planı nedir ve nasıl oluşturulur?",
@@ -1667,16 +1667,16 @@
     "q_flashcards": "Bilgi Kartları ne işe yarar?",
     "a_flashcards": "Kelimeleri <strong>SM-2</strong> aralıklı tekrarla çalışın: yanıtlarınız her kartın ne zaman yeniden gösterileceğini belirler. Kart oluşturabilir, metinlerden kelime kaydedebilir veya kelime setleri ekleyebilirsiniz. Kartlar ve tekrarları ilgili dilin planına aittir, ancak derslerde ilerlemeden de tekrar yapabilirsiniz.",
     "q_vocabulary": "Kelime dağarcığıma nasıl kelime eklerim?",
-    "a_vocabulary": "Kelimeleri iki şekilde kaydedebilirsiniz: (1) Bir ders, dinleme alıştırması okurken veya eğitmenle sohbet ederken herhangi bir kelimeyi farenizle seçin ve beliren ipucundaki <strong>Kaydet</strong>'e tıklayın — Lingu bir tanım, örnek cümle ve ana dilinize çeviri hazırlar. (2) <strong>Kelime Bilgisi</strong> bölümüne gidin, seviyenize uygun bir kelime setini açın ve setin tamamını tek seferde eklemek için <strong>Tümünü Ekle</strong>'ye tıklayın. Kaydettiğiniz kelimeler Bilgi Kartları bölümündeki <strong>Kelimelerim</strong> altında görünür.",
-    "q_tutor": "Lingu ile nasıl pratik yapabilirim?",
-    "a_tutor": "Lingu yanıtlarını aktif öğrenme dilinize ve planınızın bağlamına uyarlar. Dil bilgisi soruları sorun, açıklama isteyin, o dilde yazma pratiği yapın veya sohbet edin. Konuşmalar dile göre kaydedilir ve geçmişten devam ettirilebilir.",
+    "a_vocabulary": "Kelimeleri iki şekilde kaydedebilirsiniz: (1) Bir ders, dinleme alıştırması okurken veya eğitmenle sohbet ederken herhangi bir kelimeyi farenizle seçin ve beliren ipucundaki <strong>Kaydet</strong>'e tıklayın — Capi bir tanım, örnek cümle ve ana dilinize çeviri hazırlar. (2) <strong>Kelime Bilgisi</strong> bölümüne gidin, seviyenize uygun bir kelime setini açın ve setin tamamını tek seferde eklemek için <strong>Tümünü Ekle</strong>'ye tıklayın. Kaydettiğiniz kelimeler Bilgi Kartları bölümündeki <strong>Kelimelerim</strong> altında görünür.",
+    "q_tutor": "Capi ile nasıl pratik yapabilirim?",
+    "a_tutor": "Capi yanıtlarını aktif öğrenme dilinize ve planınızın bağlamına uyarlar. Dil bilgisi soruları sorun, açıklama isteyin, o dilde yazma pratiği yapın veya sohbet edin. Konuşmalar dile göre kaydedilir ve geçmişten devam ettirilebilir.",
     "q_voice": "Sesli konuşma nasıl çalışır?",
-    "a_voice": "<strong>Sesli Konuşma</strong> bölümünde Oturumu Başlat düğmesine basın ve mikrofon erişimine izin verin. Uygulama ne zaman konuştuğunuzu algılar ve Lingu sesli yanıt verir. Tekrar konuşmadan önce Lingu'nun bitirmesini bekleyin: eğitmen konuşurken konuşmanız yanıtını kesmez. <settingsLink>Ayarlar</settingsLink> bölümünde sözünüz gönderilmeden önce beklenecek duraklama süresini, oturum süresini ve hareketsizlik zaman aşımını ayarlayabilirsiniz. Oturum, Durdur düğmesine bastığınızda veya geçerli sınırlardan birine ulaştığınızda sona erer.",
+    "a_voice": "<strong>Sesli Konuşma</strong> bölümünde Oturumu Başlat düğmesine basın ve mikrofon erişimine izin verin. Uygulama ne zaman konuştuğunuzu algılar ve Capi sesli yanıt verir. Tekrar konuşmadan önce Capi'nun bitirmesini bekleyin: eğitmen konuşurken konuşmanız yanıtını kesmez. <settingsLink>Ayarlar</settingsLink> bölümünde sözünüz gönderilmeden önce beklenecek duraklama süresini, oturum süresini ve hareketsizlik zaman aşımını ayarlayabilirsiniz. Oturum, Durdur düğmesine bastığınızda veya geçerli sınırlardan birine ulaştığınızda sona erer.",
     "q_listening": "Dinleme alıştırmaları nasıl çalışır?",
-    "a_listening": "<strong>Dinleme</strong> bölümünde Lingu, CEFR seviyenize uygun dinleme alıştırmaları hazırlar. Ses kaydını dinleyin, ardından 5 anlama sorusunu cevaplayın. Cevaplarınızı gönderdikten sonra puanınızı (0–5), kazandığınız XP'yi, doğru cevapları ve kaydın tam dökümünü inceleyebilirsiniz. Ana dilinizde, dökümden destekleyici bir alıntı içeren açıklama istemek için <strong>Neden bu cevap</strong> seçeneğine basın. Hesabınızın kullanım sınırları dâhilinde yeni alıştırmalar isteyebilirsiniz.",
+    "a_listening": "<strong>Dinleme</strong> bölümünde Capi, CEFR seviyenize uygun dinleme alıştırmaları hazırlar. Ses kaydını dinleyin, ardından 5 anlama sorusunu cevaplayın. Cevaplarınızı gönderdikten sonra puanınızı (0–5), kazandığınız XP'yi, doğru cevapları ve kaydın tam dökümünü inceleyebilirsiniz. Ana dilinizde, dökümden destekleyici bir alıntı içeren açıklama istemek için <strong>Neden bu cevap</strong> seçeneğine basın. Hesabınızın kullanım sınırları dâhilinde yeni alıştırmalar isteyebilirsiniz.",
     "q_reading": "Okuma alıştırmaları nasıl çalışır?",
-    "a_reading": "<strong>Okuma</strong> bölümünde Lingu, CEFR seviyenize uygun duyuru, e-posta ve makale gibi metinler hazırlar. Metni okuyun ve 5 çoktan seçmeli soruyu cevaplayın. Cevaplarınızı gönderdikten sonra puanınızı (0–5), kazandığınız XP'yi ve doğru cevapları inceleyebilirsiniz. Ana dilinizde, metinden destekleyici bir alıntı içeren açıklama istemek için <strong>Neden bu cevap</strong> seçeneğine basın. Hesabınızın kullanım sınırları dâhilinde yeni alıştırmalar isteyebilirsiniz.",
-    "q_providers": "FreeLingo hangi yapay zekâ sağlayıcılarını destekliyor?",
+    "a_reading": "<strong>Okuma</strong> bölümünde Capi, CEFR seviyenize uygun duyuru, e-posta ve makale gibi metinler hazırlar. Metni okuyun ve 5 çoktan seçmeli soruyu cevaplayın. Cevaplarınızı gönderdikten sonra puanınızı (0–5), kazandığınız XP'yi ve doğru cevapları inceleyebilirsiniz. Ana dilinizde, metinden destekleyici bir alıntı içeren açıklama istemek için <strong>Neden bu cevap</strong> seçeneğine basın. Hesabınızın kullanım sınırları dâhilinde yeni alıştırmalar isteyebilirsiniz.",
+    "q_providers": "Capi Languages hangi yapay zekâ sağlayıcılarını destekliyor?",
     "a_providers_intro": "<code>.env</code> dosyasında <code>LLM_PROVIDER</code> ile ayarlanabilir:",
     "provider_ollama": "Yerel, ücretsiz. Sunucuda çalışan bir Ollama gerektirir. Önerilen model: gemma4:e4b. GPU olmadan yavaş olabilir.",
     "provider_openai": "Yöneticinin yapılandırdığı modeli kullanan OpenAI hizmeti. OPENAI_API_KEY gerektirir ve kullanım ücreti oluşabilir.",
@@ -1689,7 +1689,7 @@
     "q_uiLanguage": "Platformun dilini nasıl değiştiririm?",
     "a_uiLanguage": "<settingsLink>Ayarlar</settingsLink> bölümüne gidin ve profilinizdeki <strong>Arayüz Dili</strong> açılır listesini bulun. Tercih ettiğiniz dili seçin ve <strong>Değişiklikleri Kaydet</strong> düğmesine basın. Kaydettikten sonra sayfa seçtiğiniz dilde yeniden yüklenir. Bu işlem, öğrendiğiniz dili değiştirmez.",
     "q_multiLanguage": "İlerlememi kaybetmeden birden fazla dil öğrenebilir miyim?",
-    "a_multiLanguage": "Evet. <languagesLink>Ayarlar → Dillerim</languagesLink> bölümünden bir dil ekleyin ve diller arasında geçiş yapmak için dil seçiciyi kullanın. Her dilin kendi planı, ilerlemesi, bilgi kartları ve konuşma geçmişi korunur. Dil değiştirmek kayıtlı ilerlemenizi silmez. Hesap ayarları, abonelik, kullanım kotaları ve Lingu'nun anıları tüm diller arasında ortaktır.",
+    "a_multiLanguage": "Evet. <languagesLink>Ayarlar → Dillerim</languagesLink> bölümünden bir dil ekleyin ve diller arasında geçiş yapmak için dil seçiciyi kullanın. Her dilin kendi planı, ilerlemesi, bilgi kartları ve konuşma geçmişi korunur. Dil değiştirmek kayıtlı ilerlemenizi silmez. Hesap ayarları, abonelik, kullanım kotaları ve Capi'nun anıları tüm diller arasında ortaktır.",
     "q_grammarPractice": "Belirli bir dil bilgisi konusunu nasıl çalışabilirim?",
     "a_grammarPractice": "<grammarLink>Kaynaklar → Dil Bilgisi</grammarLink> bölümünde bir konu açın ve kişisel dil bilgisi pratiği kitaplığınıza eklemek için <strong>Pratik yap</strong> seçeneğine basın. Etkin bir planla beş alıştırmalık setler oluşturabilirsiniz: üç çoktan seçmeli soru ve iki boşluk doldurma sorusu. Pratiğinizi takip edebilmeniz için cevaplarınız ve sonuçlarınız kaydedilir. Bu etkinlik XP kazandırmaz.",
     "q_games": "Hangi oyunlar var ve hangi modu seçmeliyim?",
@@ -1700,8 +1700,8 @@
     "a_quotas": "Kullanım kotaları hesabınıza aittir ve öğrendiğiniz tüm diller arasında ortaktır. Ücretsiz günlük kotalar saat 00:00 UTC'de, ücretsiz haftalık kotalar ise pazartesi günleri saat 00:00 UTC'de sıfırlanır. Her etkinlikte kalan kotanızı, <billingLink>Ayarlar</billingLink> bölümünde ise genel hesap sınırlarınızı kontrol edebilirsiniz. Premium'a özel özellikler, kotanın sıfırlanmasını bekleyerek açılmaz. Genel hesap sınırları Premium ve deneme süreleri için de geçerlidir.",
     "q_cancelSubscription": "Aboneliğimin yenilenmesini nasıl iptal ederim?",
     "a_cancelSubscription": "<billingLink>Ayarlar → Plan ve abonelik</billingLink> bölümüne gidin, <strong>Aboneliği yönet</strong> seçeneğine basın ve açılan portalda iptal işlemini tamamlayın. Yenilemeyi mevcut dönemin sonunda geçerli olacak şekilde iptal ederseniz dönem bitene kadar erişiminiz devam eder. Hesabınızı silmek, ücretlendirmeyi iptal etmez: önce yenilemeyi iptal etmelisiniz.",
-    "q_memories": "Lingu benim hakkımda neleri hatırlar ve bunları nasıl silebilirim?",
-    "a_memories": "Lingu, gelecekteki yanıtlarını kişiselleştirmek için yazılı ve sesli konuşmalardan yararlı kişisel bilgiler kaydedebilir. Bu anılar, öğrendiğiniz tüm diller arasında ortaktır. <memoriesLink>Ayarlar → Anılar</memoriesLink> bölümünde bunları görüntüleyebilir, kendi anılarınızı ekleyebilir, anıları tek tek silebilir veya tümünü temizleyebilirsiniz.",
+    "q_memories": "Capi benim hakkımda neleri hatırlar ve bunları nasıl silebilirim?",
+    "a_memories": "Capi, gelecekteki yanıtlarını kişiselleştirmek için yazılı ve sesli konuşmalardan yararlı kişisel bilgiler kaydedebilir. Bu anılar, öğrendiğiniz tüm diller arasında ortaktır. <memoriesLink>Ayarlar → Anılar</memoriesLink> bölümünde bunları görüntüleyebilir, kendi anılarınızı ekleyebilir, anıları tek tek silebilir veya tümünü temizleyebilirsiniz.",
     "q_feedback": "Nasıl yeni bir özellik önerebilir veya hata bildirebilirim?",
     "a_feedback": "Kenar çubuğundaki <feedbackLink>Geri Bildirim</feedbackLink> bölümünü kullanın. Yeni özellikler için öneri oluşturabilir veya hata bildirebilirsiniz. Diğer kullanıcıların fikirlerine oy verin, yorum bırakın ve her isteğin durumunu takip edin. Tüm gönderimler herkese açıktır ve yönetici tarafından incelenir."
   },
@@ -1748,8 +1748,8 @@
     "errorServicesDisabled": "Sesli konuşmalar kullanılamıyor. Yardıma ihtiyacınız varsa destek ekibiyle iletişime geçin.",
     "errorConnection": "Bağlantı hatası. Lütfen tekrar deneyin.",
     "errorTranscription": "Söyledikleriniz yazıya dökülemedi. Lütfen yeniden konuşmayı deneyin.",
-    "errorResponse": "Lingu yanıt veremedi. Lütfen tekrar deneyin.",
-    "errorSpeech": "Lingu'nun yanıtı seslendirilemedi. Lütfen tekrar deneyin.",
+    "errorResponse": "Capi yanıt veremedi. Lütfen tekrar deneyin.",
+    "errorSpeech": "Capi'nun yanıtı seslendirilemedi. Lütfen tekrar deneyin.",
     "errorUnauthorized": "Oturumun süresi doldu. Lütfen sayfayı yenileyin.",
     "errorMic": "Mikrofonunuza erişemiyoruz. Tarayıcınızdaki izinleri kontrol edip tekrar deneyin.",
     "errorVadInit": "Sesli konuşmayı başlatamadık. Sayfayı yenileyin veya güncel bir tarayıcıyla deneyin.",
@@ -1757,7 +1757,7 @@
     "sessionEnded": "Oturum sona erdi",
     "tapToStart": "Hazır olduğunuzda konuşun",
     "you": "Siz",
-    "assistant": "Lingu",
+    "assistant": "Capi",
     "quotaSessions": "Bu haftaki oturumlar",
     "quotaMinutes": "Bugünkü dakikalar",
     "quotaUnlimited": "Sınırsız",
@@ -1780,7 +1780,7 @@
     "memoryUpdated": "Anı güncellendi",
     "trialBanner": "Ücretsiz seviye tespiti konuşması · {minutes} dk",
     "trialCtaLabel": "Konuşmaya devam edin",
-    "trialCtaTitle": "Lingu ile pratik yapmaya devam edin",
+    "trialCtaTitle": "Capi ile pratik yapmaya devam edin",
     "trialCtaDesc": "Premium ile sesli konuşma, eğitmen sohbeti, dinleme ve okumada daha fazla pratik yapın.",
     "startersHint": "Ya da bir konuyla başlayın",
     "starters": [
@@ -1952,9 +1952,9 @@
     "trialHeadline": "Ücretsiz deneme",
     "trialHeadlineTrialUsed": "Premium",
     "trialTitle": "{days} gün ücretsiz başlayın",
-    "trialTitleTrialUsed": "FreeLingo Premium'u etkinleştirin",
-    "trialDesc": "İlk ödemenizden önce Lingu ile pratik, sesli alıştırma, dinleme ve okuma için Premium erişimini deneyin.",
-    "trialDescTrialUsed": "Lingu ile daha fazla pratik, sesli alıştırma, dinleme ve okuma için bir plan seçin.",
+    "trialTitleTrialUsed": "Capi Languages Premium'u etkinleştirin",
+    "trialDesc": "İlk ödemenizden önce Capi ile pratik, sesli alıştırma, dinleme ve okuma için Premium erişimini deneyin.",
+    "trialDescTrialUsed": "Capi ile daha fazla pratik, sesli alıştırma, dinleme ve okuma için bir plan seçin.",
     "trialCtaMonthly": "Ücretsiz deneyin, ardından aylık €{price}",
     "trialCtaMonthlyTrialUsed": "Esnek aylık · aylık €{price}",
     "trialCtaYearly": "Ücretsiz deneyin, ardından yıllık €{price} · 2 ay ücretsiz",
@@ -1965,7 +1965,7 @@
     "trialError": "Ödeme başlatılamadı. Lütfen tekrar deneyin.",
     "freemiumTrialTitle": "Ücretsiz denemeniz başladı",
     "freemiumTrialDesc": "Deneme süreniz boyunca kart gerekmeden Premium erişiminin keyfini çıkarın. Hesabınızın genel sınırları geçerli olmaya devam eder. İstediğiniz zaman panodan Premium'a abone olabilirsiniz.",
-    "freemiumChatLabel": "Lingu ile sohbet",
+    "freemiumChatLabel": "Capi ile sohbet",
     "freemiumVoiceLabel": "Sesli konuşmalar",
     "freemiumListeningLabel": "Dinleme alıştırmaları",
     "freemiumReadingLabel": "Okuma alıştırmaları",
@@ -1979,12 +1979,12 @@
     "next": "İleri",
     "done": "Panelimi keşfet",
     "progress": "{current} / {total}",
-    "listen": "Lingu'yu dinle",
+    "listen": "Capi'yu dinle",
     "audioError": "Ses oynatılamadı. Tekrar deneyebilirsiniz.",
     "step1": {
       "label": "Hoş geldiniz",
-      "title": "FreeLingo'ya hoş geldiniz",
-      "desc": "Merhaba! Ben Lingu, dil öğrenme arkadaşınız. Birlikte nasıl öğrenebileceğimizi göstereyim."
+      "title": "Capi Languages'ya hoş geldiniz",
+      "desc": "Merhaba! Ben Capi, dil öğrenme arkadaşınız. Birlikte nasıl öğrenebileceğimizi göstereyim."
     },
     "step2": {
       "label": "Çalışma planı",
@@ -2026,17 +2026,17 @@
     "paywallGamesTitle": "Oyunlarla pratiğe devam et",
     "paywallGamesDesc": "Ücretsiz oyun kotan bitti veya oyunlar Premium gerektiriyor. Mevcut oyunlara devam edebilirsin.",
     "paywallLabel": "Premium gerekli",
-    "paywallTitle": "FreeLingo Premium'un kilidini açın",
+    "paywallTitle": "Capi Languages Premium'un kilidini açın",
     "paywallDesc": "{days} günlük ücretsiz denemenizi başlatın ve ilk ödemenizden önce Premium ile daha fazla pratik yapın.",
     "paywallDescTrialUsed": "Premium ile daha fazla pratik yapın ve onaylamadan önce tutarı gözden geçirin.",
-    "paywallChatTitle": "Lingu ile daha fazla pratik",
-    "paywallChatDesc": "Sorular sorun, düzeltmeler alın ve Lingu ile yazılı sohbet edin.",
+    "paywallChatTitle": "Capi ile daha fazla pratik",
+    "paywallChatDesc": "Sorular sorun, düzeltmeler alın ve Capi ile yazılı sohbet edin.",
     "paywallLessonsTitle": "Sınırsız ders tamamlayın",
     "paywallLessonsDesc": "Dil bilgisi, kelime bilgisi, okuma ve yazma — her gün istediğiniz kadar ders bitirin.",
-    "paywallConversationTitle": "Lingu ile gerçek zamanlı konuşun",
+    "paywallConversationTitle": "Capi ile gerçek zamanlı konuşun",
     "paywallConversationDesc": "Akıcılık kazanmak için deşifre, hızlı yanıtlar ve geri bildirimle sözlü konuşma pratiği yapın.",
     "paywallListeningTitle": "Seviyenize uygun dinleme çalışması yapın",
-    "paywallListeningDesc": "Lingu'nun hazırladığı, ilerlemenize uyarlanmış dinleme alıştırmalarıyla pratik yapın. Ne kadar anladığınızı hemen kontrol edin.",
+    "paywallListeningDesc": "Capi'nun hazırladığı, ilerlemenize uyarlanmış dinleme alıştırmalarıyla pratik yapın. Ne kadar anladığınızı hemen kontrol edin.",
     "paywallReadingTitle": "İlerlemenize uygun metinler okuyun",
     "paywallReadingDesc": "Seviyenize uygun metinler, sorular ve anında geri bildirimle okuduğunu anlama becerinizi geliştirin.",
     "paywallNoCharge": "Bugün ücret alınmaz · Kart gerekli · İstediğiniz zaman iptal edin",
@@ -2048,7 +2048,7 @@
     "planYearlyStandard": "Yıllık · yıllık €{price} →",
     "checkoutError": "Ödeme başlatılamadı. Lütfen tekrar deneyin.",
     "pricingTitle": "Planlar ve fiyatlar",
-    "pricingContext": "Bu planlar bu kurulum için geçerlidir. Kendi sunucunuzda barındırma FreeLingo Cloud aboneliği gerektirmez; erişim ve sınırları yönetici yapılandırır.",
+    "pricingContext": "Bu planlar bu kurulum için geçerlidir. Kendi sunucunuzda barındırma Capi Cloud aboneliği gerektirmez; erişim ve sınırları yönetici yapılandırır.",
     "pricingDesc": "Abone olurken ek deneme: {days} gün · kart gerekir · ardından plan ücreti uygulanır",
     "pricingDescTrialUsed": "Satın alma anından itibaren ücretli aylık veya yıllık abonelik. İstediğiniz zaman iptal edin.",
     "planMonthlyName": "Aylık",
@@ -2074,14 +2074,14 @@
       "f3": "Dil bilgisi ve kelime başvuru kaynakları",
       "f4": "Pano ve ilerleme takibi",
       "f5": "Bilgi kartları ve aralıklı tekrar",
-      "l1": "Lingu ile sohbet",
+      "l1": "Capi ile sohbet",
       "l2": "Sesli konuşmalar",
       "l3": "Dinleme alıştırmaları",
       "l4": "Okuma alıştırmaları",
       "l5": "7 günlük tam erişimli deneme"
     },
     "successLabel": "Abonelik onaylandı",
-    "successTitle": "FreeLingo Premium'a hoş geldiniz!",
+    "successTitle": "Capi Languages Premium'a hoş geldiniz!",
     "successDesc": "Aboneliğiniz artık etkin. Hesabınızın genel sınırları dâhilinde Premium erişiminin keyfini çıkarın.",
     "successCheckingLabel": "Abonelik onaylanıyor",
     "successCheckingTitle": "Aboneliğiniz kontrol ediliyor",
@@ -2138,7 +2138,7 @@
     "viewPlans": "Planları görüntüle",
     "stayFree": "Ücretsiz planla devam et",
     "expiredTitle": "Premium deneme süreniz sona erdi",
-    "expiredDescription": "İlerlemeniz kaydedildi. Kullanım sınırlarıyla ücretsiz öğrenmeye devam edebilir veya Lingu, dersler, oyunlar, okuma ve dinleme ile daha fazla pratik yapmak için Premium'u seçebilirsiniz. Hesabınızın genel sınırları geçerliliğini korur.",
+    "expiredDescription": "İlerlemeniz kaydedildi. Kullanım sınırlarıyla ücretsiz öğrenmeye devam edebilir veya Capi, dersler, oyunlar, okuma ve dinleme ile daha fazla pratik yapmak için Premium'u seçebilirsiniz. Hesabınızın genel sınırları geçerliliğini korur.",
     "resultTitle": "Öğrendiklerinizin üzerine koyarak ilerleyin",
     "exhaustedTitle": "Premium ile pratik yapmaya devam edin",
     "continuePremium": "Premium ile devam et",
@@ -2146,17 +2146,17 @@
     "weeklyReset": "Ücretsiz kullanım hakkınız pazartesi günleri 00:00 UTC'de yenilenir.",
     "trialResultNote": "Ücretsiz deneme süreniz devam ediyor. Sona erdiğinde kullanabileceğiniz planları inceleyin.",
     "result": {
-      "situations": "Premium ile Lingu'yla gerçek yaşam durumlarını sesli olarak çalışmaya devam et.",
-      "voice": "Premium ile bu konuşmayı temel alarak daha fazla konuşma pratiği yapın ve Lingu'dan geri bildirim alın.",
-      "lessons": "Premium ile dersleri tamamlamaya ve öğrendiklerinizi Lingu ile uygulamaya devam edin.",
+      "situations": "Premium ile Capi'yla gerçek yaşam durumlarını sesli olarak çalışmaya devam et.",
+      "voice": "Premium ile bu konuşmayı temel alarak daha fazla konuşma pratiği yapın ve Capi'dan geri bildirim alın.",
+      "lessons": "Premium ile dersleri tamamlamaya ve öğrendiklerinizi Capi ile uygulamaya devam edin.",
       "listening": "Premium ile seviyenize uygun daha fazla dinleme alıştırması yaparak dinleme becerinizi geliştirmeye devam edin.",
       "reading": "Premium ile seviyenize uygun daha fazla okuma alıştırması yaparak anlama becerinizi geliştirmeye devam edin.",
       "games": "Premium ile daha fazla öğrenme oyunuyla pratik yapmaya devam edin.",
-      "flashcards": "Tekrar ettiğiniz kelimeleri Lingu ile konuşmalarınızda kullanın. Premium, yazılı ve sesli pratik imkânlarınızı artırır."
+      "flashcards": "Tekrar ettiğiniz kelimeleri Capi ile konuşmalarınızda kullanın. Premium, yazılı ve sesli pratik imkânlarınızı artırır."
     },
     "benefitsTitle": "Premium neler sunar?",
     "benefitsDescription": "Ücretsiz planın kotaları olmadan pratik yapmaya devam edin.",
-    "benefitsVoice": "Lingu ile sesli konuşmalar",
+    "benefitsVoice": "Capi ile sesli konuşmalar",
     "benefitsChat": "Düzeltmeler ve açıklamalar içeren yazılı sohbet",
     "benefitsComprehension": "Okuduğunu ve dinlediğini anlama pratiği",
     "benefitsLessonsGames": "Dersleri tamamlama ve öğrenme oyunları",
@@ -2184,9 +2184,9 @@
     "requiresSubscription": "Yalnızca Premium"
   },
   "lessonPractice": {
-    "action": "Bu dersi Lingu ile pratik yap",
+    "action": "Bu dersi Capi ile pratik yap",
     "title": "Pratik: <topic>{title}</topic>",
-    "description": "Bu dersin içeriğini sesli konuşarak pekiştir. Lingu sorular soracak ve öğrendiklerini kullanmana yardımcı olacak. Ne zaman bitireceğine sen karar verirsin.",
+    "description": "Bu dersin içeriğini sesli konuşarak pekiştir. Capi sorular soracak ve öğrendiklerini kullanmana yardımcı olacak. Ne zaman bitireceğine sen karar verirsin.",
     "start": "Pratiğe başla",
     "cancel": "Şimdi değil",
     "unavailable": "Pratik hazırlanamadı. Dersin tamamlandığından emin ol ve tekrar dene.",
@@ -2204,8 +2204,8 @@
     "scope": "Ödüller mevcut çalışma planına aittir. Günlük sınırlar UTC’ye göre hesaplanır. XP dil yeterliliğini değil, katılımı ve tamamlanan etkinlikleri ödüllendirir.",
     "lessons": "Dersler: tamamlama başına 20 XP. Her ders alıştırması doğru yanıt için 5 XP, yanlış yanıt için 1 XP verir.",
     "flashcards": "Kelime kartları: tekrar başına 2 XP.",
-    "voice": "Lingu ile sesli konuşma: aynı konuşmada ve günde yanıtlanmış 3 farklı katkıdan sonra, konuşma başına günde bir kez 20 XP. Ders pratiği dâhil günlük en fazla 60 XP.",
-    "chat": "Lingu ile sohbet: aynı konuşmada ve günde yanıtlanmış her 5 farklı katkı için 10 XP. Günlük en fazla 30 XP.",
+    "voice": "Capi ile sesli konuşma: aynı konuşmada ve günde yanıtlanmış 3 farklı katkıdan sonra, konuşma başına günde bir kez 20 XP. Ders pratiği dâhil günlük en fazla 60 XP.",
+    "chat": "Capi ile sohbet: aynı konuşmada ve günde yanıtlanmış her 5 farklı katkı için 10 XP. Günlük en fazla 30 XP.",
     "comprehension": "Okuma ve dinleme: ilk denemede doğru yanıt başına 10 XP. Alıştırmayı daha önceki bir UTC gününde denediysen tekrarlar alıştırma başına günde bir kez 5 XP verir; aksi hâlde 0 XP.",
     "games": "Oyunlar: tamamlanan oyun başına en fazla 15 XP. Tüm oyunların ortak günlük sınırı 45 XP’dir.",
     "milestones": "Kilometre taşları: tamamlanan ünite başına bir kez 30 XP. Planlanan tüm dersleri ve seviye sonu testini tamamlamak, test puanından bağımsız olarak bir kez 100 XP verir."
@@ -2236,7 +2236,7 @@
     "cta": "Anladım",
     "entry1": {
       "label": "Günlük konuşmalar için pratik yap",
-      "desc": "Günlük yaşam, seyahat, alışveriş, sosyal yaşam ve iş konularındaki 50 senaryoyla gerçek durumlara hazırlan. Konuştuğun kişinin rolünü üstlenip konuşmayı seviyene uyarlayacak Lingu ile sesli pratik yap."
+      "desc": "Günlük yaşam, seyahat, alışveriş, sosyal yaşam ve iş konularındaki 50 senaryoyla gerçek durumlara hazırlan. Konuştuğun kişinin rolünü üstlenip konuşmayı seviyene uyarlayacak Capi ile sesli pratik yap."
     },
     "entry2": {
       "label": "Planın, adım adım",
@@ -2244,11 +2244,11 @@
     },
     "entry3": {
       "label": "Kendi hızında dil bilgisi pratiği yap",
-      "desc": "Dil bilgisi kaynaklarından konuları kişisel kitaplığına ekle ve düzeltmeler ile açıklamalar içeren beşer alıştırmalık setlerle pratik yap. Sonuçlarını incele ve bitirdiğinde konu ile yanıtların üzerinden Lingu ile sesli pratiğe devam et."
+      "desc": "Dil bilgisi kaynaklarından konuları kişisel kitaplığına ekle ve düzeltmeler ile açıklamalar içeren beşer alıştırmalık setlerle pratik yap. Sonuçlarını incele ve bitirdiğinde konu ile yanıtların üzerinden Capi ile sesli pratiğe devam et."
     },
     "entry6": {
       "label": "Daha akıcı bir deneyim",
-      "desc": "FreeLingo ile günlük öğreniminizi daha keyifli hâle getirmek için küçük hataları da düzelttik ve bazı ayrıntıları iyileştirdik."
+      "desc": "Capi Languages ile günlük öğreniminizi daha keyifli hâle getirmek için küçük hataları da düzelttik ve bazı ayrıntıları iyileştirdik."
     }
   },
   "contact": {
@@ -2271,7 +2271,7 @@
     "questionsLabel": "Sorular",
     "submit": "Cevapları gönder",
     "generating": "Alıştırma oluşturuluyor...",
-    "generatingDesc": "Lingu sizin için yeni bir alıştırma hazırlıyor.",
+    "generatingDesc": "Capi sizin için yeni bir alıştırma hazırlıyor.",
     "generatingLong": "Beklenenden uzun sürüyor...",
     "noExercises": "Seviyeniz için alıştırma yok.",
     "generate": "Alıştırma oluştur",
@@ -2305,7 +2305,7 @@
     "questionsLabel": "Sorular",
     "submit": "Cevapları gönder",
     "generating": "Alıştırma oluşturuluyor...",
-    "generatingDesc": "Lingu sizin için yeni bir alıştırma hazırlıyor.",
+    "generatingDesc": "Capi sizin için yeni bir alıştırma hazırlıyor.",
     "generatingLong": "Beklenenden uzun sürüyor...",
     "noExercises": "Seviyeniz için alıştırma yok.",
     "generate": "Alıştırma oluştur",
@@ -2385,7 +2385,7 @@
     "statusError": "Yorum durumunuz kontrol edilemedi. Lütfen daha sonra tekrar deneyin.",
     "ratingRequiredError": "Göndermeden önce lütfen bir puan seçin.",
     "saveError": "Yorumunuz kaydedilemedi. Lütfen tekrar deneyin.",
-    "eyebrow": "FreeLingo'yu değerlendirin",
+    "eyebrow": "Capi Languages'yu değerlendirin",
     "title": "Deneyiminiz nasıldı?",
     "closeLabel": "Değerlendirme penceresini kapat",
     "checking": "Yorum durumu kontrol ediliyor...",
@@ -2401,7 +2401,7 @@
   "landingReviews": {
     "eyebrow": "Öğrenci hikâyeleri",
     "title": "Öğrenmek, kendiniz anlattığınızda daha gerçek hissettirir",
-    "subtitle": "FreeLingo'da Lingu ile pratik yapan öğrencilerden yorumlar.",
+    "subtitle": "Capi Languages'da Capi ile pratik yapan öğrencilerden yorumlar.",
     "averageLabel": "{average}/5 · {count, plural, one {# değerlendirme} other {# değerlendirme}}",
     "ratingCount": "{count, plural, one {# değerlendirme} other {# değerlendirme}}",
     "carouselLabel": "Öğrenci yorumları",
@@ -2413,7 +2413,7 @@
     "readLess": "Daha az göster",
     "learningLanguage": "Öğrendiği dil: {language}",
     "starsLabel": "5 üzerinden {rating} yıldız",
-    "ratingOnly": "Doğrulanmış FreeLingo puanı."
+    "ratingOnly": "Doğrulanmış Capi Languages puanı."
   },
   "adminReviews": {
     "title": "Yorumlar",

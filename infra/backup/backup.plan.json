@@ -2,7 +2,7 @@
   "version": 1,
   "task": "T9.2",
   "reviewed_at": "2026-12-02",
-  "description": "Daily backup of the english-project deployment: PostgreSQL custom dump plus the audio object store, with retention and an offline restore-verification drill.",
+  "description": "Daily backup of the capi-languages deployment: PostgreSQL custom dump plus the audio object store, with retention and an offline restore-verification drill.",
   "sources": {
     "postgres": {
       "format": "custom",

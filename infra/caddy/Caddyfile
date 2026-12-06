@@ -1,4 +1,4 @@
-# Caddy front door of english-project (ROADMAP §3.3, §7 T9.2).
+# Caddy front door of capi-languages (ROADMAP §3.3, §7 T9.2).
 #
 # One origin for the browser: HTTPS terminates here and the paths are routed to
 # the two upstream services.  The voice path (LiveKit) never passes through this

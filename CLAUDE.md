@@ -1,4 +1,4 @@
-# CLAUDE.md — contrato operacional do english-project
+# CLAUDE.md — contrato operacional do Capi Languages
 
 > Este projeto é governado pela skill **opensource-project**. Estas instruções são
 > **automáticas e obrigatórias**: qualquer agente de código que abra este repositório

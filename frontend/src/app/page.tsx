@@ -37,15 +37,15 @@ export async function generateMetadata(): Promise<Metadata> {
 const jsonLd = {
   '@type': 'WebApplication',
   '@id': `${SITE_URL}/#application`,
-  name: 'FreeLingo',
+  name: 'Capi Languages',
   applicationCategory: 'EducationalApplication',
   operatingSystem: 'Any',
   browserRequirements: 'Requires a modern web browser with JavaScript enabled.',
   url: `${SITE_URL}/`,
   author: {
-    '@type': 'Person',
-    name: 'Arturo Carretero Calvo',
-    url: 'https://www.arturocarreterocalvo.com',
+    '@type': 'Organization',
+    name: 'Capi Languages',
+    url: 'https://github.com/frederico-kluser/capi-languages',
   },
 }
 
@@ -134,7 +134,7 @@ export default async function Home() {
               {
                 '@type': 'WebSite',
                 '@id': `${SITE_URL}/#website`,
-                name: 'FreeLingo',
+                name: 'Capi Languages',
                 url: `${SITE_URL}/`,
                 inLanguage: locale,
                 about: { '@id': jsonLd['@id'] },
@@ -418,7 +418,7 @@ export default async function Home() {
               {
                 key: 'selfHosted',
                 Icon: Server,
-                href: 'https://github.com/artcc/freelingo#quick-start',
+                href: 'https://github.com/frederico-kluser/capi-languages#quick-start',
               },
             ].map(({ key, Icon, href }) => (
               <article
@@ -491,7 +491,7 @@ export default async function Home() {
         <div className="mx-auto grid max-w-4xl grid-cols-2 gap-8 md:grid-cols-4">
           <div>
             <span className="text-fl-hint text-fl-muted-3 font-code block tracking-widest uppercase">
-              FreeLingo
+              Capi Languages
             </span>
             <span className="text-fl-hint text-fl-muted-4 mt-2 block font-mono leading-relaxed">
               © {new Date().getFullYear()}
@@ -503,7 +503,7 @@ export default async function Home() {
             </h2>
             <div className="flex flex-col gap-2">
               <a
-                href="https://github.com/artcc/freelingo"
+                href="https://github.com/frederico-kluser/capi-languages"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-fl-hint text-fl-muted-3 hover:text-fl-muted-1 font-mono tracking-widest uppercase transition-colors"
@@ -537,7 +537,7 @@ export default async function Home() {
             </h2>
             <div className="flex flex-col gap-2">
               <a
-                href="https://www.arturocarreterocalvo.com"
+                href="https://github.com/frederico-kluser"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-fl-hint text-fl-muted-3 hover:text-fl-muted-1 font-mono tracking-widest uppercase transition-colors"

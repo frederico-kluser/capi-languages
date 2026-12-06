@@ -54,7 +54,7 @@ from app.ext.tutor.memory import (
 )
 
 #: User agent of ``readArticle`` (identifies the product, never the learner).
-USER_AGENT = "english-project-tutor/1.0 (+readArticle tool)"
+USER_AGENT = "capi-languages-tutor/1.0 (+readArticle tool)"
 
 #: Largest article body accepted from the network, in bytes.
 MAX_ARTICLE_BYTES = 2_000_000

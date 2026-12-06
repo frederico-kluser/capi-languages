@@ -139,13 +139,13 @@ function LoginForm() {
         <div className="mb-10 flex flex-col items-center">
           <Image
             src="/logo.png"
-            alt="FreeLingo"
+            alt="Capi Languages"
             width={100}
             height={100}
             className="mb-4"
           />
           <h1 className="text-fl-fg font-code text-xl font-bold tracking-widest uppercase">
-            FreeLingo
+            Capi Languages
           </h1>
           <p className="text-fl-caption text-fl-muted-2 mt-1 font-mono tracking-widest uppercase">
             {tCommon('tagline')}

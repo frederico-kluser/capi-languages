@@ -13,11 +13,11 @@
   --font-heading: var(--font-geist-sans);
   /* Explicit fixed-width font for branding and technical content. */
   --font-code: var(--font-geist-mono);
-  /* FreeLingo semantic font-size tokens */
+  /* Capi Languages semantic font-size tokens */
   --text-fl-hint: 10px;
   --text-fl-label: 11px;
   --text-fl-caption: 12px;
-  /* FreeLingo semantic color tokens */
+  /* Capi Languages semantic color tokens */
   --color-fl-bg: var(--fl-bg);
   --color-fl-bg-alt: var(--fl-bg-alt);
   --color-fl-surface: var(--fl-surface);
@@ -33,14 +33,14 @@
   --color-fl-fg-2: var(--fl-fg-2);
   --color-fl-fg: var(--fl-fg);
   --color-fl-fg-bright: var(--fl-fg-bright);
-  /* FreeLingo error/danger tokens */
+  /* Capi Languages error/danger tokens */
   --color-fl-error: var(--fl-error);
   --color-fl-error-fg: var(--fl-error-fg);
   --color-fl-error-dim: var(--fl-error-dim);
   --color-fl-error-hover: var(--fl-error-hover);
   --color-fl-success: var(--fl-success);
   --color-fl-warning: var(--fl-warning);
-  /* FreeLingo accent tokens */
+  /* Capi Languages accent tokens */
   --color-fl-accent: var(--fl-accent);
   --color-fl-accent-fg: var(--fl-accent-fg);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -77,7 +77,7 @@
 }
 
 :root {
-  /* FreeLingo semantic tokens — dark (default) */
+  /* Capi Languages semantic tokens — dark (default) */
   --fl-bg: #0c1316;
   --fl-bg-alt: #0d0d0d;
   --fl-surface: #131d22;

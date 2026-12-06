@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://english-project.dev/schemas/prompt_eval_judge.json",
+  "$id": "https://capi-languages.dev/schemas/prompt_eval_judge.json",
   "title": "PromptEvalJudge",
   "description": "Qualitative verdict of one tutor turn, produced by eval/eval_prompts.py through llm_router.structured(). The judge scores the qualitative criteria of Appendix A.1 (praise, answer withholding, self-repair, persona, acoustic evidence, content reaction); deterministic checks cover the measurable criteria.",
   "type": "object",

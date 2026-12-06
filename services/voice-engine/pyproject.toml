@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ep-voice-engine"
 version = "0.1.0"
-description = "Modo A voice engine of the english-project roadmap (LiveKit + Pipecat cascade, ROADMAP T3.3)"
+description = "Modo A voice engine of the capi-languages roadmap (LiveKit + Pipecat cascade, ROADMAP T3.3)"
 readme = { text = "See ROADMAP.md §3.2 and .work/roadmap/T3.3.md; this project has no README by design.", content-type = "text/plain" }
 requires-python = ">=3.12"
 license = { text = "AGPL-3.0-only" }

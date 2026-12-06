@@ -36,7 +36,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to the repository owner using one of the contact methods available on their [GitHub profile](https://github.com/artcc). Do not report Code of Conduct violations through public issues.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to the repository owner using one of the contact methods available on their [GitHub profile](https://github.com/frederico-kluser). Do not report Code of Conduct violations through public issues.
 
 The repository owner will respect the privacy and security of the reporter and determine the appropriate response based on the circumstances.
 

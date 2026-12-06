@@ -1,5 +1,5 @@
 ---
-description: "Current-state specification for the FreeLingo platform core: account entry, authentication, onboarding, placement boundary, dashboard, text tutoring, baseline progress, authenticated shell, i18n, and runtime configuration."
+description: "Current-state specification for the Capi Languages platform core: account entry, authentication, onboarding, placement boundary, dashboard, text tutoring, baseline progress, authenticated shell, i18n, and runtime configuration."
 applyTo: "backend/app/core/**, backend/app/routers/{auth,assessment,chat,config,progress,flashcards}.py, backend/app/services/{assessment,progress_service,flashcard_sm2,llm_adapter}.py, frontend/src/app/(auth)/**, frontend/src/app/(app)/layout.tsx, frontend/src/app/(app)/{dashboard,chat,flashcards}/**, frontend/src/app/api/chat/**, frontend/src/{store,lib,i18n}/**, messages/*.json"
 ---
 
@@ -7,7 +7,7 @@ applyTo: "backend/app/core/**, backend/app/routers/{auth,assessment,chat,config,
 
 ## Purpose and boundaries
 
-FreeLingo coordinates account creation, onboarding, CEFR placement, study-plan entry, learning
+Capi Languages coordinates account creation, onboarding, CEFR placement, study-plan entry, learning
 activity, progress, flashcards, and tutoring through one authenticated application.
 
 This specification owns the cross-domain user journey, authentication/session contract, application
@@ -268,12 +268,12 @@ coverage. `architecture-frontend.instructions.md` owns the shared overview and h
 
 ### Dashboard tour
 
-`OnboardingTour` is a seven-screen introduction: Lingu's welcome, study plan, text/voice practice,
+`OnboardingTour` is a seven-screen introduction: Capi's welcome, study plan, text/voice practice,
 flashcards, listening/reading, games, and a dashboard-oriented closing. Games names are examples of
 the growing catalog, not an exhaustive list. Games have no blanket Premium marker.
 
 - Copy and manual narration use the interface locale, independently of native or target language.
-- Lingu greets once, rests between interactions, speaks during audio playback, encourages on the
+- Capi greets once, rests between interactions, speaks during audio playback, encourages on the
   Games screen, and celebrates at the closing. Entry gestures play only on the first visit to their
   screen within the current tour. Gestures never delay narration or navigation.
 - Audio starts only from the button beside the current paragraph. It never autoplays the next screen.
@@ -300,7 +300,7 @@ level and language are authoritative.
 
 Tutor context includes profile, goals, plan/progress information, native and target languages, and
 global memories. It does not currently inject a current-unit topic list or recent-mistake list.
-Lingu prioritizes conversational continuity and selective corrections, responding primarily in the
+Capi prioritizes conversational continuity and selective corrections, responding primarily in the
 target language with brief profile-native learning support when needed. Everyday conversation and
 fictional language-practice scenarios are within its tutoring scope. The canonical conversation,
 correction, and language-support policies are defined in `prompts.instructions.md` (Tutor prompts).

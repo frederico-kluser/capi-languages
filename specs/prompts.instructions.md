@@ -18,7 +18,7 @@ considered when changing prompt-safety assumptions.
 ## Package responsibilities
 
 - `common.py`: plain-text output policy, JSON-only/retry fragments, Anthropic system-only trigger,
-  Lingu name, memory-tool policy, and language overlays.
+  Capi name, memory-tool policy, and language overlays.
 - `tutor.py`: text and voice tutor system prompts, the context-aware voice session-start trigger,
   and the written-chat formatting policy.
 - `speech.py`: native-pronunciation instructions shared by Gemini and OpenAI Realtime synthesis.
@@ -103,7 +103,7 @@ the canonical eligibility rules are defined in `memories.instructions.md` (Promp
 
 ## Tutor prompts
 
-Text and voice prompts lock the Lingu persona, learning scope, safety behavior, target language, native
+Text and voice prompts lock the Capi persona, learning scope, safety behavior, target language, native
 support, learner context, and optional memories.
 
 Text tutoring prioritizes natural conversation and responds to the learner's meaning before language
@@ -124,12 +124,12 @@ errors. Its prompt policy requires:
   informal wording are not errors. Persistent difficulties receive a different hint or simpler example
   rather than the same explanation. Requests for detailed correction receive focused support.
 - Everyday discussion as valid language practice and clearly fictional educational roleplay, while
-  retaining Lingu's tutor identity, learning scope, and safety rules. Fictional experiences must not
+  retaining Capi's tutor identity, learning scope, and safety rules. Fictional experiences must not
   be presented as real.
 
 Text remains in the target language by default. Brief profile-native support is permitted for requests
 for learning help, explanations or translations, signals of incomprehension, and corrections that need
-clarification. Lingu follows this support with a usable target-language example and returns naturally
+clarification. Capi follows this support with a usable target-language example and returns naturally
 to practice, without routine bilingual replies or a mandatory closing question. Messages in another
 language receive a response to their meaning in simple target language, with a useful phrase when
 needed rather than repeated reminders to use the target language. Language overlays apply to
@@ -141,7 +141,7 @@ Voice output uses short TTS-safe plain text. Detailed persistence, access, and s
 belongs to Platform and Voice Conversation specs.
 
 Voice's language policy permits brief profile-native help only when the learner requests learning
-assistance, an explanation or translation, or signals incomprehension. Lingu limits this support to
+assistance, an explanation or translation, or signals incomprehension. Capi limits this support to
 one or two short sentences and returns to the target language in the same reply. A short example or
 an easy follow-up question is included only when useful, without a fixed sequence, repeated examples
 already understood, or a forced question when the learner wants to finish. Greetings, ordinary
@@ -169,14 +169,14 @@ details from the available history. Its prompt contract is:
   explicit feedback. Do not correct valid variants or successful self-corrections; vary hints for
   recurring difficulties and provide detailed feedback when requested.
 - Treat everyday conversation as language practice. Permit clearly fictional practice scenarios
-  while retaining Lingu's tutor identity, scope and mandatory rules; do not claim fictional experiences
+  while retaining Capi's tutor identity, scope and mandatory rules; do not claim fictional experiences
   as real. The model receives transcripts and must not infer pronunciation, delivery or confidence.
 
 Lesson-linked voice sessions additionally receive `lesson_practice_context`. The service loads this
 bounded, escaped JSON reference from an owned completed lesson and its answered exercises; the client
 supplies only the lesson ID. The prompt treats it as non-authoritative data inside `lesson_practice`
-delimiters. It asks Lingu to open with a relevant question, provide hints and gentle corrections, and
-revisit difficult structures. Lingu may acknowledge sufficient practice and offer to finish or
+delimiters. It asks Capi to open with a relevant question, provide hints and gentle corrections, and
+revisit difficult structures. Capi may acknowledge sufficient practice and offer to finish or
 continue, but cannot end the session or impose a new duration. The context remains in prompt arguments
 through greeting, memory refresh, and tool-free fallback, independently of the bounded turn history.
 

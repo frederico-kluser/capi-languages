@@ -97,7 +97,7 @@ function ByokGateContent({ children, ports }: ByokGateProps) {
             Ligue as suas chaves de IA
           </h1>
           <p className="text-fl-muted-2 max-w-2xl font-mono text-sm leading-relaxed">
-            O FreeLingo corre com a sua conta OpenAI e OpenRouter. Nesta
+            O Capi Languages corre com a sua conta OpenAI e OpenRouter. Nesta
             instância ainda faltam chaves: sem elas, a conversa, o tutor, a voz
             e as correções não podem funcionar. As chaves são validadas e
             cifradas no servidor — o browser nunca as volta a ver depois de

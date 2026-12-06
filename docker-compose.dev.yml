@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: freelingo-postgres
+    container_name: capi-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -17,7 +17,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: freelingo-redis
+    container_name: capi-redis
     restart: unless-stopped
     command: redis-server --requirepass ${REDIS_PASSWORD}
     volumes:
@@ -30,7 +30,7 @@ services:
 
   backend:
     build: ./backend
-    container_name: freelingo-backend
+    container_name: capi-backend
     restart: unless-stopped
     command: >
       sh -c "cd /tmp && PYTHONPATH=/app alembic -c /app/alembic.ini upgrade head && cd /app && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
@@ -90,7 +90,7 @@ services:
       SMTP_PORT: ${SMTP_PORT:-587}
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
-      SMTP_FROM: ${SMTP_FROM:-noreply@freelingo.app}
+      SMTP_FROM: ${SMTP_FROM:-noreply@capi-languages.app}
       SMTP_TLS: ${SMTP_TLS:-true}
       SMTP_SSL: ${SMTP_SSL:-false}
       APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
@@ -142,7 +142,7 @@ services:
     build:
       context: .
       dockerfile: frontend/Dockerfile.dev
-    container_name: freelingo-frontend
+    container_name: capi-frontend
     restart: unless-stopped
     command: npm run dev
     volumes:

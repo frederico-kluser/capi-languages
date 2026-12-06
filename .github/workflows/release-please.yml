@@ -1,5 +1,5 @@
 # =============================================================================
-# Release Please — english-project (frederico-kluser/english-project)
+# Release Please — capi-languages (frederico-kluser/capi-languages)
 #
 # NOTA (para o agente): fixe as actions por SHA com `bash scripts/oss-pin-actions.sh`
 # antes do primeiro push (owner/repo@<PIN_SHA> # vX.Y.Z).

@@ -1,7 +1,7 @@
 {
   "situations": {
     "title": "Öva på verkliga situationer",
-    "description": "Välj ett scenario och öva muntligt med Lingu, som spelar personen du behöver prata med.",
+    "description": "Välj ett scenario och öva muntligt med Capi, som spelar personen du behöver prata med.",
     "search": "Sök situationer",
     "allCategories": "Alla kategorier",
     "noResults": "Inga situationer matchar din sökning.",
@@ -21,210 +21,210 @@
     "items": {
       "bakery_purchase": {
         "title": "Handla på ett bageri",
-        "description": "Lingu spelar butiksbiträdet på ett bageri. Be om bröd eller något till frukost, säg hur mycket du vill ha och fråga om priset."
+        "description": "Capi spelar butiksbiträdet på ett bageri. Be om bröd eller något till frukost, säg hur mycket du vill ha och fråga om priset."
       },
       "clothes_shopping": {
         "title": "Handla kläder",
-        "description": "Prata med Lingu som butiksbiträde om storlek och färg och fråga om du kan prova kläderna."
+        "description": "Prata med Capi som butiksbiträde om storlek och färg och fråga om du kan prova kläderna."
       },
       "cafe_order": {
         "title": "Beställ på ett kafé",
-        "description": "Lingu spelar servitören på ett kafé. Beställ något att dricka och lite att äta."
+        "description": "Capi spelar servitören på ett kafé. Beställ något att dricka och lite att äta."
       },
       "haircut_appointment": {
         "title": "Gå till frisören",
-        "description": "Lingu spelar din frisör. Be om en enkel klippning och beskriv hur du vill ha håret."
+        "description": "Capi spelar din frisör. Be om en enkel klippning och beskriv hur du vill ha håret."
       },
       "supermarket_help": {
         "title": "Fråga om hjälp i mataffären",
-        "description": "Fråga Lingu som anställd i mataffären var du hittar varorna du letar efter."
+        "description": "Fråga Capi som anställd i mataffären var du hittar varorna du letar efter."
       },
       "buy_ticket": {
         "title": "Köp en biljett",
-        "description": "Lingu arbetar i biljettkassan. Berätta vart du ska resa, fråga om avgångstider och priser och köp en biljett."
+        "description": "Capi arbetar i biljettkassan. Berätta vart du ska resa, fråga om avgångstider och priser och köp en biljett."
       },
       "hotel_check_in": {
         "title": "Checka in på ett hotell",
-        "description": "Lingu spelar receptionisten. Bekräfta din bokning och fråga om det viktigaste inför din vistelse."
+        "description": "Capi spelar receptionisten. Bekräfta din bokning och fråga om det viktigaste inför din vistelse."
       },
       "taxi_ride": {
         "title": "Beställ en taxi",
-        "description": "Ring Lingu på taxibeställningen. Säg var du vill bli hämtad och vart du ska och fråga när taxin kommer."
+        "description": "Ring Capi på taxibeställningen. Säg var du vill bli hämtad och vart du ska och fråga när taxin kommer."
       },
       "collect_key": {
         "title": "Hämta nyckeln",
-        "description": "Hämta nyckeln till din semesterlägenhet hos Lingu som värd och fråga hur du kommer in."
+        "description": "Hämta nyckeln till din semesterlägenhet hos Capi som värd och fråga hur du kommer in."
       },
       "local_recommendations": {
         "title": "Fråga vad som är värt att besöka",
-        "description": "Lingu spelar en person från trakten. Berätta om dina intressen och be om tips på platser att besöka."
+        "description": "Capi spelar en person från trakten. Berätta om dina intressen och be om tips på platser att besöka."
       },
       "congratulate_friend": {
         "title": "Gratulera en vän",
-        "description": "Lingu spelar en vän som fyller år eller har en glad nyhet. Gratulera och småprata en stund."
+        "description": "Capi spelar en vän som fyller år eller har en glad nyhet. Gratulera och småprata en stund."
       },
       "hobbies_chat": {
         "title": "Prata om fritidsintressen",
-        "description": "Prata med Lingu som vän om vad ni gillar att göra på fritiden och hitta gemensamma intressen."
+        "description": "Prata med Capi som vän om vad ni gillar att göra på fritiden och hitta gemensamma intressen."
       },
       "family_chat": {
         "title": "Prata om familjen",
-        "description": "Lingu spelar en bekant. Berätta lite om din familj och fråga om Lingus familj."
+        "description": "Capi spelar en bekant. Berätta lite om din familj och fråga om Lingus familj."
       },
       "invite_friend": {
         "title": "Bjud med en vän",
-        "description": "Fråga Lingu som vän om ni ska äta eller dricka något tillsammans och bestäm en tid."
+        "description": "Fråga Capi som vän om ni ska äta eller dricka något tillsammans och bestäm en tid."
       },
       "choose_gift": {
         "title": "Välj en present",
-        "description": "Välj en gemensam present med Lingu som vän. Prata om vad mottagaren gillar och bestäm er tillsammans."
+        "description": "Välj en gemensam present med Capi som vän. Prata om vad mottagaren gillar och bestäm er tillsammans."
       },
       "late_arrival": {
         "title": "Meddela att du blir sen",
-        "description": "Berätta för Lingu som kollega att du blir försenad och säg ungefär när du kommer fram."
+        "description": "Berätta för Capi som kollega att du blir försenad och säg ungefär när du kommer fram."
       },
       "work_update": {
         "title": "Berätta vad du jobbar med",
-        "description": "Prata med Lingu som kollega om en vanlig arbetsuppgift och berätta hur arbetet går."
+        "description": "Prata med Capi som kollega om en vanlig arbetsuppgift och berätta hur arbetet går."
       },
       "arrange_meeting": {
         "title": "Boka ett möte",
-        "description": "Planera ett möte med Lingu som kollega och hitta en dag och tid som passar er båda."
+        "description": "Planera ett möte med Capi som kollega och hitta en dag och tid som passar er båda."
       },
       "colleague_help": {
         "title": "Be en kollega om hjälp",
-        "description": "Lingu spelar din kollega. Förklara vad du behöver hjälp med och be om vägledning."
+        "description": "Capi spelar din kollega. Förklara vad du behöver hjälp med och be om vägledning."
       },
       "break_chat": {
         "title": "Småprata på rasten",
-        "description": "Lingu spelar din kollega. Prata avslappnat om vardagliga saker under en rast på jobbet."
+        "description": "Capi spelar din kollega. Prata avslappnat om vardagliga saker under en rast på jobbet."
       },
       "recount_day": {
         "title": "Berätta om din dag",
-        "description": "Berätta för Lingu som vän vad du har gjort idag och om något som har hänt."
+        "description": "Berätta för Capi som vän vad du har gjort idag och om något som har hänt."
       },
       "weather_chat": {
         "title": "Prata om vädret",
-        "description": "Lingu spelar din granne. Prata om vädret och vad ni har för planer."
+        "description": "Capi spelar din granne. Prata om vädret och vad ni har för planer."
       },
       "daily_routine": {
         "title": "Prata om vardagsrutiner",
-        "description": "Lingu spelar en bekant. Beskriv hur en vanlig dag ser ut för dig och fråga om Lingus rutiner."
+        "description": "Capi spelar en bekant. Beskriv hur en vanlig dag ser ut för dig och fråga om Lingus rutiner."
       },
       "household_chores": {
         "title": "Dela upp hushållssysslorna",
-        "description": "Lingu spelar någon du bor med. Bestäm vem som gör vad hemma och när ni ska göra det."
+        "description": "Capi spelar någon du bor med. Bestäm vem som gör vad hemma och när ni ska göra det."
       },
       "plan_dinner": {
         "title": "Planera middagen",
-        "description": "Lingu spelar någon du bor med. Bestäm vad ni ska laga och prata om vilka ingredienser ni har och vilka som saknas."
+        "description": "Capi spelar någon du bor med. Bestäm vad ni ska laga och prata om vilka ingredienser ni har och vilka som saknas."
       },
       "medical_appointment": {
         "title": "Boka ett läkarbesök",
-        "description": "Ring en mottagning. Lingu arbetar i receptionen: förklara varför du vill boka ett besök och kom överens om en tid."
+        "description": "Ring en mottagning. Capi arbetar i receptionen: förklara varför du vill boka ett besök och kom överens om en tid."
       },
       "neighbour_problem": {
         "title": "Prata med en granne",
-        "description": "Lingu spelar din granne. Beskriv störningar du upplever hemma och hitta en hänsynsfull lösning tillsammans."
+        "description": "Capi spelar din granne. Beskriv störningar du upplever hemma och hitta en hänsynsfull lösning tillsammans."
       },
       "flat_viewing": {
         "title": "Gå på lägenhetsvisning",
-        "description": "Titta på en lägenhet med Lingu som mäklare. Fråga om hyran, övriga kostnader och villkoren."
+        "description": "Titta på en lägenhet med Capi som mäklare. Fråga om hyran, övriga kostnader och villkoren."
       },
       "school_meeting": {
         "title": "Ett möte i skolan",
-        "description": "Lingu spelar ditt barns lärare. Prata om skolans rutiner och kom överens om hur ni kan stödja barnets lärande."
+        "description": "Capi spelar ditt barns lärare. Prata om skolans rutiner och kom överens om hur ni kan stödja barnets lärande."
       },
       "household_repair": {
         "title": "Boka en reparation",
-        "description": "Beskriv ett fel hemma för Lingu, som spelar reparatör. Fråga om kostnaden och boka ett besök."
+        "description": "Beskriv ett fel hemma för Capi, som spelar reparatör. Fråga om kostnaden och boka ett besök."
       },
       "change_reservation": {
         "title": "Ändra en bokning",
-        "description": "Prata med Lingu på bokningsavdelningen. Förklara vad du behöver ändra och bekräfta de nya villkoren."
+        "description": "Prata med Capi på bokningsavdelningen. Förklara vad du behöver ändra och bekräfta de nya villkoren."
       },
       "hotel_problem": {
         "title": "Ett problem på hotellet",
-        "description": "Lingu arbetar i receptionen. Förklara ett problem med ditt rum och be om en lämplig lösning."
+        "description": "Capi arbetar i receptionen. Förklara ett problem med ditt rum och be om en lämplig lösning."
       },
       "ask_directions": {
         "title": "Fråga efter vägen",
-        "description": "Fråga Lingu, som spelar en person från trakten, hur du når ditt mål och kontrollera att du förstått vägen."
+        "description": "Fråga Capi, som spelar en person från trakten, hur du når ditt mål och kontrollera att du förstått vägen."
       },
       "missed_connection": {
         "title": "Missa en anslutning",
-        "description": "Du har missat en anslutning. Prata med Lingu vid trafikbolagets servicedisk för att hitta en annan resväg."
+        "description": "Du har missat en anslutning. Prata med Capi vid trafikbolagets servicedisk för att hitta en annan resväg."
       },
       "lost_luggage": {
         "title": "Försvunnet bagage",
-        "description": "Din väska har inte kommit fram. Beskriv den för Lingu vid bagagedisken och fråga hur du får tillbaka den."
+        "description": "Din väska har inte kommit fram. Beskriv den för Capi vid bagagedisken och fråga hur du får tillbaka den."
       },
       "return_purchase": {
         "title": "Lämna tillbaka en vara",
-        "description": "Förklara för Lingu som butiksbiträde varför du vill lämna tillbaka en vara och fråga om återbetalning."
+        "description": "Förklara för Capi som butiksbiträde varför du vill lämna tillbaka en vara och fråga om återbetalning."
       },
       "restaurant_order": {
         "title": "Beställa på restaurang",
-        "description": "Lingu spelar servitör. Fråga om rätterna, berätta vad du föredrar och gör din beställning."
+        "description": "Capi spelar servitör. Fråga om rätterna, berätta vad du föredrar och gör din beställning."
       },
       "phone_contract": {
         "title": "Välja mobilabonnemang",
-        "description": "Prata med Lingu som mobilrådgivare. Jämför abonnemang och red ut kostnader och villkor innan du bestämmer dig."
+        "description": "Prata med Capi som mobilrådgivare. Jämför abonnemang och red ut kostnader och villkor innan du bestämmer dig."
       },
       "bank_appointment": {
         "title": "Ett möte på banken",
-        "description": "Lingu spelar en bankanställd. Förklara ditt ärende och fråga vilka handlingar som behövs och vad nästa steg är."
+        "description": "Capi spelar en bankanställd. Förklara ditt ärende och fråga vilka handlingar som behövs och vad nästa steg är."
       },
       "delivery_problem": {
         "title": "Ett leveransproblem",
-        "description": "Kontakta Lingu på kundtjänst. Förklara problemet med ditt paket och kom överens om en lösning."
+        "description": "Kontakta Capi på kundtjänst. Förklara problemet med ditt paket och kom överens om en lösning."
       },
       "meet_someone": {
         "title": "Lära känna någon",
-        "description": "Lingu spelar någon du just träffat på en sammankomst. Presentera dig och hitta gemensamma intressen."
+        "description": "Capi spelar någon du just träffat på en sammankomst. Presentera dig och hitta gemensamma intressen."
       },
       "make_plans": {
         "title": "Göra planer tillsammans",
-        "description": "Planera en utflykt med Lingu som vän. Föreslå aktiviteter och bestäm var och när ni ska ses."
+        "description": "Planera en utflykt med Capi som vän. Föreslå aktiviteter och bestäm var och när ni ska ses."
       },
       "decline_invitation": {
         "title": "Tacka nej till en inbjudan",
-        "description": "Lingu spelar en vän som bjuder med dig på något. Tacka nej på ett vänligt sätt och föreslå en annan gång."
+        "description": "Capi spelar en vän som bjuder med dig på något. Tacka nej på ett vänligt sätt och föreslå en annan gång."
       },
       "resolve_misunderstanding": {
         "title": "Reda ut ett missförstånd",
-        "description": "Prata med Lingu som vän om ett missförstått meddelande och hitta tillbaka till en vänlig samtalston."
+        "description": "Prata med Capi som vän om ett missförstått meddelande och hitta tillbaka till en vänlig samtalston."
       },
       "host_visitors": {
         "title": "Ta emot gäster",
-        "description": "Lingu spelar en gäst hemma hos dig. Hälsa välkommen, erbjud något att dricka och berätta vad du har planerat."
+        "description": "Capi spelar en gäst hemma hos dig. Hälsa välkommen, erbjud något att dricka och berätta vad du har planerat."
       },
       "introduce_yourself": {
         "title": "Presentera dig på jobbet",
-        "description": "Lingu spelar en ny kollega. Presentera dig, förklara din roll och ställ frågor om teamet."
+        "description": "Capi spelar en ny kollega. Presentera dig, förklara din roll och ställ frågor om teamet."
       },
       "explain_task": {
         "title": "Förklara en uppgift",
-        "description": "Förklara en uppgift för Lingu som kollega. Beskriv stegen och kontrollera att din förklaring är tydlig."
+        "description": "Förklara en uppgift för Capi som kollega. Beskriv stegen och kontrollera att din förklaring är tydlig."
       },
       "clarify_instructions": {
         "title": "Förtydliga instruktioner",
-        "description": "Lingu spelar din chef. Ställ frågor om otydliga instruktioner och bekräfta vad du ska göra."
+        "description": "Capi spelar din chef. Ställ frågor om otydliga instruktioner och bekräfta vad du ska göra."
       },
       "negotiate_deadline": {
         "title": "Förhandla om en tidsfrist",
-        "description": "Prata med Lingu som projektledare. Förklara en svårighet och kom överens om en realistisk tidsfrist."
+        "description": "Prata med Capi som projektledare. Förklara en svårighet och kom överens om en realistisk tidsfrist."
       },
       "share_proposal": {
         "title": "Presentera ett förslag",
-        "description": "Presentera en förbättringsidé för Lingu som kollega. Förklara fördelarna och svara på frågor."
+        "description": "Presentera en förbättringsidé för Capi som kollega. Förklara fördelarna och svara på frågor."
       }
     }
   },
   "grammarPractice": {
     "retryCreation": "Försök med den ursprungliga begäran igen",
     "voiceAction": "Öva det här grammatikämnet muntligt",
-    "voiceDescription": "Starta ett röstsamtal med Lingu om det här ämnet och dina slutförda övningar. Mikrofonåtkomst krävs och gränserna för röstanvändning gäller.",
+    "voiceDescription": "Starta ett röstsamtal med Capi om det här ämnet och dina slutförda övningar. Mikrofonåtkomst krävs och gränserna för röstanvändning gäller.",
     "title": "Grammatikövningar",
     "description": "Spara ämnen från Resurser och öva i omgångar om fem: tre flervalsfrågor och två lucktexter. Framstegen sparas; inga XP delas ut.",
     "add": "Öva",
@@ -276,19 +276,19 @@
     "modes": {
       "intro": "Tillgängligt i molnet utan installation eller på din egen server.",
       "compare": "Jämför alternativen",
-      "accounts": "Varje installation har egna konton och framsteg. Huvudknappen öppnar denna installation; FreeLingo Cloud-länken öppnar den officiella tjänsten.",
-      "title": "Två sätt att använda FreeLingo",
+      "accounts": "Varje installation har egna konton och framsteg. Huvudknappen öppnar denna installation; Capi Cloud-länken öppnar den officiella tjänsten.",
+      "title": "Två sätt att använda Capi Languages",
       "cloud": {
         "title": "Cloud · Vi sköter driften",
-        "description": "Lär dig i webbläsaren med FreeLingos hanterade tjänst.",
+        "description": "Lär dig i webbläsaren med Capi Languagess hanterade tjänst.",
         "setup": "Hosting, underhåll och uppdateringar ingår.",
         "access": "AI och röst ingår inom din plans användningsgränser.",
         "cost": "Börja gratis och välj Premium för att öva mer.",
-        "cta": "Öppna FreeLingo Cloud"
+        "cta": "Öppna Capi Cloud"
       },
       "selfHosted": {
         "title": "Egen server · Du sköter driften",
-        "description": "Installera FreeLingo på din infrastruktur och välj leverantörer för AI och röst.",
+        "description": "Installera Capi Languages på din infrastruktur och välj leverantörer för AI och röst.",
         "setup": "Kontrollera installation, konfiguration och datalagring.",
         "access": "Fri och kostnadsfri programvara under AGPL-3.0.",
         "cost": "Du står för infrastruktur, underhåll och eventuella leverantörskostnader.",
@@ -298,19 +298,19 @@
     "faq": {
       "modes": {
         "question": "Vad är skillnaden mellan molnet och egen server?",
-        "answer": "FreeLingo Cloud är den hanterade tjänsten på freelingo.app: skapa ett konto och lär dig utan att sköta en server. Med egen server installerar och underhåller du FreeLingo på din infrastruktur och konfigurerar AI- och rösttjänster. Tillgängliga funktioner beror på din konfiguration."
+        "answer": "Capi Cloud är den hanterade tjänsten på capi-languages.app: skapa ett konto och lär dig utan att sköta en server. Med egen server installerar och underhåller du Capi Languages på din infrastruktur och konfigurerar AI- och rösttjänster. Tillgängliga funktioner beror på din konfiguration."
       },
       "free": {
         "question": "Kan jag börja gratis? Behöver jag ett kort?",
         "answer": "Registrering kräver inget kort. Om installationen erbjuder inledande Premium-åtkomst börjar den vid registrering; därefter fortsätter du gratis med gränser om du inte tecknar abonnemang. Betalabonnemanget börjar vid köpet, om planen inte uttryckligen erbjuder extra provdagar. Den provperioden är separat från den inledande perioden och kräver en betalningsmetod."
       },
       "hosting": {
-        "question": "Vad behöver jag för att köra FreeLingo på egen server?",
+        "question": "Vad behöver jag för att köra Capi Languages på egen server?",
         "answer": "Du behöver en server, Docker Compose och konfigurerade AI- och rösttjänster. Du ansvarar för installation, uppdateringar och säkerhetskopior. AGPL-3.0-programvaran är gratis; infrastruktur och externa leverantörer kan kosta pengar. Hårdvarukrav och stödda röstspråk beror på valda leverantörer."
       },
       "data": {
         "question": "Var lagras och behandlas mina data?",
-        "answer": "I Cloud hanterar FreeLingo-teamet lagringen och skickar AI- och röstinnehåll till tjänstens leverantörer för behandling. På egen server styr du lagring och leverantörer: externa AI- eller rösttjänster får relevant innehåll. Egen server innebär inte automatiskt att all behandling sker lokalt."
+        "answer": "I Cloud hanterar Capi Languages-teamet lagringen och skickar AI- och röstinnehåll till tjänstens leverantörer för behandling. På egen server styr du lagring och leverantörer: externa AI- eller rösttjänster får relevant innehåll. Egen server innebär inte automatiskt att all behandling sker lokalt."
       },
       "languages": {
         "question": "Vilka språk kan jag lära mig?",
@@ -318,33 +318,33 @@
       },
       "start": {
         "question": "Hur börjar jag lära mig?",
-        "answer": "Välj studiespråk, bedöm din nivå och skapa din personliga plan. Gå igenom lektioner, befäst kunskaper med övningar och spel och öva på att tala med Lingu, även utifrån avslutade lektioner."
+        "answer": "Välj studiespråk, bedöm din nivå och skapa din personliga plan. Gå igenom lektioner, befäst kunskaper med övningar och spel och öva på att tala med Capi, även utifrån avslutade lektioner."
       }
     },
     "microDemo": {
-      "title": "Så hjälper Lingu dig",
+      "title": "Så hjälper Capi dig",
       "exampleLabel": "Skriftligt exempel på engelsk övning",
-      "questionLabel": "Lingu · Fråga",
+      "questionLabel": "Capi · Fråga",
       "answerLabel": "Du · Svar",
-      "correctionLabel": "Lingu · Rättelse",
+      "correctionLabel": "Capi · Rättelse",
       "explanation": "När du pratar om gårdagen använder du 'went', dåtidsformen av 'go'."
     },
-    "hero": "Lär dig med en plan. Öva med Lingu.",
+    "hero": "Lär dig med en plan. Öva med Capi.",
     "heroSub": "En väg till språkinlärning: lektioner på din nivå, övningar och spel som stärker dina kunskaper och röstsamtal med din AI-studiekamrat.",
     "startFree": "Börja lära dig gratis",
     "freeNote": "Inget betalkort krävs. Gratis åtkomst har användningsgränser; du kan få mer med Premium.",
-    "seoTitle": "FreeLingo: lär dig språk med en plan och Lingu",
-    "seoDescription": "Lär dig språk från A1 till C2 med en personlig studieplan, övningar och spel. Använd det du lär dig i samtal med Lingu, din AI-handledare.",
+    "seoTitle": "Capi Languages: lär dig språk med en plan och Capi",
+    "seoDescription": "Lär dig språk från A1 till C2 med en personlig studieplan, övningar och spel. Använd det du lär dig i samtal med Capi, din AI-handledare.",
     "journey": {
-      "title": "Så fungerar FreeLingo",
+      "title": "Så fungerar Capi Languages",
       "learnTitle": "Lär dig i din egen takt",
       "learnDesc": "Hitta din nivå med en bedömning och börja med en plan som passar dig. Gå framåt lektion för lektion med en strukturerad kursplan från A1 till C2.",
       "practiceTitle": "Öva och stärk dina kunskaper",
       "practiceDesc": "Bygg vidare på det du lär dig med läs-, hörförståelse- och ordförrådsövningar. Fortsätt öva med spel som dessa:",
-      "speakTitle": "Prata med Lingu",
-      "speakDesc": "Sätt ord på det du lär dig. Öva på att prata med Lingu, din AI-kamrat, och ta med innehållet från dina lektioner in i samtalet.",
+      "speakTitle": "Prata med Capi",
+      "speakDesc": "Sätt ord på det du lär dig. Öva på att prata med Capi, din AI-kamrat, och ta med innehållet från dina lektioner in i samtalet.",
       "contextTitle": "Din lektion är utgångspunkten för samtalet.",
-      "contextDesc": "Starta muntlig övning från en avslutad lektion. Lingu kan använda innehållet och dina svar för att vägleda samtalet, besvara frågor och hjälpa dig att rätta till fel.",
+      "contextDesc": "Starta muntlig övning från en avslutad lektion. Capi kan använda innehållet och dina svar för att vägleda samtalet, besvara frågor och hjälpa dig att rätta till fel.",
       "support": "Mellan lektionerna kan du repetera ord med utspridd repetition och följa dina framsteg med XP och sviter."
     },
     "signIn": "Logga in",
@@ -402,7 +402,7 @@
     "start": "Starta",
     "retry": "Försök igen",
     "or": "eller",
-    "appName": "FreeLingo",
+    "appName": "Capi Languages",
     "days": "dagar",
     "logout": "Logga ut",
     "logoutConfirmTitle": "Logga ut",
@@ -428,7 +428,7 @@
     "wordSaveError": "Något gick fel",
     "selectWordHint": "Markera ett ord för att spara det i ditt ordförråd",
     "noActivePlan": "Ingen aktiv studieplan hittades",
-    "memorySavedToast": "Lingu sparade ett nytt minne. Du kan granska det i Inställningar.",
+    "memorySavedToast": "Capi sparade ett nytt minne. Du kan granska det i Inställningar.",
     "removeLanguageConfirmTitle": "Ta bort språk",
     "removeLanguageConfirmMessage": "Alla språkspecifika data (studieplan, framsteg, gloskort och samtal) raderas permanent. Dina kontominnen behålls. Åtgärden kan inte ångras.",
     "removeLanguageConfirmLabel": "Ta bort",
@@ -447,7 +447,7 @@
   },
   "detective": {
     "title": "Feldetektiv",
-    "rules": "Fem korta utmaningar utan tidspress. Hitta det felaktiga textstycket och välj rättelsen. Ett försök per steg; Lingu förklarar svaret.",
+    "rules": "Fem korta utmaningar utan tidspress. Hitta det felaktiga textstycket och välj rättelsen. Ett försök per steg; Capi förklarar svaret.",
     "review": "Repetera det du lärt dig",
     "prepare": "Förbered nästa lektion",
     "free": "Fri övning",
@@ -464,7 +464,7 @@
     "completed": "Spelet slutfört",
     "failed": "Genereringen misslyckades",
     "abandoned": "Spelet avbrutet",
-    "generatingDescription": "Lingu förbereder och granskar fem utmaningar. Du kan lämna sidan och återkomma senare.",
+    "generatingDescription": "Capi förbereder och granskar fem utmaningar. Du kan lämna sidan och återkomma senare.",
     "failedDescription": "Vi kunde inte förbereda spelet. Det räknas inte mot din spelgräns. Gå tillbaka till menyn och försök igen.",
     "contextChanged": "Ditt inlärningssammanhang har ändrats eller läget är otillgängligt. Uppdatera innan du börjar.",
     "challenge": "Utmaning {current} av {total}",
@@ -485,7 +485,7 @@
   },
   "sentenceOrder": {
     "title": "Ordna meningen",
-    "rules": "Ordna delarna efter ledtråden i fem utmaningar utan tidtagning. Ett svar per utmaning; Lingu förklarar lösningen och du kan lyssna på den rätta meningen.",
+    "rules": "Ordna delarna efter ledtråden i fem utmaningar utan tidtagning. Ett svar per utmaning; Capi förklarar lösningen och du kan lyssna på den rätta meningen.",
     "instructions": "Tryck på delarna i ordning. Tryck på en placerad del för att lägga tillbaka den och kontrollera sedan hela meningen.",
     "yourSentence": "Din mening",
     "emptySentence": "Välj en del för att börja.",
@@ -536,7 +536,7 @@
     "myPlan": "Min plan",
     "progress": "Framsteg",
     "flashcards": "Gloskort",
-    "tutor": "Chatta med Lingu",
+    "tutor": "Chatta med Capi",
     "assessment": "Nivåbedömning",
     "resources": "Resurser",
     "grammar": "Grammatik",
@@ -663,9 +663,9 @@
     "newPasswordPlaceholder": "Lämna tomt för att behålla det nuvarande",
     "confirmPassword": "Bekräfta lösenord",
     "confirmPasswordPlaceholder": "Upprepa det nya lösenordet",
-    "bio": "Berätta om dig själv för Lingu",
+    "bio": "Berätta om dig själv för Capi",
     "bioPlaceholder": "Till exempel: Jag är programutvecklare och reser ofta i jobbet...",
-    "bioHint": "Lingu använder informationen för att anpassa samtalen till dig.",
+    "bioHint": "Capi använder informationen för att anpassa samtalen till dig.",
     "saveChanges": "Spara ändringar",
     "saving": "Sparar...",
     "saved": "Profilen har uppdaterats.",
@@ -710,7 +710,7 @@
     "sectionVoice": "Lingus röst",
     "voiceFemale": "Kvinnlig röst",
     "voiceMale": "Manlig röst",
-    "voiceHint": "Välj hur du vill att Lingu ska låta.",
+    "voiceHint": "Välj hur du vill att Capi ska låta.",
     "voiceCharacter": "Varm och vänlig",
     "voicePlay": "Lyssna",
     "voiceStop": "Stoppa",
@@ -722,14 +722,14 @@
     "quotaLoading": "Laddar...",
     "quotaHint": "Användningen nollställs varje vecka (samtal och minuter) och varje månad (token).",
     "sectionMemory": "Minnen",
-    "memoryEmpty": "Inga minnen sparade än. Lingu kommer att spara användbara detaljer från era samtal här.",
+    "memoryEmpty": "Inga minnen sparade än. Capi kommer att spara användbara detaljer från era samtal här.",
     "memoryClearAll": "Rensa alla minnen",
     "memoryClearAllTitle": "Rensa alla minnen",
     "memoryClearAllMessage": "Alla sparade minnen raderas permanent. Åtgärden kan inte ångras.",
     "memoryClearAllConfirm": "Rensa alla",
     "memoryManage": "Hantera minnen",
     "memoryBreadcrumb": "Minnesinställningar",
-    "memoryDescription": "Minnen delas mellan alla språk du lär dig. Lingu kan spara användbara detaljer under samtal, och du kan lägga till eller ta bort dem här.",
+    "memoryDescription": "Minnen delas mellan alla språk du lär dig. Capi kan spara användbara detaljer under samtal, och du kan lägga till eller ta bort dem här.",
     "memoryInputLabel": "Lägg till ett minne",
     "memoryInputPlaceholder": "Till exempel: Jag föredrar kortfattade förklaringar.",
     "memoryInputHint": "Högst {max} tecken",
@@ -760,7 +760,7 @@
     "cardProductReview": "Produktomdöme",
     "cardLegalDocuments": "Juridiska dokument",
     "sectionReview": "Omdöme",
-    "reviewDescription": "Berätta om din upplevelse av FreeLingo. Om du redigerar ett redan godkänt omdöme behöver det granskas igen innan det visas offentligt.",
+    "reviewDescription": "Berätta om din upplevelse av Capi Languages. Om du redigerar ett redan godkänt omdöme behöver det granskas igen innan det visas offentligt.",
     "reviewPending": "Väntar på godkännande",
     "reviewUpdate": "Uppdatera",
     "reviewSaved": "Omdömet har sparats.",
@@ -774,28 +774,28 @@
   "legal": {
     "terms": {
       "pageTitle": "Användarvillkor",
-      "seoDescription": "Läs FreeLingos villkor om konton, tillåten användning, gratis åtkomst och prenumerationer på plattformen för språkinlärning.",
+      "seoDescription": "Läs Capi Languagess villkor om konton, tillåten användning, gratis åtkomst och prenumerationer på plattformen för språkinlärning.",
       "updated": "Senast uppdaterad: augusti 2026",
-      "s1Title": "1. Om FreeLingo",
-      "s1Body": "FreeLingo är en plattform med öppen källkod för språkinlärning med AI, tillgänglig på två sätt: (1) med egen drift, där du kör tjänsten på din egen infrastruktur utan kostnad, och (2) som en hostad tjänst som drivs av FreeLingo-teamet med en gratisplan och betalda prenumerationer. Genom att använda tjänsten på något av dessa sätt godkänner du dessa användarvillkor.",
+      "s1Title": "1. Om Capi Languages",
+      "s1Body": "Capi Languages är en plattform med öppen källkod för språkinlärning med AI, tillgänglig på två sätt: (1) med egen drift, där du kör tjänsten på din egen infrastruktur utan kostnad, och (2) som en hostad tjänst som drivs av Capi Languages-teamet med en gratisplan och betalda prenumerationer. Genom att använda tjänsten på något av dessa sätt godkänner du dessa användarvillkor.",
       "s2Title": "2. Tillåten användning",
-      "s2Intro": "Du får endast använda FreeLingo för personlig språkinlärning. Du förbinder dig att inte:",
+      "s2Intro": "Du får endast använda Capi Languages för personlig språkinlärning. Du förbinder dig att inte:",
       "s2i1": "Försöka få obehörig åtkomst till någon del av systemet.",
       "s2i2": "Ladda upp skadligt innehåll eller försöka störa tjänsten.",
       "s2i3": "Dela dina kontouppgifter med tredje part.",
       "s2i4": "Använda automatiserade skript eller bottar för att missbruka AI-handledarens funktioner.",
       "s3Title": "3. Användarkonton",
-      "s3Body": "Du måste vara minst 16 år för att skapa ett konto och använda FreeLingo. Genom att registrera dig bekräftar du att du uppfyller ålderskravet. Om vi får veta att ett konto tillhör någon under 16 år raderar vi kontot och alla tillhörande uppgifter utan föregående meddelande. Du ansvarar för att skydda dina inloggningsuppgifter och för all aktivitet på ditt konto. Den som driver instansen – du själv vid egen drift eller FreeLingo-teamet för den hostade tjänsten – kan stänga av eller avsluta konton som bryter mot dessa villkor.",
+      "s3Body": "Du måste vara minst 16 år för att skapa ett konto och använda Capi Languages. Genom att registrera dig bekräftar du att du uppfyller ålderskravet. Om vi får veta att ett konto tillhör någon under 16 år raderar vi kontot och alla tillhörande uppgifter utan föregående meddelande. Du ansvarar för att skydda dina inloggningsuppgifter och för all aktivitet på ditt konto. Den som driver instansen – du själv vid egen drift eller Capi Languages-teamet för den hostade tjänsten – kan stänga av eller avsluta konton som bryter mot dessa villkor.",
       "s4Title": "4. Innehåll och AI-interaktioner",
-      "s4Body": "Samtal med AI-handledaren lagras i databasen för att din inlärning ska kunna fortsätta över tid. I den hostade tjänsten behandlas AI-chatt och röstfunktioner via OpenAI:s API, och ditt innehåll omfattas av OpenAI:s användningspolicyer. AI kan ge felaktiga svar – använd alltid ditt eget omdöme. FreeLingo ansvarar inte för innehåll som genereras av underliggande språkmodeller. Det innehåll som AI-handledaren genererar (övningar, rättelser, förklaringar och annat material) tillhör dig för ditt personliga bruk. FreeLingo gör inga anspråk på äganderätten till dina samtal eller det innehåll som genereras från dem.",
+      "s4Body": "Samtal med AI-handledaren lagras i databasen för att din inlärning ska kunna fortsätta över tid. I den hostade tjänsten behandlas AI-chatt och röstfunktioner via OpenAI:s API, och ditt innehåll omfattas av OpenAI:s användningspolicyer. AI kan ge felaktiga svar – använd alltid ditt eget omdöme. Capi Languages ansvarar inte för innehåll som genereras av underliggande språkmodeller. Det innehåll som AI-handledaren genererar (övningar, rättelser, förklaringar och annat material) tillhör dig för ditt personliga bruk. Capi Languages gör inga anspråk på äganderätten till dina samtal eller det innehåll som genereras från dem.",
       "s5Title": "5. Tjänstens olika former",
-      "s5Body": "Installationer med egen drift är kostnadsfria och den som driver dem har full kontroll över sina data och sin infrastruktur. Den hostade tjänst som drivs av FreeLingo-teamet erbjuder en gratisplan med användningsgränser och betalda prenumerationer för Premium-åtkomst, per månad eller år. Gratisplanen har begränsade dagliga kvoter för lektioner och AI-chatt samt veckovisa kvoter för hörförståelse, läsning och röstsamtal. När en inledande provperiod erbjuds ger den Premium-åtkomst utan betalningsmedel under den period som anges på ditt konto. Betalda prenumerationer och provperioden tar bort gratisplanens kvoter, men allmänna kontogränser, inklusive gränser för AI-användning och röstsamtal, gäller fortfarande. I den hostade tjänsten lagras dina data på servrar som drivs av FreeLingo-teamet. Aktuella användningsgränser för ditt konto visas på din översikt.",
+      "s5Body": "Installationer med egen drift är kostnadsfria och den som driver dem har full kontroll över sina data och sin infrastruktur. Den hostade tjänst som drivs av Capi Languages-teamet erbjuder en gratisplan med användningsgränser och betalda prenumerationer för Premium-åtkomst, per månad eller år. Gratisplanen har begränsade dagliga kvoter för lektioner och AI-chatt samt veckovisa kvoter för hörförståelse, läsning och röstsamtal. När en inledande provperiod erbjuds ger den Premium-åtkomst utan betalningsmedel under den period som anges på ditt konto. Betalda prenumerationer och provperioden tar bort gratisplanens kvoter, men allmänna kontogränser, inklusive gränser för AI-användning och röstsamtal, gäller fortfarande. I den hostade tjänsten lagras dina data på servrar som drivs av Capi Languages-teamet. Aktuella användningsgränser för ditt konto visas på din översikt.",
       "s6Title": "6. Prenumeration och betalning",
       "s6Body": "Gratisplanen ger begränsad åtkomst till AI-funktioner och, när den erbjuds, en inledande Premium-provperiod för nya användare utan betalningsmedel, under den period som anges på ditt konto. Premium tar bort gratisplanens kvoter; allmänna kontogränser gäller fortfarande, även under provperioden. Betalda prenumerationer erbjuds per månad eller år och förnyas automatiskt om de inte sägs upp i förväg. Du kan när som helst säga upp prenumerationen under Inställningar; uppsägningen träder i kraft när den aktuella perioden löper ut. Operatören kan också avsluta förnyelser eller prenumerationer om tjänsten ändras eller stängs. Om tjänsten upphör innan en betald period är slut gäller eventuell återbetalning som krävs enligt konsumentlagstiftning. Ångerrätt och gällande priser visas och hanteras i enlighet med tillämplig lag.",
       "s7Title": "7. Tillgänglighet",
-      "s7Body": "Den hostade tjänsten tillhandahålls utan garantier för kontinuitet eller tillgänglighet. Operatören kan när som helst ändra, pausa eller stänga den av tekniska, ekonomiska eller andra skäl. Planerade nedstängningar meddelas genom appen eller via e-post när det är rimligen möjligt. Efter det angivna datumet kan konton och driftsdata raderas utan möjlighet till återställning. FreeLingo erbjuder ingen säkerhetskopieringstjänst eller något automatiserat exportverktyg.",
+      "s7Body": "Den hostade tjänsten tillhandahålls utan garantier för kontinuitet eller tillgänglighet. Operatören kan när som helst ändra, pausa eller stänga den av tekniska, ekonomiska eller andra skäl. Planerade nedstängningar meddelas genom appen eller via e-post när det är rimligen möjligt. Efter det angivna datumet kan konton och driftsdata raderas utan möjlighet till återställning. Capi Languages erbjuder ingen säkerhetskopieringstjänst eller något automatiserat exportverktyg.",
       "s8Title": "8. Ansvarsbegränsning",
-      "s8Body": "FreeLingo och dess bidragsgivare ansvarar inte för direkta, indirekta, tillfälliga eller efterföljande skador som uppstår genom din användning av, eller oförmåga att använda, tjänsten. I den utsträckning tillämplig lag tillåter får det sammanlagda ansvaret inte överstiga det belopp du betalat under de tre månader som föregick anspråket. Du förbinder dig att hålla FreeLingo och dess bidragsgivare skadeslösa från tredje parts anspråk, skador eller kostnader som uppstår genom att du använder tjänsten i strid med dessa villkor.",
+      "s8Body": "Capi Languages och dess bidragsgivare ansvarar inte för direkta, indirekta, tillfälliga eller efterföljande skador som uppstår genom din användning av, eller oförmåga att använda, tjänsten. I den utsträckning tillämplig lag tillåter får det sammanlagda ansvaret inte överstiga det belopp du betalat under de tre månader som föregick anspråket. Du förbinder dig att hålla Capi Languages och dess bidragsgivare skadeslösa från tredje parts anspråk, skador eller kostnader som uppstår genom att du använder tjänsten i strid med dessa villkor.",
       "s9Title": "9. Tillämplig lag",
       "s9Body": "Dessa villkor regleras av spansk lag. Tvister som uppstår till följd av villkoren ska avgöras exklusivt av domstolar i Spanien, om inte tvingande konsumentskyddslagstiftning i ditt bosättningsland föreskriver annat.",
       "s10Title": "10. Ändringar av villkoren",
@@ -805,16 +805,16 @@
       "linkPrivacy": "Integritetspolicy",
       "linkBack": "Tillbaka till registreringen",
       "linkBackSettings": "Tillbaka till Inställningar",
-      "linkContact": "Om du har frågor om villkoren kan du använda kontaktformuläret på freelingo.app så länge det finns tillgängligt eller kontaktvägen som anges i FreeLingos GitHub-arkiv."
+      "linkContact": "Om du har frågor om villkoren kan du använda kontaktformuläret på capi-languages.app så länge det finns tillgängligt eller kontaktvägen som anges i Capi Languagess GitHub-arkiv."
     },
     "privacy": {
       "pageTitle": "Integritetspolicy",
-      "seoDescription": "Läs hur FreeLingo hanterar personuppgifter, webbläsarlagring och anonym statistik och hur du kan utöva dina integritetsrättigheter.",
+      "seoDescription": "Läs hur Capi Languages hanterar personuppgifter, webbläsarlagring och anonym statistik och hur du kan utöva dina integritetsrättigheter.",
       "updated": "Senast uppdaterad: 10 oktober 2026",
       "s1Title": "1. Översikt",
-      "s1Body": "FreeLingo finns som en app för egen drift och som en hostad tjänst. Vid egen drift lagras alla data uteslutande på operatörens server och FreeLingo-projektets upphovspersoner har inte tillgång till dem. För den hostade tjänsten är FreeLingo-teamet personuppgiftsansvarigt, och denna policy beskriver hur dina personuppgifter samlas in, används och skyddas.",
+      "s1Body": "Capi Languages finns som en app för egen drift och som en hostad tjänst. Vid egen drift lagras alla data uteslutande på operatörens server och Capi Languages-projektets upphovspersoner har inte tillgång till dem. För den hostade tjänsten är Capi Languages-teamet personuppgiftsansvarigt, och denna policy beskriver hur dina personuppgifter samlas in, används och skyddas.",
       "s2Title": "2. Uppgifter vi samlar in",
-      "s2Intro": "FreeLingo riktar sig inte till barn under 16 år. Vi samlar inte medvetet in personuppgifter från personer under 16 år. Om du är under 16 år ska du inte skapa ett konto eller lämna personuppgifter. När du skapar ett konto och använder FreeLingo lagras följande uppgifter:",
+      "s2Intro": "Capi Languages riktar sig inte till barn under 16 år. Vi samlar inte medvetet in personuppgifter från personer under 16 år. Om du är under 16 år ska du inte skapa ett konto eller lämna personuppgifter. När du skapar ett konto och använder Capi Languages lagras följande uppgifter:",
       "s2i1": "Användarnamn, visningsnamn och e-postadress.",
       "s2i2": "Hashat lösenord (bcrypt – ditt lösenord i klartext lagras aldrig).",
       "s2i3": "Val av modersmål och inlärningsinställningar.",
@@ -826,7 +826,7 @@
       "s2i9": "Globala kontominnen och preferenser som AI-handledaren lär sig under samtal eller som du själv lägger till för att anpassa framtida interaktioner på alla inlärningsspråk.",
       "s2i10": "Funktionsförslag, felrapporter, kommentarer och röster som du skickar in via feedbacktavlan. Endast ditt användarnamn visas offentligt; alla användare kan se publicerade förslag och rapporter.",
       "s3Title": "3. Hur vi använder dina uppgifter",
-      "s3Intro": "Dina uppgifter används uteslutande för att ge dig FreeLingos inlärningsupplevelse:",
+      "s3Intro": "Dina uppgifter används uteslutande för att ge dig Capi Languagess inlärningsupplevelse:",
       "s3i1": "För att autentisera dig och upprätthålla din session.",
       "s3i2": "För att anpassa din studieplan och dina interaktioner med handledaren.",
       "s3i3": "För att följa dina inlärningsframsteg över tid.",
@@ -837,13 +837,13 @@
       "s4Title": "4. Externa AI-tjänster",
       "s4Body": "I den hostade tjänsten tillhandahålls AI-chatt, röstsyntes (TTS) och taltranskribering (STT) via OpenAI:s API. Ditt samtalsinnehåll och ljud skickas till OpenAI för behandling enligt OpenAI:s integritetspolicy (openai.com/privacy). Betalningar hanteras av Stripe, Inc. (USA); Stripe behandlar betalningsuppgifter direkt och vi lagrar inga betalkortsuppgifter på våra servrar – dina transaktionsuppgifter omfattas av Stripes integritetspolicy (stripe.com/privacy). Vid egen drift väljer operatören AI-leverantör; som standard används en lokal Ollama-instans och inga uppgifter lämnar servern.",
       "s5Title": "5. Kakor, lokal lagring och analys",
-      "s5Body": "FreeLingo använder tekniska kakor och inställningskakor: refresh_token (httpOnly, som standard 30 dagar) för att behålla din session samt NEXT_LOCALE och LOCALE_DETECTED (upp till ett år) för att komma ihåg och hantera gränssnittets språk. Webbläsarens lokala lagring sparar även gränssnitts- och röstinställningar samt status för meddelanden och guider, medan sessionslagring ger tillfällig kontinuitet i funktioner. Lokala värden finns kvar tills appen eller du tar bort dem; sessionsvärden tas bort efter användning eller när fliken stängs. I den hostade tjänsten använder vi Umami, ett analysverktyg med öppen källkod som vi själva driver på samma infrastruktur som FreeLingo, för anonym och aggregerad statistik om tjänstens användning och funktion och för att förbättra inlärningsupplevelsen. Analysen använder tekniska användningsdata, använder inga kakor, kopplas inte till konton och används inte för att skapa individuella profiler eller för reklam. Analysdata säljs, överlåts eller delas inte med tredje part. Umami-statistiken raderas inte automatiskt utan sparas tills den tas bort manuellt. I installationer med egen drift ansvarar instansens operatör för analysinställningarna. Meddelandet om kakor är informativt; när det stängs sparas endast att det har stängts.",
+      "s5Body": "Capi Languages använder tekniska kakor och inställningskakor: refresh_token (httpOnly, som standard 30 dagar) för att behålla din session samt NEXT_LOCALE och LOCALE_DETECTED (upp till ett år) för att komma ihåg och hantera gränssnittets språk. Webbläsarens lokala lagring sparar även gränssnitts- och röstinställningar samt status för meddelanden och guider, medan sessionslagring ger tillfällig kontinuitet i funktioner. Lokala värden finns kvar tills appen eller du tar bort dem; sessionsvärden tas bort efter användning eller när fliken stängs. I den hostade tjänsten använder vi Umami, ett analysverktyg med öppen källkod som vi själva driver på samma infrastruktur som Capi Languages, för anonym och aggregerad statistik om tjänstens användning och funktion och för att förbättra inlärningsupplevelsen. Analysen använder tekniska användningsdata, använder inga kakor, kopplas inte till konton och används inte för att skapa individuella profiler eller för reklam. Analysdata säljs, överlåts eller delas inte med tredje part. Umami-statistiken raderas inte automatiskt utan sparas tills den tas bort manuellt. I installationer med egen drift ansvarar instansens operatör för analysinställningarna. Meddelandet om kakor är informativt; när det stängs sparas endast att det har stängts.",
       "s6Title": "6. Dina rättigheter (GDPR)",
-      "s6Body": "Om du befinner dig inom Europeiska ekonomiska samarbetsområdet har du enligt GDPR rätt till tillgång, rättelse, radering, invändning och dataportabilitet. Du kan själv radera ditt konto i Inställningar. Andra förfrågningar hanteras manuellt via kontakten i avsnitt 8; FreeLingo erbjuder inget automatiserat exportverktyg. Vi behandlar personuppgifter för att tillhandahålla tjänsten (artikel 6.1 b i GDPR). OpenAI och Stripe kan behandla uppgifter i USA enligt de skyddsåtgärder som gäller för internationella överföringar. Du kan lämna klagomål till den spanska dataskyddsmyndigheten (aepd.es) eller tillsynsmyndigheten i ditt land.",
+      "s6Body": "Om du befinner dig inom Europeiska ekonomiska samarbetsområdet har du enligt GDPR rätt till tillgång, rättelse, radering, invändning och dataportabilitet. Du kan själv radera ditt konto i Inställningar. Andra förfrågningar hanteras manuellt via kontakten i avsnitt 8; Capi Languages erbjuder inget automatiserat exportverktyg. Vi behandlar personuppgifter för att tillhandahålla tjänsten (artikel 6.1 b i GDPR). OpenAI och Stripe kan behandla uppgifter i USA enligt de skyddsåtgärder som gäller för internationella överföringar. Du kan lämna klagomål till den spanska dataskyddsmyndigheten (aepd.es) eller tillsynsmyndigheten i ditt land.",
       "s7Title": "7. Lagring och radering av uppgifter",
-      "s7Body": "Driftsdata sparas så länge ditt konto finns och den hostade tjänsten är aktiv. Du kan radera minnen, språk eller hela kontot i Inställningar. Operatören kan också radera alla konton och uppgifter om tjänsten stängs, efter ett skäligt meddelande när det är möjligt. Radering kan inte ångras. Efter att system och kopior under operatörens kontroll har raderats behåller FreeLingo inga personuppgifter. Stripe kan behålla betalnings- och transaktionsuppgifter enligt egna regler och rättsliga skyldigheter.",
+      "s7Body": "Driftsdata sparas så länge ditt konto finns och den hostade tjänsten är aktiv. Du kan radera minnen, språk eller hela kontot i Inställningar. Operatören kan också radera alla konton och uppgifter om tjänsten stängs, efter ett skäligt meddelande när det är möjligt. Radering kan inte ångras. Efter att system och kopior under operatörens kontroll har raderats behåller Capi Languages inga personuppgifter. Stripe kan behålla betalnings- och transaktionsuppgifter enligt egna regler och rättsliga skyldigheter.",
       "s8Title": "8. Kontakt",
-      "s8Body": "För integritetsfrågor om den hostade tjänsten kan du använda kontaktformuläret på freelingo.app så länge det finns tillgängligt. Efter en nedstängning använder du kontaktvägen som anges i FreeLingos GitHub-arkiv och lägger inte upp personuppgifter i offentliga ärenden. Vid egen drift kontaktar du instansens administratör.",
+      "s8Body": "För integritetsfrågor om den hostade tjänsten kan du använda kontaktformuläret på capi-languages.app så länge det finns tillgängligt. Efter en nedstängning använder du kontaktvägen som anges i Capi Languagess GitHub-arkiv och lägger inte upp personuppgifter i offentliga ärenden. Vid egen drift kontaktar du instansens administratör.",
       "s9Title": "9. Ogiltiga bestämmelser",
       "s9Body": "Om en bestämmelse i denna policy bedöms vara ogiltig eller inte kan verkställas, ska den begränsas eller tas bort i minsta möjliga utsträckning och övriga bestämmelser fortsätta att gälla fullt ut.",
       "linkTerms": "Användarvillkor",
@@ -899,8 +899,8 @@
     "performanceInProgress": "Pågår",
     "performanceStrong": "Stark",
     "premiumBannerTitle": "Öva mer på samtal, hörförståelse och läsning",
-    "premiumBannerDesc": "Börja med en gratis provperiod och öva med Lingu genom text, röst och övningar anpassade till din nivå.",
-    "premiumBannerDescTrialUsed": "Aktivera Premium för mer textchatt med Lingu, röstsamtal, läsning och hörförståelse.",
+    "premiumBannerDesc": "Börja med en gratis provperiod och öva med Capi genom text, röst och övningar anpassade till din nivå.",
+    "premiumBannerDescTrialUsed": "Aktivera Premium för mer textchatt med Capi, röstsamtal, läsning och hörförståelse.",
     "premiumBannerCta": "Gratis provperiod",
     "premiumBannerCtaTrialUsed": "Se planer",
     "premiumBannerPastDueTitle": "Betalning väntar",
@@ -1037,12 +1037,12 @@
     "startMyPlan": "Starta min plan",
     "voiceTrialLabel": "Prova röst",
     "voiceTrialTitle": "Prova ett riktigt samtal nu",
-    "voiceTrialDesc": "Prata med Lingu i {minutes} minuter, gratis. Din handledare anpassar sig till den nivå du just uppnått.",
+    "voiceTrialDesc": "Prata med Capi i {minutes} minuter, gratis. Din handledare anpassar sig till den nivå du just uppnått.",
     "voiceTrialStart": "Starta gratis samtal",
     "voiceFreeAction": "Använd min samtalstid ({duration})",
     "voiceFreeDemoSaved": "Din kostnadsfria samtalstid används först. Du har kvar din engångsdemo till senare.",
     "voiceIncludedDemoSaved": "Din nuvarande åtkomst omfattar röstsamtal. Du har kvar din engångsdemo till senare.",
-    "voiceDemoOffer": "Prata med Lingu i upp till {duration} i din engångsdemo.",
+    "voiceDemoOffer": "Prata med Capi i upp till {duration} i din engångsdemo.",
     "voiceOfferCheck": "Se hur mycket samtalstid du har innan du börjar.",
     "voiceOpen": "Öppna röstsamtalet",
     "voiceTrialSkip": "Hoppa över just nu"
@@ -1199,7 +1199,7 @@
     "vocabularyPrev": "Föregående",
     "vocabularyNext": "Nästa",
     "backToFlashcards": "Gloskort",
-    "noCardsHint": "Klicka på + Skapa så att Lingu kan förbereda dina första kort.",
+    "noCardsHint": "Klicka på + Skapa så att Capi kan förbereda dina första kort.",
     "tapToHide": "tryck för att dölja",
     "tapToReveal": "tryck för att visa",
     "interval": "Intervall",
@@ -1266,7 +1266,7 @@
     "contextChanged": "Språket eller studieplanen har ändrats. Kontrollera ordlistan innan du lägger till den igen."
   },
   "chat": {
-    "title": "Lingu, din handledare",
+    "title": "Capi, din handledare",
     "subtitle": "{language} – Fråga vad du vill",
     "placeholder": "Skriv ett meddelande...",
     "send": "Skicka",
@@ -1401,7 +1401,7 @@
     "repeatWeekly": "Övat minst 2 av de senaste 7 dagarna",
     "previous": "Föregående period: {count}",
     "features": "Användning per funktion",
-    "featuresDesc": "Samma elev kan räknas under flera funktioner, så elevantalen kan inte summeras. För respektive funktion räknas slutförda lektioner, inlämnade försök på läs- och hörövningar, avslutade spelomgångar, svar på grammatikuppgifter och inlägg som Lingu har svarat på i chatt eller röstsamtal.",
+    "featuresDesc": "Samma elev kan räknas under flera funktioner, så elevantalen kan inte summeras. För respektive funktion räknas slutförda lektioner, inlämnade försök på läs- och hörövningar, avslutade spelomgångar, svar på grammatikuppgifter och inlägg som Capi har svarat på i chatt eller röstsamtal.",
     "feature": "Funktion",
     "volume": "Antal aktiviteter",
     "range": "Period för funktionsanvändning",
@@ -1643,7 +1643,7 @@
     "subtitle": "Vanliga frågor och svar",
     "sectionGettingStarted": "Kom igång och välj språk",
     "sectionPractice": "Resurser och övning",
-    "sectionLingu": "Samtal med Lingu",
+    "sectionLingu": "Samtal med Capi",
     "sectionSubscription": "Planer och användningsgränser",
     "sectionAccount": "Konto och hjälp",
     "sectionAdmin": "Administration",
@@ -1655,9 +1655,9 @@
     "workflowStep3": "Bekräfta nivå och längd för att skapa din studieplan",
     "workflowStep4": "Slutför dina dagliga lektioner (STARTA-knappen på översikten)",
     "workflowStep5": "Använd gloskort för att öva ordförråd parallellt",
-    "workflowStep6": "Öva fria samtal med Lingu",
+    "workflowStep6": "Öva fria samtal med Capi",
     "q_language": "Vilket språk kommer jag att lära mig?",
-    "a_language": "FreeLingo stöder för närvarande flera språk ({languages}), och vi kommer att lägga till fler med tiden. När ett nytt språk blir tillgängligt hittar du det under Inställningar → Mina språk – lägg till det och börja lära dig direkt.",
+    "a_language": "Capi Languages stöder för närvarande flera språk ({languages}), och vi kommer att lägga till fler med tiden. När ett nytt språk blir tillgängligt hittar du det under Inställningar → Mina språk – lägg till det och börja lära dig direkt.",
     "q_assessment": "Vad är nivåbedömningen?",
     "a_assessment": "Ett adaptivt test med högst 15 frågor från en frågebank för ditt studiespråk. Det omfattar grammatik, ordförråd och läsförståelse från A1 till C2. Resultatet uppskattar din GERS-nivå och visar styrkor och övningsområden; du kan ändra den föreslagna nivån innan du skapar planen.",
     "q_studyPlan": "Vad är studieplanen och hur skapar jag en?",
@@ -1667,16 +1667,16 @@
     "q_flashcards": "Vad används gloskort till?",
     "a_flashcards": "Repetera ord med utspridd repetition enligt <strong>SM-2</strong>: dina svar avgör när varje kort visas igen. Du kan skapa kort, spara ord från texter eller lägga till ordsamlingar. Kort och repetitioner tillhör språkets studieplan, men du kan öva dem utan att gå vidare i lektionerna.",
     "q_vocabulary": "Hur lägger jag till ord i mitt ordförråd?",
-    "a_vocabulary": "Du kan spara ord på två sätt: (1) Markera ett ord med musen när du läser en lektion, gör en hörövning eller chattar med handledaren och klicka på <strong>Spara</strong> i menyn som visas. Lingu förbereder då en definition, en exempelmening och en översättning till ditt modersmål. (2) Gå till <strong>Ordförråd</strong>, öppna en ordsamling för din nivå och klicka på <strong>Lägg till alla</strong> för att importera hela samlingen. Dina sparade ord visas under <strong>Mitt ordförråd</strong> bland gloskorten.",
-    "q_tutor": "Hur kan jag öva med Lingu?",
-    "a_tutor": "Lingu anpassar svaren till ditt aktiva studiespråk och din plans sammanhang. Ställ grammatikfrågor, be om förklaringar, öva på att skriva på språket eller samtala. Samtal sparas per språk och kan återupptas från historiken.",
+    "a_vocabulary": "Du kan spara ord på två sätt: (1) Markera ett ord med musen när du läser en lektion, gör en hörövning eller chattar med handledaren och klicka på <strong>Spara</strong> i menyn som visas. Capi förbereder då en definition, en exempelmening och en översättning till ditt modersmål. (2) Gå till <strong>Ordförråd</strong>, öppna en ordsamling för din nivå och klicka på <strong>Lägg till alla</strong> för att importera hela samlingen. Dina sparade ord visas under <strong>Mitt ordförråd</strong> bland gloskorten.",
+    "q_tutor": "Hur kan jag öva med Capi?",
+    "a_tutor": "Capi anpassar svaren till ditt aktiva studiespråk och din plans sammanhang. Ställ grammatikfrågor, be om förklaringar, öva på att skriva på språket eller samtala. Samtal sparas per språk och kan återupptas från historiken.",
     "q_voice": "Hur fungerar röstsamtal?",
-    "a_voice": "I <strong>Röstsamtal</strong> trycker du på Starta och tillåter mikrofonåtkomst. Appen känner av när du pratar och Lingu svarar med ljud. Vänta tills Lingu har pratat klart innan du talar igen: att prata samtidigt som handledaren avbryter inte svaret. Under <settingsLink>Inställningar</settingsLink> kan du justera pausen innan din tur skickas, sessionens längd och tidsgränsen för inaktivitet. Sessionen avslutas när du trycker på Stoppa eller når en tillämplig gräns.",
+    "a_voice": "I <strong>Röstsamtal</strong> trycker du på Starta och tillåter mikrofonåtkomst. Appen känner av när du pratar och Capi svarar med ljud. Vänta tills Capi har pratat klart innan du talar igen: att prata samtidigt som handledaren avbryter inte svaret. Under <settingsLink>Inställningar</settingsLink> kan du justera pausen innan din tur skickas, sessionens längd och tidsgränsen för inaktivitet. Sessionen avslutas när du trycker på Stoppa eller når en tillämplig gräns.",
     "q_listening": "Hur fungerar hörövningar?",
-    "a_listening": "Under <strong>Hörförståelse</strong> förbereder Lingu hörövningar som passar din GERS-nivå. Lyssna på ljudet och svara sedan på fem förståelsefrågor. När du har skickat in svaren kan du granska ditt resultat (0–5), intjänade XP, rätt svar och hela transkriptionen. Välj <strong>Varför det här svaret</strong> för att be om en förklaring på ditt modersmål med ett utdrag ur transkriptionen som stöd. Du kan begära nya övningar inom kontots användningsgränser.",
+    "a_listening": "Under <strong>Hörförståelse</strong> förbereder Capi hörövningar som passar din GERS-nivå. Lyssna på ljudet och svara sedan på fem förståelsefrågor. När du har skickat in svaren kan du granska ditt resultat (0–5), intjänade XP, rätt svar och hela transkriptionen. Välj <strong>Varför det här svaret</strong> för att be om en förklaring på ditt modersmål med ett utdrag ur transkriptionen som stöd. Du kan begära nya övningar inom kontots användningsgränser.",
     "q_reading": "Hur fungerar läsövningar?",
-    "a_reading": "Under <strong>Läsning</strong> förbereder Lingu texter på din GERS-nivå, till exempel meddelanden, e-post och artiklar. Läs texten och svara på fem flervalsfrågor. När du har skickat in svaren kan du granska ditt resultat (0–5), intjänade XP och rätt svar. Välj <strong>Varför det här svaret</strong> för att be om en förklaring på ditt modersmål med ett utdrag ur texten som stöd. Du kan begära nya övningar inom kontots användningsgränser.",
-    "q_providers": "Vilka AI-leverantörer stöder FreeLingo?",
+    "a_reading": "Under <strong>Läsning</strong> förbereder Capi texter på din GERS-nivå, till exempel meddelanden, e-post och artiklar. Läs texten och svara på fem flervalsfrågor. När du har skickat in svaren kan du granska ditt resultat (0–5), intjänade XP och rätt svar. Välj <strong>Varför det här svaret</strong> för att be om en förklaring på ditt modersmål med ett utdrag ur texten som stöd. Du kan begära nya övningar inom kontots användningsgränser.",
+    "q_providers": "Vilka AI-leverantörer stöder Capi Languages?",
     "a_providers_intro": "Konfigureras i <code>.env</code> med <code>LLM_PROVIDER</code>:",
     "provider_ollama": "Lokalt och kostnadsfritt. Kräver att Ollama körs på värddatorn. Rekommenderad modell: gemma4:e4b. Kan vara långsam utan GPU.",
     "provider_openai": "OpenAI-tjänst med modellen som administratören har valt. Kräver OPENAI_API_KEY och kan medföra användningskostnader.",
@@ -1700,8 +1700,8 @@
     "a_quotas": "Användningskvoterna tillhör ditt konto och delas mellan studiespråken. Gratisplanens dagliga kvoter återställs kl. 00:00 UTC och veckokvoterna på måndagar kl. 00:00 UTC. Se hur mycket du har kvar i varje aktivitet och kontots allmänna gränser under <billingLink>Inställningar</billingLink>. Funktioner som kräver Premium låses inte upp genom att vänta på att en kvot återställs, och de allmänna kontogränserna gäller även för Premium och provperioder.",
     "q_cancelSubscription": "Hur avbryter jag förnyelsen av min prenumeration?",
     "a_cancelSubscription": "Gå till <billingLink>Inställningar → Plan och prenumeration</billingLink>, välj <strong>Hantera prenumeration</strong> och slutför uppsägningen i portalen som öppnas. Om du avbryter förnyelsen vid den nuvarande periodens slut behåller du åtkomsten tills perioden tar slut. Att radera kontot avslutar inte faktureringen: du måste först avbryta förnyelsen.",
-    "q_memories": "Vad minns Lingu om mig och hur raderar jag det?",
-    "a_memories": "Lingu kan spara användbara personliga uppgifter från text- och röstsamtal för att anpassa framtida svar. Dessa minnen delas mellan alla dina studiespråk. Under <memoriesLink>Inställningar → Minnen</memoriesLink> kan du granska dem, lägga till egna, radera enskilda minnen eller rensa alla.",
+    "q_memories": "Vad minns Capi om mig och hur raderar jag det?",
+    "a_memories": "Capi kan spara användbara personliga uppgifter från text- och röstsamtal för att anpassa framtida svar. Dessa minnen delas mellan alla dina studiespråk. Under <memoriesLink>Inställningar → Minnen</memoriesLink> kan du granska dem, lägga till egna, radera enskilda minnen eller rensa alla.",
     "q_feedback": "Hur föreslår jag en ny funktion eller rapporterar ett fel?",
     "a_feedback": "Använd <feedbackLink>Feedback</feedbackLink> i sidofältet. Du kan föreslå nya funktioner eller rapportera fel. Rösta på andras idéer, lämna kommentarer och följ statusen för varje ärende. Alla inlägg är offentliga och granskas av administratören."
   },
@@ -1748,7 +1748,7 @@
     "errorServicesDisabled": "Röstsamtal är inte tillgängliga. Kontakta supporten om du behöver hjälp.",
     "errorConnection": "Anslutningsfel. Försök igen.",
     "errorTranscription": "Det gick inte att omvandla ditt tal till text. Försök säga det igen.",
-    "errorResponse": "Lingu kunde inte svara. Försök igen.",
+    "errorResponse": "Capi kunde inte svara. Försök igen.",
     "errorSpeech": "Det gick inte att läsa upp Lingus svar. Försök igen.",
     "errorUnauthorized": "Sessionen har gått ut. Uppdatera sidan.",
     "errorMic": "Vi kommer inte åt mikrofonen. Kontrollera behörigheterna i webbläsaren och försök igen.",
@@ -1768,7 +1768,7 @@
     "quotaExceededWeekly": "Du har använt all din samtalstid för den här veckan.",
     "tapToStart": "Prata när du är redo",
     "you": "Du",
-    "assistant": "Lingu",
+    "assistant": "Capi",
     "quotaSessions": "Samtal den här veckan",
     "quotaMinutes": "Minuter i dag",
     "quotaUnlimited": "Obegränsat",
@@ -1780,7 +1780,7 @@
     "memoryUpdated": "Minnet har uppdaterats",
     "trialBanner": "Gratis samtal för nivåbedömning · {minutes} min",
     "trialCtaLabel": "Fortsätt prata",
-    "trialCtaTitle": "Fortsätt öva med Lingu",
+    "trialCtaTitle": "Fortsätt öva med Capi",
     "trialCtaDesc": "Öva mer med röstsamtal, handledarchatt, hörförståelse och läsning med Premium.",
     "startersHint": "Eller börja med ett ämne",
     "starters": [
@@ -1952,9 +1952,9 @@
     "trialHeadline": "Gratis provperiod",
     "trialHeadlineTrialUsed": "Premium",
     "trialTitle": "Börja med {days} dagar gratis",
-    "trialTitleTrialUsed": "Aktivera FreeLingo Premium",
-    "trialDesc": "Prova Premium-åtkomst för övning med Lingu, röstövningar, hörförståelse och läsning före din första betalning.",
-    "trialDescTrialUsed": "Välj en plan för mer övning med Lingu, röstövningar, hörförståelse och läsning.",
+    "trialTitleTrialUsed": "Aktivera Capi Languages Premium",
+    "trialDesc": "Prova Premium-åtkomst för övning med Capi, röstövningar, hörförståelse och läsning före din första betalning.",
+    "trialDescTrialUsed": "Välj en plan för mer övning med Capi, röstövningar, hörförståelse och läsning.",
     "trialCtaMonthly": "Prova gratis, därefter €{price}/månad",
     "trialCtaMonthlyTrialUsed": "Flexibel månadsplan · €{price}/månad",
     "trialCtaYearly": "Prova gratis, därefter €{price}/år · 2 månader gratis",
@@ -1965,7 +1965,7 @@
     "trialError": "Det gick inte att starta betalningen. Försök igen.",
     "freemiumTrialTitle": "Din gratis provperiod har börjat",
     "freemiumTrialDesc": "Få Premium-åtkomst under din provperiod utan kort. De allmänna gränserna för ditt konto gäller fortfarande. Prenumerera på Premium när du vill från översikten.",
-    "freemiumChatLabel": "Chatt med Lingu",
+    "freemiumChatLabel": "Chatt med Capi",
     "freemiumVoiceLabel": "Röstsamtal",
     "freemiumListeningLabel": "Hörövningar",
     "freemiumReadingLabel": "Läsövningar",
@@ -1979,12 +1979,12 @@
     "next": "Nästa",
     "done": "Utforska min översikt",
     "progress": "{current} av {total}",
-    "listen": "Lyssna på Lingu",
+    "listen": "Lyssna på Capi",
     "audioError": "Ljudet kunde inte spelas upp. Du kan försöka igen.",
     "step1": {
       "label": "Välkommen",
-      "title": "Välkommen till FreeLingo",
-      "desc": "Hej! Jag är Lingu, din kompis när du lär dig språk. Jag visar dig hur vi kan lära oss tillsammans."
+      "title": "Välkommen till Capi Languages",
+      "desc": "Hej! Jag är Capi, din kompis när du lär dig språk. Jag visar dig hur vi kan lära oss tillsammans."
     },
     "step2": {
       "label": "Studieplan",
@@ -2026,17 +2026,17 @@
     "paywallGamesTitle": "Fortsätt öva med spel",
     "paywallGamesDesc": "Din gratis spelkvot är slut eller spelen kräver Premium. Du kan fortsätta befintliga spel.",
     "paywallLabel": "Premium krävs",
-    "paywallTitle": "Lås upp FreeLingo Premium",
+    "paywallTitle": "Lås upp Capi Languages Premium",
     "paywallDesc": "Börja din gratis provperiod på {days} dagar och öva mer med Premium före din första betalning.",
     "paywallDescTrialUsed": "Öva mer med Premium och granska beloppet innan du bekräftar.",
-    "paywallChatTitle": "Mer övning med Lingu",
-    "paywallChatDesc": "Ställ frågor, få rättelser och prata med Lingu i skrift.",
+    "paywallChatTitle": "Mer övning med Capi",
+    "paywallChatDesc": "Ställ frågor, få rättelser och prata med Capi i skrift.",
     "paywallLessonsTitle": "Slutför obegränsat antal lektioner",
     "paywallLessonsDesc": "Grammatik, ordförråd, läsning och skrivning – slutför så många lektioner du vill varje dag.",
-    "paywallConversationTitle": "Prata med Lingu i realtid",
+    "paywallConversationTitle": "Prata med Capi i realtid",
     "paywallConversationDesc": "Öva muntliga samtal med transkription, snabba svar och återkoppling för att bli mer flytande.",
     "paywallListeningTitle": "Träna din hörförståelse på din nivå",
-    "paywallListeningDesc": "Öva med hörövningar som Lingu förbereder utifrån dina framsteg. Se direkt hur mycket du har förstått.",
+    "paywallListeningDesc": "Öva med hörövningar som Capi förbereder utifrån dina framsteg. Se direkt hur mycket du har förstått.",
     "paywallReadingTitle": "Läs texter anpassade till dina framsteg",
     "paywallReadingDesc": "Förbättra läsförståelsen med texter på rätt nivå, frågor och omedelbar återkoppling.",
     "paywallNoCharge": "Ingen debitering i dag · Kort krävs · Avsluta när du vill",
@@ -2048,7 +2048,7 @@
     "planYearlyStandard": "Årsvis · €{price}/år →",
     "checkoutError": "Det gick inte att starta betalningen. Försök igen.",
     "pricingTitle": "Planer och priser",
-    "pricingContext": "Dessa planer gäller denna installation. Egen server kräver inget FreeLingo Cloud-abonnemang; administratören ställer in åtkomst och gränser.",
+    "pricingContext": "Dessa planer gäller denna installation. Egen server kräver inget Capi Cloud-abonnemang; administratören ställer in åtkomst och gränser.",
     "pricingDesc": "Extra provperiod när du tecknar abonnemang: {days} dagar · kort krävs · därefter gäller planens pris",
     "pricingDescTrialUsed": "Betalt månads- eller årsabonnemang från köptillfället. Avsluta när du vill.",
     "planMonthlyName": "Månadsvis",
@@ -2074,14 +2074,14 @@
       "f3": "Referensmaterial för grammatik och ordförråd",
       "f4": "Översikt och uppföljning av framsteg",
       "f5": "Gloskort och utspridd repetition",
-      "l1": "Chatt med Lingu",
+      "l1": "Chatt med Capi",
       "l2": "Röstsamtal",
       "l3": "Hörövningar",
       "l4": "Läsövningar",
       "l5": "7 dagars provperiod med full åtkomst"
     },
     "successLabel": "Prenumerationen bekräftad",
-    "successTitle": "Välkommen till FreeLingo Premium!",
+    "successTitle": "Välkommen till Capi Languages Premium!",
     "successDesc": "Din prenumeration är nu aktiv. Använd Premium inom de allmänna gränserna för ditt konto.",
     "successCheckingLabel": "Bekräftar prenumeration",
     "successCheckingTitle": "Kontrollerar din prenumeration",
@@ -2138,7 +2138,7 @@
     "viewPlans": "Se planer",
     "stayFree": "Fortsätt med gratisplanen",
     "expiredTitle": "Din provperiod med Premium är slut",
-    "expiredDescription": "Dina framsteg är sparade. Du kan fortsätta lära dig gratis med användningsgränser eller välja Premium för mer övning med Lingu, lektioner, spel, läsning och hörförståelse. Kontots allmänna gränser gäller fortfarande.",
+    "expiredDescription": "Dina framsteg är sparade. Du kan fortsätta lära dig gratis med användningsgränser eller välja Premium för mer övning med Capi, lektioner, spel, läsning och hörförståelse. Kontots allmänna gränser gäller fortfarande.",
     "resultTitle": "Bygg vidare på dina framsteg",
     "exhaustedTitle": "Fortsätt öva med Premium",
     "continuePremium": "Fortsätt med Premium",
@@ -2146,17 +2146,17 @@
     "weeklyReset": "Din gratiskvot förnyas på måndagar kl. 00:00 UTC.",
     "trialResultNote": "Din gratis provperiod pågår fortfarande. Utforska planerna inför att den tar slut.",
     "result": {
-      "situations": "Fortsätt öva muntligt på verkliga situationer med Lingu med Premium.",
-      "voice": "Bygg vidare på det här samtalet med mer talträning och återkoppling från Lingu med Premium.",
-      "lessons": "Fortsätt slutföra lektioner och använda det du lär dig i praktiken med Lingu med Premium.",
+      "situations": "Fortsätt öva muntligt på verkliga situationer med Capi med Premium.",
+      "voice": "Bygg vidare på det här samtalet med mer talträning och återkoppling från Capi med Premium.",
+      "lessons": "Fortsätt slutföra lektioner och använda det du lär dig i praktiken med Capi med Premium.",
       "listening": "Fortsätt träna din hörförståelse med fler lyssningsövningar på din nivå med Premium.",
       "reading": "Fortsätt förbättra din läsförståelse med fler läsövningar på din nivå med Premium.",
       "games": "Fortsätt öva med fler lärorika spel med Premium.",
-      "flashcards": "Använd orden du har repeterat i samtal med Lingu. Premium ger dig mer övning i chatt och röstsamtal."
+      "flashcards": "Använd orden du har repeterat i samtal med Capi. Premium ger dig mer övning i chatt och röstsamtal."
     },
     "benefitsTitle": "Det här ingår i Premium",
     "benefitsDescription": "Fortsätt öva utan gratisplanens kvoter.",
-    "benefitsVoice": "Röstsamtal med Lingu",
+    "benefitsVoice": "Röstsamtal med Capi",
     "benefitsChat": "Skriftlig chatt med rättelser och förklaringar",
     "benefitsComprehension": "Övningar i läs- och hörförståelse",
     "benefitsLessonsGames": "Slutför lektioner och öva med lärorika spel",
@@ -2184,9 +2184,9 @@
     "requiresSubscription": "Endast Premium"
   },
   "lessonPractice": {
-    "action": "Öva på den här lektionen med Lingu",
+    "action": "Öva på den här lektionen med Capi",
     "title": "Övning: <topic>{title}</topic>",
-    "description": "Öva muntligt på innehållet i den här lektionen. Lingu ställer frågor och hjälper dig att använda det du har lärt dig. Du bestämmer när du vill avsluta.",
+    "description": "Öva muntligt på innehållet i den här lektionen. Capi ställer frågor och hjälper dig att använda det du har lärt dig. Du bestämmer när du vill avsluta.",
     "start": "Börja öva",
     "cancel": "Inte nu",
     "unavailable": "Det gick inte att förbereda övningen. Kontrollera att lektionen är slutförd och försök igen.",
@@ -2204,8 +2204,8 @@
     "scope": "Belöningar hör till din nuvarande studieplan. Dagliga gränser följer UTC. XP belönar deltagande och slutförda aktiviteter, inte språkfärdighet.",
     "lessons": "Lektioner: 20 XP när du slutför en lektion. Varje lektionsövning ger 5 XP för ett rätt svar eller 1 XP för ett felaktigt svar.",
     "flashcards": "Ordkort: 2 XP per repetition.",
-    "voice": "Röst med Lingu: 20 XP efter 3 olika besvarade inlägg i samma samtal och på samma dag, en gång per samtal/dag. Högst 60 XP per dag, inklusive lektionsövning.",
-    "chat": "Chatt med Lingu: 10 XP per grupp av 5 olika besvarade inlägg i samma samtal och på samma dag. Högst 30 XP per dag.",
+    "voice": "Röst med Capi: 20 XP efter 3 olika besvarade inlägg i samma samtal och på samma dag, en gång per samtal/dag. Högst 60 XP per dag, inklusive lektionsövning.",
+    "chat": "Chatt med Capi: 10 XP per grupp av 5 olika besvarade inlägg i samma samtal och på samma dag. Högst 30 XP per dag.",
     "comprehension": "Läsning och hörförståelse: 10 XP per rätt svar vid första försöket. Repetitioner ger 5 XP en gång per övning/dag om du försökte med övningen en tidigare UTC-dag; annars 0 XP.",
     "games": "Spel: upp till 15 XP per slutfört spel. Alla spel delar en gräns på 45 XP per dag.",
     "milestones": "Milstolpar: 30 XP en gång per slutförd enhet. Att slutföra alla planerade lektioner och nivåns slutprov ger 100 XP en gång, oavsett provresultat."
@@ -2236,7 +2236,7 @@
     "cta": "Jag förstår",
     "entry1": {
       "label": "Öva på vardagliga samtal",
-      "desc": "Förbered dig för verkliga situationer med 50 scenarier om vardagsliv, resor, shopping, socialt liv och arbete. Öva muntligt med Lingu, som spelar rollen som din samtalspartner och anpassar samtalet till din nivå."
+      "desc": "Förbered dig för verkliga situationer med 50 scenarier om vardagsliv, resor, shopping, socialt liv och arbete. Öva muntligt med Capi, som spelar rollen som din samtalspartner och anpassar samtalet till din nivå."
     },
     "entry2": {
       "label": "Din plan, steg för steg",
@@ -2244,11 +2244,11 @@
     },
     "entry3": {
       "label": "Öva grammatik i din egen takt",
-      "desc": "Lägg till ämnen från grammatikresurserna i ditt personliga bibliotek och öva med fem övningar åt gången, med rättningar och förklaringar. Se dina resultat och fortsätt sedan att öva muntligt med Lingu utifrån ämnet och dina svar."
+      "desc": "Lägg till ämnen från grammatikresurserna i ditt personliga bibliotek och öva med fem övningar åt gången, med rättningar och förklaringar. Se dina resultat och fortsätt sedan att öva muntligt med Capi utifrån ämnet och dina svar."
     },
     "entry6": {
       "label": "En smidigare upplevelse",
-      "desc": "Vi har också rättat mindre fel och förbättrat några detaljer så att det blir ännu roligare att lära sig med FreeLingo varje dag."
+      "desc": "Vi har också rättat mindre fel och förbättrat några detaljer så att det blir ännu roligare att lära sig med Capi Languages varje dag."
     }
   },
   "contact": {
@@ -2271,7 +2271,7 @@
     "questionsLabel": "Frågor",
     "submit": "Skicka svar",
     "generating": "Skapar övning...",
-    "generatingDesc": "Lingu förbereder en ny övning åt dig.",
+    "generatingDesc": "Capi förbereder en ny övning åt dig.",
     "generatingLong": "Det tar längre tid än väntat...",
     "noExercises": "Inga övningar tillgängliga för din nivå.",
     "generate": "Skapa övning",
@@ -2305,7 +2305,7 @@
     "questionsLabel": "Frågor",
     "submit": "Skicka svar",
     "generating": "Skapar övning...",
-    "generatingDesc": "Lingu förbereder en ny övning åt dig.",
+    "generatingDesc": "Capi förbereder en ny övning åt dig.",
     "generatingLong": "Det tar längre tid än väntat...",
     "noExercises": "Inga övningar tillgängliga för din nivå.",
     "generate": "Skapa övning",
@@ -2385,7 +2385,7 @@
     "statusError": "Vi kunde inte kontrollera statusen för ditt omdöme. Försök igen senare.",
     "ratingRequiredError": "Välj ett betyg innan du skickar in.",
     "saveError": "Det gick inte att spara ditt omdöme. Försök igen.",
-    "eyebrow": "Recensera FreeLingo",
+    "eyebrow": "Recensera Capi Languages",
     "title": "Hur var din upplevelse?",
     "closeLabel": "Stäng omdömesrutan",
     "checking": "Kontrollerar omdömesstatus...",
@@ -2401,7 +2401,7 @@
   "landingReviews": {
     "eyebrow": "Elevernas berättelser",
     "title": "Lärandet blir verkligare när du själv berättar om det",
-    "subtitle": "Omdömen från elever som redan övar med Lingu på FreeLingo.",
+    "subtitle": "Omdömen från elever som redan övar med Capi på Capi Languages.",
     "averageLabel": "{average}/5 · {count, plural, one {# betyg} other {# betyg}}",
     "ratingCount": "{count, plural, one {# betyg} other {# betyg}}",
     "carouselLabel": "Omdömen från studenter",
@@ -2413,7 +2413,7 @@
     "readLess": "Visa mindre",
     "learningLanguage": "Lär sig {language}",
     "starsLabel": "{rating} av 5 stjärnor",
-    "ratingOnly": "Verifierat FreeLingo-betyg."
+    "ratingOnly": "Verifierat Capi Languages-betyg."
   },
   "adminReviews": {
     "title": "Omdömen",
