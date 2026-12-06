@@ -1,4 +1,4 @@
-# Gitleaks configuration of english-project (ROADMAP §7 T9.2).
+# Gitleaks configuration of capi-languages (ROADMAP §7 T9.2).
 #
 # The CI `secrets` job scans twice with this file: the event range through
 # gitleaks-action (so a pull request gets the comment) and the **whole history**
@@ -9,7 +9,7 @@
 # only documented placeholders and local-development defaults that are not
 # credentials.  Never allowlist a whole path (a test file is not a reason to stop
 # looking): a real key pasted into a test must still fail the scan.
-title = "english-project — secret scan (ROADMAP §7 T9.2)"
+title = "capi-languages — secret scan (ROADMAP §7 T9.2)"
 
 [extend]
 useDefault = true

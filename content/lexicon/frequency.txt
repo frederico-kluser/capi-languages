@@ -1,4 +1,4 @@
-# English word-frequency bands — english-project (ROADMAP T3.6, §4.5).
+# English word-frequency bands — capi-languages (ROADMAP T3.6, §4.5).
 #
 # Provenance
 #   Curated for this repository by T3.6. The ordering follows the general

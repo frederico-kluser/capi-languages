@@ -57,7 +57,7 @@ dist/
 coverage.xml
 htmlcov/
 
-# english-project extension
+# capi-languages extension
 /.work/
 /sandbox/
 /.venv/

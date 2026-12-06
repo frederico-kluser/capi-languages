@@ -1,6 +1,6 @@
 # Security Policy
 
-Security is a first-class concern for **english-project** (`frederico-kluser/english-project`). Thank you for
+Security is a first-class concern for **capi-languages** (`frederico-kluser/capi-languages`). Thank you for
 helping keep the project and its users safe.
 
 ## Supported Versions
@@ -21,7 +21,7 @@ may already be fixed.
 We use GitHub **Private Vulnerability Reporting**:
 
 1. Open the repository's **Security** tab → **Advisories** → **Report a vulnerability**
-   (<https://github.com/frederico-kluser/english-project/security/advisories/new>).
+   (<https://github.com/frederico-kluser/capi-languages/security/advisories/new>).
 2. Alternatively, email **kluser@kluser.me** with a descriptive subject, a detailed report, and your
    preferred credit name.
 
@@ -60,7 +60,7 @@ the appropriate channel.
 
 In scope:
 
-- The `english-project` codebase, its published packages, and the build/release pipelines of this
+- The `capi-languages` codebase, its published packages, and the build/release pipelines of this
   repository.
 
 Out of scope (report to the relevant vendor instead):
@@ -85,4 +85,4 @@ The project maintains the following supply-chain protections; keep them enabled:
 ## Contact
 
 - Security contact: **kluser@kluser.me**
-- Public non-security questions: use GitHub issues/discussions in `frederico-kluser/english-project`.
+- Public non-security questions: use GitHub issues/discussions in `frederico-kluser/capi-languages`.

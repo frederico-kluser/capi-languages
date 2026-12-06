@@ -14,7 +14,7 @@ def test_render_template_escapes_user_controlled_values():
         "contact.html",
         {
             "email_title": "Contact",
-            "logo": "FreeLingo",
+            "logo": "Capi Languages",
             "from_label": "From",
             "subject_label": "Subject",
             "message_label": "Message",
@@ -22,7 +22,7 @@ def test_render_template_escapes_user_controlled_values():
             "subject": '<a href="https://phishing.example">Click</a>',
             "description": "<strong>urgent</strong> & dangerous",
             "footer": "Footer",
-            "base_url": "https://freelingo.example",
+            "base_url": "https://capi.example",
         },
     )
 
@@ -107,8 +107,8 @@ def test_render_template_preserves_explicitly_trusted_html():
             "button": "Verify",
             "link_fallback": "Copy this link:",
             "footer": "Footer",
-            "url": "https://freelingo.example/verify-email?token=abc123",
-            "base_url": "https://freelingo.example",
+            "url": "https://capi.example/verify-email?token=abc123",
+            "base_url": "https://capi.example",
         },
     )
 
@@ -121,7 +121,7 @@ def test_review_template_escapes_review_fields():
         "review_submitted.html",
         {
             "email_title": "Review",
-            "logo": "FreeLingo",
+            "logo": "Capi Languages",
             "author_label": "Submitted by",
             "user_display_name": "<img src=x onerror=alert(1)>",
             "rating_label": "Rating",
@@ -131,9 +131,9 @@ def test_review_template_escapes_review_fields():
             "comment_label": "Comment",
             "comment": '<a href="https://phishing.example">Click</a>',
             "cta": "View",
-            "admin_url": "https://freelingo.example/admin/reviews",
+            "admin_url": "https://capi.example/admin/reviews",
             "footer": "Footer",
-            "base_url": "https://freelingo.example",
+            "base_url": "https://capi.example",
         },
     )
 

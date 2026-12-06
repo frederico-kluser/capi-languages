@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://english-project.dev/schemas/spoken_card.json",
+  "$id": "https://capi-languages.dev/schemas/spoken_card.json",
   "title": "SpokenCard",
   "description": "A spoken FSRS card served by the API (T3.5 creates, T4.4 reviews, T7.3 exports). Mirrors ep.spoken_cards.",
   "type": "object",

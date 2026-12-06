@@ -1,4 +1,4 @@
-# git-cliff configuration for english-project
+# git-cliff configuration for capi-languages
 # https://git-cliff.org/docs/configuration
 #
 # Generates CHANGELOG.md from Conventional Commits. Usage:
@@ -7,13 +7,13 @@
 #
 # NOTE: `{{ version }}`-style expressions below are Tera template variables for
 # git-cliff, NOT scaffold placeholders — the scaffold only substitutes
-# {{UPPER_SNAKE_CASE}} placeholders such as english-project.
+# {{UPPER_SNAKE_CASE}} placeholders such as capi-languages.
 
 [changelog]
 # Top of the file: title, conventions, and links.
 header = """
 # Changelog\n
-All notable changes to **english-project** will be documented in this file.\n
+All notable changes to **capi-languages** will be documented in this file.\n
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).\n
 """

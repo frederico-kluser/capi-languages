@@ -245,7 +245,7 @@ describe('Landing Home', () => {
       )
       expect(app.applicationCategory).toBe('EducationalApplication')
       expect(website.about['@id']).toBe(app['@id'])
-      expect(app.url).toBe('https://freelingo.app/')
+      expect(app.url).toBe('https://capi-languages.app/')
       expect(app.inLanguage).toBe('en')
       expect(app.aggregateRating).toBeUndefined()
       expect(app.review).toBeUndefined()
@@ -407,10 +407,10 @@ describe('Landing Home', () => {
     expect(screen.queryByText('pricingTitle')).toBeNull()
     expect(
       within(modes).getByRole('link', { name: 'modes.cloud.cta' })
-    ).toHaveAttribute('href', 'https://freelingo.app/login')
+    ).toHaveAttribute('href', 'https://capi-languages.app/login')
     expect(
       within(modes).getByRole('link', { name: 'modes.selfHosted.cta' })
-    ).toHaveAttribute('href', 'https://github.com/artcc/freelingo#quick-start')
+    ).toHaveAttribute('href', 'https://github.com/frederico-kluser/capi-languages#quick-start')
     expect(container.querySelector('a[href^="/register"]')).toBeNull()
   })
 

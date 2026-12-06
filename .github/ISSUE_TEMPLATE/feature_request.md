@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an idea or improvement for english-project
+about: Suggest an idea or improvement for capi-languages
 title: '[feat] '
 labels: enhancement, triage
 assignees: ''

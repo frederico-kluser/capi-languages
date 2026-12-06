@@ -84,9 +84,9 @@ export function LandingNav({
     <nav className="border-fl-border bg-fl-bg/80 sticky top-0 z-10 border-b backdrop-blur-sm">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
         <div className="flex items-center gap-3">
-          <Image src="/logo.png" alt="FreeLingo" width={28} height={28} />
+          <Image src="/logo.png" alt="Capi Languages" width={28} height={28} />
           <span className="text-fl-fg font-code text-sm font-bold tracking-widest uppercase">
-            FreeLingo
+            Capi Languages
           </span>
         </div>
 

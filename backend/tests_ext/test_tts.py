@@ -378,7 +378,7 @@ async def test_s3_store_presigns_with_the_configured_ttl(
         region_name="us-east-1",
         config=botocore_config(signature_version="s3v4", s3={"addressing_style": "path"}),
     )
-    store = S3TTSStore(bucket="english-project", client=client)
+    store = S3TTSStore(bucket="capi-languages", client=client)
     key = card_audio_key("card-1", "native", 1.0)
 
     url = await store.signed_url(key)

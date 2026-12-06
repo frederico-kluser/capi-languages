@@ -1,7 +1,7 @@
 {
   "situations": {
     "title": "Exersează situații reale",
-    "description": "Alege un scenariu și exersează vorbirea cu Lingu, care va juca rolul persoanei cu care trebuie să discuți.",
+    "description": "Alege un scenariu și exersează vorbirea cu Capi, care va juca rolul persoanei cu care trebuie să discuți.",
     "search": "Caută situații",
     "allCategories": "Toate categoriile",
     "noResults": "Nicio situație nu corespunde căutării tale.",
@@ -21,210 +21,210 @@
     "items": {
       "bakery_purchase": {
         "title": "Cumpără de la brutărie",
-        "description": "Lingu va fi vânzătorul de la brutărie. Cere pâine sau ceva pentru micul dejun, precizează cantitatea și întreabă prețul."
+        "description": "Capi va fi vânzătorul de la brutărie. Cere pâine sau ceva pentru micul dejun, precizează cantitatea și întreabă prețul."
       },
       "clothes_shopping": {
         "title": "Cumpără haine",
-        "description": "Discută cu Lingu în rol de vânzător despre mărime și culoare și întreabă dacă poți proba hainele."
+        "description": "Discută cu Capi în rol de vânzător despre mărime și culoare și întreabă dacă poți proba hainele."
       },
       "cafe_order": {
         "title": "Comandă la cafenea",
-        "description": "Lingu va fi ospătarul de la cafenea. Comandă o băutură și ceva de mâncare."
+        "description": "Capi va fi ospătarul de la cafenea. Comandă o băutură și ceva de mâncare."
       },
       "haircut_appointment": {
         "title": "Mergi la frizer",
-        "description": "Lingu va fi frizerul tău. Cere o tunsoare simplă și explică cum ai vrea să îți stea părul."
+        "description": "Capi va fi frizerul tău. Cere o tunsoare simplă și explică cum ai vrea să îți stea părul."
       },
       "supermarket_help": {
         "title": "Cere ajutor la supermarket",
-        "description": "Întreabă-l pe Lingu, în rol de angajat al supermarketului, unde poți găsi produsele pe care le cauți."
+        "description": "Întreabă-l pe Capi, în rol de angajat al supermarketului, unde poți găsi produsele pe care le cauți."
       },
       "buy_ticket": {
         "title": "Cumpără un bilet",
-        "description": "Lingu va lucra la casa de bilete. Spune destinația, întreabă despre ora plecării și preț și cumpără un bilet."
+        "description": "Capi va lucra la casa de bilete. Spune destinația, întreabă despre ora plecării și preț și cumpără un bilet."
       },
       "hotel_check_in": {
         "title": "Cazează-te la hotel",
-        "description": "Lingu va fi recepționerul. Confirmă rezervarea și cere informațiile de bază despre ședere."
+        "description": "Capi va fi recepționerul. Confirmă rezervarea și cere informațiile de bază despre ședere."
       },
       "taxi_ride": {
         "title": "Comandă un taxi",
-        "description": "Sună-l pe Lingu în rol de dispecer de taxi. Spune de unde să te preia și unde mergi și întreabă când ajunge mașina."
+        "description": "Sună-l pe Capi în rol de dispecer de taxi. Spune de unde să te preia și unde mergi și întreabă când ajunge mașina."
       },
       "collect_key": {
         "title": "Ridică cheia",
-        "description": "Ridică cheia apartamentului de vacanță de la Lingu în rol de gazdă și întreabă cum se intră în locuință."
+        "description": "Ridică cheia apartamentului de vacanță de la Capi în rol de gazdă și întreabă cum se intră în locuință."
       },
       "local_recommendations": {
         "title": "Întreabă ce poți vizita",
-        "description": "Lingu va fi un localnic. Spune ce te interesează și cere recomandări de locuri de vizitat."
+        "description": "Capi va fi un localnic. Spune ce te interesează și cere recomandări de locuri de vizitat."
       },
       "congratulate_friend": {
         "title": "Felicită un prieten",
-        "description": "Lingu va fi un prieten care își sărbătorește ziua de naștere sau are o veste bună. Felicită-l și stați puțin de vorbă."
+        "description": "Capi va fi un prieten care își sărbătorește ziua de naștere sau are o veste bună. Felicită-l și stați puțin de vorbă."
       },
       "hobbies_chat": {
         "title": "Vorbește despre hobby-uri",
-        "description": "Discută cu Lingu în rol de prieten despre ce vă place să faceți în timpul liber și descoperiți interese comune."
+        "description": "Discută cu Capi în rol de prieten despre ce vă place să faceți în timpul liber și descoperiți interese comune."
       },
       "family_chat": {
         "title": "Vorbește despre familie",
-        "description": "Lingu va fi o cunoștință. Povestește despre familia ta și întreabă despre familia lui."
+        "description": "Capi va fi o cunoștință. Povestește despre familia ta și întreabă despre familia lui."
       },
       "invite_friend": {
         "title": "Invită un prieten în oraș",
-        "description": "Invită-l pe Lingu în rol de prieten să mâncați sau să beți ceva împreună și stabiliți o oră."
+        "description": "Invită-l pe Capi în rol de prieten să mâncați sau să beți ceva împreună și stabiliți o oră."
       },
       "choose_gift": {
         "title": "Alege un cadou",
-        "description": "Alege un cadou comun cu Lingu în rol de prieten. Discutați despre gusturile persoanei care îl va primi și decideți împreună."
+        "description": "Alege un cadou comun cu Capi în rol de prieten. Discutați despre gusturile persoanei care îl va primi și decideți împreună."
       },
       "late_arrival": {
         "title": "Anunță că întârzii",
-        "description": "Spune-i lui Lingu în rol de coleg că întârzii și precizează aproximativ când vei ajunge."
+        "description": "Spune-i lui Capi în rol de coleg că întârzii și precizează aproximativ când vei ajunge."
       },
       "work_update": {
         "title": "Povestește la ce lucrezi",
-        "description": "Discută cu Lingu în rol de coleg despre o sarcină obișnuită de lucru și spune cum avansezi."
+        "description": "Discută cu Capi în rol de coleg despre o sarcină obișnuită de lucru și spune cum avansezi."
       },
       "arrange_meeting": {
         "title": "Organizează o ședință",
-        "description": "Planifică o ședință cu Lingu în rol de coleg și stabiliți o zi și o oră potrivite pentru amândoi."
+        "description": "Planifică o ședință cu Capi în rol de coleg și stabiliți o zi și o oră potrivite pentru amândoi."
       },
       "colleague_help": {
         "title": "Cere ajutor unui coleg",
-        "description": "Lingu va fi colegul tău. Explică la ce ai nevoie de ajutor și cere îndrumări."
+        "description": "Capi va fi colegul tău. Explică la ce ai nevoie de ajutor și cere îndrumări."
       },
       "break_chat": {
         "title": "Stai de vorbă în pauză",
-        "description": "Lingu va fi colegul tău. Purtați o conversație relaxată despre lucruri de zi cu zi în pauza de la muncă."
+        "description": "Capi va fi colegul tău. Purtați o conversație relaxată despre lucruri de zi cu zi în pauza de la muncă."
       },
       "recount_day": {
         "title": "Povestește cum ți-a fost ziua",
-        "description": "Povestește-i lui Lingu în rol de prieten ce ai făcut astăzi și ceva ce ți s-a întâmplat."
+        "description": "Povestește-i lui Capi în rol de prieten ce ai făcut astăzi și ceva ce ți s-a întâmplat."
       },
       "weather_chat": {
         "title": "Vorbește despre vreme",
-        "description": "Lingu va fi vecinul tău. Discutați despre vreme și despre planurile voastre."
+        "description": "Capi va fi vecinul tău. Discutați despre vreme și despre planurile voastre."
       },
       "daily_routine": {
         "title": "Vorbește despre rutina zilnică",
-        "description": "Lingu va fi o cunoștință. Descrie o zi obișnuită din viața ta și întreabă despre rutina lui."
+        "description": "Capi va fi o cunoștință. Descrie o zi obișnuită din viața ta și întreabă despre rutina lui."
       },
       "household_chores": {
         "title": "Împărțiți treburile casnice",
-        "description": "Lingu va fi colegul tău de apartament. Stabiliți cine se ocupă de fiecare treabă casnică și când."
+        "description": "Capi va fi colegul tău de apartament. Stabiliți cine se ocupă de fiecare treabă casnică și când."
       },
       "plan_dinner": {
         "title": "Planificați cina",
-        "description": "Lingu va fi colegul tău de apartament. Decideți ce veți găti și discutați despre ingredientele pe care le aveți și cele care vă lipsesc."
+        "description": "Capi va fi colegul tău de apartament. Decideți ce veți găti și discutați despre ingredientele pe care le aveți și cele care vă lipsesc."
       },
       "medical_appointment": {
         "title": "O programare la medic",
-        "description": "Sună la un cabinet medical. Lingu va fi la recepție: explică motivul vizitei și stabilește o dată."
+        "description": "Sună la un cabinet medical. Capi va fi la recepție: explică motivul vizitei și stabilește o dată."
       },
       "neighbour_problem": {
         "title": "O discuție cu un vecin",
-        "description": "Lingu va fi vecinul tău. Explică ce te deranjează acasă și găsiți împreună o soluție cu respect reciproc."
+        "description": "Capi va fi vecinul tău. Explică ce te deranjează acasă și găsiți împreună o soluție cu respect reciproc."
       },
       "flat_viewing": {
         "title": "Vizionarea unui apartament",
-        "description": "Vizitează un apartament cu Lingu în rol de agent imobiliar. Întreabă despre chirie, cheltuieli și condiții."
+        "description": "Vizitează un apartament cu Capi în rol de agent imobiliar. Întreabă despre chirie, cheltuieli și condiții."
       },
       "school_meeting": {
         "title": "O întâlnire la școală",
-        "description": "Lingu va fi profesorul copilului tău. Discutați despre organizarea școlară și stabiliți cum să îi sprijiniți învățarea."
+        "description": "Capi va fi profesorul copilului tău. Discutați despre organizarea școlară și stabiliți cum să îi sprijiniți învățarea."
       },
       "household_repair": {
         "title": "Programarea unei reparații",
-        "description": "Descrie o defecțiune din casă lui Lingu, care va fi tehnicianul. Întreabă despre cost și stabilește o vizită."
+        "description": "Descrie o defecțiune din casă lui Capi, care va fi tehnicianul. Întreabă despre cost și stabilește o vizită."
       },
       "change_reservation": {
         "title": "Modificarea unei rezervări",
-        "description": "Discută cu Lingu de la serviciul de rezervări. Explică ce vrei să modifici și confirmă noile condiții."
+        "description": "Discută cu Capi de la serviciul de rezervări. Explică ce vrei să modifici și confirmă noile condiții."
       },
       "hotel_problem": {
         "title": "O problemă la hotel",
-        "description": "Lingu va fi la recepție. Explică o problemă cu camera ta și cere o soluție potrivită."
+        "description": "Capi va fi la recepție. Explică o problemă cu camera ta și cere o soluție potrivită."
       },
       "ask_directions": {
         "title": "Cere indicații",
-        "description": "Întreabă-l pe Lingu, care va fi un localnic, cum să ajungi la destinație și verifică traseul."
+        "description": "Întreabă-l pe Capi, care va fi un localnic, cum să ajungi la destinație și verifică traseul."
       },
       "missed_connection": {
         "title": "Pierderea unei legături",
-        "description": "Ai pierdut o legătură de transport. Discută cu Lingu de la ghișeu pentru a găsi o altă cale spre destinație."
+        "description": "Ai pierdut o legătură de transport. Discută cu Capi de la ghișeu pentru a găsi o altă cale spre destinație."
       },
       "lost_luggage": {
         "title": "Bagaj pierdut",
-        "description": "Valiza ta nu a sosit. Descrie-o lui Lingu de la biroul de bagaje și întreabă cum o poți recupera."
+        "description": "Valiza ta nu a sosit. Descrie-o lui Capi de la biroul de bagaje și întreabă cum o poți recupera."
       },
       "return_purchase": {
         "title": "Returnarea unui produs",
-        "description": "Explică-i lui Lingu, în rol de vânzător, de ce vrei să returnezi un produs și întreabă despre rambursare."
+        "description": "Explică-i lui Capi, în rol de vânzător, de ce vrei să returnezi un produs și întreabă despre rambursare."
       },
       "restaurant_order": {
         "title": "Comandă la restaurant",
-        "description": "Lingu va fi ospătarul tău. Întreabă despre preparate, explică preferințele tale și plasează comanda."
+        "description": "Capi va fi ospătarul tău. Întreabă despre preparate, explică preferințele tale și plasează comanda."
       },
       "phone_contract": {
         "title": "Alege un abonament mobil",
-        "description": "Discută cu Lingu în rol de consultant de telefonie. Compară abonamentele și clarifică prețurile și condițiile înainte de a decide."
+        "description": "Discută cu Capi în rol de consultant de telefonie. Compară abonamentele și clarifică prețurile și condițiile înainte de a decide."
       },
       "bank_appointment": {
         "title": "O întâlnire la bancă",
-        "description": "Lingu va fi un angajat al băncii. Explică ce ai de rezolvat și întreabă despre documentele necesare și pașii următori."
+        "description": "Capi va fi un angajat al băncii. Explică ce ai de rezolvat și întreabă despre documentele necesare și pașii următori."
       },
       "delivery_problem": {
         "title": "O problemă cu livrarea",
-        "description": "Contactează-l pe Lingu de la relații cu clienții. Explică problema cu coletul tău și stabiliți o soluție."
+        "description": "Contactează-l pe Capi de la relații cu clienții. Explică problema cu coletul tău și stabiliți o soluție."
       },
       "meet_someone": {
         "title": "Cunoaște pe cineva",
-        "description": "Lingu va fi o persoană pe care tocmai ai cunoscut-o la o întâlnire. Prezintă-te și descoperiți interese comune."
+        "description": "Capi va fi o persoană pe care tocmai ai cunoscut-o la o întâlnire. Prezintă-te și descoperiți interese comune."
       },
       "make_plans": {
         "title": "Faceți planuri",
-        "description": "Organizează o ieșire cu Lingu în rol de prieten. Propune activități și stabiliți unde și când vă întâlniți."
+        "description": "Organizează o ieșire cu Capi în rol de prieten. Propune activități și stabiliți unde și când vă întâlniți."
       },
       "decline_invitation": {
         "title": "Refuză o invitație",
-        "description": "Lingu va fi un prieten care te invită în oraș. Refuză politicos și propune să vă vedeți cu altă ocazie."
+        "description": "Capi va fi un prieten care te invită în oraș. Refuză politicos și propune să vă vedeți cu altă ocazie."
       },
       "resolve_misunderstanding": {
         "title": "Clarifică o neînțelegere",
-        "description": "Clarifică un mesaj înțeles greșit cu Lingu în rol de prieten și reveniți la o discuție prietenoasă."
+        "description": "Clarifică un mesaj înțeles greșit cu Capi în rol de prieten și reveniți la o discuție prietenoasă."
       },
       "host_visitors": {
         "title": "Primește musafiri",
-        "description": "Lingu va fi un musafir la tine acasă. Urează-i bun venit, oferă-i ceva de băut și explică planurile."
+        "description": "Capi va fi un musafir la tine acasă. Urează-i bun venit, oferă-i ceva de băut și explică planurile."
       },
       "introduce_yourself": {
         "title": "Prezintă-te echipei",
-        "description": "Lingu va fi un coleg nou. Prezintă-te, explică rolul tău și pune întrebări despre echipă."
+        "description": "Capi va fi un coleg nou. Prezintă-te, explică rolul tău și pune întrebări despre echipă."
       },
       "explain_task": {
         "title": "Explică o sarcină",
-        "description": "Explică o sarcină lui Lingu în rol de coleg. Descrie pașii și verifică dacă explicația este clară."
+        "description": "Explică o sarcină lui Capi în rol de coleg. Descrie pașii și verifică dacă explicația este clară."
       },
       "clarify_instructions": {
         "title": "Clarifică instrucțiunile",
-        "description": "Lingu va fi managerul tău. Pune întrebări despre instrucțiuni neclare și confirmă ce trebuie să faci."
+        "description": "Capi va fi managerul tău. Pune întrebări despre instrucțiuni neclare și confirmă ce trebuie să faci."
       },
       "negotiate_deadline": {
         "title": "Negociază un termen",
-        "description": "Discută cu Lingu în rol de manager de proiect. Explică o dificultate și stabiliți un termen realist."
+        "description": "Discută cu Capi în rol de manager de proiect. Explică o dificultate și stabiliți un termen realist."
       },
       "share_proposal": {
         "title": "Prezintă o propunere",
-        "description": "Prezintă o idee de îmbunătățire lui Lingu în rol de coleg. Explică avantajele și răspunde la întrebări."
+        "description": "Prezintă o idee de îmbunătățire lui Capi în rol de coleg. Explică avantajele și răspunde la întrebări."
       }
     }
   },
   "grammarPractice": {
     "retryCreation": "Reîncearcă solicitarea inițială",
     "voiceAction": "Exersează vocal această temă de gramatică",
-    "voiceDescription": "Începe o conversație vocală cu Lingu despre această temă și exercițiile finalizate. Este necesar accesul la microfon și se aplică limitele de utilizare vocală.",
+    "voiceDescription": "Începe o conversație vocală cu Capi despre această temă și exercițiile finalizate. Este necesar accesul la microfon și se aplică limitele de utilizare vocală.",
     "title": "Practică de gramatică",
     "description": "Salvează teme din Resurse și exersează în seturi de cinci: trei întrebări cu variante și două completări de spații. Progresul este salvat; nu se acordă XP.",
     "add": "Exersează",
@@ -276,19 +276,19 @@
     "modes": {
       "intro": "Disponibil în cloud, fără instalare, sau găzduit pe propriul server.",
       "compare": "Compară opțiunile",
-      "accounts": "Fiecare instalare are propriile conturi și progres. Butonul principal deschide această instalare; linkul FreeLingo Cloud deschide serviciul oficial.",
-      "title": "Două moduri de a folosi FreeLingo",
+      "accounts": "Fiecare instalare are propriile conturi și progres. Butonul principal deschide această instalare; linkul Capi Cloud deschide serviciul oficial.",
+      "title": "Două moduri de a folosi Capi Languages",
       "cloud": {
         "title": "Cloud · Noi îl administrăm",
-        "description": "Învață în browser cu serviciul administrat de FreeLingo.",
+        "description": "Învață în browser cu serviciul administrat de Capi Languages.",
         "setup": "Găzduire, întreținere și actualizări incluse.",
         "access": "IA și voce incluse în limitele planului tău.",
         "cost": "Începe cu un plan gratuit și treci la Premium pentru mai multă practică.",
-        "cta": "Accesează FreeLingo Cloud"
+        "cta": "Accesează Capi Cloud"
       },
       "selfHosted": {
         "title": "Găzduire proprie · Tu îl administrezi",
-        "description": "Instalează FreeLingo pe infrastructura ta și alege furnizorii de IA și voce.",
+        "description": "Instalează Capi Languages pe infrastructura ta și alege furnizorii de IA și voce.",
         "setup": "Controlează instalarea, configurarea și stocarea datelor.",
         "access": "Software liber și gratuit sub licența AGPL-3.0.",
         "cost": "Tu acoperi infrastructura, întreținerea și eventualele costuri ale furnizorilor.",
@@ -298,19 +298,19 @@
     "faq": {
       "modes": {
         "question": "Care este diferența dintre cloud și găzduirea proprie?",
-        "answer": "FreeLingo Cloud este serviciul administrat de pe freelingo.app: creează un cont și învață fără să administrezi un server. Cu găzduirea proprie, instalezi și întreții FreeLingo pe infrastructura ta și configurezi serviciile de IA și voce. Funcționalitățile disponibile depind de configurație."
+        "answer": "Capi Cloud este serviciul administrat de pe capi-languages.app: creează un cont și învață fără să administrezi un server. Cu găzduirea proprie, instalezi și întreții Capi Languages pe infrastructura ta și configurezi serviciile de IA și voce. Funcționalitățile disponibile depind de configurație."
       },
       "free": {
         "question": "Pot începe gratuit? Am nevoie de card?",
         "answer": "Înregistrarea nu necesită card. Dacă instalarea oferă acces Premium inițial, acesta începe la înregistrare; apoi continui gratuit cu limite dacă nu te abonezi. Abonamentul plătit începe la contractare, cu excepția zilelor suplimentare de probă oferite explicit de plan. Această probă este separată de perioada inițială și necesită o metodă de plată."
       },
       "hosting": {
-        "question": "De ce am nevoie pentru a găzdui FreeLingo?",
+        "question": "De ce am nevoie pentru a găzdui Capi Languages?",
         "answer": "Ai nevoie de un server, Docker Compose și servicii de IA și voce configurate. Te ocupi de instalare, actualizări și copii de siguranță. Software-ul AGPL-3.0 este gratuit; infrastructura și furnizorii externi pot implica costuri. Cerințele hardware și limbile pentru voce depind de furnizorii aleși."
       },
       "data": {
         "question": "Unde sunt stocate și procesate datele mele?",
-        "answer": "În Cloud, echipa FreeLingo gestionează stocarea și trimite conținutul IA și voce furnizorilor serviciului pentru procesare. Cu găzduirea proprie, controlezi stocarea și furnizorii: serviciile externe de IA sau voce primesc conținutul relevant. Găzduirea proprie nu înseamnă automat că toată procesarea este locală."
+        "answer": "În Cloud, echipa Capi Languages gestionează stocarea și trimite conținutul IA și voce furnizorilor serviciului pentru procesare. Cu găzduirea proprie, controlezi stocarea și furnizorii: serviciile externe de IA sau voce primesc conținutul relevant. Găzduirea proprie nu înseamnă automat că toată procesarea este locală."
       },
       "languages": {
         "question": "Ce limbi pot învăța?",
@@ -318,33 +318,33 @@
       },
       "start": {
         "question": "Cum încep să învăț?",
-        "answer": "Alege limba de studiu, evaluează-ți nivelul și creează planul personalizat. Parcurge lecțiile, consolidează ce înveți prin exerciții și jocuri și exersează vorbirea cu Lingu, inclusiv pornind de la lecțiile finalizate."
+        "answer": "Alege limba de studiu, evaluează-ți nivelul și creează planul personalizat. Parcurge lecțiile, consolidează ce înveți prin exerciții și jocuri și exersează vorbirea cu Capi, inclusiv pornind de la lecțiile finalizate."
       }
     },
     "microDemo": {
-      "title": "Iată cum te ajută Lingu",
+      "title": "Iată cum te ajută Capi",
       "exampleLabel": "Exemplu scris de exercițiu în engleză",
-      "questionLabel": "Lingu · Întrebare",
+      "questionLabel": "Capi · Întrebare",
       "answerLabel": "Tu · Răspuns",
-      "correctionLabel": "Lingu · Corectare",
+      "correctionLabel": "Capi · Corectare",
       "explanation": "Pentru a vorbi despre ieri, folosește „went”, forma de trecut a verbului „go”."
     },
-    "hero": "Învață cu un plan. Pune în practică alături de Lingu.",
+    "hero": "Învață cu un plan. Pune în practică alături de Capi.",
     "heroSub": "Un parcurs pentru învățarea limbilor: lecții la nivelul tău, exerciții și jocuri pentru consolidare și conversații vocale cu partenerul tău de învățare bazat pe IA.",
     "startFree": "Începe să înveți gratuit",
     "freeNote": "Fără card. Accesul gratuit are limite de utilizare; îl poți extinde cu Premium.",
-    "seoTitle": "FreeLingo: învață limbi străine cu un plan și Lingu",
-    "seoDescription": "Învață limbi străine de la A1 la C2 cu un plan personalizat, exerciții și jocuri. Aplică ce înveți în conversații cu Lingu, tutorele tău IA.",
+    "seoTitle": "Capi Languages: învață limbi străine cu un plan și Capi",
+    "seoDescription": "Învață limbi străine de la A1 la C2 cu un plan personalizat, exerciții și jocuri. Aplică ce înveți în conversații cu Capi, tutorele tău IA.",
     "journey": {
-      "title": "Cum funcționează FreeLingo",
+      "title": "Cum funcționează Capi Languages",
       "learnTitle": "Învață în ritmul tău",
       "learnDesc": "Descoperă-ți nivelul printr-o evaluare și începe un plan adaptat ție. Avansează lecție cu lecție, cu un curriculum structurat de la A1 la C2.",
       "practiceTitle": "Exersează și consolidează",
       "practiceDesc": "Consolidează ce ai învățat cu exerciții de citire, ascultare și vocabular. Continuă să exersezi cu jocuri precum acestea:",
-      "speakTitle": "Vorbește cu Lingu",
-      "speakDesc": "Transformă ce înveți în cuvinte. Exersează prin voce cu Lingu, partenerul tău IA, și adu conținutul lecțiilor în conversație.",
+      "speakTitle": "Vorbește cu Capi",
+      "speakDesc": "Transformă ce înveți în cuvinte. Exersează prin voce cu Capi, partenerul tău IA, și adu conținutul lecțiilor în conversație.",
       "contextTitle": "Lecția ta este punctul de plecare al conversației.",
-      "contextDesc": "Începe practica vocală dintr-o lecție finalizată. Lingu poate folosi conținutul și răspunsurile tale pentru a ghida conversația, a lămuri întrebări și a te ajuta să corectezi greșelile.",
+      "contextDesc": "Începe practica vocală dintr-o lecție finalizată. Capi poate folosi conținutul și răspunsurile tale pentru a ghida conversația, a lămuri întrebări și a te ajuta să corectezi greșelile.",
       "support": "Între lecții, repetă vocabularul la intervale de timp și urmărește-ți progresul cu XP și serii."
     },
     "signIn": "Conectare",
@@ -402,7 +402,7 @@
     "start": "Începe",
     "retry": "Încearcă din nou",
     "or": "sau",
-    "appName": "FreeLingo",
+    "appName": "Capi Languages",
     "days": "zile",
     "logout": "Deconectare",
     "logoutConfirmTitle": "Deconectare",
@@ -428,7 +428,7 @@
     "wordSaveError": "A apărut o problemă",
     "selectWordHint": "Selectează un cuvânt pentru a-l salva în vocabularul tău",
     "noActivePlan": "Nu a fost găsit niciun plan de studiu activ",
-    "memorySavedToast": "Lingu a salvat o amintire nouă. O poți verifica în Setări.",
+    "memorySavedToast": "Capi a salvat o amintire nouă. O poți verifica în Setări.",
     "removeLanguageConfirmTitle": "Elimină limba",
     "removeLanguageConfirmMessage": "Toate datele specifice acestei limbi (plan de studiu, progres, flashcarduri și conversații) vor fi șterse permanent. Amintirile contului vor fi păstrate. Această acțiune nu poate fi anulată.",
     "removeLanguageConfirmLabel": "Elimină",
@@ -447,7 +447,7 @@
   },
   "detective": {
     "title": "Detectivul greșelilor",
-    "rules": "Cinci provocări scurte, fără cronometru. Găsește fragmentul greșit și alege corectarea. O încercare pe pas; Lingu explică răspunsul.",
+    "rules": "Cinci provocări scurte, fără cronometru. Găsește fragmentul greșit și alege corectarea. O încercare pe pas; Capi explică răspunsul.",
     "review": "Recapitulează ce ai învățat",
     "prepare": "Pregătește următoarea lecție",
     "free": "Practică liberă",
@@ -464,13 +464,13 @@
     "completed": "Joc finalizat",
     "failed": "Generare eșuată",
     "abandoned": "Joc abandonat",
-    "generatingDescription": "Lingu pregătește și verifică cinci provocări. Poți părăsi pagina și reveni mai târziu.",
+    "generatingDescription": "Capi pregătește și verifică cinci provocări. Poți părăsi pagina și reveni mai târziu.",
     "failedDescription": "Nu am putut pregăti jocul. Acesta nu se ia în calcul pentru limita ta de jocuri. Revino la meniu pentru a încerca din nou.",
     "contextChanged": "Contextul de învățare s-a schimbat sau modul nu este disponibil. Reîmprospătează înainte de a începe.",
     "challenge": "Provocarea {current} din {total}",
     "detect": "Selectează fragmentul care conține greșeala.",
     "chooseCorrection": "Fragmentul greșit este subliniat. Alege corectarea.",
-    "explanation": "Explicația lui Lingu",
+    "explanation": "Explicația lui Capi",
     "correct": "Corect",
     "incorrect": "Incorect",
     "detectionResult": "Detectare",
@@ -485,7 +485,7 @@
   },
   "sentenceOrder": {
     "title": "Ordonează propoziția",
-    "rules": "Ordonează fragmentele conform indiciului în cinci provocări, fără cronometru. Un singur răspuns per provocare; Lingu explică soluția și poți asculta propoziția corectă.",
+    "rules": "Ordonează fragmentele conform indiciului în cinci provocări, fără cronometru. Un singur răspuns per provocare; Capi explică soluția și poți asculta propoziția corectă.",
     "instructions": "Atinge fragmentele în ordine. Atinge un fragment plasat pentru a-l retrage, apoi verifică propoziția completă.",
     "yourSentence": "Propoziția ta",
     "emptySentence": "Alege un fragment pentru a începe.",
@@ -536,7 +536,7 @@
     "myPlan": "Planul meu",
     "progress": "Progres",
     "flashcards": "Carduri flash",
-    "tutor": "Chat cu Lingu",
+    "tutor": "Chat cu Capi",
     "assessment": "Evaluarea nivelului",
     "resources": "Resurse",
     "grammar": "Gramatică",
@@ -663,9 +663,9 @@
     "newPasswordPlaceholder": "Lasă gol pentru a păstra",
     "confirmPassword": "Confirmă parola",
     "confirmPasswordPlaceholder": "Repetă noua parolă",
-    "bio": "Povestește-i lui Lingu despre tine",
+    "bio": "Povestește-i lui Capi despre tine",
     "bioPlaceholder": "ex: Sunt programator/oare și călătoresc frecvent în interes de serviciu...",
-    "bioHint": "Lingu va folosi aceste informații pentru a adapta conversațiile la tine.",
+    "bioHint": "Capi va folosi aceste informații pentru a adapta conversațiile la tine.",
     "saveChanges": "Salvează modificările",
     "saving": "Se salvează...",
     "saved": "Profil actualizat.",
@@ -707,10 +707,10 @@
     "deleteAccountMessage": "Acest lucru va șterge permanent contul tău și toate datele asociate. Această acțiune nu poate fi anulată.",
     "deleteAccountConfirm": "Șterge contul",
     "sectionUsageLimits": "Limite de utilizare",
-    "sectionVoice": "Vocea lui Lingu",
+    "sectionVoice": "Vocea lui Capi",
     "voiceFemale": "Voce feminină",
     "voiceMale": "Voce masculină",
-    "voiceHint": "Alege cum vrei să sune vocea lui Lingu.",
+    "voiceHint": "Alege cum vrei să sune vocea lui Capi.",
     "voiceCharacter": "Caldă și prietenoasă",
     "voicePlay": "Ascultă",
     "voiceStop": "Opreşte",
@@ -722,14 +722,14 @@
     "quotaLoading": "Se încarcă...",
     "quotaHint": "Utilizarea se resetează săptămânal (sesiuni și minute) și lunar (token-uri).",
     "sectionMemory": "Memorie",
-    "memoryEmpty": "Nu există amintiri salvate încă. Lingu va salva aici detalii utile din conversațiile voastre.",
+    "memoryEmpty": "Nu există amintiri salvate încă. Capi va salva aici detalii utile din conversațiile voastre.",
     "memoryClearAll": "Șterge toate amintirile",
     "memoryClearAllTitle": "Șterge toate amintirile",
     "memoryClearAllMessage": "Aceasta va șterge permanent toate amintirile salvate. Această acțiune nu poate fi anulată.",
     "memoryClearAllConfirm": "Șterge tot",
     "memoryManage": "Gestionează amintirile",
     "memoryBreadcrumb": "Setări memorie",
-    "memoryDescription": "Amintirile sunt partajate între toate limbile studiate. Lingu poate salva detalii utile în conversații, iar aici le poți adăuga sau elimina.",
+    "memoryDescription": "Amintirile sunt partajate între toate limbile studiate. Capi poate salva detalii utile în conversații, iar aici le poți adăuga sau elimina.",
     "memoryInputLabel": "Adaugă o amintire",
     "memoryInputPlaceholder": "De exemplu: Prefer explicațiile concise.",
     "memoryInputHint": "Maximum {max} caractere",
@@ -755,12 +755,12 @@
     "cardSessionSecurity": "Sesiune și securitate",
     "cardTheme": "Temă",
     "cardConversationTiming": "Durata conversației",
-    "cardTutorVoice": "Vocea lui Lingu",
+    "cardTutorVoice": "Vocea lui Capi",
     "cardCurrentUsage": "Utilizare curentă",
     "cardProductReview": "Recenzie produs",
     "cardLegalDocuments": "Documente legale",
     "sectionReview": "Recenzie",
-    "reviewDescription": "Împărtășește experiența ta cu FreeLingo. Dacă editezi o recenzie deja aprobată, aceasta va reveni la verificare înainte de a apărea public.",
+    "reviewDescription": "Împărtășește experiența ta cu Capi Languages. Dacă editezi o recenzie deja aprobată, aceasta va reveni la verificare înainte de a apărea public.",
     "reviewPending": "În așteptarea aprobării",
     "reviewUpdate": "Actualizează",
     "reviewSaved": "Recenzie salvată.",
@@ -774,28 +774,28 @@
   "legal": {
     "terms": {
       "pageTitle": "Termeni și condiții",
-      "seoDescription": "Consultă termenii FreeLingo privind conturile, utilizarea acceptabilă, accesul gratuit și abonamentele la platforma de învățare a limbilor.",
+      "seoDescription": "Consultă termenii Capi Languages privind conturile, utilizarea acceptabilă, accesul gratuit și abonamentele la platforma de învățare a limbilor.",
       "updated": "Ultima actualizare: august 2026",
-      "s1Title": "1. Despre FreeLingo",
-      "s1Body": "FreeLingo este o platformă de învățare a limbilor bazată pe AI, disponibilă în două moduri: (1) auto-găzduită, pe care o poți rula pe propria infrastructură fără costuri, și (2) ca serviciu găzduit gestionat de echipa FreeLingo, cu un plan gratuit și abonamente plătite.",
+      "s1Title": "1. Despre Capi Languages",
+      "s1Body": "Capi Languages este o platformă de învățare a limbilor bazată pe AI, disponibilă în două moduri: (1) auto-găzduită, pe care o poți rula pe propria infrastructură fără costuri, și (2) ca serviciu găzduit gestionat de echipa Capi Languages, cu un plan gratuit și abonamente plătite.",
       "s2Title": "2. Utilizare permisă",
-      "s2Intro": "Poți folosi FreeLingo exclusiv în scopuri personale de învățare a limbilor. Ești de acord să nu:",
+      "s2Intro": "Poți folosi Capi Languages exclusiv în scopuri personale de învățare a limbilor. Ești de acord să nu:",
       "s2i1": "Încerci să obții acces neautorizat la orice parte a sistemului.",
       "s2i2": "Încarci conținut malițios sau să perturbezi serviciul.",
       "s2i3": "Partajezi datele de autentificare cu terți.",
       "s2i4": "Folosești scripturi automate sau boți pentru a abuza de funcțiile tutorului AI.",
       "s3Title": "3. Conturi de utilizator",
-      "s3Body": "Trebuie să ai cel puțin 16 ani pentru a crea un cont și a folosi FreeLingo. Prin înregistrare, confirmi că îndeplinești această cerință de vârstă.",
+      "s3Body": "Trebuie să ai cel puțin 16 ani pentru a crea un cont și a folosi Capi Languages. Prin înregistrare, confirmi că îndeplinești această cerință de vârstă.",
       "s4Title": "4. Conținut și interacțiuni AI",
-      "s4Body": "Conversațiile cu tutorele AI sunt stocate în baza de date pentru continuitatea învățării. AI poate oferi răspunsuri incorecte — folosește întotdeauna propriul tău raționament. Conținutul generat de tutorele AI (exerciții, corecturi, explicații și alte materiale) îți aparține pentru uz personal. FreeLingo nu revendică drepturi de proprietate asupra conversațiilor tale sau asupra conținutului generat din acestea.",
+      "s4Body": "Conversațiile cu tutorele AI sunt stocate în baza de date pentru continuitatea învățării. AI poate oferi răspunsuri incorecte — folosește întotdeauna propriul tău raționament. Conținutul generat de tutorele AI (exerciții, corecturi, explicații și alte materiale) îți aparține pentru uz personal. Capi Languages nu revendică drepturi de proprietate asupra conversațiilor tale sau asupra conținutului generat din acestea.",
       "s5Title": "5. Moduri de serviciu",
-      "s5Body": "Implementările auto-găzduite sunt gratuite. Serviciul găzduit de echipa FreeLingo oferă un plan gratuit cu limite de utilizare și abonamente plătite pentru acces Premium, disponibile lunar sau anual. Planul gratuit are cote zilnice limitate pentru lecții și chat AI, plus cote săptămânale pentru exerciții de ascultare, citire și conversații vocale. Atunci când este oferită, perioada inițială de probă asigură acces Premium fără metodă de plată, pentru durata indicată în contul tău. Abonamentele plătite și perioada de probă elimină cotele planului gratuit, dar limitele generale ale contului, inclusiv cele pentru utilizarea AI și conversațiile vocale, rămân valabile. În serviciul găzduit, datele tale sunt stocate pe servere operate de echipa FreeLingo. Limitele actuale de utilizare pentru contul tău sunt disponibile în tabloul de bord.",
+      "s5Body": "Implementările auto-găzduite sunt gratuite. Serviciul găzduit de echipa Capi Languages oferă un plan gratuit cu limite de utilizare și abonamente plătite pentru acces Premium, disponibile lunar sau anual. Planul gratuit are cote zilnice limitate pentru lecții și chat AI, plus cote săptămânale pentru exerciții de ascultare, citire și conversații vocale. Atunci când este oferită, perioada inițială de probă asigură acces Premium fără metodă de plată, pentru durata indicată în contul tău. Abonamentele plătite și perioada de probă elimină cotele planului gratuit, dar limitele generale ale contului, inclusiv cele pentru utilizarea AI și conversațiile vocale, rămân valabile. În serviciul găzduit, datele tale sunt stocate pe servere operate de echipa Capi Languages. Limitele actuale de utilizare pentru contul tău sunt disponibile în tabloul de bord.",
       "s6Title": "6. Abonament și facturare",
       "s6Body": "Planul gratuit oferă acces limitat la funcțiile AI și, atunci când este oferită, o perioadă inițială de probă Premium pentru utilizatorii noi fără metodă de plată, pentru durata indicată în contul tău. Premium elimină cotele planului gratuit; limitele generale ale contului rămân valabile, inclusiv în perioada de probă. Abonamentele plătite sunt lunare sau anuale și se reînnoiesc automat dacă nu sunt anulate în prealabil. Le poți anula din Setări, cu efect la sfârșitul perioadei curente. Operatorul poate anula reînnoirile sau abonamentele dacă serviciul este modificat sau închis. Dacă serviciul se încheie înaintea unei perioade plătite, se aplică rambursarea impusă de legislația consumatorilor.",
       "s7Title": "7. Disponibilitate",
-      "s7Body": "Serviciul găzduit este oferit fără garanții de continuitate sau disponibilitate. Operatorul îl poate modifica, suspenda sau închide oricând din motive tehnice, financiare sau de altă natură. Când este rezonabil posibil, închiderile planificate vor fi anunțate în aplicație sau prin e-mail. După data anunțată, conturile și datele operaționale pot fi șterse fără recuperare. FreeLingo nu oferă servicii de backup sau un instrument automat de export.",
+      "s7Body": "Serviciul găzduit este oferit fără garanții de continuitate sau disponibilitate. Operatorul îl poate modifica, suspenda sau închide oricând din motive tehnice, financiare sau de altă natură. Când este rezonabil posibil, închiderile planificate vor fi anunțate în aplicație sau prin e-mail. După data anunțată, conturile și datele operaționale pot fi șterse fără recuperare. Capi Languages nu oferă servicii de backup sau un instrument automat de export.",
       "s8Title": "8. Limitarea răspunderii",
-      "s8Body": "FreeLingo și contribuitorii săi nu sunt răspunzători pentru daune directe, indirecte, incidentale sau consequente rezultate din utilizarea sau incapacitatea de a utiliza acest serviciu. Sunteți de acord să despăgubiți și să exonerați de răspundere FreeLingo și colaboratorii săi față de orice reclamații, daune sau cheltuieli ale terților care decurg din utilizarea de către dvs. a serviciului cu încălcarea acestor termeni.",
+      "s8Body": "Capi Languages și contribuitorii săi nu sunt răspunzători pentru daune directe, indirecte, incidentale sau consequente rezultate din utilizarea sau incapacitatea de a utiliza acest serviciu. Sunteți de acord să despăgubiți și să exonerați de răspundere Capi Languages și colaboratorii săi față de orice reclamații, daune sau cheltuieli ale terților care decurg din utilizarea de către dvs. a serviciului cu încălcarea acestor termeni.",
       "s9Title": "9. Legea aplicabilă",
       "s9Body": "Acești termeni sunt guvernați de legea Spaniei. Orice litigiu este supus jurisdicției exclusive a instanțelor din Spania.",
       "s10Title": "10. Modificări ale acestor termeni",
@@ -805,16 +805,16 @@
       "linkPrivacy": "Politică de confidențialitate",
       "linkBack": "Înapoi la înregistrare",
       "linkBackSettings": "Înapoi la setări",
-      "linkContact": "Pentru întrebări, folosește formularul freelingo.app cât timp este disponibil sau canalul de contact publicat în depozitul GitHub FreeLingo."
+      "linkContact": "Pentru întrebări, folosește formularul capi-languages.app cât timp este disponibil sau canalul de contact publicat în depozitul GitHub Capi Languages."
     },
     "privacy": {
       "pageTitle": "Politică de confidențialitate",
-      "seoDescription": "Află cum gestionează FreeLingo datele personale, stocarea în browser și statisticile anonime și cum îți poți exercita drepturile de confidențialitate.",
+      "seoDescription": "Află cum gestionează Capi Languages datele personale, stocarea în browser și statisticile anonime și cum îți poți exercita drepturile de confidențialitate.",
       "updated": "Ultima actualizare: 10 octombrie 2026",
       "s1Title": "1. Prezentare generală",
-      "s1Body": "FreeLingo este disponibil ca aplicație auto-găzduită și ca serviciu găzduit. Pentru implementările auto-găzduite, toate datele sunt stocate exclusiv pe serverul operatorului.",
+      "s1Body": "Capi Languages este disponibil ca aplicație auto-găzduită și ca serviciu găzduit. Pentru implementările auto-găzduite, toate datele sunt stocate exclusiv pe serverul operatorului.",
       "s2Title": "2. Date pe care le colectăm",
-      "s2Intro": "FreeLingo nu este destinat copiilor sub 16 ani. Când creezi un cont și folosești FreeLingo, sunt stocate următoarele date:",
+      "s2Intro": "Capi Languages nu este destinat copiilor sub 16 ani. Când creezi un cont și folosești Capi Languages, sunt stocate următoarele date:",
       "s2i1": "Nume de utilizator, nume afișat și adresă de e-mail.",
       "s2i2": "Parolă hash (bcrypt — parola ta în text simplu nu este niciodată stocată).",
       "s2i3": "Preferințe de limbă și setări de învățare.",
@@ -826,7 +826,7 @@
       "s2i9": "Amintiri și preferințe globale ale contului, pe care tutorele AI le învață în conversații sau pe care le adaugi manual pentru a personaliza interacțiunile în toate limbile studiate.",
       "s2i10": "Sugestii, rapoarte de erori, comentarii și voturi pe care le trimiți prin panoul de sugestii. Doar numele tău de utilizator este afișat public; toți utilizatorii pot vedea sugestiile și rapoartele publicate.",
       "s3Title": "3. Cum folosim datele tale",
-      "s3Intro": "Datele tale sunt folosite exclusiv pentru a furniza experiența de învățare FreeLingo:",
+      "s3Intro": "Datele tale sunt folosite exclusiv pentru a furniza experiența de învățare Capi Languages:",
       "s3i1": "Autentificare și gestionarea sesiunilor.",
       "s3i2": "Personalizarea planului de studiu și interacțiunilor cu tutorele.",
       "s3i3": "Urmărirea progresului în învățare în timp.",
@@ -837,13 +837,13 @@
       "s4Title": "4. Servicii AI externe",
       "s4Body": "În serviciul găzduit, chat-ul AI, sinteza vocală (TTS) şi transcrierea vocii (STT) sunt furnizate prin API-ul OpenAI. Conţinutul conversaţiilor şi audio-ul sunt trimise către OpenAI pentru procesare, conform Politicii de confidenţialitate a OpenAI (openai.com/privacy). Procesarea plăţilor este gestionată de Stripe, Inc. (SUA); Stripe procesează datele de plată direct şi nu stocăm datele cardului tău pe serverele noastre — datele tale de tranzacţie sunt supuse Politicii de confidenţialitate a Stripe (stripe.com/privacy).",
       "s5Title": "5. Cookie-uri, stocare locală și analiză statistică",
-      "s5Body": "FreeLingo folosește cookie-uri tehnice și de preferințe: refresh_token (httpOnly, implicit 30 de zile) pentru menținerea sesiunii, iar NEXT_LOCALE și LOCALE_DETECTED (până la un an) pentru memorarea și gestionarea limbii interfeței. Stocarea locală a browserului păstrează și preferințele de interfață și voce, precum și starea notificărilor și ghidurilor; stocarea de sesiune asigură continuitatea temporară a funcțiilor. Valorile locale rămân până când sunt șterse de aplicație sau de tine; cele de sesiune sunt eliminate după utilizare sau la închiderea filei. În serviciul găzduit folosim Umami, un instrument de analiză cu sursă deschisă, auto-găzduit pe aceeași infrastructură ca FreeLingo, pentru a obține statistici anonime și agregate despre utilizarea și funcționarea serviciului și pentru a îmbunătăți experiența de învățare. Această analiză folosește date tehnice de utilizare, nu utilizează cookie-uri, nu este legată de conturi și nu servește la crearea de profiluri individuale sau în scopuri publicitare. Datele analitice nu sunt vândute, cedate sau partajate cu terți. Statisticile Umami nu sunt șterse automat și sunt păstrate până la eliminarea manuală. În instalările auto-găzduite, configurarea analizei revine operatorului instanței. Notificarea despre cookie-uri este informativă; închiderea ei salvează doar faptul că a fost închisă.",
+      "s5Body": "Capi Languages folosește cookie-uri tehnice și de preferințe: refresh_token (httpOnly, implicit 30 de zile) pentru menținerea sesiunii, iar NEXT_LOCALE și LOCALE_DETECTED (până la un an) pentru memorarea și gestionarea limbii interfeței. Stocarea locală a browserului păstrează și preferințele de interfață și voce, precum și starea notificărilor și ghidurilor; stocarea de sesiune asigură continuitatea temporară a funcțiilor. Valorile locale rămân până când sunt șterse de aplicație sau de tine; cele de sesiune sunt eliminate după utilizare sau la închiderea filei. În serviciul găzduit folosim Umami, un instrument de analiză cu sursă deschisă, auto-găzduit pe aceeași infrastructură ca Capi Languages, pentru a obține statistici anonime și agregate despre utilizarea și funcționarea serviciului și pentru a îmbunătăți experiența de învățare. Această analiză folosește date tehnice de utilizare, nu utilizează cookie-uri, nu este legată de conturi și nu servește la crearea de profiluri individuale sau în scopuri publicitare. Datele analitice nu sunt vândute, cedate sau partajate cu terți. Statisticile Umami nu sunt șterse automat și sunt păstrate până la eliminarea manuală. În instalările auto-găzduite, configurarea analizei revine operatorului instanței. Notificarea despre cookie-uri este informativă; închiderea ei salvează doar faptul că a fost închisă.",
       "s6Title": "6. Drepturile tale (GDPR)",
-      "s6Body": "În Spațiul Economic European ai drepturile GDPR de acces, rectificare, ștergere, opoziție și portabilitate. Îți poți șterge contul din Setări. Alte cereri sunt gestionate manual prin contactul din secțiunea 8; FreeLingo nu oferă un instrument automat de export. Datele sunt prelucrate pentru furnizarea serviciului (Art. 6(1)(b) GDPR). OpenAI și Stripe pot prelucra date în SUA cu garanțiile aplicabile transferurilor internaționale. Poți depune o plângere la autoritatea de supraveghere competentă.",
+      "s6Body": "În Spațiul Economic European ai drepturile GDPR de acces, rectificare, ștergere, opoziție și portabilitate. Îți poți șterge contul din Setări. Alte cereri sunt gestionate manual prin contactul din secțiunea 8; Capi Languages nu oferă un instrument automat de export. Datele sunt prelucrate pentru furnizarea serviciului (Art. 6(1)(b) GDPR). OpenAI și Stripe pot prelucra date în SUA cu garanțiile aplicabile transferurilor internaționale. Poți depune o plângere la autoritatea de supraveghere competentă.",
       "s7Title": "7. Retenția și ștergerea datelor",
-      "s7Body": "Datele operaționale sunt păstrate cât timp există contul și serviciul găzduit este activ. Poți șterge amintiri, limbi sau întregul cont din Setări. La închiderea serviciului, operatorul poate șterge toate conturile și datele după notificarea rezonabil posibilă. Ștergerea este ireversibilă. După ștergerea sistemelor și copiilor aflate sub controlul operatorului, FreeLingo nu va păstra date personale. Stripe poate păstra informații despre plăți și tranzacții conform propriei politici și obligațiilor legale.",
+      "s7Body": "Datele operaționale sunt păstrate cât timp există contul și serviciul găzduit este activ. Poți șterge amintiri, limbi sau întregul cont din Setări. La închiderea serviciului, operatorul poate șterge toate conturile și datele după notificarea rezonabil posibilă. Ștergerea este ireversibilă. După ștergerea sistemelor și copiilor aflate sub controlul operatorului, Capi Languages nu va păstra date personale. Stripe poate păstra informații despre plăți și tranzacții conform propriei politici și obligațiilor legale.",
       "s8Title": "8. Contact",
-      "s8Body": "Pentru întrebări de confidențialitate despre serviciul găzduit, folosește formularul freelingo.app cât timp este disponibil. După închidere, folosește canalul de contact din depozitul GitHub FreeLingo și nu publica date personale în issue-uri publice. Pentru auto-găzduire, contactează administratorul instanței.",
+      "s8Body": "Pentru întrebări de confidențialitate despre serviciul găzduit, folosește formularul capi-languages.app cât timp este disponibil. După închidere, folosește canalul de contact din depozitul GitHub Capi Languages și nu publica date personale în issue-uri publice. Pentru auto-găzduire, contactează administratorul instanței.",
       "s9Title": "9. Separabilitate",
       "s9Body": "Dacă vreo dispoziție a acestei politici este considerată nulă sau inaplicabilă, aceasta va fi limitată în măsura minimă necesară, iar celelalte vor rămâne în vigoare.",
       "linkTerms": "Termeni și condiții",
@@ -899,8 +899,8 @@
     "performanceInProgress": "În progres",
     "performanceStrong": "Puternic",
     "premiumBannerTitle": "Mai multă practică de conversație, ascultare și citire",
-    "premiumBannerDesc": "Începe cu o probă gratuită și exersează cu Lingu prin text, voce și exerciții adaptate nivelului tău.",
-    "premiumBannerDescTrialUsed": "Activează Premium pentru mai multă practică prin chat cu Lingu, conversații vocale, citire și ascultare.",
+    "premiumBannerDesc": "Începe cu o probă gratuită și exersează cu Capi prin text, voce și exerciții adaptate nivelului tău.",
+    "premiumBannerDescTrialUsed": "Activează Premium pentru mai multă practică prin chat cu Capi, conversații vocale, citire și ascultare.",
     "premiumBannerCta": "Probă gratuită",
     "premiumBannerCtaTrialUsed": "Vezi planurile",
     "premiumBannerPastDueTitle": "Plată în așteptare",
@@ -1037,12 +1037,12 @@
     "startMyPlan": "Pornește planul meu",
     "voiceTrialLabel": "Conversație vocală de probă",
     "voiceTrialTitle": "Încearcă o conversație reală acum",
-    "voiceTrialDesc": "Vorbește gratuit cu Lingu timp de {minutes} min. Profesorul tău se va adapta la nivelul pe care tocmai l-ai deblocat.",
+    "voiceTrialDesc": "Vorbește gratuit cu Capi timp de {minutes} min. Profesorul tău se va adapta la nivelul pe care tocmai l-ai deblocat.",
     "voiceTrialStart": "Începe conversația gratuită",
     "voiceFreeAction": "Folosește timpul gratuit: {duration}",
     "voiceFreeDemoSaved": "Folosești mai întâi timpul gratuit pentru conversații vocale. Conversația unică de probă rămâne disponibilă.",
     "voiceIncludedDemoSaved": "Accesul tău actual include conversațiile vocale. Conversația unică de probă rămâne disponibilă.",
-    "voiceDemoOffer": "Poți încerca o singură dată o conversație cu Lingu, de cel mult {duration}.",
+    "voiceDemoOffer": "Poți încerca o singură dată o conversație cu Capi, de cel mult {duration}.",
     "voiceOfferCheck": "Înainte să începi, verifică cât timp ai la dispoziție pentru conversații vocale.",
     "voiceOpen": "Deschide conversația vocală",
     "voiceTrialSkip": "Omite deocamdată"
@@ -1199,7 +1199,7 @@
     "vocabularyPrev": "Prec.",
     "vocabularyNext": "Urm.",
     "backToFlashcards": "Carduri flash",
-    "noCardsHint": "Apasă + Generează pentru ca Lingu să pregătească primele tale carduri flash.",
+    "noCardsHint": "Apasă + Generează pentru ca Capi să pregătească primele tale carduri flash.",
     "tapToHide": "atinge pentru a ascunde",
     "tapToReveal": "atinge pentru a dezvălui",
     "interval": "Interval",
@@ -1266,7 +1266,7 @@
     "contextChanged": "Limba sau planul de studiu s-a schimbat. Verifică setul de vocabular înainte de a-l adăuga din nou."
   },
   "chat": {
-    "title": "Lingu, tutorele tău",
+    "title": "Capi, tutorele tău",
     "subtitle": "{language} — Întreabă orice",
     "placeholder": "Scrie un mesaj...",
     "send": "Trimite",
@@ -1620,7 +1620,7 @@
     "repeatWeekly": "Cursanți care au exersat în cel puțin 2 din ultimele 7 zile",
     "previous": "Perioada anterioară: {count}",
     "features": "Utilizare pe funcționalități",
-    "featuresDesc": "Un cursant poate folosi mai multe funcționalități, așa că numărul de cursanți nu se însumează între rânduri. Volumul indică lecțiile finalizate, încercările la citire sau la înțelegere orală, partidele încheiate, răspunsurile la exercițiile de gramatică sau intervențiile la care Lingu a răspuns în chat ori în conversațiile vocale.",
+    "featuresDesc": "Un cursant poate folosi mai multe funcționalități, așa că numărul de cursanți nu se însumează între rânduri. Volumul indică lecțiile finalizate, încercările la citire sau la înțelegere orală, partidele încheiate, răspunsurile la exercițiile de gramatică sau intervențiile la care Capi a răspuns în chat ori în conversațiile vocale.",
     "range": "Perioadă",
     "days": "Zile: {days}",
     "feature": "Funcționalitate",
@@ -1643,7 +1643,7 @@
     "subtitle": "Întrebări frecvente",
     "sectionGettingStarted": "Primii pași și limbile de studiu",
     "sectionPractice": "Resurse și practică",
-    "sectionLingu": "Conversații cu Lingu",
+    "sectionLingu": "Conversații cu Capi",
     "sectionSubscription": "Planuri și limite de utilizare",
     "sectionAccount": "Cont și ajutor",
     "sectionAdmin": "Administrare",
@@ -1655,9 +1655,9 @@
     "workflowStep3": "Confirmă nivelul și durata pentru a crea planul de studiu",
     "workflowStep4": "Finalizează lecțiile zilnice (butonul START din tabloul de bord)",
     "workflowStep5": "Folosește carduri flash pentru a antrena vocabularul în paralel",
-    "workflowStep6": "Exersează conversația liberă cu Lingu",
+    "workflowStep6": "Exersează conversația liberă cu Capi",
     "q_language": "Ce limbă voi învăța?",
-    "a_language": "FreeLingo suportă în prezent mai multe limbi ({languages}) și vom adăuga mai multe în timp. Când o nouă limbă devine disponibilă, o vei găsi în Setări → Limbile mele — adaug-o și începe să înveți imediat.",
+    "a_language": "Capi Languages suportă în prezent mai multe limbi ({languages}) și vom adăuga mai multe în timp. Când o nouă limbă devine disponibilă, o vei găsi în Setări → Limbile mele — adaug-o și începe să înveți imediat.",
     "q_assessment": "Ce este Evaluarea?",
     "a_assessment": "Un test adaptiv cu cel mult 15 întrebări dintr-o bancă specifică limbii de studiu. Acoperă gramatica, vocabularul și înțelegerea lecturii de la A1 la C2. Rezultatul estimează nivelul CEFR și indică punctele forte și aspectele de exersat; poți ajusta nivelul sugerat înainte de a crea planul.",
     "q_studyPlan": "Ce este Planul de studiu și cum îl generez?",
@@ -1667,16 +1667,16 @@
     "q_flashcards": "La ce folosesc Cardurile flash?",
     "a_flashcards": "Recapitulează vocabularul cu repetiția spațiată <strong>SM-2</strong>: răspunsurile determină când reapare fiecare card. Poți genera carduri, salva cuvinte din texte sau adăuga seturi de vocabular. Cardurile și recapitulările aparțin planului limbii lor, dar le poți exersa fără să avansezi în lecții.",
     "q_vocabulary": "Cum adaug cuvinte în vocabularul meu?",
-    "a_vocabulary": "Poți salva cuvinte în două moduri: (1) În timp ce citești o lecție, un exercițiu de ascultare sau discuți cu tutorele, selectează orice cuvânt cu mouse-ul și dă clic pe <strong>Salvează</strong> în tooltip-ul care apare — Lingu va pregăti o definiție, o propoziție exemplu și o traducere în limba ta maternă. (2) Mergi la <strong>Vocabular</strong>, deschide un set de vocabular pentru nivelul tău și dă clic pe <strong>Adaugă toate</strong> pentru a importa întregul set dintr-o dată. Cuvintele tale salvate apar în <strong>Vocabularul meu</strong> în secțiunea Carduri flash.",
-    "q_tutor": "Cum pot exersa cu Lingu?",
-    "a_tutor": "Lingu adaptează răspunsurile la limba de studiu activă și contextul planului. Pune întrebări de gramatică, cere explicații, exersează scrierea în acea limbă sau conversează. Conversațiile sunt salvate separat pe limbi și pot fi reluate din istoric.",
+    "a_vocabulary": "Poți salva cuvinte în două moduri: (1) În timp ce citești o lecție, un exercițiu de ascultare sau discuți cu tutorele, selectează orice cuvânt cu mouse-ul și dă clic pe <strong>Salvează</strong> în tooltip-ul care apare — Capi va pregăti o definiție, o propoziție exemplu și o traducere în limba ta maternă. (2) Mergi la <strong>Vocabular</strong>, deschide un set de vocabular pentru nivelul tău și dă clic pe <strong>Adaugă toate</strong> pentru a importa întregul set dintr-o dată. Cuvintele tale salvate apar în <strong>Vocabularul meu</strong> în secțiunea Carduri flash.",
+    "q_tutor": "Cum pot exersa cu Capi?",
+    "a_tutor": "Capi adaptează răspunsurile la limba de studiu activă și contextul planului. Pune întrebări de gramatică, cere explicații, exersează scrierea în acea limbă sau conversează. Conversațiile sunt salvate separat pe limbi și pot fi reluate din istoric.",
     "q_voice": "Cum funcționează conversația vocală?",
-    "a_voice": "În <strong>Conversație vocală</strong>, apasă Începe sesiunea și permite accesul la microfon. Aplicația detectează când vorbești, iar Lingu răspunde vocal. Așteaptă ca Lingu să termine înainte de a vorbi din nou: dacă vorbești peste tutore, răspunsul său nu se întrerupe. În <settingsLink>Setări</settingsLink>, poți ajusta pauza înainte de trimiterea intervenției tale, durata sesiunii și timpul maxim de inactivitate. Sesiunea se încheie când apeși Oprește sau atingi una dintre limitele aplicabile.",
+    "a_voice": "În <strong>Conversație vocală</strong>, apasă Începe sesiunea și permite accesul la microfon. Aplicația detectează când vorbești, iar Capi răspunde vocal. Așteaptă ca Capi să termine înainte de a vorbi din nou: dacă vorbești peste tutore, răspunsul său nu se întrerupe. În <settingsLink>Setări</settingsLink>, poți ajusta pauza înainte de trimiterea intervenției tale, durata sesiunii și timpul maxim de inactivitate. Sesiunea se încheie când apeși Oprește sau atingi una dintre limitele aplicabile.",
     "q_listening": "Cum funcționează exercițiile de ascultare?",
-    "a_listening": "În <strong>Înțelegere orală</strong>, Lingu pregătește exerciții de ascultare adaptate nivelului tău CEFR. Ascultă înregistrarea, apoi răspunde la 5 întrebări de înțelegere. După trimiterea răspunsurilor, poți consulta scorul (0–5), XP câștigate, răspunsurile corecte și transcrierea completă. Selectează <strong>De ce acest răspuns</strong> pentru a solicita o explicație în limba ta maternă, cu un fragment din transcriere care justifică răspunsul. Poți solicita exerciții noi în limitele de utilizare ale contului tău.",
+    "a_listening": "În <strong>Înțelegere orală</strong>, Capi pregătește exerciții de ascultare adaptate nivelului tău CEFR. Ascultă înregistrarea, apoi răspunde la 5 întrebări de înțelegere. După trimiterea răspunsurilor, poți consulta scorul (0–5), XP câștigate, răspunsurile corecte și transcrierea completă. Selectează <strong>De ce acest răspuns</strong> pentru a solicita o explicație în limba ta maternă, cu un fragment din transcriere care justifică răspunsul. Poți solicita exerciții noi în limitele de utilizare ale contului tău.",
     "q_reading": "Cum funcționează exercițiile de citire?",
-    "a_reading": "În <strong>Citire</strong>, Lingu pregătește texte la nivelul tău CEFR, precum anunțuri, e-mailuri și articole. Citește textul și răspunde la 5 întrebări cu variante de răspuns. După trimiterea răspunsurilor, poți consulta scorul (0–5), XP câștigate și răspunsurile corecte. Selectează <strong>De ce acest răspuns</strong> pentru a solicita o explicație în limba ta maternă, cu un fragment din text care justifică răspunsul. Poți solicita exerciții noi în limitele de utilizare ale contului tău.",
-    "q_providers": "Ce furnizori AI acceptă FreeLingo?",
+    "a_reading": "În <strong>Citire</strong>, Capi pregătește texte la nivelul tău CEFR, precum anunțuri, e-mailuri și articole. Citește textul și răspunde la 5 întrebări cu variante de răspuns. După trimiterea răspunsurilor, poți consulta scorul (0–5), XP câștigate și răspunsurile corecte. Selectează <strong>De ce acest răspuns</strong> pentru a solicita o explicație în limba ta maternă, cu un fragment din text care justifică răspunsul. Poți solicita exerciții noi în limitele de utilizare ale contului tău.",
+    "q_providers": "Ce furnizori AI acceptă Capi Languages?",
     "a_providers_intro": "Configurabil în <code>.env</code> prin <code>LLM_PROVIDER</code>:",
     "provider_ollama": "Local, gratuit. Necesită Ollama pe gazdă. Model recomandat: gemma4:e4b.",
     "provider_openai": "Serviciul OpenAI cu modelul configurat de administrator. Necesită OPENAI_API_KEY și poate genera costuri de utilizare.",
@@ -1689,7 +1689,7 @@
     "q_uiLanguage": "Cum schimb limba platformei?",
     "a_uiLanguage": "Mergi la <settingsLink>Setări</settingsLink> și găsește meniul derulant <strong>Limba interfeței</strong> în profilul tău. Selectează limba preferată și apasă <strong>Salvează modificările</strong>. După salvare, pagina se reîncarcă în limba selectată. Acest lucru nu schimbă limba pe care o înveți.",
     "q_multiLanguage": "Pot învăța mai multe limbi fără să-mi pierd progresul?",
-    "a_multiLanguage": "Da. Adaugă o limbă în <languagesLink>Setări → Limbile mele</languagesLink> și folosește selectorul de limbă pentru a trece de la una la alta. Fiecare limbă își păstrează propriul plan, progres, carduri flash și istoric al conversațiilor. Schimbarea limbii nu șterge progresul salvat. Setările contului, abonamentul, cotele de utilizare și amintirile lui Lingu sunt comune tuturor limbilor.",
+    "a_multiLanguage": "Da. Adaugă o limbă în <languagesLink>Setări → Limbile mele</languagesLink> și folosește selectorul de limbă pentru a trece de la una la alta. Fiecare limbă își păstrează propriul plan, progres, carduri flash și istoric al conversațiilor. Schimbarea limbii nu șterge progresul salvat. Setările contului, abonamentul, cotele de utilizare și amintirile lui Capi sunt comune tuturor limbilor.",
     "q_grammarPractice": "Cum exersez o anumită temă de gramatică?",
     "a_grammarPractice": "Deschide o temă în <grammarLink>Resurse → Gramatică</grammarLink> și selectează <strong>Exersează</strong> pentru a o adăuga în biblioteca ta personală de practică de gramatică. Cu un plan activ, poți genera seturi de cinci exerciții: trei întrebări cu variante de răspuns și două de completare a spațiilor libere. Răspunsurile și rezultatele sunt salvate, astfel încât să-ți poți urmări practica. Această activitate nu acordă XP.",
     "q_games": "Ce jocuri sunt disponibile și ce mod să aleg?",
@@ -1700,8 +1700,8 @@
     "a_quotas": "Cotele de utilizare aparțin contului tău și sunt comune tuturor limbilor studiate. Cotele zilnice gratuite se resetează la 00:00 UTC, iar cele săptămânale gratuite, lunea la 00:00 UTC. Verifică cota rămasă în fiecare activitate și limitele generale ale contului în <billingLink>Setări</billingLink>. Funcțiile exclusive Premium nu se deblochează dacă aștepți resetarea unei cote, iar limitele generale ale contului se aplică și pentru Premium și perioadele de probă.",
     "q_cancelSubscription": "Cum anulez reînnoirea abonamentului?",
     "a_cancelSubscription": "Mergi la <billingLink>Setări → Plan și abonament</billingLink>, selectează <strong>Gestionează abonamentul</strong> și finalizează anularea în portalul care se deschide. Dacă anulezi reînnoirea cu efect la sfârșitul perioadei curente, păstrezi accesul până la încheierea acelei perioade. Ștergerea contului nu anulează facturarea: trebuie să anulezi mai întâi reînnoirea.",
-    "q_memories": "Ce reține Lingu despre mine și cum pot șterge aceste informații?",
-    "a_memories": "Lingu poate salva detalii personale utile din conversațiile scrise și vocale pentru a personaliza răspunsurile viitoare. Aceste amintiri sunt comune tuturor limbilor studiate. În <memoriesLink>Setări → Memorie</memoriesLink>, le poți consulta, poți adăuga propriile amintiri, le poți șterge individual sau le poți șterge pe toate.",
+    "q_memories": "Ce reține Capi despre mine și cum pot șterge aceste informații?",
+    "a_memories": "Capi poate salva detalii personale utile din conversațiile scrise și vocale pentru a personaliza răspunsurile viitoare. Aceste amintiri sunt comune tuturor limbilor studiate. În <memoriesLink>Setări → Memorie</memoriesLink>, le poți consulta, poți adăuga propriile amintiri, le poți șterge individual sau le poți șterge pe toate.",
     "q_feedback": "Cum pot sugera o funcționalitate nouă sau raporta o eroare?",
     "a_feedback": "Folosește secțiunea <feedbackLink>Feedback</feedbackLink> din bara laterală. Poți crea sugestii pentru funcționalități noi sau raporta erori. Votează ideile altor utilizatori, lasă comentarii și urmărește statusul fiecărei cereri. Toate trimiterile sunt publice și sunt revizuite de administrator."
   },
@@ -1748,8 +1748,8 @@
     "errorServicesDisabled": "Conversațiile vocale nu sunt disponibile. Contactează echipa de asistență dacă ai nevoie de ajutor.",
     "errorConnection": "Eroare de conexiune. Încearcă din nou.",
     "errorTranscription": "Nu s-a putut transcrie ce ai spus. Încearcă să vorbești din nou.",
-    "errorResponse": "Lingu nu a putut răspunde. Încearcă din nou.",
-    "errorSpeech": "Nu s-a putut genera sunetul pentru răspunsul lui Lingu. Încearcă din nou.",
+    "errorResponse": "Capi nu a putut răspunde. Încearcă din nou.",
+    "errorSpeech": "Nu s-a putut genera sunetul pentru răspunsul lui Capi. Încearcă din nou.",
     "errorUnauthorized": "Sesiune expirată. Reîmprospătează pagina.",
     "errorMic": "Nu putem accesa microfonul. Verifică permisiunile din browser și încearcă din nou.",
     "errorVadInit": "Nu am putut porni conversația vocală. Reîncarcă pagina sau încearcă un browser actualizat.",
@@ -1757,7 +1757,7 @@
     "sessionEnded": "Sesiune încheiată",
     "tapToStart": "Vorbește când ești gata",
     "you": "Tu",
-    "assistant": "Lingu",
+    "assistant": "Capi",
     "quotaSessions": "Sesiuni această săptămână",
     "quotaMinutes": "Minute azi",
     "quotaUnlimited": "Nelimitat",
@@ -1780,7 +1780,7 @@
     "memoryUpdated": "Memorie actualizată",
     "trialBanner": "Conversație gratuită după evaluare · {minutes} min",
     "trialCtaLabel": "Continuă să vorbești",
-    "trialCtaTitle": "Continuă să exersezi cu Lingu",
+    "trialCtaTitle": "Continuă să exersezi cu Capi",
     "trialCtaDesc": "Exersează mai mult prin conversații vocale, chat cu profesorul și exerciții de ascultare și citire cu Premium.",
     "startersHint": "Sau începe cu un subiect",
     "starters": [
@@ -1952,9 +1952,9 @@
     "trialHeadline": "Probă gratuită",
     "trialHeadlineTrialUsed": "Premium",
     "trialTitle": "Începe cu {days} zile gratuite",
-    "trialTitleTrialUsed": "Activează FreeLingo Premium",
-    "trialDesc": "Încearcă accesul Premium pentru practică cu Lingu, exerciții vocale, ascultare și citire înainte de prima plată.",
-    "trialDescTrialUsed": "Alege un plan pentru mai multă practică cu Lingu, exerciții vocale, ascultare și citire.",
+    "trialTitleTrialUsed": "Activează Capi Languages Premium",
+    "trialDesc": "Încearcă accesul Premium pentru practică cu Capi, exerciții vocale, ascultare și citire înainte de prima plată.",
+    "trialDescTrialUsed": "Alege un plan pentru mai multă practică cu Capi, exerciții vocale, ascultare și citire.",
     "trialCtaMonthly": "Încearcă gratuit, apoi {price}€/lună",
     "trialCtaMonthlyTrialUsed": "Lunar flexibil · {price}€/lună",
     "trialCtaYearly": "Încearcă gratuit, apoi {price}€/an · 2 luni gratuite",
@@ -1965,7 +1965,7 @@
     "trialError": "Plata nu a putut fi inițiată. Încearcă din nou.",
     "freemiumTrialTitle": "Perioada ta de probă gratuită a început",
     "freemiumTrialDesc": "În perioada de probă, bucură-te de acces Premium fără card. Limitele generale ale contului tău rămân valabile. Abonează-te la Premium oricând din tabloul de bord.",
-    "freemiumChatLabel": "Chat cu Lingu",
+    "freemiumChatLabel": "Chat cu Capi",
     "freemiumVoiceLabel": "Conversații vocale",
     "freemiumListeningLabel": "Exerciții de ascultare",
     "freemiumReadingLabel": "Exerciții de citire",
@@ -1979,12 +1979,12 @@
     "next": "Următor",
     "done": "Explorează panoul meu",
     "progress": "{current} din {total}",
-    "listen": "Ascultă-l pe Lingu",
+    "listen": "Ascultă-l pe Capi",
     "audioError": "Sunetul nu a putut fi redat. Poți încerca din nou.",
     "step1": {
       "label": "Bun venit",
-      "title": "Bun venit la FreeLingo",
-      "desc": "Salut! Sunt Lingu, partenerul tău pentru învățarea limbilor. Îți arăt cum putem învăța împreună."
+      "title": "Bun venit la Capi Languages",
+      "desc": "Salut! Sunt Capi, partenerul tău pentru învățarea limbilor. Îți arăt cum putem învăța împreună."
     },
     "step2": {
       "label": "Plan de studiu",
@@ -2026,17 +2026,17 @@
     "paywallGamesTitle": "Continuă să exersezi prin jocuri",
     "paywallGamesDesc": "Ai epuizat cota gratuită sau jocurile necesită Premium. Poți relua jocurile existente.",
     "paywallLabel": "Premium necesar",
-    "paywallTitle": "Deblochează FreeLingo Premium",
+    "paywallTitle": "Deblochează Capi Languages Premium",
     "paywallDesc": "Încearcă gratuit {days} zile și exersează mai mult cu Premium înainte de prima plată.",
     "paywallDescTrialUsed": "Exersează mai mult cu Premium și verifică suma înainte de confirmare.",
-    "paywallChatTitle": "Mai multă practică cu Lingu",
-    "paywallChatDesc": "Pune întrebări, primește corecturi și conversează în scris cu Lingu.",
+    "paywallChatTitle": "Mai multă practică cu Capi",
+    "paywallChatDesc": "Pune întrebări, primește corecturi și conversează în scris cu Capi.",
     "paywallLessonsTitle": "Completează lecții nelimitate",
     "paywallLessonsDesc": "Gramatică, vocabular, citire și scriere — termină câte lecții dorești în fiecare zi.",
-    "paywallConversationTitle": "Vorbește în timp real cu Lingu",
+    "paywallConversationTitle": "Vorbește în timp real cu Capi",
     "paywallConversationDesc": "Exersează conversația orală cu transcriere, răspunsuri rapide și feedback pentru mai multă fluență.",
     "paywallListeningTitle": "Antrenează-ți auzul la nivelul tău",
-    "paywallListeningDesc": "Exersează cu exerciții de ascultare pregătite de Lingu și adaptate progresului tău. Verifică imediat cât ai înțeles.",
+    "paywallListeningDesc": "Exersează cu exerciții de ascultare pregătite de Capi și adaptate progresului tău. Verifică imediat cât ai înțeles.",
     "paywallReadingTitle": "Citește texte adaptate progresului tău",
     "paywallReadingDesc": "Îmbunătățește înțelegerea lecturii cu texte pe nivel, întrebări și feedback imediat.",
     "paywallNoCharge": "Fără taxă azi · card necesar · anulează oricând",
@@ -2048,7 +2048,7 @@
     "planYearlyStandard": "Anual · {price}€/an →",
     "checkoutError": "Nu s-a putut iniția plata. Încearcă din nou.",
     "pricingTitle": "Planuri și prețuri",
-    "pricingContext": "Aceste planuri se aplică acestei instalări. Găzduirea proprie nu necesită abonament FreeLingo Cloud; administratorul configurează accesul și limitele.",
+    "pricingContext": "Aceste planuri se aplică acestei instalări. Găzduirea proprie nu necesită abonament Capi Cloud; administratorul configurează accesul și limitele.",
     "pricingDesc": "Probă suplimentară la abonare: {days} zile · card necesar · apoi se aplică prețul planului",
     "pricingDescTrialUsed": "Abonament lunar sau anual plătit de la contractare. Anulează oricând.",
     "planMonthlyName": "Lunar",
@@ -2074,14 +2074,14 @@
       "f3": "Gramatică & vocabular",
       "f4": "Panou de control & urmărire progres",
       "f5": "Flashcard-uri & repetiție spațiată",
-      "l1": "Chat cu Lingu",
+      "l1": "Chat cu Capi",
       "l2": "Conversații vocale",
       "l3": "Exerciții de ascultare",
       "l4": "Exerciții de citire",
       "l5": "Probă completă de 7 zile"
     },
     "successLabel": "Abonament confirmat",
-    "successTitle": "Bun venit la FreeLingo Premium!",
+    "successTitle": "Bun venit la Capi Languages Premium!",
     "successDesc": "Abonamentul tău este acum activ. Bucură-te de acces Premium în limitele generale ale contului tău.",
     "successCheckingLabel": "Se confirmă abonamentul",
     "successCheckingTitle": "Verificăm abonamentul",
@@ -2138,7 +2138,7 @@
     "viewPlans": "Vezi planurile",
     "stayFree": "Continuă cu planul gratuit",
     "expiredTitle": "Perioada ta de probă Premium s-a încheiat",
-    "expiredDescription": "Progresul tău este salvat. Poți continua să înveți gratuit cu limite de utilizare sau poți alege Premium pentru mai multă practică alături de Lingu, lecții, jocuri, citire și ascultare. Limitele generale ale contului se aplică în continuare.",
+    "expiredDescription": "Progresul tău este salvat. Poți continua să înveți gratuit cu limite de utilizare sau poți alege Premium pentru mai multă practică alături de Capi, lecții, jocuri, citire și ascultare. Limitele generale ale contului se aplică în continuare.",
     "resultTitle": "Continuă să progresezi folosind ce ai învățat",
     "exhaustedTitle": "Continuă să exersezi cu Premium",
     "continuePremium": "Continuă cu Premium",
@@ -2146,17 +2146,17 @@
     "weeklyReset": "Cota ta gratuită se reînnoiește lunea la 00:00 UTC.",
     "trialResultNote": "Perioada ta de probă gratuită este încă activă. Consultă planurile pentru când se va încheia.",
     "result": {
-      "situations": "Continuă să exersezi situații reale prin voce cu Lingu, cu Premium.",
-      "voice": "Pornind de la această conversație, exersează mai mult exprimarea orală și primește feedback de la Lingu cu Premium.",
-      "lessons": "Cu Premium, continuă să finalizezi lecții și să pui în practică alături de Lingu ceea ce ai învățat.",
+      "situations": "Continuă să exersezi situații reale prin voce cu Capi, cu Premium.",
+      "voice": "Pornind de la această conversație, exersează mai mult exprimarea orală și primește feedback de la Capi cu Premium.",
+      "lessons": "Cu Premium, continuă să finalizezi lecții și să pui în practică alături de Capi ceea ce ai învățat.",
       "listening": "Cu Premium, continuă să-ți antrenezi auzul cu mai multe exerciții de ascultare adaptate nivelului tău.",
       "reading": "Cu Premium, continuă să-ți îmbunătățești înțelegerea textelor cu mai multe exerciții de citire adaptate nivelului tău.",
       "games": "Continuă să exersezi cu mai multe jocuri educative cu Premium.",
-      "flashcards": "Folosește cuvintele recapitulate în conversații cu Lingu. Premium îți oferă mai multă practică prin chat și voce."
+      "flashcards": "Folosește cuvintele recapitulate în conversații cu Capi. Premium îți oferă mai multă practică prin chat și voce."
     },
     "benefitsTitle": "Ce include Premium",
     "benefitsDescription": "Continuă să exersezi fără cotele planului gratuit.",
-    "benefitsVoice": "Conversații vocale cu Lingu",
+    "benefitsVoice": "Conversații vocale cu Capi",
     "benefitsChat": "Chat scris cu corecturi și explicații",
     "benefitsComprehension": "Exerciții de înțelegere a textelor și a limbii vorbite",
     "benefitsLessonsGames": "Finalizarea lecțiilor și jocuri educative",
@@ -2184,9 +2184,9 @@
     "requiresSubscription": "Doar Premium"
   },
   "lessonPractice": {
-    "action": "Exersează această lecție cu Lingu",
+    "action": "Exersează această lecție cu Capi",
     "title": "Practică: <topic>{title}</topic>",
-    "description": "Exersează oral conținutul acestei lecții. Lingu îți va pune întrebări și te va ajuta să folosești ce ai învățat. Tu decizi când închei.",
+    "description": "Exersează oral conținutul acestei lecții. Capi îți va pune întrebări și te va ajuta să folosești ce ai învățat. Tu decizi când închei.",
     "start": "Începe practica",
     "cancel": "Nu acum",
     "unavailable": "Practica nu a putut fi pregătită. Verifică dacă lecția este finalizată și încearcă din nou.",
@@ -2204,8 +2204,8 @@
     "scope": "Recompensele aparțin planului tău de studiu actual. Limitele zilnice sunt calculate în UTC. XP recompensează participarea și activitățile finalizate, nu stăpânirea limbii.",
     "lessons": "Lecții: 20 XP la finalizare. Fiecare exercițiu din lecție oferă 5 XP pentru un răspuns corect sau 1 XP pentru un răspuns greșit.",
     "flashcards": "Fișe: 2 XP pentru fiecare recapitulare.",
-    "voice": "Conversație vocală cu Lingu: 20 XP după 3 intervenții distincte cu răspuns în aceeași conversație și zi, o dată pe conversație/zi. Maximum 60 XP pe zi, inclusiv practica lecțiilor.",
-    "chat": "Chat cu Lingu: 10 XP pentru fiecare grup de 5 intervenții distincte cu răspuns în aceeași conversație și zi. Maximum 30 XP pe zi.",
+    "voice": "Conversație vocală cu Capi: 20 XP după 3 intervenții distincte cu răspuns în aceeași conversație și zi, o dată pe conversație/zi. Maximum 60 XP pe zi, inclusiv practica lecțiilor.",
+    "chat": "Chat cu Capi: 10 XP pentru fiecare grup de 5 intervenții distincte cu răspuns în aceeași conversație și zi. Maximum 30 XP pe zi.",
     "comprehension": "Citire și ascultare: 10 XP pentru fiecare răspuns corect la prima încercare. Repetările oferă 5 XP o dată pe exercițiu/zi dacă l-ai încercat într-o zi UTC anterioară; altfel, 0 XP.",
     "games": "Jocuri: până la 15 XP pentru fiecare joc finalizat. Toate jocurile au o limită comună de 45 XP pe zi.",
     "milestones": "Etape: 30 XP o singură dată pentru fiecare unitate finalizată. Finalizarea tuturor lecțiilor programate și a testului final de nivel oferă 100 XP o singură dată, indiferent de rezultat."
@@ -2236,7 +2236,7 @@
     "cta": "Am înțeles",
     "entry1": {
       "label": "Exersează conversații de zi cu zi",
-      "desc": "Pregătește-te pentru situații reale cu 50 de scenarii din viața cotidiană, călătorii, cumpărături, viața socială și muncă. Exersează prin conversații vocale cu Lingu, care va juca rolul interlocutorului tău și va adapta conversația la nivelul tău."
+      "desc": "Pregătește-te pentru situații reale cu 50 de scenarii din viața cotidiană, călătorii, cumpărături, viața socială și muncă. Exersează prin conversații vocale cu Capi, care va juca rolul interlocutorului tău și va adapta conversația la nivelul tău."
     },
     "entry2": {
       "label": "Planul tău, pas cu pas",
@@ -2244,11 +2244,11 @@
     },
     "entry3": {
       "label": "Exersează gramatica în ritmul tău",
-      "desc": "Adaugă teme din resursele de Gramatică în biblioteca personală și exersează cu seturi de câte cinci exerciții, cu corecturi și explicații. Consultă rezultatele și, după ce termini, continuă practica prin conversații vocale cu Lingu pe baza temei și a răspunsurilor tale."
+      "desc": "Adaugă teme din resursele de Gramatică în biblioteca personală și exersează cu seturi de câte cinci exerciții, cu corecturi și explicații. Consultă rezultatele și, după ce termini, continuă practica prin conversații vocale cu Capi pe baza temei și a răspunsurilor tale."
     },
     "entry6": {
       "label": "O experiență mai fluidă",
-      "desc": "Am corectat și mici erori și am finisat câteva detalii, ca învățarea de zi cu zi cu FreeLingo să fie și mai plăcută."
+      "desc": "Am corectat și mici erori și am finisat câteva detalii, ca învățarea de zi cu zi cu Capi Languages să fie și mai plăcută."
     }
   },
   "contact": {
@@ -2271,7 +2271,7 @@
     "questionsLabel": "Întrebări",
     "submit": "Trimite răspunsurile",
     "generating": "Se generează exercițiul...",
-    "generatingDesc": "Lingu pregătește un exercițiu nou pentru tine.",
+    "generatingDesc": "Capi pregătește un exercițiu nou pentru tine.",
     "generatingLong": "Durează mai mult decât de obicei...",
     "noExercises": "Nu există exerciții disponibile pentru nivelul tău.",
     "generate": "Generează exercițiu",
@@ -2305,7 +2305,7 @@
     "questionsLabel": "Întriebări",
     "submit": "Trimite răspunsurile",
     "generating": "Se generează exercițiul...",
-    "generatingDesc": "Lingu pregătește un exercițiu nou pentru tine.",
+    "generatingDesc": "Capi pregătește un exercițiu nou pentru tine.",
     "generatingLong": "Durează mai mult decât de obicei...",
     "noExercises": "Nu există exerciții disponibile pentru nivelul tău.",
     "generate": "Generează exercițiu",
@@ -2385,7 +2385,7 @@
     "statusError": "Nu am putut verifica starea recenziei tale. Încearcă din nou mai târziu.",
     "ratingRequiredError": "Alege un rating înainte de trimitere.",
     "saveError": "Nu am putut salva recenzia. Încearcă din nou.",
-    "eyebrow": "Evaluează FreeLingo",
+    "eyebrow": "Evaluează Capi Languages",
     "title": "Cum a fost experiența ta?",
     "closeLabel": "Închide solicitarea de recenzie",
     "checking": "Se verifică starea recenziei...",
@@ -2401,7 +2401,7 @@
   "landingReviews": {
     "eyebrow": "Povești de la cursanți",
     "title": "Învățarea se vede mai bine când o povestești tu",
-    "subtitle": "Recenzii de la studenți care exersează deja cu Lingu pe FreeLingo.",
+    "subtitle": "Recenzii de la studenți care exersează deja cu Capi pe Capi Languages.",
     "averageLabel": "{average}/5 · {count, plural, one {# evaluare} few {# evaluări} other {# de evaluări}}",
     "ratingCount": "{count, plural, one {# evaluare} few {# evaluări} other {# de evaluări}}",
     "carouselLabel": "Recenziile cursanților",
@@ -2413,7 +2413,7 @@
     "readLess": "Citește mai puțin",
     "learningLanguage": "Învață {language}",
     "starsLabel": "{rating} din 5 stele",
-    "ratingOnly": "Rating FreeLingo verificat."
+    "ratingOnly": "Rating Capi Languages verificat."
   },
   "adminReviews": {
     "title": "Recenzii",

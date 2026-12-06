@@ -1,12 +1,12 @@
-# AGENTS.md — FreeLingo
+# AGENTS.md — Capi Languages
 
-**Current version: 1.14.25**
+**Current version:** see `.release-please-manifest.json`; release history in `CHANGELOG.md`.
 
 ## Project
 
 - Monorepo: `backend/` (Python 3.14, FastAPI) and `frontend/` (Next.js 16 App Router), with PostgreSQL 16 and Redis 7.
 - The backend owns business logic and proxies every external service; the frontend must not call LLM, TTS, or STT providers directly.
-- The AI tutor persona is Lingu.
+- The AI tutor persona is Capi.
 - Specifications describe current behavior. Release history belongs only in `CHANGELOG.md`.
 
 ## Non-negotiable invariants
@@ -75,7 +75,7 @@ discovery tools; shell commands, edits, external tools, and further delegation a
 
 - `study-plan-reviewer`: placement, curriculum scheduling, lessons, progression, and completion.
 - `practice-reviewer`: Reading, Listening, games, flashcards, and learning resources.
-- `conversation-reviewer`: Lingu conversations, streaming, voice, speech services, and memories.
+- `conversation-reviewer`: Capi conversations, streaming, voice, speech services, and memories.
 - `access-reviewer`: authentication, authorization, subscriptions, quotas, and rate limits.
 - `language-isolation-reviewer`: cross-language ownership, language switching, and global versus
   language-scoped state.

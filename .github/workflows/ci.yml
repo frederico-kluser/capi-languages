@@ -1,6 +1,6 @@
-# CI — english-project
+# CI — capi-languages
 #
-# The repository is a fork of artcc/freelingo. The upstream workflows keep running
+# The repository is a fork of frederico-kluser/capi-languages. The upstream workflows keep running
 # the upstream checks; this workflow is the gate of the *extension* (ROADMAP §3.9):
 # single-source-of-truth sync, contracts, pedagogical content, the `app.ext` suite
 # and the frontend feature suite.

@@ -1,4 +1,4 @@
-"""Backup and restore drill of english-project (ROADMAP §7 T9.2), offline.
+"""Backup and restore drill of capi-languages (ROADMAP §7 T9.2), offline.
 
 The suite drives the real scripts of ``infra/backup`` — no Docker, no PostgreSQL,
 no MinIO and no provider key — and covers the acceptance criteria that can be
@@ -40,11 +40,11 @@ import verify_restore as verify  # noqa: E402
 
 CONFIG_TEXT = """\
 BACKUP_DIR={backup_dir}
-POSTGRES_DB=freelingo
-POSTGRES_USER=freelingo
+POSTGRES_DB=capi
+POSTGRES_USER=capi
 POSTGRES_PASSWORD=super-secret-db-password
-EP_PG_CONTAINER=freelingo-postgres
-MINIO_BUCKET=english-project
+EP_PG_CONTAINER=capi-postgres
+MINIO_BUCKET=capi-languages
 MINIO_ENDPOINT_URL=http://127.0.0.1:9000
 MINIO_ACCESS_KEY=minio-access
 MINIO_SECRET_KEY=super-secret-minio-key
@@ -289,7 +289,7 @@ def test_backup_dry_run_prints_the_docker_dump(tmp_path: Path) -> None:
         plan, config, day=date(2026, 12, 2), dest=tmp_path / "backups" / "2026-12-02"
     )
     command = steps["postgres"]["command"]
-    assert command[:4] == ["docker", "exec", "-i", "freelingo-postgres"]
+    assert command[:4] == ["docker", "exec", "-i", "capi-postgres"]
     assert "pg_dump" in command
     assert "--format=custom" in command
     assert steps["audio"]["mode"] == "mirror"
@@ -414,7 +414,7 @@ def test_a_production_restore_requires_the_explicit_flag(tmp_path: Path) -> None
             verify.read_plan(),
             config,
             day_dir,
-            target_db="freelingo",
+            target_db="capi",
             include_audio=False,
             execute=False,
             allow_production=False,
@@ -468,7 +468,7 @@ def test_the_schedule_and_units_reference_the_scripts() -> None:
     assert "OnCalendar=" in timer
     assert "Persistent=true" in timer
     service = (INFRA_BACKUP / "systemd" / "ep-backup.service").read_text(encoding="utf-8")
-    assert "EnvironmentFile=/etc/english-project/backup.env" in service
+    assert "EnvironmentFile=/etc/capi-languages/backup.env" in service
     assert "backup.py run" in service
 
 

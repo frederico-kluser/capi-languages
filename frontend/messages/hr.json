@@ -21,7 +21,7 @@
     "items": {
       "bakery_purchase": {
         "title": "Kupi nešto u pekarnici",
-        "description": "Lingu će glumiti prodavača u pekarnici. Zatraži kruh ili nešto za doručak, reci koliko želiš i pitaj za cijenu."
+        "description": "Capi će glumiti prodavača u pekarnici. Zatraži kruh ili nešto za doručak, reci koliko želiš i pitaj za cijenu."
       },
       "clothes_shopping": {
         "title": "Kupi odjeću",
@@ -29,11 +29,11 @@
       },
       "cafe_order": {
         "title": "Naruči u kafiću",
-        "description": "Lingu će glumiti konobara u kafiću. Naruči piće i nešto za jelo."
+        "description": "Capi će glumiti konobara u kafiću. Naruči piće i nešto za jelo."
       },
       "haircut_appointment": {
         "title": "Otiđi frizeru",
-        "description": "Lingu će glumiti frizera. Zatraži jednostavno šišanje i objasni kakvu frizuru želiš."
+        "description": "Capi će glumiti frizera. Zatraži jednostavno šišanje i objasni kakvu frizuru želiš."
       },
       "supermarket_help": {
         "title": "Pitaj za pomoć u supermarketu",
@@ -41,11 +41,11 @@
       },
       "buy_ticket": {
         "title": "Kupi kartu",
-        "description": "Lingu će raditi na blagajni za prodaju karata. Reci kamo putuješ, pitaj za vrijeme polaska i cijenu te kupi kartu."
+        "description": "Capi će raditi na blagajni za prodaju karata. Reci kamo putuješ, pitaj za vrijeme polaska i cijenu te kupi kartu."
       },
       "hotel_check_in": {
         "title": "Prijavi se u hotel",
-        "description": "Lingu će glumiti recepcionara. Potvrdi rezervaciju i pitaj za osnovne informacije o boravku."
+        "description": "Capi će glumiti recepcionara. Potvrdi rezervaciju i pitaj za osnovne informacije o boravku."
       },
       "taxi_ride": {
         "title": "Naruči taksi",
@@ -57,11 +57,11 @@
       },
       "local_recommendations": {
         "title": "Pitaj što posjetiti",
-        "description": "Lingu će glumiti lokalnog stanovnika. Reci što te zanima i zatraži preporuke za mjesta koja možeš posjetiti."
+        "description": "Capi će glumiti lokalnog stanovnika. Reci što te zanima i zatraži preporuke za mjesta koja možeš posjetiti."
       },
       "congratulate_friend": {
         "title": "Čestitaj prijatelju",
-        "description": "Lingu će glumiti prijatelja koji slavi rođendan ili ima lijepe vijesti. Čestitaj mu i kratko porazgovarajte."
+        "description": "Capi će glumiti prijatelja koji slavi rođendan ili ima lijepe vijesti. Čestitaj mu i kratko porazgovarajte."
       },
       "hobbies_chat": {
         "title": "Razgovaraj o hobijima",
@@ -69,7 +69,7 @@
       },
       "family_chat": {
         "title": "Razgovaraj o obitelji",
-        "description": "Lingu će glumiti poznanika. Reci nešto o svojoj obitelji i pitaj za njegovu."
+        "description": "Capi će glumiti poznanika. Reci nešto o svojoj obitelji i pitaj za njegovu."
       },
       "invite_friend": {
         "title": "Pozovi prijatelja na druženje",
@@ -93,11 +93,11 @@
       },
       "colleague_help": {
         "title": "Zamoli kolegu za pomoć",
-        "description": "Lingu će glumiti tvog kolegu. Objasni u čemu trebaš pomoć i zatraži savjet."
+        "description": "Capi će glumiti tvog kolegu. Objasni u čemu trebaš pomoć i zatraži savjet."
       },
       "break_chat": {
         "title": "Razgovaraj tijekom stanke",
-        "description": "Lingu će glumiti tvog kolegu. Opušteno razgovarajte o svakodnevnim temama tijekom stanke na poslu."
+        "description": "Capi će glumiti tvog kolegu. Opušteno razgovarajte o svakodnevnim temama tijekom stanke na poslu."
       },
       "recount_day": {
         "title": "Ispričaj kako ti je prošao dan",
@@ -105,27 +105,27 @@
       },
       "weather_chat": {
         "title": "Razgovaraj o vremenu",
-        "description": "Lingu će glumiti tvog susjeda. Razgovarajte o vremenu i svojim planovima."
+        "description": "Capi će glumiti tvog susjeda. Razgovarajte o vremenu i svojim planovima."
       },
       "daily_routine": {
         "title": "Razgovaraj o dnevnoj rutini",
-        "description": "Lingu će glumiti poznanika. Opiši svoj uobičajeni dan i pitaj ga o njegovoj rutini."
+        "description": "Capi će glumiti poznanika. Opiši svoj uobičajeni dan i pitaj ga o njegovoj rutini."
       },
       "household_chores": {
         "title": "Podijeli kućanske poslove",
-        "description": "Lingu će glumiti tvog sustanara. Dogovorite tko će obaviti koje kućanske poslove i kada."
+        "description": "Capi će glumiti tvog sustanara. Dogovorite tko će obaviti koje kućanske poslove i kada."
       },
       "plan_dinner": {
         "title": "Isplaniraj večeru",
-        "description": "Lingu će glumiti tvog sustanara. Odlučite što ćete kuhati i razgovarajte o sastojcima koje imate i koji vam nedostaju."
+        "description": "Capi će glumiti tvog sustanara. Odlučite što ćete kuhati i razgovarajte o sastojcima koje imate i koji vam nedostaju."
       },
       "medical_appointment": {
         "title": "Dogovori liječnički pregled",
-        "description": "Nazovi ordinaciju. Lingu će raditi na prijemu: objasni razlog dolaska i dogovori termin."
+        "description": "Nazovi ordinaciju. Capi će raditi na prijemu: objasni razlog dolaska i dogovori termin."
       },
       "neighbour_problem": {
         "title": "Razgovaraj sa susjedom",
-        "description": "Lingu će glumiti tvog susjeda. Objasni što te ometa kod kuće i zajedno pronađite obzirno rješenje."
+        "description": "Capi će glumiti tvog susjeda. Objasni što te ometa kod kuće i zajedno pronađite obzirno rješenje."
       },
       "flat_viewing": {
         "title": "Razgledaj stan",
@@ -133,7 +133,7 @@
       },
       "school_meeting": {
         "title": "Sastanak u školi",
-        "description": "Lingu će glumiti učitelja tvog djeteta. Razgovarajte o organizaciji škole i dogovorite kako podržati djetetovo učenje."
+        "description": "Capi će glumiti učitelja tvog djeteta. Razgovarajte o organizaciji škole i dogovorite kako podržati djetetovo učenje."
       },
       "household_repair": {
         "title": "Dogovori popravak",
@@ -145,11 +145,11 @@
       },
       "hotel_problem": {
         "title": "Problem u hotelu",
-        "description": "Lingu će raditi na recepciji. Objasni problem sa svojom sobom i zatraži odgovarajuće rješenje."
+        "description": "Capi će raditi na recepciji. Objasni problem sa svojom sobom i zatraži odgovarajuće rješenje."
       },
       "ask_directions": {
         "title": "Pitaj za smjer",
-        "description": "Lingu će glumiti lokalnog stanovnika. Pitaj kako doći do odredišta i provjeri put."
+        "description": "Capi će glumiti lokalnog stanovnika. Pitaj kako doći do odredišta i provjeri put."
       },
       "missed_connection": {
         "title": "Propuštena veza",
@@ -157,15 +157,15 @@
       },
       "lost_luggage": {
         "title": "Izgubljena prtljaga",
-        "description": "Lingu će raditi na šalteru za prtljagu. Opiši kovčeg koji nije stigao i pitaj kako ga možeš dobiti natrag."
+        "description": "Capi će raditi na šalteru za prtljagu. Opiši kovčeg koji nije stigao i pitaj kako ga možeš dobiti natrag."
       },
       "return_purchase": {
         "title": "Vrati kupljeni proizvod",
-        "description": "Lingu će glumiti prodavača. Objasni zašto želiš vratiti proizvod i pitaj za povrat novca."
+        "description": "Capi će glumiti prodavača. Objasni zašto želiš vratiti proizvod i pitaj za povrat novca."
       },
       "restaurant_order": {
         "title": "Naruči u restoranu",
-        "description": "Lingu će glumiti tvog konobara. Pitaj za jela, objasni svoje želje i naruči."
+        "description": "Capi će glumiti tvog konobara. Pitaj za jela, objasni svoje želje i naruči."
       },
       "phone_contract": {
         "title": "Odaberi mobilnu tarifu",
@@ -173,7 +173,7 @@
       },
       "bank_appointment": {
         "title": "Sastanak u banci",
-        "description": "Lingu će glumiti bankovnog službenika. Objasni što trebaš obaviti i pitaj za dokumente i sljedeće korake."
+        "description": "Capi će glumiti bankovnog službenika. Objasni što trebaš obaviti i pitaj za dokumente i sljedeće korake."
       },
       "delivery_problem": {
         "title": "Problem s dostavom",
@@ -181,7 +181,7 @@
       },
       "meet_someone": {
         "title": "Upoznaj novu osobu",
-        "description": "Lingu će glumiti osobu koju tek upoznaješ na druženju. Predstavi se i pronađite zajedničke interese."
+        "description": "Capi će glumiti osobu koju tek upoznaješ na druženju. Predstavi se i pronađite zajedničke interese."
       },
       "make_plans": {
         "title": "Dogovorite izlazak",
@@ -189,7 +189,7 @@
       },
       "decline_invitation": {
         "title": "Odbij poziv",
-        "description": "Lingu će glumiti prijatelja koji te poziva na druženje. Ljubazno odbij poziv i predloži drugu priliku."
+        "description": "Capi će glumiti prijatelja koji te poziva na druženje. Ljubazno odbij poziv i predloži drugu priliku."
       },
       "resolve_misunderstanding": {
         "title": "Razjasni nesporazum",
@@ -197,19 +197,19 @@
       },
       "host_visitors": {
         "title": "Dočekaj goste",
-        "description": "Lingu će glumiti gosta u tvom domu. Poželi mu dobrodošlicu, ponudi piće i objasni planove."
+        "description": "Capi će glumiti gosta u tvom domu. Poželi mu dobrodošlicu, ponudi piće i objasni planove."
       },
       "introduce_yourself": {
         "title": "Predstavi se timu",
-        "description": "Lingu će glumiti novog kolegu. Predstavi se, objasni svoju ulogu i pitaj o timu."
+        "description": "Capi će glumiti novog kolegu. Predstavi se, objasni svoju ulogu i pitaj o timu."
       },
       "explain_task": {
         "title": "Objasni zadatak",
-        "description": "Lingu će glumiti kolegu. Objasni zadatak, opiši korake i provjeri je li sve jasno."
+        "description": "Capi će glumiti kolegu. Objasni zadatak, opiši korake i provjeri je li sve jasno."
       },
       "clarify_instructions": {
         "title": "Razjasni upute",
-        "description": "Lingu će glumiti tvog nadređenog. Pitaj o nejasnim uputama i potvrdi što trebaš učiniti."
+        "description": "Capi će glumiti tvog nadređenog. Pitaj o nejasnim uputama i potvrdi što trebaš učiniti."
       },
       "negotiate_deadline": {
         "title": "Dogovori rok",
@@ -217,7 +217,7 @@
       },
       "share_proposal": {
         "title": "Predstavi prijedlog",
-        "description": "Lingu će glumiti člana tima. Predstavi ideju za poboljšanje, objasni prednosti i odgovori na pitanja."
+        "description": "Capi će glumiti člana tima. Predstavi ideju za poboljšanje, objasni prednosti i odgovori na pitanja."
       }
     }
   },
@@ -276,19 +276,19 @@
     "modes": {
       "intro": "Dostupno u oblaku bez instalacije ili na vlastitom poslužitelju.",
       "compare": "Usporedi mogućnosti",
-      "accounts": "Svaka instalacija ima vlastite račune i napredak. Glavni gumb otvara ovu instalaciju; poveznica FreeLingo Cloud otvara službenu uslugu.",
+      "accounts": "Svaka instalacija ima vlastite račune i napredak. Glavni gumb otvara ovu instalaciju; poveznica Capi Cloud otvara službenu uslugu.",
       "title": "Dva načina korištenja FreeLinga",
       "cloud": {
         "title": "Cloud · Mi upravljamo",
-        "description": "Uči u pregledniku uz uslugu kojom upravlja FreeLingo.",
+        "description": "Uči u pregledniku uz uslugu kojom upravlja Capi Languages.",
         "setup": "Hosting, održavanje i ažuriranja su uključeni.",
         "access": "AI i glasovne značajke uključeni su unutar ograničenja tvog plana.",
         "cost": "Počni besplatno i odaberi Premium za više vježbanja.",
-        "cta": "Otvori FreeLingo Cloud"
+        "cta": "Otvori Capi Cloud"
       },
       "selfHosted": {
         "title": "Vlastiti poslužitelj · Ti upravljaš",
-        "description": "Instaliraj FreeLingo na vlastitoj infrastrukturi i odaberi pružatelje AI i glasovnih usluga.",
+        "description": "Instaliraj Capi Languages na vlastitoj infrastrukturi i odaberi pružatelje AI i glasovnih usluga.",
         "setup": "Kontroliraj instalaciju, konfiguraciju i pohranu podataka.",
         "access": "Slobodan i besplatan softver pod licencijom AGPL-3.0.",
         "cost": "Ti pokrivaš infrastrukturu, održavanje i eventualne troškove pružatelja usluga.",
@@ -298,7 +298,7 @@
     "faq": {
       "modes": {
         "question": "Koja je razlika između oblaka i vlastitog poslužitelja?",
-        "answer": "FreeLingo Cloud je upravljana usluga na freelingo.app: izradi račun i uči bez upravljanja poslužiteljem. Na vlastitom poslužitelju instaliraš i održavaš FreeLingo na svojoj infrastrukturi te konfiguriraš AI i glasovne usluge. Dostupne mogućnosti ovise o konfiguraciji."
+        "answer": "Capi Cloud je upravljana usluga na capi-languages.app: izradi račun i uči bez upravljanja poslužiteljem. Na vlastitom poslužitelju instaliraš i održavaš Capi Languages na svojoj infrastrukturi te konfiguriraš AI i glasovne usluge. Dostupne mogućnosti ovise o konfiguraciji."
       },
       "free": {
         "question": "Mogu li početi besplatno? Trebam li karticu?",
@@ -310,7 +310,7 @@
       },
       "data": {
         "question": "Gdje se moji podaci pohranjuju i obrađuju?",
-        "answer": "U Cloudu tim FreeLingo upravlja pohranom i šalje AI i glasovne sadržaje pružateljima usluge na obradu. Na vlastitom poslužitelju kontroliraš pohranu i pružatelje: vanjske AI ili glasovne usluge primaju odgovarajući sadržaj. Vlastiti hosting ne znači automatski da je sva obrada lokalna."
+        "answer": "U Cloudu tim Capi Languages upravlja pohranom i šalje AI i glasovne sadržaje pružateljima usluge na obradu. Na vlastitom poslužitelju kontroliraš pohranu i pružatelje: vanjske AI ili glasovne usluge primaju odgovarajući sadržaj. Vlastiti hosting ne znači automatski da je sva obrada lokalna."
       },
       "languages": {
         "question": "Koje jezike mogu učiti?",
@@ -322,21 +322,21 @@
       }
     },
     "microDemo": {
-      "title": "Ovako ti Lingu pomaže",
+      "title": "Ovako ti Capi pomaže",
       "exampleLabel": "Pisani primjer vježbe engleskog jezika",
-      "questionLabel": "Lingu · Pitanje",
+      "questionLabel": "Capi · Pitanje",
       "answerLabel": "Ti · Odgovor",
-      "correctionLabel": "Lingu · Ispravak",
+      "correctionLabel": "Capi · Ispravak",
       "explanation": "Kada govoriš o jučer, upotrijebi 'went', prošlo vrijeme glagola 'go'."
     },
     "hero": "Uči uz plan. Primijeni naučeno s Linguom.",
     "heroSub": "Put do učenja jezika: lekcije na tvojoj razini, vježbe i igre za utvrđivanje znanja te glasovni razgovori s tvojim AI partnerom za učenje.",
     "startFree": "Počni učiti besplatno",
     "freeNote": "Bez platne kartice. Besplatan pristup ima ograničenja korištenja; možeš ga proširiti uz Premium.",
-    "seoTitle": "FreeLingo: uči jezike uz plan i Lingua",
+    "seoTitle": "Capi Languages: uči jezike uz plan i Lingua",
     "seoDescription": "Uči jezike od A1 do C2 uz osobni plan, vježbe i igre. Primijeni naučeno u razgovorima s Linguom, svojim AI tutorom.",
     "journey": {
-      "title": "Kako funkcionira FreeLingo",
+      "title": "Kako funkcionira Capi Languages",
       "learnTitle": "Uči svojim tempom",
       "learnDesc": "Otkrij svoju razinu procjenom i započni plan prilagođen tebi. Napreduj lekciju po lekciju uz strukturirani kurikulum od A1 do C2.",
       "practiceTitle": "Vježbaj i učvrsti znanje",
@@ -344,7 +344,7 @@
       "speakTitle": "Razgovaraj s Linguom",
       "speakDesc": "Pretvori naučeno u riječi. Vježbaj govor s Linguom, svojim AI partnerom, i prenesi sadržaj lekcija u razgovor.",
       "contextTitle": "Tvoja lekcija polazište je razgovora.",
-      "contextDesc": "Pokreni govornu vježbu iz dovršene lekcije. Lingu može upotrijebiti njezin sadržaj i tvoje odgovore kako bi usmjerio razgovor, razjasnio nedoumice i pomogao ti ispraviti pogreške.",
+      "contextDesc": "Pokreni govornu vježbu iz dovršene lekcije. Capi može upotrijebiti njezin sadržaj i tvoje odgovore kako bi usmjerio razgovor, razjasnio nedoumice i pomogao ti ispraviti pogreške.",
       "support": "Između lekcija ponavljaj vokabular u razmacima i prati napredak uz XP i nizove."
     },
     "signIn": "Prijavi se",
@@ -402,7 +402,7 @@
     "start": "Započni",
     "retry": "Pokušaj ponovno",
     "or": "ili",
-    "appName": "FreeLingo",
+    "appName": "Capi Languages",
     "days": "dana",
     "logout": "Odjavi se",
     "logoutConfirmTitle": "Odjava",
@@ -428,7 +428,7 @@
     "wordSaveError": "Nešto je pošlo po zlu",
     "selectWordHint": "Označi riječ kako bi je spremio u svoj rječnik",
     "noActivePlan": "Nije pronađen aktivan plan učenja",
-    "memorySavedToast": "Lingu je spremio novu uspomenu. Možeš je pregledati u Postavkama.",
+    "memorySavedToast": "Capi je spremio novu uspomenu. Možeš je pregledati u Postavkama.",
     "removeLanguageConfirmTitle": "Ukloni jezik",
     "removeLanguageConfirmMessage": "Svi podaci povezani s tim jezikom (plan učenja, napredak, kartice i razgovori) bit će trajno izbrisani. Uspomene računa ostat će sačuvane. Ovu radnju nije moguće poništiti.",
     "removeLanguageConfirmLabel": "Ukloni",
@@ -447,7 +447,7 @@
   },
   "detective": {
     "title": "Detektiv pogrešaka",
-    "rules": "Pet kratkih izazova bez vremenskog ograničenja. Pronađi pogrešan dio i odaberi ispravak. Jedan pokušaj po koraku; Lingu objašnjava odgovor.",
+    "rules": "Pet kratkih izazova bez vremenskog ograničenja. Pronađi pogrešan dio i odaberi ispravak. Jedan pokušaj po koraku; Capi objašnjava odgovor.",
     "review": "Ponovi naučeno",
     "prepare": "Pripremi se za sljedeću lekciju",
     "free": "Slobodna vježba",
@@ -464,7 +464,7 @@
     "completed": "Igra završena",
     "failed": "Generiranje nije uspjelo",
     "abandoned": "Igra napuštena",
-    "generatingDescription": "Lingu priprema i provjerava pet izazova. Možeš napustiti stranicu i vratiti se kasnije.",
+    "generatingDescription": "Capi priprema i provjerava pet izazova. Možeš napustiti stranicu i vratiti se kasnije.",
     "failedDescription": "Nismo mogli pripremiti igru. Ona se ne ubraja u tvoje ograničenje igara. Vrati se na izbornik i pokušaj ponovno.",
     "contextChanged": "Kontekst učenja se promijenio ili način nije dostupan. Osvježi prije početka.",
     "challenge": "Izazov {current} od {total}",
@@ -485,7 +485,7 @@
   },
   "sentenceOrder": {
     "title": "Složi rečenicu",
-    "rules": "Poredaj dijelove prema naznaci u pet izazova bez vremenskog ograničenja. Jedan odgovor po izazovu; Lingu objašnjava rješenje i možeš poslušati ispravnu rečenicu.",
+    "rules": "Poredaj dijelove prema naznaci u pet izazova bez vremenskog ograničenja. Jedan odgovor po izazovu; Capi objašnjava rješenje i možeš poslušati ispravnu rečenicu.",
     "instructions": "Dodiruj dijelove redom. Dodirni postavljeni dio da ga vratiš, a zatim provjeri dovršenu rečenicu.",
     "yourSentence": "Tvoja rečenica",
     "emptySentence": "Odaberi dio za početak.",
@@ -665,7 +665,7 @@
     "confirmPasswordPlaceholder": "Ponovi novu lozinku",
     "bio": "Reci Linguu nešto o sebi",
     "bioPlaceholder": "Npr. radim kao programer i često putujem zbog posla...",
-    "bioHint": "Lingu će upotrijebiti ove podatke kako bi prilagodio razgovore tebi.",
+    "bioHint": "Capi će upotrijebiti ove podatke kako bi prilagodio razgovore tebi.",
     "saveChanges": "Spremi promjene",
     "saving": "Spremanje...",
     "saved": "Profil je ažuriran.",
@@ -710,7 +710,7 @@
     "sectionVoice": "Linguov glas",
     "voiceFemale": "Ženski glas",
     "voiceMale": "Muški glas",
-    "voiceHint": "Odaberi kako želiš da Lingu zvuči.",
+    "voiceHint": "Odaberi kako želiš da Capi zvuči.",
     "voiceCharacter": "Topao i prijateljski",
     "voicePlay": "Poslušaj",
     "voiceStop": "Zaustavi",
@@ -722,14 +722,14 @@
     "quotaLoading": "Učitavanje...",
     "quotaHint": "Upotreba se poništava svaki tjedan (razgovori i minute) i svaki mjesec (tokeni).",
     "sectionMemory": "Uspomene",
-    "memoryEmpty": "Još nema spremljenih uspomena. Lingu će ovdje spremati korisne pojedinosti iz vaših razgovora.",
+    "memoryEmpty": "Još nema spremljenih uspomena. Capi će ovdje spremati korisne pojedinosti iz vaših razgovora.",
     "memoryClearAll": "Izbriši sve uspomene",
     "memoryClearAllTitle": "Izbriši sve uspomene",
     "memoryClearAllMessage": "Sve spremljene uspomene bit će trajno izbrisane. Ovu radnju nije moguće poništiti.",
     "memoryClearAllConfirm": "Izbriši sve",
     "memoryManage": "Upravljaj uspomenama",
     "memoryBreadcrumb": "Postavke uspomena",
-    "memoryDescription": "Uspomene su zajedničke za sve jezike koje učiš. Lingu može spremiti korisne pojedinosti iz razgovora, a ti ih ovdje možeš dodati ili ukloniti.",
+    "memoryDescription": "Uspomene su zajedničke za sve jezike koje učiš. Capi može spremiti korisne pojedinosti iz razgovora, a ti ih ovdje možeš dodati ili ukloniti.",
     "memoryInputLabel": "Dodaj uspomenu",
     "memoryInputPlaceholder": "Na primjer: Volim kratka objašnjenja.",
     "memoryInputHint": "Najviše {max} znakova",
@@ -760,7 +760,7 @@
     "cardProductReview": "Recenzija proizvoda",
     "cardLegalDocuments": "Pravni dokumenti",
     "sectionReview": "Recenzija",
-    "reviewDescription": "Podijeli svoje iskustvo s FreeLingom. Ako urediš već odobrenu recenziju, morat će proći ponovni pregled prije javnog prikazivanja.",
+    "reviewDescription": "Podijeli svoje iskustvo s Capi Languagesm. Ako urediš već odobrenu recenziju, morat će proći ponovni pregled prije javnog prikazivanja.",
     "reviewPending": "Čeka odobrenje",
     "reviewUpdate": "Ažuriraj",
     "reviewSaved": "Recenzija je spremljena.",
@@ -777,25 +777,25 @@
       "seoDescription": "Pročitaj uvjete FreeLinga o računima, dopuštenoj upotrebi, besplatnom pristupu i pretplatama na platformu za učenje jezika.",
       "updated": "Posljednje ažuriranje: kolovoz 2026.",
       "s1Title": "1. O FreeLingu",
-      "s1Body": "FreeLingo je platforma otvorenog koda za učenje jezika uz AI, dostupna na dva načina: (1) samostalnim hostanjem, kada je besplatno pokrećeš na vlastitoj infrastrukturi, i (2) kao hostirana usluga kojom upravlja tim FreeLingo, s besplatnim i plaćenim planovima. Korištenjem usluge na bilo koji od tih načina prihvaćaš ove Uvjete korištenja.",
+      "s1Body": "Capi Languages je platforma otvorenog koda za učenje jezika uz AI, dostupna na dva načina: (1) samostalnim hostanjem, kada je besplatno pokrećeš na vlastitoj infrastrukturi, i (2) kao hostirana usluga kojom upravlja tim Capi Languages, s besplatnim i plaćenim planovima. Korištenjem usluge na bilo koji od tih načina prihvaćaš ove Uvjete korištenja.",
       "s2Title": "2. Dopuštena upotreba",
-      "s2Intro": "FreeLingo smiješ koristiti isključivo za osobno učenje jezika. Obvezuješ se da nećeš:",
+      "s2Intro": "Capi Languages smiješ koristiti isključivo za osobno učenje jezika. Obvezuješ se da nećeš:",
       "s2i1": "Pokušati neovlašteno pristupiti bilo kojem dijelu sustava.",
       "s2i2": "Učitati štetan sadržaj ili pokušati ometati uslugu.",
       "s2i3": "Dijeliti podatke za prijavu s trećim stranama.",
       "s2i4": "Koristiti automatizirane skripte ili botove za zloupotrebu funkcija AI učitelja.",
       "s3Title": "3. Korisnički računi",
-      "s3Body": "Moraš imati najmanje 16 godina da bi stvorio račun i koristio FreeLingo. Registracijom potvrđuješ da ispunjavaš taj dobni uvjet. Ako saznamo da račun pripada osobi mlađoj od 16 godina, izbrisat ćemo ga i sve povezane podatke bez prethodne obavijesti. Odgovoran si za čuvanje svojih pristupnih podataka i sve aktivnosti na računu. Upravitelj instance – ti pri samostalnom hostanju ili tim FreeLingo za hostiranu uslugu – može privremeno ili trajno zatvoriti račune koji krše ove uvjete.",
+      "s3Body": "Moraš imati najmanje 16 godina da bi stvorio račun i koristio Capi Languages. Registracijom potvrđuješ da ispunjavaš taj dobni uvjet. Ako saznamo da račun pripada osobi mlađoj od 16 godina, izbrisat ćemo ga i sve povezane podatke bez prethodne obavijesti. Odgovoran si za čuvanje svojih pristupnih podataka i sve aktivnosti na računu. Upravitelj instance – ti pri samostalnom hostanju ili tim Capi Languages za hostiranu uslugu – može privremeno ili trajno zatvoriti račune koji krše ove uvjete.",
       "s4Title": "4. Sadržaj i interakcije s AI-jem",
-      "s4Body": "Razgovori s AI učiteljem pohranjuju se u bazu podataka radi kontinuiteta učenja. U hostiranoj usluzi AI chat i glasovne funkcije obrađuju se putem OpenAI API-ja, a tvoj sadržaj podliježe pravilima korištenja OpenAI-ja. AI može dati netočne odgovore – uvijek prosuđuj sam. FreeLingo ne odgovara za sadržaj koji stvaraju temeljni jezični modeli. Sadržaj koji stvara AI učitelj (vježbe, ispravci, objašnjenja i drugi materijali) pripada tebi za osobnu upotrebu. FreeLingo ne polaže pravo vlasništva nad tvojim razgovorima ni sadržajem nastalim iz njih.",
+      "s4Body": "Razgovori s AI učiteljem pohranjuju se u bazu podataka radi kontinuiteta učenja. U hostiranoj usluzi AI chat i glasovne funkcije obrađuju se putem OpenAI API-ja, a tvoj sadržaj podliježe pravilima korištenja OpenAI-ja. AI može dati netočne odgovore – uvijek prosuđuj sam. Capi Languages ne odgovara za sadržaj koji stvaraju temeljni jezični modeli. Sadržaj koji stvara AI učitelj (vježbe, ispravci, objašnjenja i drugi materijali) pripada tebi za osobnu upotrebu. Capi Languages ne polaže pravo vlasništva nad tvojim razgovorima ni sadržajem nastalim iz njih.",
       "s5Title": "5. Načini pružanja usluge",
-      "s5Body": "Samostalno hostane instalacije besplatne su i upravitelj ima potpunu kontrolu nad svojim podacima i infrastrukturom. Hostirana usluga tima FreeLingo nudi besplatan plan s ograničenjima upotrebe i plaćene mjesečne ili godišnje pretplate za Premium pristup. Besplatan plan ima dnevne kvote za lekcije i AI chat te tjedne za vježbe slušanja, čitanja i glasovne razgovore. Kada je ponuđena, početna probna upotreba omogućuje Premium pristup bez načina plaćanja tijekom razdoblja navedenog na tvojem računu. Plaćene pretplate i probna upotreba uklanjaju kvote besplatnog plana, ali opća ograničenja računa, uključujući ona za upotrebu umjetne inteligencije i glasovne razgovore, i dalje vrijede. U hostiranoj usluzi tvoji se podaci čuvaju na poslužiteljima kojima upravlja tim FreeLingo. Trenutačna ograničenja svojeg računa možeš vidjeti na nadzornoj ploči.",
+      "s5Body": "Samostalno hostane instalacije besplatne su i upravitelj ima potpunu kontrolu nad svojim podacima i infrastrukturom. Hostirana usluga tima Capi Languages nudi besplatan plan s ograničenjima upotrebe i plaćene mjesečne ili godišnje pretplate za Premium pristup. Besplatan plan ima dnevne kvote za lekcije i AI chat te tjedne za vježbe slušanja, čitanja i glasovne razgovore. Kada je ponuđena, početna probna upotreba omogućuje Premium pristup bez načina plaćanja tijekom razdoblja navedenog na tvojem računu. Plaćene pretplate i probna upotreba uklanjaju kvote besplatnog plana, ali opća ograničenja računa, uključujući ona za upotrebu umjetne inteligencije i glasovne razgovore, i dalje vrijede. U hostiranoj usluzi tvoji se podaci čuvaju na poslužiteljima kojima upravlja tim Capi Languages. Trenutačna ograničenja svojeg računa možeš vidjeti na nadzornoj ploči.",
       "s6Title": "6. Pretplata i naplata",
       "s6Body": "Besplatan plan pruža ograničen pristup AI funkcijama i, kada je ponuđena, početnu probnu upotrebu Premiuma za nove korisnike bez načina plaćanja, tijekom razdoblja navedenog na tvojem računu. Premium uklanja kvote besplatnog plana; opća ograničenja računa i dalje vrijede, uključujući tijekom probne upotrebe. Plaćene pretplate dostupne su mjesečno ili godišnje i automatski se obnavljaju ako ih prethodno ne otkažeš. Pretplatu možeš otkazati u bilo kojem trenutku u Postavkama; otkazivanje stupa na snagu krajem tekućeg razdoblja. Upravitelj također može otkazati obnove ili pretplate ako se usluga promijeni ili zatvori. Ako usluga prestane prije isteka plaćenog razdoblja, primjenjuje se povrat koji zahtijeva zakon o zaštiti potrošača. Pravo na odustajanje i važeće cijene prikazuju se i obrađuju u skladu s važećim zakonom.",
       "s7Title": "7. Dostupnost",
-      "s7Body": "Hostirana usluga pruža se bez jamstva neprekidnog rada ili dostupnosti. Upravitelj je može promijeniti, privremeno obustaviti ili zatvoriti u bilo kojem trenutku zbog tehničkih, financijskih ili drugih razloga. Planirana zatvaranja objavit će se u aplikaciji ili e-poštom kada je to razumno moguće. Nakon objavljenog datuma računi i operativni podaci mogu se nepovratno izbrisati. FreeLingo ne pruža uslugu sigurnosnog kopiranja ni automatizirani alat za izvoz.",
+      "s7Body": "Hostirana usluga pruža se bez jamstva neprekidnog rada ili dostupnosti. Upravitelj je može promijeniti, privremeno obustaviti ili zatvoriti u bilo kojem trenutku zbog tehničkih, financijskih ili drugih razloga. Planirana zatvaranja objavit će se u aplikaciji ili e-poštom kada je to razumno moguće. Nakon objavljenog datuma računi i operativni podaci mogu se nepovratno izbrisati. Capi Languages ne pruža uslugu sigurnosnog kopiranja ni automatizirani alat za izvoz.",
       "s8Title": "8. Ograničenje odgovornosti",
-      "s8Body": "FreeLingo i njegovi suradnici ne odgovaraju za izravnu, neizravnu, slučajnu ili posljedičnu štetu nastalu korištenjem ove usluge ili nemogućnošću njezina korištenja. U najvećoj mjeri dopuštenoj mjerodavnim pravom, ukupna odgovornost ne može biti veća od iznosa koji si platio tijekom tri mjeseca prije podnošenja zahtjeva. Obvezuješ se obeštetiti FreeLingo i njegove suradnike te ih zaštititi od zahtjeva trećih osoba, štete ili troškova proizašlih iz tvojeg korištenja usluge protivno ovim uvjetima.",
+      "s8Body": "Capi Languages i njegovi suradnici ne odgovaraju za izravnu, neizravnu, slučajnu ili posljedičnu štetu nastalu korištenjem ove usluge ili nemogućnošću njezina korištenja. U najvećoj mjeri dopuštenoj mjerodavnim pravom, ukupna odgovornost ne može biti veća od iznosa koji si platio tijekom tri mjeseca prije podnošenja zahtjeva. Obvezuješ se obeštetiti Capi Languages i njegove suradnike te ih zaštititi od zahtjeva trećih osoba, štete ili troškova proizašlih iz tvojeg korištenja usluge protivno ovim uvjetima.",
       "s9Title": "9. Mjerodavno pravo",
       "s9Body": "Na ove uvjete primjenjuju se zakoni Španjolske. Za sporove proizašle iz ovih uvjeta isključivo su nadležni sudovi u Španjolskoj, osim ako obvezni propisi o zaštiti potrošača u tvojoj državi prebivališta određuju drukčije.",
       "s10Title": "10. Izmjene uvjeta",
@@ -805,16 +805,16 @@
       "linkPrivacy": "Pravila privatnosti",
       "linkBack": "Natrag na registraciju",
       "linkBackSettings": "Natrag na Postavke",
-      "linkContact": "Za pitanja o ovim uvjetima upotrijebi kontaktni obrazac na freelingo.app dok je dostupan ili kontaktni kanal naveden u FreeLingovu repozitoriju na GitHubu."
+      "linkContact": "Za pitanja o ovim uvjetima upotrijebi kontaktni obrazac na capi-languages.app dok je dostupan ili kontaktni kanal naveden u Capi Languagesvu repozitoriju na GitHubu."
     },
     "privacy": {
       "pageTitle": "Pravila privatnosti",
-      "seoDescription": "Saznaj kako FreeLingo obrađuje osobne podatke, pohranu preglednika i anonimnu statistiku te kako ostvariti svoja prava na privatnost.",
+      "seoDescription": "Saznaj kako Capi Languages obrađuje osobne podatke, pohranu preglednika i anonimnu statistiku te kako ostvariti svoja prava na privatnost.",
       "updated": "Posljednje ažuriranje: 10. listopada 2026.",
       "s1Title": "1. Pregled",
-      "s1Body": "FreeLingo je dostupan kao aplikacija za samostalno hostanje i kao hostirana usluga. Pri samostalnom hostanju svi se podaci pohranjuju isključivo na poslužitelju upravitelja i autori projekta FreeLingo nemaju pristup njima. Za hostiranu uslugu tim FreeLingo voditelj je obrade podataka; ova pravila objašnjavaju kako se tvoji osobni podaci prikupljaju, koriste i štite.",
+      "s1Body": "Capi Languages je dostupan kao aplikacija za samostalno hostanje i kao hostirana usluga. Pri samostalnom hostanju svi se podaci pohranjuju isključivo na poslužitelju upravitelja i autori projekta Capi Languages nemaju pristup njima. Za hostiranu uslugu tim Capi Languages voditelj je obrade podataka; ova pravila objašnjavaju kako se tvoji osobni podaci prikupljaju, koriste i štite.",
       "s2Title": "2. Podaci koje prikupljamo",
-      "s2Intro": "FreeLingo nije namijenjen djeci mlađoj od 16 godina. Ne prikupljamo svjesno osobne podatke osoba mlađih od 16 godina. Ako si mlađi od 16 godina, nemoj stvarati račun ni davati osobne podatke. Kada stvoriš račun i koristiš FreeLingo, pohranjuju se sljedeći podaci:",
+      "s2Intro": "Capi Languages nije namijenjen djeci mlađoj od 16 godina. Ne prikupljamo svjesno osobne podatke osoba mlađih od 16 godina. Ako si mlađi od 16 godina, nemoj stvarati račun ni davati osobne podatke. Kada stvoriš račun i koristiš Capi Languages, pohranjuju se sljedeći podaci:",
       "s2i1": "Korisničko ime, ime za prikaz i adresa e-pošte.",
       "s2i2": "Lozinka pohranjena kao sažetak (bcrypt – tvoja lozinka u običnom tekstu nikada se ne pohranjuje).",
       "s2i3": "Odabrani materinski jezik i postavke učenja.",
@@ -826,7 +826,7 @@
       "s2i9": "Opće uspomene i postavke računa koje AI učitelj nauči tijekom razgovora ili ih samostalno dodaš kako bi prilagodio buduće interakcije na svim jezicima koje učiš.",
       "s2i10": "Prijedlozi značajki, prijave pogrešaka, komentari i glasovi koje šalješ putem ploče za povratne informacije. Javno se prikazuje samo tvoje korisničko ime; svi korisnici mogu vidjeti objavljene prijedloge i prijave.",
       "s3Title": "3. Kako koristimo tvoje podatke",
-      "s3Intro": "Tvoji se podaci koriste isključivo za pružanje FreeLingova iskustva učenja:",
+      "s3Intro": "Tvoji se podaci koriste isključivo za pružanje Capi Languagesva iskustva učenja:",
       "s3i1": "Za provjeru identiteta i održavanje sesije.",
       "s3i2": "Za prilagodbu plana učenja i razgovora s učiteljem.",
       "s3i3": "Za praćenje napretka u učenju tijekom vremena.",
@@ -837,13 +837,13 @@
       "s4Title": "4. Vanjske AI usluge",
       "s4Body": "U hostiranoj usluzi AI chat, sinteza govora (TTS) i transkripcija govora (STT) pružaju se putem OpenAI API-ja. Sadržaj tvojih razgovora i zvuk šalju se OpenAI-ju na obradu u skladu s njegovim Pravilima privatnosti (openai.com/privacy). Plaćanja obrađuje Stripe, Inc. (SAD); Stripe izravno obrađuje podatke o plaćanju, a mi ne pohranjujemo podatke o karticama na svojim poslužiteljima – na podatke o transakcijama primjenjuju se Stripeova Pravila privatnosti (stripe.com/privacy). Pri samostalnom hostanju upravitelj bira AI pružatelja; zadano se koristi lokalna instanca Ollame i podaci ne napuštaju poslužitelj.",
       "s5Title": "5. Kolačići, lokalna pohrana i analitika",
-      "s5Body": "FreeLingo koristi tehničke kolačiće i kolačiće postavki: refresh_token (httpOnly, prema zadanim postavkama 30 dana) za održavanje sesije te NEXT_LOCALE i LOCALE_DETECTED (do jedne godine) za pamćenje i upravljanje jezikom sučelja. Lokalna pohrana preglednika čuva i postavke sučelja i glasa te stanje obavijesti i vodiča, dok pohrana sesije omogućuje privremeni kontinuitet funkcija. Lokalne vrijednosti ostaju dok ih aplikacija ili ti ne izbrišete; vrijednosti sesije uklanjaju se nakon upotrebe ili zatvaranja kartice. U hostiranoj usluzi koristimo Umami, alat za analitiku otvorenog koda koji samostalno hostamo na istoj infrastrukturi kao FreeLingo, kako bismo dobili anonimne, zbirne statistike o upotrebi i radu usluge te poboljšali iskustvo učenja. Analitika koristi tehničke podatke o upotrebi, ne koristi kolačiće, nije povezana s računima i ne služi za izradu pojedinačnih profila ni oglašavanje. Analitički podaci ne prodaju se, ne ustupaju niti dijele s trećim stranama. Statistike Umamija ne brišu se automatski i čuvaju se do ručnog uklanjanja. U samostalno hostanim instalacijama za konfiguraciju analitike odgovoran je upravitelj instance. Obavijest o kolačićima je informativna; njezinim zatvaranjem bilježi se samo da je zatvorena.",
+      "s5Body": "Capi Languages koristi tehničke kolačiće i kolačiće postavki: refresh_token (httpOnly, prema zadanim postavkama 30 dana) za održavanje sesije te NEXT_LOCALE i LOCALE_DETECTED (do jedne godine) za pamćenje i upravljanje jezikom sučelja. Lokalna pohrana preglednika čuva i postavke sučelja i glasa te stanje obavijesti i vodiča, dok pohrana sesije omogućuje privremeni kontinuitet funkcija. Lokalne vrijednosti ostaju dok ih aplikacija ili ti ne izbrišete; vrijednosti sesije uklanjaju se nakon upotrebe ili zatvaranja kartice. U hostiranoj usluzi koristimo Umami, alat za analitiku otvorenog koda koji samostalno hostamo na istoj infrastrukturi kao Capi Languages, kako bismo dobili anonimne, zbirne statistike o upotrebi i radu usluge te poboljšali iskustvo učenja. Analitika koristi tehničke podatke o upotrebi, ne koristi kolačiće, nije povezana s računima i ne služi za izradu pojedinačnih profila ni oglašavanje. Analitički podaci ne prodaju se, ne ustupaju niti dijele s trećim stranama. Statistike Umamija ne brišu se automatski i čuvaju se do ručnog uklanjanja. U samostalno hostanim instalacijama za konfiguraciju analitike odgovoran je upravitelj instance. Obavijest o kolačićima je informativna; njezinim zatvaranjem bilježi se samo da je zatvorena.",
       "s6Title": "6. Tvoja prava (GDPR)",
-      "s6Body": "Ako si u Europskom gospodarskom prostoru, prema GDPR-u imaš pravo na pristup, ispravak, brisanje, prigovor i prenosivost podataka. Račun možeš izbrisati u Postavkama. Ostali zahtjevi obrađuju se ručno putem kontakta iz odjeljka 8; FreeLingo nema automatizirani alat za izvoz. Podatke obrađujemo radi pružanja usluge (čl. 6. st. 1. t. b GDPR-a). OpenAI i Stripe mogu obrađivati podatke u SAD-u uz zaštitne mjere primjenjive na međunarodne prijenose. Možeš podnijeti pritužbu španjolskom tijelu za zaštitu podataka (aepd.es) ili lokalnom nadzornom tijelu.",
+      "s6Body": "Ako si u Europskom gospodarskom prostoru, prema GDPR-u imaš pravo na pristup, ispravak, brisanje, prigovor i prenosivost podataka. Račun možeš izbrisati u Postavkama. Ostali zahtjevi obrađuju se ručno putem kontakta iz odjeljka 8; Capi Languages nema automatizirani alat za izvoz. Podatke obrađujemo radi pružanja usluge (čl. 6. st. 1. t. b GDPR-a). OpenAI i Stripe mogu obrađivati podatke u SAD-u uz zaštitne mjere primjenjive na međunarodne prijenose. Možeš podnijeti pritužbu španjolskom tijelu za zaštitu podataka (aepd.es) ili lokalnom nadzornom tijelu.",
       "s7Title": "7. Čuvanje i brisanje podataka",
-      "s7Body": "Operativni podaci čuvaju se dok tvoj račun postoji i hostirana usluga radi. U Postavkama možeš izbrisati uspomene, jezike ili cijeli račun. Upravitelj također može izbrisati sve račune i podatke pri zatvaranju usluge, uz razumnu najavu kada je moguća. Brisanje se ne može poništiti. Nakon brisanja sustava i kopija pod upraviteljevom kontrolom FreeLingo više ne čuva osobne podatke. Stripe može zadržati podatke o plaćanjima i transakcijama u skladu sa svojim pravilima i zakonskim obvezama.",
+      "s7Body": "Operativni podaci čuvaju se dok tvoj račun postoji i hostirana usluga radi. U Postavkama možeš izbrisati uspomene, jezike ili cijeli račun. Upravitelj također može izbrisati sve račune i podatke pri zatvaranju usluge, uz razumnu najavu kada je moguća. Brisanje se ne može poništiti. Nakon brisanja sustava i kopija pod upraviteljevom kontrolom Capi Languages više ne čuva osobne podatke. Stripe može zadržati podatke o plaćanjima i transakcijama u skladu sa svojim pravilima i zakonskim obvezama.",
       "s8Title": "8. Kontakt",
-      "s8Body": "Za pitanja o privatnosti hostirane usluge upotrijebi kontaktni obrazac na freelingo.app dok je dostupan. Nakon zatvaranja koristi kontaktni kanal objavljen u FreeLingovu repozitoriju na GitHubu i ne objavljuj osobne podatke u javnim prijavama. Za samostalno hostane instalacije obrati se upravitelju te instance.",
+      "s8Body": "Za pitanja o privatnosti hostirane usluge upotrijebi kontaktni obrazac na capi-languages.app dok je dostupan. Nakon zatvaranja koristi kontaktni kanal objavljen u Capi Languagesvu repozitoriju na GitHubu i ne objavljuj osobne podatke u javnim prijavama. Za samostalno hostane instalacije obrati se upravitelju te instance.",
       "s9Title": "9. Djelomična ništetnost",
       "s9Body": "Ako se utvrdi da je neka odredba ovih pravila nevažeća ili neprovediva, ograničit će se ili ukloniti u najmanjoj potrebnoj mjeri, a ostale odredbe ostat će na snazi.",
       "linkTerms": "Uvjeti korištenja",
@@ -1199,7 +1199,7 @@
     "vocabularyPrev": "Prethodna",
     "vocabularyNext": "Sljedeća",
     "backToFlashcards": "Kartice",
-    "noCardsHint": "Pritisni + Stvori kako bi Lingu pripremio tvoje prve kartice.",
+    "noCardsHint": "Pritisni + Stvori kako bi Capi pripremio tvoje prve kartice.",
     "tapToHide": "dodirni za skrivanje",
     "tapToReveal": "dodirni za otkrivanje",
     "interval": "Razmak",
@@ -1266,7 +1266,7 @@
     "contextChanged": "Jezik ili plan učenja se promijenio. Provjeri skup vokabulara prije ponovnog dodavanja."
   },
   "chat": {
-    "title": "Lingu, tvoj učitelj",
+    "title": "Capi, tvoj učitelj",
     "subtitle": "{language} – pitaj što god želiš",
     "placeholder": "Napiši poruku...",
     "send": "Pošalji",
@@ -1620,7 +1620,7 @@
     "repeatWeekly": "Polaznici koji su vježbali barem dva dana u posljednjih 7 dana",
     "previous": "Prethodno razdoblje: {count}",
     "features": "Korištenje po značajkama",
-    "featuresDesc": "Polaznik može koristiti više značajki pa se broj polaznika iz različitih redaka ne zbraja. Ovisno o značajci, opseg aktivnosti mjeri se brojem završenih lekcija, pokušaja u vježbama čitanja ili slušanja, završenih igara, odgovora na gramatička pitanja ili poruka na koje je Lingu odgovorio u tekstualnom ili glasovnom razgovoru.",
+    "featuresDesc": "Polaznik može koristiti više značajki pa se broj polaznika iz različitih redaka ne zbraja. Ovisno o značajci, opseg aktivnosti mjeri se brojem završenih lekcija, pokušaja u vježbama čitanja ili slušanja, završenih igara, odgovora na gramatička pitanja ili poruka na koje je Capi odgovorio u tekstualnom ili glasovnom razgovoru.",
     "range": "Razdoblje",
     "days": "{days} dana",
     "feature": "Značajka",
@@ -1657,7 +1657,7 @@
     "workflowStep5": "Istodobno vježbaj rječnik karticama",
     "workflowStep6": "Vježbaj slobodan razgovor s Linguom",
     "q_language": "Koji ću jezik učiti?",
-    "a_language": "FreeLingo trenutačno podržava više jezika ({languages}), a s vremenom ćemo dodati još jezika. Kad novi jezik postane dostupan, pronaći ćeš ga pod Postavke → Moji jezici – dodaj ga i odmah počni učiti.",
+    "a_language": "Capi Languages trenutačno podržava više jezika ({languages}), a s vremenom ćemo dodati još jezika. Kad novi jezik postane dostupan, pronaći ćeš ga pod Postavke → Moji jezici – dodaj ga i odmah počni učiti.",
     "q_assessment": "Što je procjena razine?",
     "a_assessment": "Prilagodljivi test s najviše 15 pitanja iz banke pitanja za jezik koji učiš. Obuhvaća gramatiku, rječnik i razumijevanje pročitanog od A1 do C2. Rezultat procjenjuje CEFR razinu i pokazuje prednosti i područja za vježbu; predloženu razinu možeš prilagoditi prije izrade plana.",
     "q_studyPlan": "Što je plan učenja i kako ga stvaram?",
@@ -1667,16 +1667,16 @@
     "q_flashcards": "Čemu služe kartice?",
     "a_flashcards": "Ponavljaj riječi uz raspoređeno ponavljanje <strong>SM-2</strong>: odgovori određuju kada se kartica ponovno pojavljuje. Možeš generirati kartice, spremati riječi iz tekstova ili dodavati skupove rječnika. Kartice i ponavljanja pripadaju planu svog jezika, ali ih možeš vježbati bez napredovanja kroz lekcije.",
     "q_vocabulary": "Kako dodajem riječi u svoj rječnik?",
-    "a_vocabulary": "Riječi možeš spremiti na dva načina: (1) Dok čitaš lekciju, rješavaš vježbu slušanja ili razgovaraš s učiteljem, označi riječ mišem i klikni <strong>Spremi</strong> u izborniku koji se prikaže. Lingu će pripremiti definiciju, primjer rečenice i prijevod na tvoj materinski jezik. (2) Idi u <strong>Rječnik</strong>, otvori zbirku riječi za svoju razinu i klikni <strong>Dodaj sve</strong> za uvoz cijele zbirke. Spremljene riječi prikazuju se u <strong>Mojem rječniku</strong> među karticama.",
+    "a_vocabulary": "Riječi možeš spremiti na dva načina: (1) Dok čitaš lekciju, rješavaš vježbu slušanja ili razgovaraš s učiteljem, označi riječ mišem i klikni <strong>Spremi</strong> u izborniku koji se prikaže. Capi će pripremiti definiciju, primjer rečenice i prijevod na tvoj materinski jezik. (2) Idi u <strong>Rječnik</strong>, otvori zbirku riječi za svoju razinu i klikni <strong>Dodaj sve</strong> za uvoz cijele zbirke. Spremljene riječi prikazuju se u <strong>Mojem rječniku</strong> među karticama.",
     "q_tutor": "Kako mogu vježbati s Linguom?",
-    "a_tutor": "Lingu prilagođava odgovore aktivnom jeziku učenja i kontekstu tvog plana. Pitaj o gramatici, zatraži objašnjenja, vježbaj pisanje na tom jeziku ili razgovaraj. Razgovori se spremaju po jeziku i možeš ih nastaviti iz povijesti.",
+    "a_tutor": "Capi prilagođava odgovore aktivnom jeziku učenja i kontekstu tvog plana. Pitaj o gramatici, zatraži objašnjenja, vježbaj pisanje na tom jeziku ili razgovaraj. Razgovori se spremaju po jeziku i možeš ih nastaviti iz povijesti.",
     "q_voice": "Kako funkcionira glasovni razgovor?",
-    "a_voice": "U načinu <strong>Glasovni razgovor</strong> pritisni Započni i dopusti pristup mikrofonu. Aplikacija prepoznaje kada govoriš, a Lingu odgovara glasom. Pričekaj da Lingu završi prije nego što ponovno progovoriš: govor dok učitelj govori ne prekida njegov odgovor. U <settingsLink>Postavkama</settingsLink> možeš prilagoditi stanku prije slanja svojeg govornog unosa, trajanje sesije i vrijeme neaktivnosti. Sesija završava kada pritisneš Zaustavi ili dosegneš neko od primjenjivih ograničenja.",
+    "a_voice": "U načinu <strong>Glasovni razgovor</strong> pritisni Započni i dopusti pristup mikrofonu. Aplikacija prepoznaje kada govoriš, a Capi odgovara glasom. Pričekaj da Capi završi prije nego što ponovno progovoriš: govor dok učitelj govori ne prekida njegov odgovor. U <settingsLink>Postavkama</settingsLink> možeš prilagoditi stanku prije slanja svojeg govornog unosa, trajanje sesije i vrijeme neaktivnosti. Sesija završava kada pritisneš Zaustavi ili dosegneš neko od primjenjivih ograničenja.",
     "q_listening": "Kako funkcioniraju vježbe slušanja?",
-    "a_listening": "U odjeljku <strong>Slušanje</strong> Lingu priprema vježbe slušanja prilagođene tvojoj CEFR razini. Poslušaj zvučni zapis i odgovori na pet pitanja za provjeru razumijevanja. Nakon slanja možeš pregledati rezultat (0–5), osvojeni XP, točne odgovore i cijeli prijepis. Odaberi <strong>Zašto ovaj odgovor</strong> kako bi zatražio objašnjenje na svojem materinskom jeziku s ulomkom prijepisa koji ga potkrepljuje. Nove vježbe možeš zatražiti u okviru ograničenja korištenja svojeg računa.",
+    "a_listening": "U odjeljku <strong>Slušanje</strong> Capi priprema vježbe slušanja prilagođene tvojoj CEFR razini. Poslušaj zvučni zapis i odgovori na pet pitanja za provjeru razumijevanja. Nakon slanja možeš pregledati rezultat (0–5), osvojeni XP, točne odgovore i cijeli prijepis. Odaberi <strong>Zašto ovaj odgovor</strong> kako bi zatražio objašnjenje na svojem materinskom jeziku s ulomkom prijepisa koji ga potkrepljuje. Nove vježbe možeš zatražiti u okviru ograničenja korištenja svojeg računa.",
     "q_reading": "Kako funkcioniraju vježbe čitanja?",
-    "a_reading": "U odjeljku <strong>Čitanje</strong> Lingu priprema tekstove na tvojoj CEFR razini, poput obavijesti, e-poruka i članaka. Pročitaj tekst i odgovori na pet pitanja s višestrukim odabirom. Nakon slanja možeš pregledati rezultat (0–5), osvojeni XP i točne odgovore. Odaberi <strong>Zašto ovaj odgovor</strong> kako bi zatražio objašnjenje na svojem materinskom jeziku s ulomkom teksta koji ga potkrepljuje. Nove vježbe možeš zatražiti u okviru ograničenja korištenja svojeg računa.",
-    "q_providers": "Koje AI pružatelje FreeLingo podržava?",
+    "a_reading": "U odjeljku <strong>Čitanje</strong> Capi priprema tekstove na tvojoj CEFR razini, poput obavijesti, e-poruka i članaka. Pročitaj tekst i odgovori na pet pitanja s višestrukim odabirom. Nakon slanja možeš pregledati rezultat (0–5), osvojeni XP i točne odgovore. Odaberi <strong>Zašto ovaj odgovor</strong> kako bi zatražio objašnjenje na svojem materinskom jeziku s ulomkom teksta koji ga potkrepljuje. Nove vježbe možeš zatražiti u okviru ograničenja korištenja svojeg računa.",
+    "q_providers": "Koje AI pružatelje Capi Languages podržava?",
     "a_providers_intro": "Postavlja se u datoteci <code>.env</code> putem <code>LLM_PROVIDER</code>:",
     "provider_ollama": "Lokalno i besplatno. Ollama mora biti pokrenuta na poslužitelju. Preporučeni model: gemma4:e4b. Bez GPU-a može biti sporo.",
     "provider_openai": "Usluga OpenAI s modelom koji je konfigurirao administrator. Zahtijeva OPENAI_API_KEY i može stvarati troškove korištenja.",
@@ -1700,8 +1700,8 @@
     "a_quotas": "Kvote korištenja pripadaju tvojem računu i zajedničke su svim jezicima koje učiš. Dnevne kvote besplatnog plana obnavljaju se u 00:00 UTC, a tjedne ponedjeljkom u 00:00 UTC. Preostalu kvotu provjeri u svakoj aktivnosti, a opća ograničenja računa u <billingLink>Postavkama</billingLink>. Značajke dostupne samo uz Premium ne otključavaju se čekanjem obnove kvote, a opća ograničenja računa vrijede i za Premium i za probna razdoblja.",
     "q_cancelSubscription": "Kako otkazati obnovu pretplate?",
     "a_cancelSubscription": "Idi u <billingLink>Postavke → Plan i pretplata</billingLink>, odaberi <strong>Upravljaj pretplatom</strong> i dovrši otkazivanje na portalu koji se otvori. Ako otkažeš obnovu na kraju trenutačnog razdoblja, zadržavaš pristup do njegova isteka. Brisanje računa ne otkazuje naplatu: najprije moraš otkazati obnovu.",
-    "q_memories": "Što Lingu pamti o meni i kako to mogu izbrisati?",
-    "a_memories": "Lingu može spremiti korisne osobne pojedinosti iz tekstualnih i glasovnih razgovora kako bi prilagodio buduće odgovore. Te uspomene zajedničke su svim jezicima koje učiš. U odjeljku <memoriesLink>Postavke → Uspomene</memoriesLink> možeš ih pregledati, dodati vlastite, izbrisati pojedinačne uspomene ili ih sve obrisati.",
+    "q_memories": "Što Capi pamti o meni i kako to mogu izbrisati?",
+    "a_memories": "Capi može spremiti korisne osobne pojedinosti iz tekstualnih i glasovnih razgovora kako bi prilagodio buduće odgovore. Te uspomene zajedničke su svim jezicima koje učiš. U odjeljku <memoriesLink>Postavke → Uspomene</memoriesLink> možeš ih pregledati, dodati vlastite, izbrisati pojedinačne uspomene ili ih sve obrisati.",
     "q_feedback": "Kako predložiti novu značajku ili prijaviti pogrešku?",
     "a_feedback": "Upotrijebi odjeljak <feedbackLink>Povratne informacije</feedbackLink> u bočnoj traci. Možeš predložiti novu značajku ili prijaviti pogrešku. Glasaj za ideje drugih korisnika, ostavljaj komentare i prati status svakog zahtjeva. Svi su podnesci javni, a administrator ih pregledava."
   },
@@ -1748,7 +1748,7 @@
     "errorServicesDisabled": "Glasovni razgovori nisu dostupni. Ako trebaš pomoć, obrati se podršci.",
     "errorConnection": "Pogreška veze. Pokušaj ponovno.",
     "errorTranscription": "Nije moguće pretvoriti tvoj govor u tekst. Pokušaj ponovno govoriti.",
-    "errorResponse": "Lingu nije mogao odgovoriti. Pokušaj ponovno.",
+    "errorResponse": "Capi nije mogao odgovoriti. Pokušaj ponovno.",
     "errorSpeech": "Nije moguće pretvoriti Linguov odgovor u govor. Pokušaj ponovno.",
     "errorUnauthorized": "Sesija je istekla. Osvježi stranicu.",
     "errorMic": "Ne možemo pristupiti mikrofonu. Provjeri dopuštenja u pregledniku i pokušaj ponovno.",
@@ -1757,7 +1757,7 @@
     "sessionEnded": "Razgovor je završio",
     "tapToStart": "Govori kad budeš spreman",
     "you": "Ti",
-    "assistant": "Lingu",
+    "assistant": "Capi",
     "quotaSessions": "Razgovori ovaj tjedan",
     "quotaMinutes": "Minute danas",
     "quotaUnlimited": "Neograničeno",
@@ -1952,7 +1952,7 @@
     "trialHeadline": "Besplatno probno razdoblje",
     "trialHeadlineTrialUsed": "Premium",
     "trialTitle": "Počni s {days} besplatnih dana",
-    "trialTitleTrialUsed": "Aktiviraj FreeLingo Premium",
+    "trialTitleTrialUsed": "Aktiviraj Capi Languages Premium",
     "trialDesc": "Isprobaj Premium pristup za vježbu s Linguom, govorne vježbe, slušanje i čitanje prije prve uplate.",
     "trialDescTrialUsed": "Odaberi plan za više vježbe s Linguom, govornih vježbi, slušanja i čitanja.",
     "trialCtaMonthly": "Isprobaj besplatno, zatim €{price}/mjesečno",
@@ -1983,8 +1983,8 @@
     "audioError": "Zvuk nije moguće reproducirati. Možeš pokušati ponovno.",
     "step1": {
       "label": "Dobrodošli",
-      "title": "Dobrodošli u FreeLingo",
-      "desc": "Bok! Ja sam Lingu, tvoj suputnik u učenju jezika. Pokazat ću ti kako možemo učiti zajedno."
+      "title": "Dobrodošli u Capi Languages",
+      "desc": "Bok! Ja sam Capi, tvoj suputnik u učenju jezika. Pokazat ću ti kako možemo učiti zajedno."
     },
     "step2": {
       "label": "Plan učenja",
@@ -2026,7 +2026,7 @@
     "paywallGamesTitle": "Nastavi vježbati uz igre",
     "paywallGamesDesc": "Besplatna kvota je potrošena ili igre zahtijevaju Premium. Možeš nastaviti postojeće igre.",
     "paywallLabel": "Potreban je Premium",
-    "paywallTitle": "Otključaj FreeLingo Premium",
+    "paywallTitle": "Otključaj Capi Languages Premium",
     "paywallDesc": "Započni besplatno probno razdoblje od {days} dana i više vježbaj uz Premium prije prve uplate.",
     "paywallDescTrialUsed": "Više vježbaj uz Premium i provjeri iznos prije potvrde.",
     "paywallChatTitle": "Više vježbe s Linguom",
@@ -2036,7 +2036,7 @@
     "paywallConversationTitle": "Razgovaraj s Linguom u stvarnom vremenu",
     "paywallConversationDesc": "Vježbaj govor uz prijepis, brze odgovore i povratne informacije za veću tečnost.",
     "paywallListeningTitle": "Vježbaj sluh na svojoj razini",
-    "paywallListeningDesc": "Vježbaj uz vježbe slušanja koje Lingu priprema prema tvojem napretku. Odmah provjeri koliko razumiješ.",
+    "paywallListeningDesc": "Vježbaj uz vježbe slušanja koje Capi priprema prema tvojem napretku. Odmah provjeri koliko razumiješ.",
     "paywallReadingTitle": "Čitaj tekstove prilagođene svojem napretku",
     "paywallReadingDesc": "Poboljšaj razumijevanje pročitanog uz tekstove primjerene razini, pitanja i trenutačne povratne informacije.",
     "paywallNoCharge": "Danas nema naplate · Kartica je potrebna · Otkaži kad god želiš",
@@ -2048,7 +2048,7 @@
     "planYearlyStandard": "Godišnje · €{price}/godišnje →",
     "checkoutError": "Plaćanje nije bilo moguće pokrenuti. Pokušaj ponovno.",
     "pricingTitle": "Planovi i cijene",
-    "pricingContext": "Ovi planovi vrijede za ovu instalaciju. Vlastiti hosting ne zahtijeva pretplatu na FreeLingo Cloud; administrator konfigurira pristup i ograničenja.",
+    "pricingContext": "Ovi planovi vrijede za ovu instalaciju. Vlastiti hosting ne zahtijeva pretplatu na Capi Cloud; administrator konfigurira pristup i ograničenja.",
     "pricingDesc": "Dodatno probno razdoblje pri pretplati: {days} dana · potrebna kartica · zatim vrijedi cijena plana",
     "pricingDescTrialUsed": "Plaćena mjesečna ili godišnja pretplata od kupnje. Otkaži kad god želiš.",
     "planMonthlyName": "Mjesečno",
@@ -2081,7 +2081,7 @@
       "l5": "Sedmodnevno probno razdoblje s punim pristupom"
     },
     "successLabel": "Pretplata je potvrđena",
-    "successTitle": "Dobrodošli u FreeLingo Premium!",
+    "successTitle": "Dobrodošli u Capi Languages Premium!",
     "successDesc": "Tvoja pretplata sada je aktivna. Uživaj u Premium pristupu unutar općih ograničenja tvojeg računa.",
     "successCheckingLabel": "Potvrda pretplate",
     "successCheckingTitle": "Provjeravamo tvoju pretplatu",
@@ -2186,7 +2186,7 @@
   "lessonPractice": {
     "action": "Vježbaj ovu lekciju s Linguom",
     "title": "Vježba: <topic>{title}</topic>",
-    "description": "Usmeno vježbaj sadržaj ove lekcije. Lingu će postavljati pitanja i pomoći ti primijeniti naučeno. Ti odlučuješ kada završiti.",
+    "description": "Usmeno vježbaj sadržaj ove lekcije. Capi će postavljati pitanja i pomoći ti primijeniti naučeno. Ti odlučuješ kada završiti.",
     "start": "Započni vježbu",
     "cancel": "Ne sada",
     "unavailable": "Nije moguće pripremiti vježbu. Provjeri je li lekcija dovršena i pokušaj ponovno.",
@@ -2248,7 +2248,7 @@
     },
     "entry6": {
       "label": "Ugodnije iskustvo",
-      "desc": "Ispravili smo i manje pogreške te doradili pojedinosti kako bi svakodnevno učenje uz FreeLingo bilo ugodnije."
+      "desc": "Ispravili smo i manje pogreške te doradili pojedinosti kako bi svakodnevno učenje uz Capi Languages bilo ugodnije."
     }
   },
   "contact": {
@@ -2271,7 +2271,7 @@
     "questionsLabel": "Pitanja",
     "submit": "Pošalji odgovore",
     "generating": "Stvaranje vježbe...",
-    "generatingDesc": "Lingu priprema novu vježbu za tebe.",
+    "generatingDesc": "Capi priprema novu vježbu za tebe.",
     "generatingLong": "Traje dulje nego što smo očekivali...",
     "noExercises": "Nema vježbi dostupnih za tvoju razinu.",
     "generate": "Stvori vježbu",
@@ -2305,7 +2305,7 @@
     "questionsLabel": "Pitanja",
     "submit": "Pošalji odgovore",
     "generating": "Stvaranje vježbe...",
-    "generatingDesc": "Lingu priprema novu vježbu za tebe.",
+    "generatingDesc": "Capi priprema novu vježbu za tebe.",
     "generatingLong": "Traje dulje nego što smo očekivali...",
     "noExercises": "Nema vježbi dostupnih za tvoju razinu.",
     "generate": "Stvori vježbu",
@@ -2385,7 +2385,7 @@
     "statusError": "Nismo mogli provjeriti status tvoje recenzije. Pokušaj poslije.",
     "ratingRequiredError": "Odaberi ocjenu prije slanja.",
     "saveError": "Nismo mogli spremiti tvoju recenziju. Pokušaj ponovno.",
-    "eyebrow": "Ocijeni FreeLingo",
+    "eyebrow": "Ocijeni Capi Languages",
     "title": "Kakvo je bilo tvoje iskustvo?",
     "closeLabel": "Zatvori obrazac za recenziju",
     "checking": "Provjera statusa recenzije...",
@@ -2413,7 +2413,7 @@
     "readLess": "Prikaži manje",
     "learningLanguage": "Uči jezik: {language}",
     "starsLabel": "Ocjena: {rating} od 5",
-    "ratingOnly": "Potvrđena ocjena za FreeLingo."
+    "ratingOnly": "Potvrđena ocjena za Capi Languages."
   },
   "adminReviews": {
     "title": "Recenzije",

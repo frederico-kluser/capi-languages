@@ -16,9 +16,9 @@ import {
   Shuffle,
   Sparkles,
 } from 'lucide-react'
-import LinguAvatar, {
-  type LinguAnimation,
-} from '@/components/lingu/LinguAvatar'
+import Avatar3D, {
+  type Avatar3DAnimation,
+} from '@/components/avatar3d/Avatar3D'
 import { AudioPlayer, type PlayerState } from '@/components/ui/AudioPlayer'
 import { TOUR_STORAGE_KEY } from '@/lib/onboarding-tour'
 import { useConfigStore } from '@/store/config'
@@ -44,7 +44,7 @@ export default function OnboardingTour() {
   const analyticsEnabled = useConfigStore((s) => s.analyticsEnabled)
   const tourRecorded = useRef(false)
   const [step, setStep] = useState(0)
-  const [animation, setAnimation] = useState<LinguAnimation>('saludo')
+  const [animation, setAnimation] = useState<Avatar3DAnimation>('saludo')
   const [audioState, setAudioState] = useState<PlayerState>('idle')
   const visited = useRef(new Set([0]))
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -157,7 +157,7 @@ export default function OnboardingTour() {
       <div>
         <div className="border-fl-border flex items-center justify-between gap-4 border-b px-5 py-4 md:px-8">
           <span className="font-code text-sm font-bold tracking-widest uppercase">
-            FreeLingo
+            Capi Languages
           </span>
           <div className="flex items-center gap-4">
             <span
@@ -177,7 +177,7 @@ export default function OnboardingTour() {
         </div>
 
         <div className="grid items-center gap-3 px-6 py-5 md:min-h-[390px] md:grid-cols-[240px_1fr] md:gap-8 md:px-8 md:py-8">
-          <LinguAvatar animation={animation} onFinished={onGestureFinished} />
+          <Avatar3D animation={animation} onFinished={onGestureFinished} />
           <div className="min-w-0 space-y-4">
             <p className="text-fl-accent flex items-center gap-2 text-xs font-semibold tracking-widest uppercase">
               <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />

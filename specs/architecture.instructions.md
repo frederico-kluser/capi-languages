@@ -7,12 +7,12 @@ applyTo: "backend/**, frontend/**, messages/**, docker-compose*.yml"
 
 ## System boundary
 
-FreeLingo is a monorepo containing a FastAPI backend and a Next.js App Router frontend. PostgreSQL is
+Capi Languages is a monorepo containing a FastAPI backend and a Next.js App Router frontend. PostgreSQL is
 the durable application store and Redis holds expiring operational state such as refresh tokens,
 rate-limit buckets, invitations, quotas, and generation locks.
 
 The backend owns business logic, persistence, authorization, and every external integration. The
-frontend communicates only with FreeLingo backend endpoints, directly or through Next.js proxy
+frontend communicates only with Capi Languages backend endpoints, directly or through Next.js proxy
 handlers for chat streaming, TTS, STT, conversation warmup, and tour narration. It must not call LLM,
 speech, email, or billing providers directly.
 

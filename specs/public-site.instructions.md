@@ -16,21 +16,21 @@ Shared visual, avatar, and media components belong to `architecture-frontend.ins
 ## Landing structure
 
 `frontend/src/app/page.tsx` is server-rendered. Its hero introduces the study plan, practice and voice
-conversation with Lingu. The `#features` anchor leads to an ordered three-step learning journey:
+conversation with Capi. The `#features` anchor leads to an ordered three-step learning journey:
 level assessment and a structured A1–C2 curriculum, comprehension/vocabulary practice and the three
-available games, then speaking with Lingu. The steps connect horizontally on desktop and vertically
+available games, then speaking with Capi. The steps connect horizontally on desktop and vertically
 on mobile without additional animation or client-side state. Game names reuse the `games`
 translation namespace.
 
 The static written English correction example accompanies an explanation of voice practice started
-from a completed lesson, whose content and answered exercises can inform Lingu's conversation. It
+from a completed lesson, whose content and answered exercises can inform Capi's conversation. It
 uses `TargetLanguageText` with `en-GB`, localized labels, and no simulated controls or API requests.
 Spaced repetition, XP and streaks are supplementary copy rather than a separate feature grid.
 
 The hero uses two columns from the large-screen breakpoint: copy and entry actions on the left,
-and one animated Lingu in `LanguageBubbles` on the right. Smaller viewports stack the copy and actions
-before Lingu. Six fixed greeting bubbles accompany the avatar: British English, Japanese, German,
-Italian, Spanish, and French. The Japanese bubble is offset farther right to leave room for Lingu.
+and one animated Capi in `LanguageBubbles` on the right. Smaller viewports stack the copy and actions
+before Capi. Six fixed greeting bubbles accompany the avatar: British English, Japanese, German,
+Italian, Spanish, and French. The Japanese bubble is offset farther right to leave room for Capi.
 Avatar sizing, readiness, and reduced-motion behavior belong to `architecture-frontend.instructions.md`.
 
 A separate section below the hero columns lists every `SUPPORTED_TARGET_LANGUAGES` entry in
@@ -43,8 +43,8 @@ This list renders on the server independently of avatar readiness.
 
 A short hero line links to `#modalities`, whose two cards precede pricing:
 
-- FreeLingo Cloud describes managed hosting, updates and AI/voice within plan limits. Its link goes
-  explicitly to `https://freelingo.app/login`, independently of the current instance's registration
+- Capi Cloud describes managed hosting, updates and AI/voice within plan limits. Its link goes
+  explicitly to `https://capi-languages.app/login`, independently of the current instance's registration
   or session state.
 - Self-hosting identifies AGPL-3.0 software, operator-owned maintenance, and infrastructure/provider
   costs. Its installation link goes to the repository's `#quick-start`.
@@ -102,11 +102,11 @@ never raw server error details.
 `docs/index.html` is a separate English project site, not another application route. It presents a
 general overview, feature cards, deployment comparison, and open-source/licensing section. It shares
 the landing's Cloud/self-hosted terminology, learning journey, and operational distinctions without
-duplicating dynamic prices or trial durations. Its CTAs lead to FreeLingo Cloud and the repository
+duplicating dynamic prices or trial durations. Its CTAs lead to Capi Cloud and the repository
 installation guide.
 
 Its hero follows the landing's two-column desktop layout and stacked mobile order, with the same
-six fixed greetings. Lingu uses the static `assets/logo.png` image, without animation or readiness
+six fixed greetings. Capi uses the static `assets/logo.png` image, without animation or readiness
 gating. A separate wrapping list includes all supported study languages and regional variants,
 ordered alphabetically by their English names from `messages/en.json`; keep this static list aligned
 with the application catalog.

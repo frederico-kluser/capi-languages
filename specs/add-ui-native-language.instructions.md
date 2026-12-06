@@ -124,7 +124,7 @@ For every new selectable UI/native code:
 - Add announcement-editor locale labels under `admin.dashboardBanner.locales` for UI additions.
 - In a new UI catalog, translate all current `targetLanguages` names/descriptions and landing greetings
   while preserving canonical codes and regional distinctions.
-- Preserve Lingu's product naming and the editorial rules in
+- Preserve Capi's product naming and the editorial rules in
   `architecture-frontend.instructions.md`.
 
 Use complete messages and ICU plural/select forms when grammar depends on values. Preserve semantic

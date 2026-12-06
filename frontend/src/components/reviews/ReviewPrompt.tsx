@@ -6,7 +6,7 @@ import { Loader2, Star, X } from 'lucide-react'
 import { createReview, fetchMyReview } from '@/lib/reviews'
 import type { ReviewAdmin } from '@/types/api'
 
-const DISMISS_KEY = 'freelingo:reviewPromptDismissed'
+const DISMISS_KEY = 'capi:reviewPromptDismissed'
 
 export function getReviewPromptDismissal(): {
   count: number

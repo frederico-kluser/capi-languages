@@ -1,10 +1,10 @@
-# Contributing to FreeLingo
+# Contributing to Capi Languages
 
 Thank you for your interest in contributing. Bug reports, feature suggestions, documentation improvements, and pull requests are welcome. Please read these guidelines before contributing.
 
 ## Code of Conduct
 
-This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md). By participating you agree to abide by its terms. Report unacceptable behavior privately to the repository owner using one of the contact methods available on their [GitHub profile](https://github.com/artcc). Do not report Code of Conduct violations through public issues.
+This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md). By participating you agree to abide by its terms. Report unacceptable behavior privately to the repository owner using one of the contact methods available on their [GitHub profile](https://github.com/frederico-kluser). Do not report Code of Conduct violations through public issues.
 
 ## Development setup
 
@@ -21,7 +21,7 @@ Keep quoted application text, error messages, and logs in their original languag
 
 Use the [bug report form](.github/ISSUE_TEMPLATE/bug_report.yml) and give the issue a clear title.
 Describe the problem, steps to reproduce, expected and actual behavior, and deployment environment.
-Include the FreeLingo version or commit, browser details, screenshots, and relevant logs when available.
+Include the Capi Languages version or commit, browser details, screenshots, and relevant logs when available.
 
 If work on the issue has an associated branch, link that branch in the issue's GitHub Development section so the implementation can be tracked from the issue.
 
@@ -55,7 +55,7 @@ creation or apply them immediately afterward; issue-form defaults do not apply t
 
 ### Branch workflow
 
-FreeLingo follows the Git Flow branching model:
+Capi Languages follows the Git Flow branching model:
 
 - **`develop`** — integration branch. All PRs target this branch. CI runs tests and lint on every PR.
 - **`main`** — production branch. Merges from `develop` trigger Docker image publishing and releases.
@@ -144,4 +144,4 @@ docker compose exec backend alembic upgrade head
 
 ## Contributor License Agreement
 
-By opening a pull request you accept the [Contributor License Agreement](CONTRIBUTOR_LICENSE_AGREEMENT.md). You retain any rights you hold in your contribution while granting the repository owner permission to use, modify, distribute, and relicense it. Contributing does not grant ownership, control, or decision-making rights over FreeLingo.
+By opening a pull request you accept the [Contributor License Agreement](CONTRIBUTOR_LICENSE_AGREEMENT.md). You retain any rights you hold in your contribution while granting the repository owner permission to use, modify, distribute, and relicense it. Contributing does not grant ownership, control, or decision-making rights over Capi Languages.

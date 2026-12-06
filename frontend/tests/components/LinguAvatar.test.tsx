@@ -2,19 +2,19 @@ import React, { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import LinguAvatar, {
-  type LinguSceneProps,
-} from '@/components/lingu/LinguAvatar'
+import Avatar3D, {
+  type Avatar3DSceneProps,
+} from '@/components/avatar3d/Avatar3D'
 import AppLoading from '@/app/(app)/loading'
 import { useLoadingStore } from '@/store/loading'
 
-const scene = vi.hoisted(() => ({ props: null as LinguSceneProps | null }))
+const scene = vi.hoisted(() => ({ props: null as Avatar3DSceneProps | null }))
 
 vi.mock('next/dynamic', () => ({
   default: () =>
-    function MockScene(props: LinguSceneProps) {
+    function MockScene(props: Avatar3DSceneProps) {
       scene.props = props
-      return <span data-testid="scene">Animated Lingu</span>
+      return <span data-testid="scene">Animated Capi</span>
     },
 }))
 
@@ -54,11 +54,11 @@ afterEach(() => {
   useLoadingStore.setState({ count: 0, complete: false })
 })
 
-describe('Lingu loading fallback', () => {
+describe('Capi loading fallback', () => {
   it('does not flash static artwork before the motion preference is known', () => {
     const onReady = vi.fn()
     const html = renderToString(
-      <LinguAvatar animation="reposo" onReady={onReady} />
+      <Avatar3D animation="reposo" onReady={onReady} />
     )
 
     expect(html).not.toContain('/logo.png')
@@ -69,7 +69,7 @@ describe('Lingu loading fallback', () => {
   it('resolves to static artwork when the scene fails', () => {
     const onReady = vi.fn()
     const { container } = render(
-      <LinguAvatar animation="pensando" onReady={onReady} />
+      <Avatar3D animation="pensando" onReady={onReady} />
     )
 
     act(() => scene.props!.onError())
@@ -84,7 +84,7 @@ describe('Lingu loading fallback', () => {
     vi.mocked(window.matchMedia).mockReturnValue({ ...query, matches: true })
     const onReady = vi.fn()
     const { container } = render(
-      <LinguAvatar animation="reposo" onReady={onReady} />
+      <Avatar3D animation="reposo" onReady={onReady} />
     )
 
     expect(container.querySelector('img')).toBeVisible()
@@ -95,7 +95,7 @@ describe('Lingu loading fallback', () => {
   it('passes readiness to the scene without showing static artwork while it loads', () => {
     const onReady = vi.fn()
     const { container } = render(
-      <LinguAvatar animation="saludo" onReady={onReady} />
+      <Avatar3D animation="saludo" onReady={onReady} />
     )
 
     expect(container.querySelector('img')).toBeNull()

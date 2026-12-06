@@ -6,7 +6,7 @@ Copyright (c) 2026 wzsyyh and SpeaKoach contributors, commit
 ``THIRD_PARTY_NOTICES.txt`` block [7].  The transplanted code is the hand-rolled,
 vectorised Viterbi over the CTC lattice (``ctc_segmentation`` targets utterance
 boundaries and gave poor phoneme-level spans, and torchaudio's ``forced_align``
-was removed in 2.9).  Modifications are © english-project contributors,
+was removed in 2.9).  Modifications are © capi-languages contributors,
 AGPL-3.0-only: dataclass ``frozen=True``, numpy typing and the logger name.
 """
 

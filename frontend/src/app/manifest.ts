@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'FreeLingo',
-    short_name: 'FreeLingo',
+    name: 'Capi Languages',
+    short_name: 'Capi Languages',
     description: 'AI-powered language learning platform',
     start_url: '/',
     display: 'standalone',

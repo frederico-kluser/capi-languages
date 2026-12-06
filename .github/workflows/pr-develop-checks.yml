@@ -21,13 +21,13 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: freelingo_ci
-          POSTGRES_PASSWORD: freelingo_ci
-          POSTGRES_DB: freelingo_ci
+          POSTGRES_USER: capi_ci
+          POSTGRES_PASSWORD: capi_ci
+          POSTGRES_DB: capi_ci
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U freelingo_ci -d freelingo_ci"
+          --health-cmd "pg_isready -U capi_ci -d capi_ci"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -55,7 +55,7 @@ jobs:
 
       - name: Validate migrations on PostgreSQL
         env:
-          DATABASE_URL: 'postgresql+asyncpg://freelingo_ci:freelingo_ci@localhost:5432/freelingo_ci'
+          DATABASE_URL: 'postgresql+asyncpg://capi_ci:capi_ci@localhost:5432/capi_ci'
           SECRET_KEY: ci-secret-key
         run: |
           python - <<'PY'
@@ -70,7 +70,7 @@ jobs:
       - name: Run backend tests
         env:
           DATABASE_URL: 'sqlite+aiosqlite:///:memory:'
-          TEST_POSTGRES_URL: 'postgresql+asyncpg://freelingo_ci:freelingo_ci@localhost:5432/freelingo_ci'
+          TEST_POSTGRES_URL: 'postgresql+asyncpg://capi_ci:capi_ci@localhost:5432/capi_ci'
           SECRET_KEY: ci-secret-key
         run: pytest -v
 

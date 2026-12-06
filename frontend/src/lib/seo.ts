@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 
-export const SITE_URL = 'https://freelingo.app'
+// Public origin of the deployment. Override it with NEXT_PUBLIC_SITE_URL; the
+// fallback is the product domain placeholder until the real one is configured.
+const DEFAULT_SITE_URL = 'https://capi-languages.app'
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? DEFAULT_SITE_URL).replace(/\/$/, '')
 
 // Only canonical, public content belongs here. Account and app pages inherit noindex.
 export const INDEXABLE_PATHS = ['/', '/privacy', '/terms'] as const
@@ -41,7 +44,7 @@ export function createPublicMetadata({
     url: new URL('/og-image-v2.png', SITE_URL).href,
     width: 1200,
     height: 630,
-    alt: 'FreeLingo',
+    alt: 'Capi Languages',
   }
 
   return {
@@ -51,7 +54,7 @@ export function createPublicMetadata({
     robots: { index: true, follow: true },
     openGraph: {
       type: 'website',
-      siteName: 'FreeLingo',
+      siteName: 'Capi Languages',
       locale: OPEN_GRAPH_LOCALES[locale],
       url,
       title,

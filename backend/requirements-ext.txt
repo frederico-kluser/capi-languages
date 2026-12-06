@@ -1,4 +1,4 @@
-# Dependencies of the english-project extension (ROADMAP §3.9).
+# Dependencies of the capi-languages extension (ROADMAP §3.9).
 # Pinned by the orchestrator only; feature tasks must not edit this file.
 redis>=5.0
 cryptography>=46

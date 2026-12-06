@@ -7,13 +7,13 @@ applyTo: "backend/app/core/{config,deps}.py, backend/app/models/{user,billing_we
 
 ## Purpose and runtime toggle
 
-FreeLingo optionally combines Stripe subscriptions with limited freemium access. `STRIPE_ENABLED`
+Capi Languages optionally combines Stripe subscriptions with limited freemium access. `STRIPE_ENABLED`
 is the principal runtime switch, configured through backend `Settings` and the deployment environment.
 
 `REVENUECAT_ENABLED` is configured through the same source and only applies when Stripe is enabled. When enabled,
 RevenueCat is the authority for the shared Premium entitlement; Stripe still handles web Checkout,
 Customer identities, and its Customer Portal. No store-specific subscription model is required for
-access authorization. Both providers use the same global FreeLingo account identity.
+access authorization. Both providers use the same global Capi Languages account identity.
 
 With Stripe disabled:
 
@@ -228,7 +228,7 @@ are only useful when RevenueCat associates them with a known canonical ID.
 When both billing flags are enabled, the backend publishes profile attributes using
 `POST /v1/subscribers/{app_user_id}/attributes` and the backend-only `REVENUECAT_API_KEY`:
 
-- `$displayName`: the persisted FreeLingo display name;
+- `$displayName`: the persisted Capi Languages display name;
 - `$email`: the persisted email, or an empty string to clear a previously stored email;
 - `native_language`: the persisted native-language code;
 - `country_estimate`: an ISO country code inferred by a fixed language-to-country convention;
@@ -307,7 +307,7 @@ reconciling existing subscribers.
 
 1. Keep `REVENUECAT_ENABLED=false` while configuring the provider project. Connect the existing Stripe
    account to RevenueCat and attach the monthly/yearly Stripe products to the configured entitlement.
-2. Add Stripe's RevenueCat webhook destination alongside FreeLingo's existing Stripe webhook. Enable
+2. Add Stripe's RevenueCat webhook destination alongside Capi Languages' existing Stripe webhook. Enable
    tracking new purchases from server-to-server notifications and select the metadata detection method
    with field key `user_id`. Select only RevenueCat's documented Stripe events: `customer.subscription.created`,
    `customer.subscription.updated`, `customer.subscription.deleted`, `checkout.session.completed`,
@@ -580,7 +580,7 @@ starting another provider synchronization.
 
 Landing pricing exists only when Stripe is enabled and the visitor is not known to be subscribed.
 Its heading is deployment-neutral and its context identifies prices as belonging to the current
-installation. Self-hosting does not require an official FreeLingo Cloud subscription; the operator
+installation. Self-hosting does not require an official Capi Cloud subscription; the operator
 configures access and limits. Stripe being enabled must not label an arbitrary installation as Cloud.
 The anonymous free-signup notes describe initial no-card Premium access when the public
 `freemium_trial_enabled` flag is true, followed by limited free access unless the learner subscribes.
@@ -652,7 +652,7 @@ their position becomes visible, and can be dismissed. The trial-expiration notic
 cooldown. Browser storage failures retain a page-session fallback. A confirmed exhausted feature
 balance can still show a continuation offer regardless of this soft-invitation cooldown; active
 no-card trials and unknown balances never imply exhaustion. Positive limits explain replenishment,
-while zero-limit features do not. Flashcard invitations promote additional Lingu practice without
+while zero-limit features do not. Flashcard invitations promote additional Capi practice without
 presenting flashcards as a paid feature. No invitation adds analytics events or changes access quotas.
 
 Billing success restores authentication if needed and polls the persisted profile up to five times,

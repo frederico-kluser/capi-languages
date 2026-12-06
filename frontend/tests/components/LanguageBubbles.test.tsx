@@ -13,7 +13,7 @@ vi.mock('next-intl', () => ({
         : key,
 }))
 
-vi.mock('@/components/lingu/LinguAvatar', () => ({
+vi.mock('@/components/avatar3d/Avatar3D', () => ({
   default: ({ onReady }: { onReady?: () => void }) => (
     <button data-testid="lingu-ready" onClick={onReady} />
   ),
@@ -34,7 +34,7 @@ vi.mock('next/image', () => ({
 }))
 
 describe('LanguageBubbles', () => {
-  it('reveals Lingu and the language bubbles together when the avatar is ready', () => {
+  it('reveals Capi and the language bubbles together when the avatar is ready', () => {
     const { container } = render(<LanguageBubbles />)
     const group = container.querySelector('[aria-hidden="true"].opacity-0')
     const loading = screen.getByRole('status', { name: 'loading' })
@@ -44,7 +44,7 @@ describe('LanguageBubbles', () => {
     expect(loading.querySelector('svg')).toHaveClass('motion-safe:animate-spin')
     expect(group).toHaveAttribute('aria-hidden', 'true')
     expect(group).toHaveClass('opacity-0')
-    expect(screen.queryByRole('img', { name: 'FreeLingo' })).toBeNull()
+    expect(screen.queryByRole('img', { name: 'Capi Languages' })).toBeNull()
     expect(screen.queryAllByRole('img', { name: /^Localized / })).toHaveLength(
       0
     )
@@ -54,7 +54,7 @@ describe('LanguageBubbles', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
     expect(group).toHaveAttribute('aria-hidden', 'false')
     expect(group).toHaveClass('opacity-100')
-    expect(screen.getByRole('img', { name: 'FreeLingo' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Capi Languages' })).toBeInTheDocument()
     expect(screen.getAllByRole('img', { name: /^Localized / })).toHaveLength(
       6
     )
@@ -100,7 +100,7 @@ describe('LanguageBubbles', () => {
     expect(screen.getByText('languageGreetings.en-GB')).toHaveClass(
       'font-target-latin'
     )
-    expect(screen.getByRole('img', { name: 'FreeLingo' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Capi Languages' })).toBeInTheDocument()
   })
 
   it('hydrates server markup without changing the initial loading presentation', () => {

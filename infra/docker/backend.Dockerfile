@@ -1,6 +1,6 @@
-# Deployment image of the english-project backend (ROADMAP §7 T9.2, §3.2).
+# Deployment image of the capi-languages backend (ROADMAP §7 T9.2, §3.2).
 #
-# The upstream `backend/Dockerfile` builds the FreeLingo backend without the
+# The original `backend/Dockerfile` built the FreeLingo backend without the
 # extension dependencies; the fork needs both, plus the generated `config/` and
 # `content/` trees.  This image is the one `docker-compose.override.yml` builds
 # for the `backend` and `workers` services:

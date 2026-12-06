@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('legal.terms')
   return createPublicMetadata({
     path: '/terms',
-    title: `${t('pageTitle')} | FreeLingo`,
+    title: `${t('pageTitle')} | Capi Languages`,
     description: t('seoDescription'),
     locale: await getLocale(),
   })

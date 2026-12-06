@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a reproducible problem in english-project so we can fix it
+about: Report a reproducible problem in capi-languages so we can fix it
 title: '[bug] '
 labels: bug, triage
 assignees: ''
@@ -42,7 +42,7 @@ assignees: ''
 
 ## Environment
 
-- **english-project** version / commit:
+- **capi-languages** version / commit:
 - Runtime / language version:
 - Operating system and version:
 - Installation method (npm, pip, source, container):

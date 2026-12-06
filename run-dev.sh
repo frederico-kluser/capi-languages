@@ -1,12 +1,12 @@
 #!/bin/bash
 # Sensible vars read from macOS Keychain — never touch disk
-# export ANTHROPIC_API_KEY=$(security find-generic-password -a anthropic -s freelingo -w 2>/dev/null)
-# export DEEPSEEK_API_KEY=$(security find-generic-password -a deepseek -s freelingo -w 2>/dev/null)
-export GEMINI_API_KEY=$(security find-generic-password -a gemini -s freelingo -w 2>/dev/null)
-export OPENAI_API_KEY=$(security find-generic-password -a openai -s freelingo -w 2>/dev/null)
-export POSTGRES_PASSWORD=$(security find-generic-password -a postgres -s freelingo -w 2>/dev/null)
-export REDIS_PASSWORD=$(security find-generic-password -a redis -s freelingo -w 2>/dev/null)
-export SECRET_KEY=$(security find-generic-password -a secretkey -s freelingo -w 2>/dev/null)
+# export ANTHROPIC_API_KEY=$(security find-generic-password -a anthropic -s capi -w 2>/dev/null)
+# export DEEPSEEK_API_KEY=$(security find-generic-password -a deepseek -s capi -w 2>/dev/null)
+export GEMINI_API_KEY=$(security find-generic-password -a gemini -s capi -w 2>/dev/null)
+export OPENAI_API_KEY=$(security find-generic-password -a openai -s capi -w 2>/dev/null)
+export POSTGRES_PASSWORD=$(security find-generic-password -a postgres -s capi -w 2>/dev/null)
+export REDIS_PASSWORD=$(security find-generic-password -a redis -s capi -w 2>/dev/null)
+export SECRET_KEY=$(security find-generic-password -a secretkey -s capi -w 2>/dev/null)
 
 missing=false
 required_vars=(
@@ -29,13 +29,13 @@ done
 if [ "$missing" = true ]; then
   echo ""
   echo "Save them first:"
-  echo "  security add-generic-password -U -a anthropic -s freelingo -w"
-  echo "  security add-generic-password -U -a deepseek  -s freelingo -w"
-  echo "  security add-generic-password -U -a gemini    -s freelingo -w"
-  echo "  security add-generic-password -U -a openai    -s freelingo -w"
-  echo "  security add-generic-password -U -a postgres  -s freelingo -w"
-  echo "  security add-generic-password -U -a redis     -s freelingo -w"
-  echo "  security add-generic-password -U -a secretkey -s freelingo -w"
+  echo "  security add-generic-password -U -a anthropic -s capi -w"
+  echo "  security add-generic-password -U -a deepseek  -s capi -w"
+  echo "  security add-generic-password -U -a gemini    -s capi -w"
+  echo "  security add-generic-password -U -a openai    -s capi -w"
+  echo "  security add-generic-password -U -a postgres  -s capi -w"
+  echo "  security add-generic-password -U -a redis     -s capi -w"
+  echo "  security add-generic-password -U -a secretkey -s capi -w"
   exit 1
 fi
 

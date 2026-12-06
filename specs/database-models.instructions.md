@@ -3,7 +3,7 @@ description: "Current SQLAlchemy persistence contracts, relationships, constrain
 applyTo: "backend/app/models/**, backend/alembic/**"
 ---
 
-# Database Models — FreeLingo
+# Database Models — Capi Languages
 
 All models use SQLAlchemy 2.0 declarative style with `Mapped[T]` type annotations and async engine (`asyncpg` driver). PostgreSQL JSON columns store structured content for lessons, plans, exercises, and skill scores.
 
@@ -568,7 +568,7 @@ Global cache for native-language study help and post-attempt comprehension expla
 
 ## Memory (`memories`)
 
-Global user-specific context persisted by Lingu or manually by the user. Memories are shared across learning languages. `study_plan_id` is nullable creation provenance only and never scopes retrieval; deleting its study plan preserves the row through `SET NULL`.
+Global user-specific context persisted by Capi or manually by the user. Memories are shared across learning languages. `study_plan_id` is nullable creation provenance only and never scopes retrieval; deleting its study plan preserves the row through `SET NULL`.
 
 - id — Type: integer; Notes: Primary key
 - user_id — Type: integer; Notes: FK → users (CASCADE DELETE)

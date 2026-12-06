@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://english-project.dev/schemas/content_pb_en.json",
+  "$id": "https://capi-languages.dev/schemas/content_pb_en.json",
   "title": "PB to EN taxonomy content",
   "description": "Editorial content for the eight canonical PB to EN taxonomy keys (ROADMAP §4.2; evidence in K1 §2). Structural minima live here; the editorial minima (exactly the 8 canonical keys, at least 5 examples per key, detect and activities identical to content/taxonomy/keys.yaml) are enforced by scripts/lint_content.py.",
   "type": "object",

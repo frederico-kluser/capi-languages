@@ -298,8 +298,8 @@ def test_tutor_prompts_use_central_tutor_display_name() -> None:
     assert f"named {TUTOR_DISPLAY_NAME}" in conversation_prompt
     assert CHAT_OUTPUT_INSTRUCTION in tutor_prompt
     assert PLAIN_TEXT_OUTPUT_INSTRUCTION in conversation_prompt
-    assert "named FreeLingo" not in tutor_prompt
-    assert "named FreeLingo" not in conversation_prompt
+    assert "named Capi Languages" not in tutor_prompt
+    assert "named Capi Languages" not in conversation_prompt
 
 
 @pytest.mark.parametrize(

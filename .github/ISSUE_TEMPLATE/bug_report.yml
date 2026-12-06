@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with FreeLingo.
+description: Report a problem with Capi Languages.
 labels: [bug]
 body:
   - type: markdown
@@ -42,7 +42,7 @@ body:
     attributes:
       label: Environment
       options:
-        - Hosted service (freelingo.app)
+        - Hosted service (capi-languages.app)
         - Self-hosted deployment
         - Local development
         - Other / unknown
@@ -51,7 +51,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: FreeLingo version or commit
+      label: Capi Languages version or commit
       description: If known, include the application version, image tag, or commit hash.
   - type: input
     id: browser

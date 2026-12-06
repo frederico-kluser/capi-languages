@@ -16,8 +16,8 @@ import {
   type Object3D,
 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { createLinguPlayback } from '@/lib/lingu-playback'
-import type { LinguAnimation, LinguSceneProps } from './LinguAvatar'
+import { createAvatar3DPlayback } from '@/lib/avatar3d-playback'
+import type { Avatar3DAnimation, Avatar3DSceneProps } from './Avatar3D'
 
 function disposeModel(model: Object3D) {
   model.traverse((object) => {
@@ -31,16 +31,16 @@ function disposeModel(model: Object3D) {
   })
 }
 
-export default function LinguScene({
+export default function Avatar3DScene({
   animation,
   loop,
   onFinished,
   onReady,
   onError,
-}: LinguSceneProps) {
+}: Avatar3DSceneProps) {
   const hostRef = useRef<HTMLDivElement>(null)
   const controlRef = useRef<
-    ((name: LinguAnimation, loop?: boolean) => void) | null
+    ((name: Avatar3DAnimation, loop?: boolean) => void) | null
   >(null)
   const callbacks = useRef({ animation, loop, onFinished, onReady, onError })
   const [loaded, setLoaded] = useState(false)
@@ -81,10 +81,10 @@ export default function LinguScene({
         renderer.domElement.addEventListener('webglcontextlost', contextLost)
         host!.appendChild(renderer.domElement)
 
-        const response = await fetch('/models/lingu.glb', {
+        const response = await fetch('/models/capi.glb', {
           signal: controller.signal,
         })
-        if (!response.ok) throw new Error('Lingu model unavailable')
+        if (!response.ok) throw new Error('Capi model unavailable')
         const data = await response.arrayBuffer()
         if (disposed) return
         const gltf = await new GLTFLoader().parseAsync(data, '')
@@ -95,7 +95,7 @@ export default function LinguScene({
         model = gltf.scene
         const scene = new Scene()
         scene.add(model)
-        // Keep studio-style contrast without washing out Lingu's green enamel.
+        // Keep studio-style contrast without washing out Capi's green enamel.
         scene.add(new HemisphereLight(0xffffff, 0x527080, 2))
         const key = new DirectionalLight(0xffffff, 4)
         key.position.set(5, 12, 10)
@@ -144,7 +144,7 @@ export default function LinguScene({
         observer.observe(host!)
         resize()
 
-        const playback = createLinguPlayback(actions)
+        const playback = createAvatar3DPlayback(actions)
         controlRef.current = playback.play
         mixer.addEventListener('finished', (event) => {
           if (playback.isActive(event.action)) callbacks.current.onFinished?.()

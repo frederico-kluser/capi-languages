@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://english-project.dev/schemas/word_enrichment.json",
+  "$id": "https://capi-languages.dev/schemas/word_enrichment.json",
   "title": "WordEnrichment",
   "description": "Output of the word-enrichment prompt (ROADMAP §4.5, Appendix A.8, T3.6). One English vocabulary item for a Brazilian Portuguese speaker at CEFR B2. `status: needs_review` means the term looks misspelled or is not English; the model must then propose a suggestion and never invent a word.",
   "type": "object",

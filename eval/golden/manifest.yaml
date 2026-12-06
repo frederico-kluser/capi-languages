@@ -1,4 +1,4 @@
-# Golden set — english-project (ROADMAP T1.2, §R4.3)
+# Golden set — capi-languages (ROADMAP T1.2, §R4.3)
 #
 # The audio files live OUTSIDE git (MinIO in deployment, a local folder in
 # development). Only this manifest is versioned. `python eval/eval_verbatim.py

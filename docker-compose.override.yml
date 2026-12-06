@@ -1,4 +1,4 @@
-# english-project override (ROADMAP §3.2, §3.3, §7 T9.2).
+# capi-languages override (ROADMAP §3.2, §3.3, §7 T9.2).
 #
 # Adds the pieces the fork needs on top of the upstream compose file: the
 # PostgreSQL 16 + pgvector image, MinIO for audio, the event workers, the tick
@@ -30,7 +30,7 @@ services:
     # replacing the image does not change the data directory layout.
     image: pgvector/pgvector:pg16
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-freelingo}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-capi}"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -49,7 +49,7 @@ services:
       - "${MINIO_PORT:-9000}:9000"
       - "${MINIO_CONSOLE_PORT:-9001}:9001"
     volumes:
-      - ${DATA_PATH:-/opt/docker/freelingo}/minio:/data
+      - ${DATA_PATH:-/opt/docker/capi}/minio:/data
     healthcheck:
       test: ["CMD", "mc", "ready", "local"]
       interval: 15s
@@ -73,7 +73,7 @@ services:
       EP_REPO_ROOT: /
       MINIO_ENDPOINT: minio:9000
       MINIO_SECURE: "false"
-      MINIO_BUCKET: ${MINIO_BUCKET:-english-project}
+      MINIO_BUCKET: ${MINIO_BUCKET:-capi-languages}
       # The extension uses the same database as upstream, in the `ep` schema
       # (ADR-007); DATABASE_URL comes from the upstream service definition and
       # the extension falls back to it.
@@ -95,9 +95,9 @@ services:
       # extension resolves it under EP_REPO_ROOT=/; without this mount the bus
       # cannot load the catalogue and every event publish/consume fails.
       - ./packages:/packages:ro
-      - ${DATA_PATH:-/opt/docker/freelingo}/avatars:/app/avatars
-      - ${DATA_PATH:-/opt/docker/freelingo}/audio:${AUDIO_STORAGE_PATH:-/data/audio}
-      - ${DATA_PATH:-/opt/docker/freelingo}/tts_previews:/app/tts_previews
+      - ${DATA_PATH:-/opt/docker/capi}/avatars:/app/avatars
+      - ${DATA_PATH:-/opt/docker/capi}/audio:${AUDIO_STORAGE_PATH:-/data/audio}
+      - ${DATA_PATH:-/opt/docker/capi}/tts_previews:/app/tts_previews
     depends_on:
       postgres:
         condition: service_healthy
@@ -127,7 +127,7 @@ services:
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
       MINIO_ENDPOINT: minio:9000
       MINIO_SECURE: "false"
-      MINIO_BUCKET: ${MINIO_BUCKET:-english-project}
+      MINIO_BUCKET: ${MINIO_BUCKET:-capi-languages}
       EP_SERVICE_TOKEN: ${EP_SERVICE_TOKEN:?set EP_SERVICE_TOKEN in .env}
       EP_ACTIVE_PROFILE: ${EP_ACTIVE_PROFILE:-elite}
       # Same BYOK contract as the backend: env is only a fallback for the
@@ -140,7 +140,7 @@ services:
       - ./config:/config:ro
       - ./content:/content:ro
       - ./packages:/packages:ro
-      - ${DATA_PATH:-/opt/docker/freelingo}/audio:${AUDIO_STORAGE_PATH:-/data/audio}
+      - ${DATA_PATH:-/opt/docker/capi}/audio:${AUDIO_STORAGE_PATH:-/data/audio}
     depends_on:
       postgres:
         condition: service_healthy
@@ -175,7 +175,7 @@ services:
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
       MINIO_ENDPOINT: minio:9000
       MINIO_SECURE: "false"
-      MINIO_BUCKET: ${MINIO_BUCKET:-english-project}
+      MINIO_BUCKET: ${MINIO_BUCKET:-capi-languages}
       EP_ACTIVE_PROFILE: ${EP_ACTIVE_PROFILE:-elite}
     volumes:
       - ./packages:/packages:ro
@@ -226,7 +226,7 @@ services:
       EP_CAPT_LOCAL_SERVICE_TOKEN: ${EP_CAPT_LOCAL_SERVICE_TOKEN:-}
     volumes:
       # One ~1.2 GB download per restart without this cache.
-      - ${DATA_PATH:-/opt/docker/freelingo}/models/huggingface:/root/.cache/huggingface
+      - ${DATA_PATH:-/opt/docker/capi}/models/huggingface:/root/.cache/huggingface
     ports:
       - "127.0.0.1:${EP_CAPT_LOCAL_PORT:-8100}:8100"
 
@@ -245,8 +245,8 @@ services:
       EP_ACME_EMAIL: ${EP_ACME_EMAIL:-}
     volumes:
       - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
-      - ${DATA_PATH:-/opt/docker/freelingo}/caddy/data:/data
-      - ${DATA_PATH:-/opt/docker/freelingo}/caddy/config:/config
+      - ${DATA_PATH:-/opt/docker/capi}/caddy/data:/data
+      - ${DATA_PATH:-/opt/docker/capi}/caddy/config:/config
     depends_on:
       backend:
         condition: service_started

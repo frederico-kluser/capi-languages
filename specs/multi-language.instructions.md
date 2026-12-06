@@ -7,7 +7,7 @@ applyTo: "backend/app/models/user_language.py, backend/app/models/study_plan.py,
 
 ## Purpose
 
-FreeLingo lets one user learn several target languages simultaneously. Each language has an
+Capi Languages lets one user learn several target languages simultaneously. Each language has an
 independent study plan and learning state, while account settings and memories remain global.
 The active language selects the context used by the authenticated application.
 
@@ -351,7 +351,7 @@ non-uppercase presentation. Optional reading and translation lines use the small
 
 ## Prompts, native-language help, and speech
 
-Prompts for Lingu, lessons, flashcards, assessment, level tests, Listening, Reading, and voice
+Prompts for Capi, lessons, flashcards, assessment, level tests, Listening, Reading, and voice
 conversation receive the target language explicitly. They must not assume English merely because
 both English variants are supported.
 

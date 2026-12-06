@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Loader2 } from 'lucide-react'
 import { SUPPORTED_TARGET_LANGUAGES } from '@/lib/target-languages'
-import LinguAvatar from '@/components/lingu/LinguAvatar'
+import Avatar3D from '@/components/avatar3d/Avatar3D'
 import { TargetLanguageText } from '@/components/TargetLanguageText'
 
 const HERO_GREETINGS = [
@@ -42,8 +42,8 @@ export function LanguageBubbles() {
         aria-hidden={!ready}
         className={`relative flex h-full items-center justify-center transition-opacity duration-300 motion-reduce:transition-none ${ready ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
       >
-        <div className="flex justify-center" role="img" aria-label="FreeLingo">
-          <LinguAvatar
+        <div className="flex justify-center" role="img" aria-label="Capi Languages">
+          <Avatar3D
             animation="saludo"
             loop
             onReady={onReady}

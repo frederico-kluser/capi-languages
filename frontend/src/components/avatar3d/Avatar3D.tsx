@@ -4,12 +4,12 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { Loader2 } from 'lucide-react'
-import type { LinguAnimation } from '@/lib/lingu'
+import type { Avatar3DAnimation } from '@/lib/avatar3d'
 
-export type { LinguAnimation } from '@/lib/lingu'
+export type { Avatar3DAnimation } from '@/lib/avatar3d'
 
-export interface LinguSceneProps {
-  animation: LinguAnimation
+export interface Avatar3DSceneProps {
+  animation: Avatar3DAnimation
   loop?: boolean
   onFinished?: () => void
   onReady?: () => void
@@ -41,8 +41,8 @@ function Loading() {
   )
 }
 
-const Scene = dynamic<LinguSceneProps>(
-  () => import('./LinguScene').catch(() => ({ default: Placeholder })),
+const Scene = dynamic<Avatar3DSceneProps>(
+  () => import('./Avatar3DScene').catch(() => ({ default: Placeholder })),
   { ssr: false, loading: () => <Loading /> }
 )
 
@@ -52,13 +52,13 @@ function subscribe(callback: () => void) {
   return () => query.removeEventListener('change', callback)
 }
 
-export default function LinguAvatar({
+export default function Avatar3D({
   animation,
   loop,
   onFinished,
   onReady,
   className = 'h-44 w-44 sm:h-52 sm:w-52 md:h-80 md:w-full',
-}: Omit<LinguSceneProps, 'onError'> & { className?: string }) {
+}: Omit<Avatar3DSceneProps, 'onError'> & { className?: string }) {
   const [failed, setFailed] = useState(false)
   const reducedMotion = useSyncExternalStore(
     subscribe,

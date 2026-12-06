@@ -28,7 +28,7 @@ import { MemorySavedToast } from '@/components/memory/MemorySavedToast'
 import { useTransientToast } from '@/hooks/useTransientToast'
 import { useTrialStatus } from '@/hooks/useTrialStatus'
 import { readSseData } from '@/lib/sse'
-import LinguAvatar from '@/components/lingu/LinguAvatar'
+import Avatar3D from '@/components/avatar3d/Avatar3D'
 
 interface Message {
   role: 'user' | 'assistant'
@@ -568,7 +568,7 @@ function ChatContent() {
             >
               {sidebarOpen ? '◀' : '☰'}
             </button>
-            <LinguAvatar
+            <Avatar3D
               animation={sending ? 'pensando' : 'reposo'}
               className="!mx-0 h-[55px] w-[55px] shrink-0"
             />
@@ -650,7 +650,7 @@ function ChatContent() {
                     {msg.role === 'assistant' ? (
                       <Image
                         src="/logo_head.png"
-                        alt="Lingu"
+                        alt="Capi"
                         width={28}
                         height={28}
                         className="h-full w-full object-cover"

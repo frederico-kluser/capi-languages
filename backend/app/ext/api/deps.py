@@ -52,7 +52,7 @@ def _bearer_token(authorization: str) -> str | None:
 
 
 def _decode_token(token: str) -> Mapping[str, Any]:
-    """Verify the upstream JWT with the FreeLingo code (lazy import seam).
+    """Verify the upstream JWT with the Capi Languages code (lazy import seam).
 
     The import is lazy on purpose (ROADMAP §3.1): importing this module — and
     therefore every extension router — must not depend on the upstream auth

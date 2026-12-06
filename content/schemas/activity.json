@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://english-project.dev/schemas/activity.json",
+  "$id": "https://capi-languages.dev/schemas/activity.json",
   "title": "Activity",
   "description": "A training activity inside one of the Four Strands (ROADMAP §4.3).",
   "type": "object",

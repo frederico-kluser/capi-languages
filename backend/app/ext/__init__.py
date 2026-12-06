@@ -1,6 +1,6 @@
-"""english-project extension package (ROADMAP §3.2).
+"""capi-languages extension package (ROADMAP §3.2).
 
-Everything we add to the FreeLingo fork lives under ``app.ext`` so that upstream
+Everything we add to the Capi Languages fork lives under ``app.ext`` so that upstream
 merges stay cheap (ROADMAP §3.1, rule 1).  The package is mounted into the
 FastAPI application by a single call to :func:`app.ext.api.mount_ext`.
 """

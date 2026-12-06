@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://english-project.dev/schemas/acoustic_evidence.json",
+  "$id": "https://capi-languages.dev/schemas/acoustic_evidence.json",
   "title": "AcousticEvidence",
   "description": "Normalised pronunciation evidence produced by a CAPT engine (T5.1, T5.2). The LLM only verbalises these fields — it never invents pronunciation findings (principle P3).",
   "type": "object",

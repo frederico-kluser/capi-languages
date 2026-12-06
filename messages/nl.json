@@ -1,7 +1,7 @@
 {
   "situations": {
     "title": "Oefen situaties uit het echte leven",
-    "description": "Kies een scenario en oefen hardop met Lingu, die de rol van je gesprekspartner speelt.",
+    "description": "Kies een scenario en oefen hardop met Capi, die de rol van je gesprekspartner speelt.",
     "search": "Situaties zoeken",
     "allCategories": "Alle categorieën",
     "noResults": "Er zijn geen situaties die bij je zoekopdracht passen.",
@@ -21,210 +21,210 @@
     "items": {
       "bakery_purchase": {
         "title": "Iets kopen bij de bakker",
-        "description": "Lingu speelt de winkelmedewerker. Vraag om brood of iets voor het ontbijt, geef de hoeveelheid aan en vraag naar de prijs."
+        "description": "Capi speelt de winkelmedewerker. Vraag om brood of iets voor het ontbijt, geef de hoeveelheid aan en vraag naar de prijs."
       },
       "clothes_shopping": {
         "title": "Kleding kopen",
-        "description": "Praat met Lingu als winkelmedewerker. Vraag naar je maat en favoriete kleur en pas een kledingstuk."
+        "description": "Praat met Capi als winkelmedewerker. Vraag naar je maat en favoriete kleur en pas een kledingstuk."
       },
       "cafe_order": {
         "title": "Bestellen in een café",
-        "description": "Lingu speelt de ober. Bestel een drankje en iets te eten."
+        "description": "Capi speelt de ober. Bestel een drankje en iets te eten."
       },
       "haircut_appointment": {
         "title": "Naar de kapper gaan",
-        "description": "Lingu speelt je kapper. Vraag om een eenvoudig kapsel en leg uit hoe je je haar wilt laten knippen."
+        "description": "Capi speelt je kapper. Vraag om een eenvoudig kapsel en leg uit hoe je je haar wilt laten knippen."
       },
       "supermarket_help": {
         "title": "Hulp vragen in de supermarkt",
-        "description": "Vraag Lingu als supermarktmedewerker waar je de producten kunt vinden die je nodig hebt."
+        "description": "Vraag Capi als supermarktmedewerker waar je de producten kunt vinden die je nodig hebt."
       },
       "buy_ticket": {
         "title": "Een kaartje kopen",
-        "description": "Lingu werkt aan het loket. Vertel waar je naartoe wilt en vraag naar de vertrektijden en de prijs van het kaartje."
+        "description": "Capi werkt aan het loket. Vertel waar je naartoe wilt en vraag naar de vertrektijden en de prijs van het kaartje."
       },
       "hotel_check_in": {
         "title": "Inchecken in een hotel",
-        "description": "Lingu werkt bij de receptie. Bevestig je reservering en vraag om praktische informatie voor je verblijf."
+        "description": "Capi werkt bij de receptie. Bevestig je reservering en vraag om praktische informatie voor je verblijf."
       },
       "taxi_ride": {
         "title": "Een taxi bestellen",
-        "description": "Bel Lingu bij de taxicentrale. Geef je ophaalplek en bestemming door en vraag wanneer de taxi komt."
+        "description": "Bel Capi bij de taxicentrale. Geef je ophaalplek en bestemming door en vraag wanneer de taxi komt."
       },
       "collect_key": {
         "title": "Een sleutel ophalen",
-        "description": "Haal de sleutel van je vakantieappartement op bij Lingu als gastheer. Vraag hoe je de accommodatie binnenkomt."
+        "description": "Haal de sleutel van je vakantieappartement op bij Capi als gastheer. Vraag hoe je de accommodatie binnenkomt."
       },
       "local_recommendations": {
         "title": "Vragen wat er te bezoeken is",
-        "description": "Lingu speelt een buurtbewoner. Vertel wat je leuk vindt en vraag om tips voor plekken om te bezoeken."
+        "description": "Capi speelt een buurtbewoner. Vertel wat je leuk vindt en vraag om tips voor plekken om te bezoeken."
       },
       "congratulate_friend": {
         "title": "Iemand feliciteren",
-        "description": "Lingu speelt een vriend. Feliciteer hem met zijn verjaardag of met goed nieuws en maak een kort praatje."
+        "description": "Capi speelt een vriend. Feliciteer hem met zijn verjaardag of met goed nieuws en maak een kort praatje."
       },
       "hobbies_chat": {
         "title": "Over hobby's praten",
-        "description": "Praat met Lingu als vriend over wat jullie graag doen en ontdek gedeelde interesses."
+        "description": "Praat met Capi als vriend over wat jullie graag doen en ontdek gedeelde interesses."
       },
       "family_chat": {
         "title": "Over je familie praten",
-        "description": "Vertel Lingu als kennis iets over je familie en vraag naar die van Lingu."
+        "description": "Vertel Capi als kennis iets over je familie en vraag naar die van Capi."
       },
       "invite_friend": {
         "title": "Een vriend uitnodigen",
-        "description": "Nodig Lingu als vriend uit om iets te eten of te drinken en spreek een tijd af."
+        "description": "Nodig Capi als vriend uit om iets te eten of te drinken en spreek een tijd af."
       },
       "choose_gift": {
         "title": "Een cadeau kiezen",
-        "description": "Kies samen met Lingu als vriend een gezamenlijk cadeau. Bespreek wat de ontvanger leuk vindt en besluit wat jullie kopen."
+        "description": "Kies samen met Capi als vriend een gezamenlijk cadeau. Bespreek wat de ontvanger leuk vindt en besluit wat jullie kopen."
       },
       "late_arrival": {
         "title": "Laten weten dat je te laat komt",
-        "description": "Laat Lingu als collega weten dat je te laat komt en geef aan hoe laat je ongeveer aankomt."
+        "description": "Laat Capi als collega weten dat je te laat komt en geef aan hoe laat je ongeveer aankomt."
       },
       "work_update": {
         "title": "Vertellen waar je aan werkt",
-        "description": "Vertel Lingu als collega over een gewone werktaak en hoe het ermee gaat."
+        "description": "Vertel Capi als collega over een gewone werktaak en hoe het ermee gaat."
       },
       "arrange_meeting": {
         "title": "Een vergadering plannen",
-        "description": "Lingu speelt een collega. Zoek een dag en tijd die jullie beiden uitkomen voor een vergadering."
+        "description": "Capi speelt een collega. Zoek een dag en tijd die jullie beiden uitkomen voor een vergadering."
       },
       "colleague_help": {
         "title": "Een collega om hulp vragen",
-        "description": "Vraag Lingu als collega om hulp. Leg uit wat je nodig hebt en vraag hoe je verder kunt."
+        "description": "Vraag Capi als collega om hulp. Leg uit wat je nodig hebt en vraag hoe je verder kunt."
       },
       "break_chat": {
         "title": "Praten tijdens een pauze",
-        "description": "Maak een ontspannen praatje met Lingu als collega tijdens een werkpauze."
+        "description": "Maak een ontspannen praatje met Capi als collega tijdens een werkpauze."
       },
       "recount_day": {
         "title": "Vertellen over je dag",
-        "description": "Vertel Lingu als vriend wat je vandaag hebt gedaan en wat je hebt meegemaakt."
+        "description": "Vertel Capi als vriend wat je vandaag hebt gedaan en wat je hebt meegemaakt."
       },
       "weather_chat": {
         "title": "Over het weer praten",
-        "description": "Praat met Lingu als buur over het weer en jullie plannen."
+        "description": "Praat met Capi als buur over het weer en jullie plannen."
       },
       "daily_routine": {
         "title": "Over je dagelijkse routine praten",
-        "description": "Lingu speelt een kennis. Beschrijf hoe een gewone dag er voor jou uitziet en vraag naar zijn routine."
+        "description": "Capi speelt een kennis. Beschrijf hoe een gewone dag er voor jou uitziet en vraag naar zijn routine."
       },
       "household_chores": {
         "title": "Huishoudelijke taken verdelen",
-        "description": "Lingu speelt je huisgenoot. Verdeel de huishoudelijke taken en spreek af wanneer jullie ze doen."
+        "description": "Capi speelt je huisgenoot. Verdeel de huishoudelijke taken en spreek af wanneer jullie ze doen."
       },
       "plan_dinner": {
         "title": "Een avondmaaltijd voorbereiden",
-        "description": "Beslis met Lingu als huisgenoot wat jullie gaan koken. Bespreek welke ingrediënten jullie hebben en wat er nog nodig is."
+        "description": "Beslis met Capi als huisgenoot wat jullie gaan koken. Bespreek welke ingrediënten jullie hebben en wat er nog nodig is."
       },
       "medical_appointment": {
         "title": "Een doktersafspraak maken",
-        "description": "Bel een dokterspraktijk. Lingu neemt de telefoon op: leg uit waarom je een afspraak wilt en spreek een datum af."
+        "description": "Bel een dokterspraktijk. Capi neemt de telefoon op: leg uit waarom je een afspraak wilt en spreek een datum af."
       },
       "neighbour_problem": {
         "title": "Met een buur praten",
-        "description": "Lingu speelt je buur. Leg uit welke overlast je thuis ervaart en zoek samen een respectvolle oplossing."
+        "description": "Capi speelt je buur. Leg uit welke overlast je thuis ervaart en zoek samen een respectvolle oplossing."
       },
       "flat_viewing": {
         "title": "Een woning bezichtigen",
-        "description": "Bezichtig een woning met Lingu als makelaar. Vraag naar de huur, bijkomende kosten en voorwaarden."
+        "description": "Bezichtig een woning met Capi als makelaar. Vraag naar de huur, bijkomende kosten en voorwaarden."
       },
       "school_meeting": {
         "title": "Een gesprek op school",
-        "description": "Lingu speelt de leerkracht van je kind. Bespreek schoolafspraken en spreek af hoe jullie je kind bij het leren ondersteunen."
+        "description": "Capi speelt de leerkracht van je kind. Bespreek schoolafspraken en spreek af hoe jullie je kind bij het leren ondersteunen."
       },
       "household_repair": {
         "title": "Een reparatie regelen",
-        "description": "Beschrijf een defect in huis aan Lingu als monteur. Vraag naar de kosten en maak een afspraak."
+        "description": "Beschrijf een defect in huis aan Capi als monteur. Vraag naar de kosten en maak een afspraak."
       },
       "change_reservation": {
         "title": "Een reservering wijzigen",
-        "description": "Praat met Lingu van de reserveringsafdeling. Leg uit wat je wilt wijzigen en bevestig de nieuwe voorwaarden."
+        "description": "Praat met Capi van de reserveringsafdeling. Leg uit wat je wilt wijzigen en bevestig de nieuwe voorwaarden."
       },
       "hotel_problem": {
         "title": "Een probleem in het hotel",
-        "description": "Lingu werkt bij de receptie. Leg een probleem met je kamer uit en vraag om een passende oplossing."
+        "description": "Capi werkt bij de receptie. Leg een probleem met je kamer uit en vraag om een passende oplossing."
       },
       "ask_directions": {
         "title": "De weg vragen",
-        "description": "Vraag Lingu als buurtbewoner hoe je op je bestemming komt en controleer of je de route goed hebt begrepen."
+        "description": "Vraag Capi als buurtbewoner hoe je op je bestemming komt en controleer of je de route goed hebt begrepen."
       },
       "missed_connection": {
         "title": "Een aansluiting missen",
-        "description": "Je hebt een aansluiting gemist. Praat met Lingu aan het vervoersloket om een andere verbinding naar je bestemming te vinden."
+        "description": "Je hebt een aansluiting gemist. Praat met Capi aan het vervoersloket om een andere verbinding naar je bestemming te vinden."
       },
       "lost_luggage": {
         "title": "Verloren bagage",
-        "description": "Je koffer is niet aangekomen. Beschrijf hem aan Lingu bij de bagagebalie en vraag hoe je hem terugkrijgt."
+        "description": "Je koffer is niet aangekomen. Beschrijf hem aan Capi bij de bagagebalie en vraag hoe je hem terugkrijgt."
       },
       "return_purchase": {
         "title": "Een aankoop terugbrengen",
-        "description": "Leg aan Lingu als winkelmedewerker uit waarom je een artikel wilt terugbrengen en vraag naar de terugbetaling."
+        "description": "Leg aan Capi als winkelmedewerker uit waarom je een artikel wilt terugbrengen en vraag naar de terugbetaling."
       },
       "restaurant_order": {
         "title": "Bestellen in een restaurant",
-        "description": "Lingu speelt de ober. Vraag naar de gerechten, leg je voorkeuren uit en plaats je bestelling."
+        "description": "Capi speelt de ober. Vraag naar de gerechten, leg je voorkeuren uit en plaats je bestelling."
       },
       "phone_contract": {
         "title": "Een mobiel abonnement kiezen",
-        "description": "Praat met Lingu als telecomadviseur. Vergelijk abonnementen en vraag naar kosten en voorwaarden voordat je kiest."
+        "description": "Praat met Capi als telecomadviseur. Vergelijk abonnementen en vraag naar kosten en voorwaarden voordat je kiest."
       },
       "bank_appointment": {
         "title": "Een afspraak bij de bank",
-        "description": "Lingu speelt een bankmedewerker. Leg uit wat je wilt regelen en vraag welke documenten nodig zijn en wat de volgende stappen zijn."
+        "description": "Capi speelt een bankmedewerker. Leg uit wat je wilt regelen en vraag welke documenten nodig zijn en wat de volgende stappen zijn."
       },
       "delivery_problem": {
         "title": "Een bezorgprobleem",
-        "description": "Neem contact op met Lingu van de klantenservice. Leg het probleem met je pakket uit en spreek een oplossing af."
+        "description": "Neem contact op met Capi van de klantenservice. Leg het probleem met je pakket uit en spreek een oplossing af."
       },
       "meet_someone": {
         "title": "Iemand leren kennen",
-        "description": "Lingu speelt iemand die je net op een bijeenkomst ontmoet. Stel jezelf voor en ontdek gedeelde interesses."
+        "description": "Capi speelt iemand die je net op een bijeenkomst ontmoet. Stel jezelf voor en ontdek gedeelde interesses."
       },
       "make_plans": {
         "title": "Samen plannen maken",
-        "description": "Plan een uitstapje met Lingu als vriend. Stel activiteiten voor en spreek af waar en wanneer jullie elkaar ontmoeten."
+        "description": "Plan een uitstapje met Capi als vriend. Stel activiteiten voor en spreek af waar en wanneer jullie elkaar ontmoeten."
       },
       "decline_invitation": {
         "title": "Een uitnodiging afslaan",
-        "description": "Lingu speelt een vriend die je uitnodigt. Sla de uitnodiging vriendelijk af en stel voor om een andere keer af te spreken."
+        "description": "Capi speelt een vriend die je uitnodigt. Sla de uitnodiging vriendelijk af en stel voor om een andere keer af te spreken."
       },
       "resolve_misunderstanding": {
         "title": "Een misverstand ophelderen",
-        "description": "Bespreek met Lingu als vriend een verkeerd begrepen bericht en zorg dat jullie weer op goede voet verder kunnen."
+        "description": "Bespreek met Capi als vriend een verkeerd begrepen bericht en zorg dat jullie weer op goede voet verder kunnen."
       },
       "host_visitors": {
         "title": "Bezoek ontvangen",
-        "description": "Lingu komt bij je op bezoek. Heet je gast welkom, bied iets te drinken aan en vertel wat je hebt gepland."
+        "description": "Capi komt bij je op bezoek. Heet je gast welkom, bied iets te drinken aan en vertel wat je hebt gepland."
       },
       "introduce_yourself": {
         "title": "Jezelf aan het team voorstellen",
-        "description": "Lingu speelt een nieuwe collega. Stel jezelf voor, leg je functie uit en vraag naar het team."
+        "description": "Capi speelt een nieuwe collega. Stel jezelf voor, leg je functie uit en vraag naar het team."
       },
       "explain_task": {
         "title": "Een taak uitleggen",
-        "description": "Leg een taak uit aan Lingu als collega. Beschrijf de stappen en controleer of je uitleg duidelijk is."
+        "description": "Leg een taak uit aan Capi als collega. Beschrijf de stappen en controleer of je uitleg duidelijk is."
       },
       "clarify_instructions": {
         "title": "Instructies verduidelijken",
-        "description": "Lingu speelt je leidinggevende. Stel vragen over onduidelijke instructies en bevestig wat je moet doen."
+        "description": "Capi speelt je leidinggevende. Stel vragen over onduidelijke instructies en bevestig wat je moet doen."
       },
       "negotiate_deadline": {
         "title": "Een deadline bespreken",
-        "description": "Praat met Lingu als projectleider. Leg een probleem uit en spreek een haalbare deadline af."
+        "description": "Praat met Capi als projectleider. Leg een probleem uit en spreek een haalbare deadline af."
       },
       "share_proposal": {
         "title": "Een voorstel presenteren",
-        "description": "Presenteer een verbeteridee aan Lingu als teamgenoot. Leg de voordelen uit en beantwoord de vragen."
+        "description": "Presenteer een verbeteridee aan Capi als teamgenoot. Leg de voordelen uit en beantwoord de vragen."
       }
     }
   },
   "grammarPractice": {
     "retryCreation": "Oorspronkelijk verzoek opnieuw proberen",
     "voiceAction": "Dit grammaticaonderwerp mondeling oefenen",
-    "voiceDescription": "Start een spraakgesprek met Lingu over dit onderwerp en je voltooide oefeningen. Microfoontoegang en limieten voor spraakgebruik zijn van toepassing.",
+    "voiceDescription": "Start een spraakgesprek met Capi over dit onderwerp en je voltooide oefeningen. Microfoontoegang en limieten voor spraakgebruik zijn van toepassing.",
     "title": "Grammatica oefenen",
     "description": "Bewaar onderwerpen uit Bronnen en oefen in sets van vijf: drie meerkeuzevragen en twee invuloefeningen. Je voortgang wordt opgeslagen; je krijgt geen XP.",
     "add": "Oefenen",
@@ -276,19 +276,19 @@
     "modes": {
       "intro": "Beschikbaar in de cloud, zonder installatie, of zelf gehost op je server.",
       "compare": "Opties vergelijken",
-      "accounts": "Elke installatie heeft eigen accounts en voortgang. De hoofdknop opent deze installatie; de FreeLingo Cloud-link opent de officiële dienst.",
-      "title": "Twee manieren om FreeLingo te gebruiken",
+      "accounts": "Elke installatie heeft eigen accounts en voortgang. De hoofdknop opent deze installatie; de Capi Cloud-link opent de officiële dienst.",
+      "title": "Twee manieren om Capi Languages te gebruiken",
       "cloud": {
         "title": "Cloud · Wij beheren het",
-        "description": "Leer in je browser met de beheerde dienst van FreeLingo.",
+        "description": "Leer in je browser met de beheerde dienst van Capi Languages.",
         "setup": "Hosting, onderhoud en updates inbegrepen.",
         "access": "AI en spraak inbegrepen binnen de gebruikslimieten van je plan.",
         "cost": "Begin gratis en kies Premium als je meer wilt oefenen.",
-        "cta": "FreeLingo Cloud openen"
+        "cta": "Capi Cloud openen"
       },
       "selfHosted": {
         "title": "Zelf gehost · Jij beheert het",
-        "description": "Installeer FreeLingo op je eigen infrastructuur en kies je AI- en spraakproviders.",
+        "description": "Installeer Capi Languages op je eigen infrastructuur en kies je AI- en spraakproviders.",
         "setup": "Beheer installatie, instellingen en gegevensopslag.",
         "access": "Gratis opensourcesoftware onder AGPL-3.0.",
         "cost": "Infrastructuur, onderhoud en eventuele providerkosten betaal je zelf.",
@@ -298,19 +298,19 @@
     "faq": {
       "modes": {
         "question": "Wat is het verschil tussen cloud en zelf hosten?",
-        "answer": "FreeLingo Cloud is de beheerde dienst op freelingo.app: maak een account en leer zonder een server te beheren. Bij zelf hosten installeer en onderhoud je FreeLingo op je eigen infrastructuur en stel je AI- en spraakdiensten in. De beschikbare functies hangen af van je configuratie."
+        "answer": "Capi Cloud is de beheerde dienst op capi-languages.app: maak een account en leer zonder een server te beheren. Bij zelf hosten installeer en onderhoud je Capi Languages op je eigen infrastructuur en stel je AI- en spraakdiensten in. De beschikbare functies hangen af van je configuratie."
       },
       "free": {
         "question": "Kan ik gratis beginnen? Heb ik een betaalkaart nodig?",
         "answer": "Registratie vereist geen betaalkaart. Als de installatie een eerste periode Premium aanbiedt, start die bij registratie; daarna blijf je gratis met gebruikslimieten als je geen abonnement neemt. Een betaald abonnement begint bij het afsluiten, tenzij het plan uitdrukkelijk extra proefdagen biedt. Die abonnementsproef staat los van de eerste periode en vereist een betaalmethode."
       },
       "hosting": {
-        "question": "Wat heb ik nodig om FreeLingo zelf te hosten?",
+        "question": "Wat heb ik nodig om Capi Languages zelf te hosten?",
         "answer": "Je hebt een server, Docker Compose en ingestelde AI- en spraakdiensten nodig. Je regelt installatie, updates en back-ups. De AGPL-3.0-software is gratis; infrastructuur en externe providers kunnen geld kosten. Hardwarevereisten en ondersteunde spraaktalen hangen af van de gekozen providers."
       },
       "data": {
         "question": "Waar worden mijn gegevens opgeslagen en verwerkt?",
-        "answer": "In Cloud beheert het FreeLingo-team de opslag en stuurt het AI- en spraakinhoud naar de dienstverleners voor verwerking. Bij zelf hosten bepaal je de opslag en providers: externe AI- of spraakdiensten ontvangen de betreffende inhoud. Zelf hosten betekent niet automatisch dat alle verwerking lokaal is."
+        "answer": "In Cloud beheert het Capi Languages-team de opslag en stuurt het AI- en spraakinhoud naar de dienstverleners voor verwerking. Bij zelf hosten bepaal je de opslag en providers: externe AI- of spraakdiensten ontvangen de betreffende inhoud. Zelf hosten betekent niet automatisch dat alle verwerking lokaal is."
       },
       "languages": {
         "question": "Welke talen kan ik leren?",
@@ -318,33 +318,33 @@
       },
       "start": {
         "question": "Hoe begin ik met leren?",
-        "answer": "Kies je leertaal, bepaal je niveau en maak je persoonlijke leerplan. Volg lessen, versterk wat je leert met oefeningen en spellen en oefen spreken met Lingu, ook op basis van afgeronde lessen."
+        "answer": "Kies je leertaal, bepaal je niveau en maak je persoonlijke leerplan. Volg lessen, versterk wat je leert met oefeningen en spellen en oefen spreken met Capi, ook op basis van afgeronde lessen."
       }
     },
     "microDemo": {
-      "title": "Zo helpt Lingu je",
+      "title": "Zo helpt Capi je",
       "exampleLabel": "Geschreven voorbeeld van een Engelse oefening",
-      "questionLabel": "Lingu · Vraag",
+      "questionLabel": "Capi · Vraag",
       "answerLabel": "Jij · Antwoord",
-      "correctionLabel": "Lingu · Correctie",
+      "correctionLabel": "Capi · Correctie",
       "explanation": "Als je over gisteren praat, gebruik je 'went', de verleden tijd van 'go'."
     },
-    "hero": "Leer met een plan. Breng het in praktijk met Lingu.",
+    "hero": "Leer met een plan. Breng het in praktijk met Capi.",
     "heroSub": "Een pad om talen te leren: lessen op jouw niveau, oefeningen en spellen om je kennis te versterken en gesproken gesprekken met je AI-leerpartner.",
     "startFree": "Begin gratis met leren",
     "freeNote": "Geen betaalkaart nodig. Gratis toegang heeft gebruikslimieten; met Premium kun je meer doen.",
-    "seoTitle": "FreeLingo: leer talen met een plan en Lingu",
-    "seoDescription": "Leer talen van A1 tot C2 met een persoonlijk leerplan, oefeningen en spellen. Pas het geleerde toe in gesprekken met Lingu, je AI-tutor.",
+    "seoTitle": "Capi Languages: leer talen met een plan en Capi",
+    "seoDescription": "Leer talen van A1 tot C2 met een persoonlijk leerplan, oefeningen en spellen. Pas het geleerde toe in gesprekken met Capi, je AI-tutor.",
     "journey": {
-      "title": "Zo werkt FreeLingo",
+      "title": "Zo werkt Capi Languages",
       "learnTitle": "Leer in je eigen tempo",
       "learnDesc": "Ontdek je niveau met een niveautest en begin met een plan dat bij je past. Ga les voor les vooruit met een gestructureerd leerprogramma van A1 tot C2.",
       "practiceTitle": "Oefen en versterk je kennis",
       "practiceDesc": "Bouw voort op wat je leert met lees-, luister- en woordenschatoefeningen. Blijf oefenen met spellen zoals deze:",
-      "speakTitle": "Praat met Lingu",
-      "speakDesc": "Breng onder woorden wat je leert. Oefen het spreken met Lingu, je AI-partner, en gebruik de inhoud van je lessen in het gesprek.",
+      "speakTitle": "Praat met Capi",
+      "speakDesc": "Breng onder woorden wat je leert. Oefen het spreken met Capi, je AI-partner, en gebruik de inhoud van je lessen in het gesprek.",
       "contextTitle": "Je les is het startpunt van het gesprek.",
-      "contextDesc": "Start een spreekoefening vanuit een afgeronde les. Lingu kan de inhoud en je antwoorden gebruiken om het gesprek te begeleiden, vragen te beantwoorden en je te helpen fouten te verbeteren.",
+      "contextDesc": "Start een spreekoefening vanuit een afgeronde les. Capi kan de inhoud en je antwoorden gebruiken om het gesprek te begeleiden, vragen te beantwoorden en je te helpen fouten te verbeteren.",
       "support": "Herhaal tussen de lessen woordenschat met gespreide herhaling en volg je voortgang met XP en reeksen."
     },
     "signIn": "Inloggen",
@@ -402,7 +402,7 @@
     "start": "Starten",
     "retry": "Opnieuw proberen",
     "or": "of",
-    "appName": "FreeLingo",
+    "appName": "Capi Languages",
     "days": "dagen",
     "logout": "Uitloggen",
     "logoutConfirmTitle": "Uitloggen",
@@ -428,7 +428,7 @@
     "wordSaveError": "Er is een probleem opgetreden",
     "selectWordHint": "Selecteer een woord om het op te slaan in je woordenschat",
     "noActivePlan": "Geen actief studieplan gevonden",
-    "memorySavedToast": "Lingu heeft een nieuwe herinnering opgeslagen. Je kunt die in Instellingen bekijken.",
+    "memorySavedToast": "Capi heeft een nieuwe herinnering opgeslagen. Je kunt die in Instellingen bekijken.",
     "removeLanguageConfirmTitle": "Taal verwijderen",
     "removeLanguageConfirmMessage": "Alle taalspecifieke gegevens (studieplan, voortgang, flashcards en gesprekken) worden permanent verwijderd. Je accountherinneringen blijven behouden. Deze actie kan niet ongedaan worden gemaakt.",
     "removeLanguageConfirmLabel": "Verwijderen",
@@ -447,7 +447,7 @@
   },
   "detective": {
     "title": "Foutendetective",
-    "rules": "Vijf korte uitdagingen zonder tijdslimiet. Vind het onjuiste fragment en kies de correctie. Eén poging per stap; Lingu legt het antwoord uit.",
+    "rules": "Vijf korte uitdagingen zonder tijdslimiet. Vind het onjuiste fragment en kies de correctie. Eén poging per stap; Capi legt het antwoord uit.",
     "review": "Herhaal wat je hebt geleerd",
     "prepare": "Bereid je volgende les voor",
     "free": "Vrij oefenen",
@@ -464,13 +464,13 @@
     "completed": "Spel voltooid",
     "failed": "Genereren mislukt",
     "abandoned": "Spel opgegeven",
-    "generatingDescription": "Lingu bereidt vijf uitdagingen voor en controleert ze. Je kunt deze pagina verlaten en later terugkomen.",
+    "generatingDescription": "Capi bereidt vijf uitdagingen voor en controleert ze. Je kunt deze pagina verlaten en later terugkomen.",
     "failedDescription": "We konden het spel niet voorbereiden. Het telt niet mee voor je spellimiet. Ga terug naar het menu om opnieuw te proberen.",
     "contextChanged": "Je leercontext is veranderd of deze modus is niet beschikbaar. Vernieuw voordat je begint.",
     "challenge": "Uitdaging {current} van {total}",
     "detect": "Selecteer het fragment met de fout.",
     "chooseCorrection": "Het onjuiste fragment is onderstreept. Kies de correctie.",
-    "explanation": "Uitleg van Lingu",
+    "explanation": "Uitleg van Capi",
     "correct": "Goed",
     "incorrect": "Fout",
     "detectionResult": "Herkenning",
@@ -485,7 +485,7 @@
   },
   "sentenceOrder": {
     "title": "Zet de zin in volgorde",
-    "rules": "Zet de fragmenten in de juiste volgorde met de aanwijzing in vijf uitdagingen, zonder tijdslimiet. Eén antwoord per uitdaging; Lingu legt de oplossing uit en je kunt de juiste zin beluisteren.",
+    "rules": "Zet de fragmenten in de juiste volgorde met de aanwijzing in vijf uitdagingen, zonder tijdslimiet. Eén antwoord per uitdaging; Capi legt de oplossing uit en je kunt de juiste zin beluisteren.",
     "instructions": "Tik de fragmenten in volgorde aan. Tik op een geplaatst fragment om het terug te leggen en controleer de volledige zin.",
     "yourSentence": "Jouw zin",
     "emptySentence": "Kies een fragment om te beginnen.",
@@ -536,7 +536,7 @@
     "myPlan": "Mijn plan",
     "progress": "Voortgang",
     "flashcards": "Flashcards",
-    "tutor": "Chat met Lingu",
+    "tutor": "Chat met Capi",
     "assessment": "Niveautest",
     "resources": "Bronnen",
     "grammar": "Grammatica",
@@ -663,9 +663,9 @@
     "newPasswordPlaceholder": "Leeg laten om te behouden",
     "confirmPassword": "Wachtwoord bevestigen",
     "confirmPasswordPlaceholder": "Herhaal nieuw wachtwoord",
-    "bio": "Vertel Lingu over jezelf",
+    "bio": "Vertel Capi over jezelf",
     "bioPlaceholder": "bijv. Ik ben ontwikkelaar en reis veel voor mijn werk...",
-    "bioHint": "Lingu gebruikt deze informatie om de gesprekken op jou af te stemmen.",
+    "bioHint": "Capi gebruikt deze informatie om de gesprekken op jou af te stemmen.",
     "saveChanges": "Wijzigingen opslaan",
     "saving": "Opslaan...",
     "saved": "Profiel bijgewerkt.",
@@ -707,10 +707,10 @@
     "deleteAccountMessage": "Dit verwijdert je account en alle bijbehorende gegevens permanent. Deze actie kan niet ongedaan worden gemaakt.",
     "deleteAccountConfirm": "Account verwijderen",
     "sectionUsageLimits": "Gebruikslimieten",
-    "sectionVoice": "De stem van Lingu",
+    "sectionVoice": "De stem van Capi",
     "voiceFemale": "Vrouwelijke stem",
     "voiceMale": "Mannelijke stem",
-    "voiceHint": "Kies hoe je wilt dat Lingu klinkt.",
+    "voiceHint": "Kies hoe je wilt dat Capi klinkt.",
     "voiceCharacter": "Warm en vriendelijk",
     "voicePlay": "Luisteren",
     "voiceStop": "Stoppen",
@@ -722,14 +722,14 @@
     "quotaLoading": "Laden...",
     "quotaHint": "Gebruik wordt wekelijks (sessies en minuten) en maandelijks (tokens) gereset.",
     "sectionMemory": "Geheugen",
-    "memoryEmpty": "Nog geen herinneringen opgeslagen. Lingu zal hier nuttige details uit jullie gesprekken bewaren.",
+    "memoryEmpty": "Nog geen herinneringen opgeslagen. Capi zal hier nuttige details uit jullie gesprekken bewaren.",
     "memoryClearAll": "Alle herinneringen wissen",
     "memoryClearAllTitle": "Alle herinneringen wissen",
     "memoryClearAllMessage": "Hiermee worden alle opgeslagen herinneringen permanent verwijderd. Deze actie kan niet ongedaan worden gemaakt.",
     "memoryClearAllConfirm": "Alles wissen",
     "memoryManage": "Herinneringen beheren",
     "memoryBreadcrumb": "Geheugeninstellingen",
-    "memoryDescription": "Herinneringen worden gedeeld tussen al je leertalen. Lingu kan nuttige details tijdens gesprekken opslaan en je kunt ze hier toevoegen of verwijderen.",
+    "memoryDescription": "Herinneringen worden gedeeld tussen al je leertalen. Capi kan nuttige details tijdens gesprekken opslaan en je kunt ze hier toevoegen of verwijderen.",
     "memoryInputLabel": "Herinnering toevoegen",
     "memoryInputPlaceholder": "Bijvoorbeeld: Ik geef de voorkeur aan beknopte uitleg.",
     "memoryInputHint": "Maximaal {max} tekens",
@@ -755,12 +755,12 @@
     "cardSessionSecurity": "Sessie en beveiliging",
     "cardTheme": "Thema",
     "cardConversationTiming": "Gesprekstiming",
-    "cardTutorVoice": "De stem van Lingu",
+    "cardTutorVoice": "De stem van Capi",
     "cardCurrentUsage": "Huidig gebruik",
     "cardProductReview": "Productreview",
     "cardLegalDocuments": "Juridische documenten",
     "sectionReview": "Review",
-    "reviewDescription": "Deel je ervaring met FreeLingo. Als je een al goedgekeurde review bewerkt, gaat die opnieuw ter beoordeling voordat hij openbaar verschijnt.",
+    "reviewDescription": "Deel je ervaring met Capi Languages. Als je een al goedgekeurde review bewerkt, gaat die opnieuw ter beoordeling voordat hij openbaar verschijnt.",
     "reviewPending": "Wacht op goedkeuring",
     "reviewUpdate": "Bijwerken",
     "reviewSaved": "Review opgeslagen.",
@@ -774,28 +774,28 @@
   "legal": {
     "terms": {
       "pageTitle": "Gebruiksvoorwaarden",
-      "seoDescription": "Lees de voorwaarden van FreeLingo over accounts, toegestaan gebruik, gratis toegang en abonnementen op het platform voor het leren van talen.",
+      "seoDescription": "Lees de voorwaarden van Capi Languages over accounts, toegestaan gebruik, gratis toegang en abonnementen op het platform voor het leren van talen.",
       "updated": "Laatst bijgewerkt: augustus 2026",
-      "s1Title": "1. Over FreeLingo",
-      "s1Body": "FreeLingo is een open-source AI-gestuurd taalleerleerplatform dat beschikbaar is in twee modi: (1) zelf gehost, waarbij je het op je eigen infrastructuur uitvoert zonder kosten, en (2) als een gehoste service die wordt beheerd door het FreeLingo-team, met een gratis abonnement en betaalde abonnementen. Door deze service in een van beide modi te gebruiken, ga je akkoord met deze Gebruiksvoorwaarden.",
+      "s1Title": "1. Over Capi Languages",
+      "s1Body": "Capi Languages is een open-source AI-gestuurd taalleerleerplatform dat beschikbaar is in twee modi: (1) zelf gehost, waarbij je het op je eigen infrastructuur uitvoert zonder kosten, en (2) als een gehoste service die wordt beheerd door het Capi Languages-team, met een gratis abonnement en betaalde abonnementen. Door deze service in een van beide modi te gebruiken, ga je akkoord met deze Gebruiksvoorwaarden.",
       "s2Title": "2. Toegestaan gebruik",
-      "s2Intro": "Je mag FreeLingo uitsluitend gebruiken voor persoonlijke taaleerlerdoeleinden. Je stemt ermee in om niet:",
+      "s2Intro": "Je mag Capi Languages uitsluitend gebruiken voor persoonlijke taaleerlerdoeleinden. Je stemt ermee in om niet:",
       "s2i1": "Te proberen ongeautoriseerde toegang te krijgen tot een deel van het systeem.",
       "s2i2": "Kwaadaardige inhoud te uploaden of de service te verstoren.",
       "s2i3": "Je inloggegevens te delen met derden.",
       "s2i4": "Geautomatiseerde scripts of bots te gebruiken om de AI-tutorfuncties te misbruiken.",
       "s3Title": "3. Gebruikersaccounts",
-      "s3Body": "Je moet minimaal 16 jaar oud zijn om een account aan te maken en FreeLingo te gebruiken. Door je te registreren, bevestig je dat je aan deze leeftijdseis voldoet. Als we ontdekken dat een account toebehoort aan een persoon jonger dan 16 jaar, verwijderen we het account en alle bijbehorende gegevens zonder kennisgeving. Je bent verantwoordelijk voor het vertrouwelijk houden van je inloggegevens en voor alle activiteit op je account.",
+      "s3Body": "Je moet minimaal 16 jaar oud zijn om een account aan te maken en Capi Languages te gebruiken. Door je te registreren, bevestig je dat je aan deze leeftijdseis voldoet. Als we ontdekken dat een account toebehoort aan een persoon jonger dan 16 jaar, verwijderen we het account en alle bijbehorende gegevens zonder kennisgeving. Je bent verantwoordelijk voor het vertrouwelijk houden van je inloggegevens en voor alle activiteit op je account.",
       "s4Title": "4. Inhoud en AI-interacties",
-      "s4Body": "Gesprekken met de AI-tutor worden opgeslagen in de database voor leercontinuïteit. In de gehoste service worden AI-chat en spraakfuncties verwerkt via de API van OpenAI en is je inhoud onderworpen aan het gebruiksbeleid van OpenAI. De AI kan onjuiste antwoorden geven — gebruik altijd je eigen oordeel. FreeLingo is niet verantwoordelijk voor inhoud gegenereerd door onderliggende taalmodellen. De door de AI-tutor gegenereerde inhoud (oefeningen, correcties, uitleg en ander materiaal) is van jou voor persoonlijk gebruik. FreeLingo maakt geen aanspraak op eigendom van je gesprekken of de daaruit gegenereerde inhoud.",
+      "s4Body": "Gesprekken met de AI-tutor worden opgeslagen in de database voor leercontinuïteit. In de gehoste service worden AI-chat en spraakfuncties verwerkt via de API van OpenAI en is je inhoud onderworpen aan het gebruiksbeleid van OpenAI. De AI kan onjuiste antwoorden geven — gebruik altijd je eigen oordeel. Capi Languages is niet verantwoordelijk voor inhoud gegenereerd door onderliggende taalmodellen. De door de AI-tutor gegenereerde inhoud (oefeningen, correcties, uitleg en ander materiaal) is van jou voor persoonlijk gebruik. Capi Languages maakt geen aanspraak op eigendom van je gesprekken of de daaruit gegenereerde inhoud.",
       "s5Title": "5. Servicemodi",
-      "s5Body": "Zelf gehoste implementaties zijn gratis en de operator behoudt volledige controle over zijn gegevens en infrastructuur. De gehoste service die wordt beheerd door het FreeLingo-team biedt een gratis abonnement met gebruikslimieten en betaalde abonnementen voor Premium-toegang, beschikbaar op maandelijkse of jaarlijkse basis. Het gratis abonnement heeft beperkte dagelijkse quota voor lessen en AI-chat, plus wekelijkse quota voor luisteroefeningen, leesoefeningen en spraakgesprekken. Als deze wordt aangeboden, geeft de eerste proefperiode Premium-toegang zonder betaalmethode voor de periode die in je account wordt vermeld. Betaalde abonnementen en de proefperiode heffen de quota van het gratis abonnement op, maar algemene accountlimieten, waaronder die voor AI-gebruik en spraakgesprekken, blijven gelden. In de gehoste service worden je gegevens opgeslagen op servers beheerd door het FreeLingo-team. De huidige gebruikslimieten voor je account zijn beschikbaar op je dashboard.",
+      "s5Body": "Zelf gehoste implementaties zijn gratis en de operator behoudt volledige controle over zijn gegevens en infrastructuur. De gehoste service die wordt beheerd door het Capi Languages-team biedt een gratis abonnement met gebruikslimieten en betaalde abonnementen voor Premium-toegang, beschikbaar op maandelijkse of jaarlijkse basis. Het gratis abonnement heeft beperkte dagelijkse quota voor lessen en AI-chat, plus wekelijkse quota voor luisteroefeningen, leesoefeningen en spraakgesprekken. Als deze wordt aangeboden, geeft de eerste proefperiode Premium-toegang zonder betaalmethode voor de periode die in je account wordt vermeld. Betaalde abonnementen en de proefperiode heffen de quota van het gratis abonnement op, maar algemene accountlimieten, waaronder die voor AI-gebruik en spraakgesprekken, blijven gelden. In de gehoste service worden je gegevens opgeslagen op servers beheerd door het Capi Languages-team. De huidige gebruikslimieten voor je account zijn beschikbaar op je dashboard.",
       "s6Title": "6. Abonnement en facturering",
       "s6Body": "Het gratis abonnement biedt beperkte toegang tot AI-functies en, indien aangeboden, een eerste Premium-proefperiode voor nieuwe gebruikers zonder betaalmethode, voor de periode die in je account wordt vermeld. Premium heft de quota van het gratis abonnement op; algemene accountlimieten blijven gelden, ook tijdens de proefperiode. Betaalde abonnementen zijn maandelijks of jaarlijks en worden automatisch verlengd tenzij ze vooraf worden opgezegd. Je kunt via Instellingen opzeggen aan het einde van de lopende periode. De operator kan verlengingen of abonnementen ook beëindigen als de service wordt gewijzigd of gesloten. Eindigt de service vóór een betaalde periode, dan geldt de terugbetaling die het consumentenrecht vereist.",
       "s7Title": "7. Beschikbaarheid",
-      "s7Body": "De gehoste service wordt zonder garanties voor continuïteit of beschikbaarheid aangeboden. De operator kan deze op elk moment om technische, financiële of andere redenen wijzigen, opschorten of sluiten. Geplande sluitingen worden waar redelijk mogelijk via de applicatie of e-mail aangekondigd. Daarna kunnen accounts en operationele gegevens zonder herstel worden verwijderd. FreeLingo biedt geen back-upservice of automatische exporttool.",
+      "s7Body": "De gehoste service wordt zonder garanties voor continuïteit of beschikbaarheid aangeboden. De operator kan deze op elk moment om technische, financiële of andere redenen wijzigen, opschorten of sluiten. Geplande sluitingen worden waar redelijk mogelijk via de applicatie of e-mail aangekondigd. Daarna kunnen accounts en operationele gegevens zonder herstel worden verwijderd. Capi Languages biedt geen back-upservice of automatische exporttool.",
       "s8Title": "8. Beperking van aansprakelijkheid",
-      "s8Body": "FreeLingo en zijn bijdragers zijn niet aansprakelijk voor directe, indirecte, incidentele of gevolgschade die voortvloeit uit je gebruik van of onvermogen om deze service te gebruiken. Je vrijwaart FreeLingo en zijn bijdragers van alle aanspraken, schade of kosten van derden die voortvloeien uit jouw gebruik van de dienst in strijd met deze voorwaarden.",
+      "s8Body": "Capi Languages en zijn bijdragers zijn niet aansprakelijk voor directe, indirecte, incidentele of gevolgschade die voortvloeit uit je gebruik van of onvermogen om deze service te gebruiken. Je vrijwaart Capi Languages en zijn bijdragers van alle aanspraken, schade of kosten van derden die voortvloeien uit jouw gebruik van de dienst in strijd met deze voorwaarden.",
       "s9Title": "9. Toepasselijk recht",
       "s9Body": "Deze voorwaarden worden beheerst door het recht van Spanje. Eventuele geschillen die voortvloeien uit deze voorwaarden zijn onderworpen aan de exclusieve jurisdictie van de rechtbanken van Spanje.",
       "s10Title": "10. Wijzigingen in deze voorwaarden",
@@ -805,16 +805,16 @@
       "linkPrivacy": "Privacybeleid",
       "linkBack": "Terug naar registratie",
       "linkBackSettings": "Terug naar instellingen",
-      "linkContact": "Gebruik voor vragen het formulier op freelingo.app zolang dit beschikbaar is, of het contactkanaal in de GitHub-repository van FreeLingo."
+      "linkContact": "Gebruik voor vragen het formulier op capi-languages.app zolang dit beschikbaar is, of het contactkanaal in de GitHub-repository van Capi Languages."
     },
     "privacy": {
       "pageTitle": "Privacybeleid",
-      "seoDescription": "Lees hoe FreeLingo omgaat met persoonsgegevens, browseropslag en anonieme statistieken en hoe je je privacyrechten kunt uitoefenen.",
+      "seoDescription": "Lees hoe Capi Languages omgaat met persoonsgegevens, browseropslag en anonieme statistieken en hoe je je privacyrechten kunt uitoefenen.",
       "updated": "Laatst bijgewerkt: 10 oktober 2026",
       "s1Title": "1. Overzicht",
-      "s1Body": "FreeLingo is beschikbaar als zelf gehoste applicatie en als gehoste service. Voor zelf gehoste implementaties worden alle gegevens uitsluitend opgeslagen op de server van de operator en hebben de auteurs van het FreeLingo-project er geen toegang toe.",
+      "s1Body": "Capi Languages is beschikbaar als zelf gehoste applicatie en als gehoste service. Voor zelf gehoste implementaties worden alle gegevens uitsluitend opgeslagen op de server van de operator en hebben de auteurs van het Capi Languages-project er geen toegang toe.",
       "s2Title": "2. Gegevens die we verzamelen",
-      "s2Intro": "FreeLingo is niet gericht op kinderen onder de 16 jaar. Wanneer je een account aanmaakt en FreeLingo gebruikt, worden de volgende gegevens opgeslagen:",
+      "s2Intro": "Capi Languages is niet gericht op kinderen onder de 16 jaar. Wanneer je een account aanmaakt en Capi Languages gebruikt, worden de volgende gegevens opgeslagen:",
       "s2i1": "Gebruikersnaam, weergavenaam en e-mailadres.",
       "s2i2": "Gehasht wachtwoord (bcrypt — je wachtwoord in platte tekst wordt nooit opgeslagen).",
       "s2i3": "Taalvoorkeur en leerinstellingen.",
@@ -826,7 +826,7 @@
       "s2i9": "Wereldwijde accountherinneringen en voorkeuren die de AI-tutor tijdens gesprekken leert of die je handmatig toevoegt om interacties in al je leertalen te personaliseren.",
       "s2i10": "Functieverzoeken, bugmeldingen, opmerkingen en stemmen die je indient via het feedbackbord. Alleen je gebruikersnaam wordt openbaar getoond; alle gebruikers kunnen gepubliceerde suggesties en meldingen bekijken.",
       "s3Title": "3. Hoe we je gegevens gebruiken",
-      "s3Intro": "Je gegevens worden uitsluitend gebruikt om de FreeLingo-leerervaring te bieden:",
+      "s3Intro": "Je gegevens worden uitsluitend gebruikt om de Capi Languages-leerervaring te bieden:",
       "s3i1": "Authenticatie en sessiebeheer.",
       "s3i2": "Personalisatie van je studieplan en tutorinteracties.",
       "s3i3": "Bijhouden van je leervoortgang in de loop van de tijd.",
@@ -837,13 +837,13 @@
       "s4Title": "4. Externe AI-diensten",
       "s4Body": "In de gehoste service worden AI-chat, spraaksynthese (TTS) en spraaktranscriptie (STT) aangeboden via de API van OpenAI. Je gespreksinhoud en audio worden naar OpenAI gestuurd voor verwerking, conform het privacybeleid van OpenAI (openai.com/privacy). Betalingsverwerking wordt uitgevoerd door Stripe, Inc. (VS); Stripe verwerkt betalingsgegevens rechtstreeks en wij slaan geen betaalkaartnummers op onze servers op — je transactiegegevens vallen onder het privacybeleid van Stripe (stripe.com/privacy). Voor zelf gehoste implementaties kiest de operator de AI-provider; standaard wordt een lokale Ollama-instantie gebruikt en verlaat er geen data de server.",
       "s5Title": "5. Cookies, lokale opslag en statistische analyse",
-      "s5Body": "FreeLingo gebruikt technische cookies en voorkeurscookies: refresh_token (httpOnly, standaard 30 dagen) om je sessie te behouden, en NEXT_LOCALE en LOCALE_DETECTED (maximaal één jaar) om de interfacetaal te onthouden en te beheren. Lokale browseropslag bewaart ook interface- en stemvoorkeuren en de status van meldingen en rondleidingen; sessieopslag zorgt voor tijdelijke continuïteit van functies. Lokale waarden blijven bewaard totdat de applicatie of jij ze verwijdert; sessiewaarden worden na gebruik of bij het sluiten van het tabblad verwijderd. In de gehoste service gebruiken we Umami, een open-source analysetool die we zelf op dezelfde infrastructuur als FreeLingo hosten, voor anonieme, geaggregeerde statistieken over het gebruik en de werking van de service en om de leerervaring te verbeteren. Deze analyse gebruikt technische gebruiksgegevens, gebruikt geen cookies, is niet aan accounts gekoppeld en dient niet om individuele profielen te maken of voor reclame. Analysegegevens worden niet verkocht, overgedragen of gedeeld met derden. Umami-statistieken worden niet automatisch verwijderd en blijven bewaard totdat ze handmatig worden verwijderd. Bij zelf gehoste installaties is de beheerder van de instantie verantwoordelijk voor de analyseconfiguratie. De cookiemelding is informatief; sluiten slaat alleen op dat de melding is gesloten.",
+      "s5Body": "Capi Languages gebruikt technische cookies en voorkeurscookies: refresh_token (httpOnly, standaard 30 dagen) om je sessie te behouden, en NEXT_LOCALE en LOCALE_DETECTED (maximaal één jaar) om de interfacetaal te onthouden en te beheren. Lokale browseropslag bewaart ook interface- en stemvoorkeuren en de status van meldingen en rondleidingen; sessieopslag zorgt voor tijdelijke continuïteit van functies. Lokale waarden blijven bewaard totdat de applicatie of jij ze verwijdert; sessiewaarden worden na gebruik of bij het sluiten van het tabblad verwijderd. In de gehoste service gebruiken we Umami, een open-source analysetool die we zelf op dezelfde infrastructuur als Capi Languages hosten, voor anonieme, geaggregeerde statistieken over het gebruik en de werking van de service en om de leerervaring te verbeteren. Deze analyse gebruikt technische gebruiksgegevens, gebruikt geen cookies, is niet aan accounts gekoppeld en dient niet om individuele profielen te maken of voor reclame. Analysegegevens worden niet verkocht, overgedragen of gedeeld met derden. Umami-statistieken worden niet automatisch verwijderd en blijven bewaard totdat ze handmatig worden verwijderd. Bij zelf gehoste installaties is de beheerder van de instantie verantwoordelijk voor de analyseconfiguratie. De cookiemelding is informatief; sluiten slaat alleen op dat de melding is gesloten.",
       "s6Title": "6. Jouw rechten (AVG)",
-      "s6Body": "In de Europese Economische Ruimte heb je AVG-rechten op inzage, correctie, verwijdering, bezwaar en overdraagbaarheid. Je kunt je account verwijderen via Instellingen. Andere verzoeken worden handmatig afgehandeld via het contact in sectie 8; FreeLingo biedt geen automatische exporttool. Gegevens worden verwerkt om de service te leveren (Art. 6(1)(b) AVG). OpenAI en Stripe kunnen gegevens in de VS verwerken onder de toepasselijke waarborgen voor internationale doorgiften. Je kunt een klacht indienen bij de bevoegde toezichthouder.",
+      "s6Body": "In de Europese Economische Ruimte heb je AVG-rechten op inzage, correctie, verwijdering, bezwaar en overdraagbaarheid. Je kunt je account verwijderen via Instellingen. Andere verzoeken worden handmatig afgehandeld via het contact in sectie 8; Capi Languages biedt geen automatische exporttool. Gegevens worden verwerkt om de service te leveren (Art. 6(1)(b) AVG). OpenAI en Stripe kunnen gegevens in de VS verwerken onder de toepasselijke waarborgen voor internationale doorgiften. Je kunt een klacht indienen bij de bevoegde toezichthouder.",
       "s7Title": "7. Bewaring en verwijdering van gegevens",
-      "s7Body": "Operationele gegevens worden bewaard zolang je account bestaat en de gehoste service actief is. Je kunt herinneringen, talen of je volledige account via Instellingen verwijderen. Bij sluiting kan de operator na een redelijk mogelijke kennisgeving alle accounts en gegevens verwijderen. Verwijdering is onomkeerbaar. Na verwijdering van de systemen en kopieën onder beheer van de operator bewaart FreeLingo geen persoonsgegevens. Stripe kan betalings- en transactiegegevens bewaren volgens het eigen beleid en wettelijke verplichtingen.",
+      "s7Body": "Operationele gegevens worden bewaard zolang je account bestaat en de gehoste service actief is. Je kunt herinneringen, talen of je volledige account via Instellingen verwijderen. Bij sluiting kan de operator na een redelijk mogelijke kennisgeving alle accounts en gegevens verwijderen. Verwijdering is onomkeerbaar. Na verwijdering van de systemen en kopieën onder beheer van de operator bewaart Capi Languages geen persoonsgegevens. Stripe kan betalings- en transactiegegevens bewaren volgens het eigen beleid en wettelijke verplichtingen.",
       "s8Title": "8. Contact",
-      "s8Body": "Gebruik voor privacyvragen over de gehoste service het formulier op freelingo.app zolang dit beschikbaar is. Gebruik na sluiting het contactkanaal in de GitHub-repository van FreeLingo en plaats geen persoonsgegevens in openbare issues. Neem bij zelfhosting contact op met de beheerder van die instantie.",
+      "s8Body": "Gebruik voor privacyvragen over de gehoste service het formulier op capi-languages.app zolang dit beschikbaar is. Gebruik na sluiting het contactkanaal in de GitHub-repository van Capi Languages en plaats geen persoonsgegevens in openbare issues. Neem bij zelfhosting contact op met de beheerder van die instantie.",
       "s9Title": "9. Scheidbaarheid",
       "s9Body": "Indien een bepaling van dit beleid ongeldig of niet-afdwingbaar wordt verklaard, wordt die bepaling in de minimaal noodzakelijke mate beperkt en blijven de overige bepalingen van kracht.",
       "linkTerms": "Gebruiksvoorwaarden",
@@ -899,8 +899,8 @@
     "performanceInProgress": "In ontwikkeling",
     "performanceStrong": "Sterk",
     "premiumBannerTitle": "Oefen meer met gesprekken, luisteren en lezen",
-    "premiumBannerDesc": "Begin met een gratis proefperiode en oefen met Lingu via tekst, spraak en oefeningen op jouw niveau.",
-    "premiumBannerDescTrialUsed": "Activeer Premium voor meer chat met Lingu, spraakgesprekken, lees- en luisteroefeningen.",
+    "premiumBannerDesc": "Begin met een gratis proefperiode en oefen met Capi via tekst, spraak en oefeningen op jouw niveau.",
+    "premiumBannerDescTrialUsed": "Activeer Premium voor meer chat met Capi, spraakgesprekken, lees- en luisteroefeningen.",
     "premiumBannerCta": "Gratis proefperiode",
     "premiumBannerCtaTrialUsed": "Bekijk plannen",
     "premiumBannerPastDueTitle": "Betaling in behandeling",
@@ -1037,12 +1037,12 @@
     "startMyPlan": "Mijn plan starten",
     "voiceTrialLabel": "Proefgesprek",
     "voiceTrialTitle": "Probeer nu een echt gesprek",
-    "voiceTrialDesc": "Praat {minutes} minuten gratis met Lingu. Je tutor past zich aan het niveau aan dat je zojuist hebt ontgrendeld.",
+    "voiceTrialDesc": "Praat {minutes} minuten gratis met Capi. Je tutor past zich aan het niveau aan dat je zojuist hebt ontgrendeld.",
     "voiceTrialStart": "Start een gratis gesprek",
     "voiceFreeAction": "Mijn gesprekstijd gebruiken ({duration})",
     "voiceFreeDemoSaved": "Je gratis gesprekstijd wordt eerst gebruikt. Je eenmalige proefgesprek blijft beschikbaar.",
     "voiceIncludedDemoSaved": "Spraakgesprekken vallen onder je huidige toegang. Je eenmalige proefgesprek blijft beschikbaar.",
-    "voiceDemoOffer": "Praat tot {duration} met Lingu tijdens je eenmalige proefgesprek.",
+    "voiceDemoOffer": "Praat tot {duration} met Capi tijdens je eenmalige proefgesprek.",
     "voiceOfferCheck": "Bekijk voordat je begint hoeveel gesprekstijd je hebt.",
     "voiceOpen": "Spraakgesprek openen",
     "voiceTrialSkip": "Voorlopig overslaan"
@@ -1199,7 +1199,7 @@
     "vocabularyPrev": "Vorige",
     "vocabularyNext": "Volgende",
     "backToFlashcards": "Flashcards",
-    "noCardsHint": "Klik op + Genereer om Lingu je eerste flashcards te laten voorbereiden.",
+    "noCardsHint": "Klik op + Genereer om Capi je eerste flashcards te laten voorbereiden.",
     "tapToHide": "tik om te verbergen",
     "tapToReveal": "tik om te tonen",
     "interval": "Interval",
@@ -1266,7 +1266,7 @@
     "contextChanged": "De taal of het leerplan is gewijzigd. Controleer de woordenschatset voordat je die opnieuw toevoegt."
   },
   "chat": {
-    "title": "Lingu, jouw tutor",
+    "title": "Capi, jouw tutor",
     "subtitle": "{language} — Stel alles",
     "placeholder": "Typ een bericht...",
     "send": "Versturen",
@@ -1401,7 +1401,7 @@
     "repeatWeekly": "Op minstens 2 van de afgelopen 7 dagen geoefend",
     "previous": "Vorige periode: {count}",
     "features": "Gebruik per functie",
-    "featuresDesc": "Een leerling kan bij meerdere functies meetellen. Tel de aantallen leerlingen dus niet bij elkaar op. Per functie tellen we afgeronde lessen, ingediende pogingen bij lezen en luisteren, uitgespeelde spellen, antwoorden op grammaticaopgaven en bijdragen waarop Lingu heeft gereageerd in de chat of in een spraakgesprek.",
+    "featuresDesc": "Een leerling kan bij meerdere functies meetellen. Tel de aantallen leerlingen dus niet bij elkaar op. Per functie tellen we afgeronde lessen, ingediende pogingen bij lezen en luisteren, uitgespeelde spellen, antwoorden op grammaticaopgaven en bijdragen waarop Capi heeft gereageerd in de chat of in een spraakgesprek.",
     "feature": "Functie",
     "volume": "Aantal activiteiten",
     "range": "Periode voor functiegebruik",
@@ -1643,7 +1643,7 @@
     "subtitle": "Veelgestelde vragen",
     "sectionGettingStarted": "Aan de slag en talen",
     "sectionPractice": "Bronnen en oefeningen",
-    "sectionLingu": "Gesprekken met Lingu",
+    "sectionLingu": "Gesprekken met Capi",
     "sectionSubscription": "Abonnementen en gebruikslimieten",
     "sectionAccount": "Account en hulp",
     "sectionAdmin": "Beheer",
@@ -1655,9 +1655,9 @@
     "workflowStep3": "Bevestig je niveau en de duur om je studieplan te maken",
     "workflowStep4": "Voltooi je dagelijkse lessen (START-knop in het dashboard)",
     "workflowStep5": "Gebruik flashcards om woordenschat parallel te trainen",
-    "workflowStep6": "Oefen vrije gesprekken met Lingu",
+    "workflowStep6": "Oefen vrije gesprekken met Capi",
     "q_language": "Welke taal leer ik?",
-    "a_language": "FreeLingo ondersteunt momenteel meerdere talen ({languages}) en we zullen er in de loop van de tijd meer toevoegen. Wanneer een nieuwe taal beschikbaar is, vind je deze in Instellingen → Mijn talen — voeg hem toe en begin meteen met leren.",
+    "a_language": "Capi Languages ondersteunt momenteel meerdere talen ({languages}) en we zullen er in de loop van de tijd meer toevoegen. Wanneer een nieuwe taal beschikbaar is, vind je deze in Instellingen → Mijn talen — voeg hem toe en begin meteen met leren.",
     "q_assessment": "Wat is de Beoordeling?",
     "a_assessment": "Een adaptieve quiz met maximaal 15 vragen uit een vragenbank voor je leertaal. De quiz behandelt grammatica, woordenschat en leesbegrip van A1 tot C2. Het resultaat schat je CEFR-niveau in en toont sterke punten en oefenpunten; je kunt het voorgestelde niveau aanpassen voordat je het plan maakt.",
     "q_studyPlan": "Wat is het Studieplan en hoe genereer ik er een?",
@@ -1667,16 +1667,16 @@
     "q_flashcards": "Waarvoor zijn Flashcards?",
     "a_flashcards": "Herhaal woordenschat met gespreide herhaling via <strong>SM-2</strong>: je antwoorden bepalen wanneer elke kaart terugkomt. Je kunt kaarten genereren, woorden uit teksten opslaan of woordenschatsets toevoegen. Kaarten en herhalingen horen bij het studieplan van hun taal, maar je kunt ze oefenen zonder verder te gaan met lessen.",
     "q_vocabulary": "Hoe voeg ik woorden toe aan mijn woordenschat?",
-    "a_vocabulary": "Je kunt woorden op twee manieren opslaan: (1) Tijdens het lezen van een les, een luisteroefening of het chatten met de tutor, selecteer een woord met je muis en klik op <strong>Opslaan</strong> in de tooltip die verschijnt — Lingu maakt een definitie, een voorbeeldzin en een vertaling in je moedertaal. (2) Ga naar <strong>Woordenschat</strong>, open een woordenschatset voor jouw niveau en klik op <strong>Alle toevoegen</strong> om de hele set in één keer te importeren. Je opgeslagen woorden verschijnen in <strong>Mijn woordenschat</strong> onder het Flashcards-gedeelte.",
-    "q_tutor": "Hoe kan ik oefenen met Lingu?",
-    "a_tutor": "Lingu stemt antwoorden af op je actieve leertaal en de context van je plan. Stel grammaticavragen, vraag uitleg, oefen schrijven in die taal of voer een gesprek. Gesprekken worden per taal opgeslagen en kunnen vanuit je geschiedenis worden hervat.",
+    "a_vocabulary": "Je kunt woorden op twee manieren opslaan: (1) Tijdens het lezen van een les, een luisteroefening of het chatten met de tutor, selecteer een woord met je muis en klik op <strong>Opslaan</strong> in de tooltip die verschijnt — Capi maakt een definitie, een voorbeeldzin en een vertaling in je moedertaal. (2) Ga naar <strong>Woordenschat</strong>, open een woordenschatset voor jouw niveau en klik op <strong>Alle toevoegen</strong> om de hele set in één keer te importeren. Je opgeslagen woorden verschijnen in <strong>Mijn woordenschat</strong> onder het Flashcards-gedeelte.",
+    "q_tutor": "Hoe kan ik oefenen met Capi?",
+    "a_tutor": "Capi stemt antwoorden af op je actieve leertaal en de context van je plan. Stel grammaticavragen, vraag uitleg, oefen schrijven in die taal of voer een gesprek. Gesprekken worden per taal opgeslagen en kunnen vanuit je geschiedenis worden hervat.",
     "q_voice": "Hoe werkt de spraakconversatie?",
-    "a_voice": "Druk in <strong>Spraakconversatie</strong> op Sessie starten en geef toestemming voor toegang tot de microfoon. De app detecteert wanneer je praat en Lingu antwoordt met audio. Wacht tot Lingu klaar is voordat je weer praat: door de tutor heen praten onderbreekt het antwoord niet. In <settingsLink>Instellingen</settingsLink> kun je de pauze voordat je bijdrage wordt verstuurd, de sessieduur en de time-out bij inactiviteit aanpassen. De sessie eindigt wanneer je op Stoppen drukt of een toepasselijke limiet bereikt.",
+    "a_voice": "Druk in <strong>Spraakconversatie</strong> op Sessie starten en geef toestemming voor toegang tot de microfoon. De app detecteert wanneer je praat en Capi antwoordt met audio. Wacht tot Capi klaar is voordat je weer praat: door de tutor heen praten onderbreekt het antwoord niet. In <settingsLink>Instellingen</settingsLink> kun je de pauze voordat je bijdrage wordt verstuurd, de sessieduur en de time-out bij inactiviteit aanpassen. De sessie eindigt wanneer je op Stoppen drukt of een toepasselijke limiet bereikt.",
     "q_listening": "Hoe werken de luisteroefeningen?",
-    "a_listening": "In <strong>Luisteren</strong> maakt Lingu luisteroefeningen die passen bij je CEFR-niveau. Luister naar de audio en beantwoord daarna 5 begripsvragen. Na het versturen kun je je score (0–5), de verdiende XP, de juiste antwoorden en de volledige transcriptie bekijken. Selecteer <strong>Waarom dit antwoord</strong> om uitleg in je moedertaal aan te vragen, met een onderbouwend fragment uit de transcriptie. Je kunt nieuwe oefeningen aanvragen binnen de gebruikslimieten van je account.",
+    "a_listening": "In <strong>Luisteren</strong> maakt Capi luisteroefeningen die passen bij je CEFR-niveau. Luister naar de audio en beantwoord daarna 5 begripsvragen. Na het versturen kun je je score (0–5), de verdiende XP, de juiste antwoorden en de volledige transcriptie bekijken. Selecteer <strong>Waarom dit antwoord</strong> om uitleg in je moedertaal aan te vragen, met een onderbouwend fragment uit de transcriptie. Je kunt nieuwe oefeningen aanvragen binnen de gebruikslimieten van je account.",
     "q_reading": "Hoe werken de leesoefeningen?",
-    "a_reading": "In <strong>Lezen</strong> maakt Lingu teksten op je CEFR-niveau, zoals mededelingen, e-mails en artikelen. Lees de tekst en beantwoord 5 meerkeuzevragen. Na het versturen kun je je score (0–5), de verdiende XP en de juiste antwoorden bekijken. Selecteer <strong>Waarom dit antwoord</strong> om uitleg in je moedertaal aan te vragen, met een onderbouwend fragment uit de tekst. Je kunt nieuwe oefeningen aanvragen binnen de gebruikslimieten van je account.",
-    "q_providers": "Welke AI-providers ondersteunt FreeLingo?",
+    "a_reading": "In <strong>Lezen</strong> maakt Capi teksten op je CEFR-niveau, zoals mededelingen, e-mails en artikelen. Lees de tekst en beantwoord 5 meerkeuzevragen. Na het versturen kun je je score (0–5), de verdiende XP en de juiste antwoorden bekijken. Selecteer <strong>Waarom dit antwoord</strong> om uitleg in je moedertaal aan te vragen, met een onderbouwend fragment uit de tekst. Je kunt nieuwe oefeningen aanvragen binnen de gebruikslimieten van je account.",
+    "q_providers": "Welke AI-providers ondersteunt Capi Languages?",
     "a_providers_intro": "Configureerbaar in <code>.env</code> via <code>LLM_PROVIDER</code>:",
     "provider_ollama": "Lokaal, gratis. Vereist Ollama op de host. Aanbevolen model: gemma4:e4b.",
     "provider_openai": "OpenAI-dienst met het door de beheerder ingestelde model. Vereist OPENAI_API_KEY en kan gebruikskosten met zich meebrengen.",
@@ -1689,7 +1689,7 @@
     "q_uiLanguage": "Hoe verander ik de taal van het platform?",
     "a_uiLanguage": "Ga naar <settingsLink>Instellingen</settingsLink> en zoek het keuzemenu <strong>Interfacetaal</strong> in je profiel. Selecteer je voorkeurstaal en druk op <strong>Wijzigingen opslaan</strong>. Na het opslaan wordt de pagina opnieuw geladen in de geselecteerde taal. Dit verandert niet de taal die je leert.",
     "q_multiLanguage": "Kan ik meerdere talen leren zonder mijn voortgang te verliezen?",
-    "a_multiLanguage": "Ja. Voeg een taal toe via <languagesLink>Instellingen → Mijn talen</languagesLink> en gebruik de taalkiezer om tussen talen te wisselen. Elke taal behoudt een eigen plan, voortgang, flashcards en gespreksgeschiedenis. Wisselen verwijdert je opgeslagen voortgang niet. Accountinstellingen, je abonnement, gebruiksquota en de herinneringen van Lingu worden gedeeld tussen talen.",
+    "a_multiLanguage": "Ja. Voeg een taal toe via <languagesLink>Instellingen → Mijn talen</languagesLink> en gebruik de taalkiezer om tussen talen te wisselen. Elke taal behoudt een eigen plan, voortgang, flashcards en gespreksgeschiedenis. Wisselen verwijdert je opgeslagen voortgang niet. Accountinstellingen, je abonnement, gebruiksquota en de herinneringen van Capi worden gedeeld tussen talen.",
     "q_grammarPractice": "Hoe oefen ik een specifiek grammaticaonderwerp?",
     "a_grammarPractice": "Open een onderwerp in <grammarLink>Bronnen → Grammaticareferentie</grammarLink> en selecteer <strong>Oefenen</strong> om het toe te voegen aan je persoonlijke bibliotheek voor grammaticaoefeningen. Met een actief plan kun je reeksen van vijf oefeningen genereren: drie meerkeuzevragen en twee invulvragen. Je antwoorden en resultaten worden opgeslagen, zodat je je oefeningen kunt bijhouden. Deze activiteit levert geen XP op.",
     "q_games": "Welke spellen zijn er en welke modus moet ik kiezen?",
@@ -1700,8 +1700,8 @@
     "a_quotas": "Gebruiksquota horen bij je account en worden gedeeld tussen de talen die je leert. Gratis dagelijkse quota worden om 00:00 UTC gereset; gratis wekelijkse quota op maandag om 00:00 UTC. Bekijk je resterende tegoed bij elke activiteit en de algemene accountlimieten in <billingLink>Instellingen</billingLink>. Functies die alleen met Premium beschikbaar zijn, worden niet ontgrendeld door te wachten op een quotareset. De algemene accountlimieten gelden ook voor Premium en proefperiodes.",
     "q_cancelSubscription": "Hoe zeg ik de verlenging van mijn abonnement op?",
     "a_cancelSubscription": "Ga naar <billingLink>Instellingen → Plan en abonnement</billingLink>, selecteer <strong>Abonnement beheren</strong> en rond de opzegging af in het portaal dat wordt geopend. Als je de verlenging aan het einde van de huidige periode opzegt, behoud je toegang tot die periode afloopt. Je account verwijderen stopt de facturering niet: je moet eerst de verlenging opzeggen.",
-    "q_memories": "Wat onthoudt Lingu over mij en hoe kan ik dat verwijderen?",
-    "a_memories": "Lingu kan nuttige persoonlijke gegevens uit tekst- en spraakgesprekken opslaan om toekomstige antwoorden te personaliseren. Deze herinneringen worden gedeeld tussen alle talen die je leert. In <memoriesLink>Instellingen → Geheugen</memoriesLink> kun je ze bekijken, eigen herinneringen toevoegen, afzonderlijke herinneringen verwijderen of ze allemaal wissen.",
+    "q_memories": "Wat onthoudt Capi over mij en hoe kan ik dat verwijderen?",
+    "a_memories": "Capi kan nuttige persoonlijke gegevens uit tekst- en spraakgesprekken opslaan om toekomstige antwoorden te personaliseren. Deze herinneringen worden gedeeld tussen alle talen die je leert. In <memoriesLink>Instellingen → Geheugen</memoriesLink> kun je ze bekijken, eigen herinneringen toevoegen, afzonderlijke herinneringen verwijderen of ze allemaal wissen.",
     "q_feedback": "Hoe kan ik een nieuwe functie voorstellen of een bug melden?",
     "a_feedback": "Gebruik de <feedbackLink>Feedback</feedbackLink> sectie in de zijbalk. Je kunt suggesties voor nieuwe functies indienen of bugs melden. Stem op ideeën van andere gebruikers, laat reacties achter en volg de status van elk verzoek. Alle inzendingen zijn openbaar en worden beoordeeld door de beheerder."
   },
@@ -1748,8 +1748,8 @@
     "errorServicesDisabled": "Spraakgesprekken zijn niet beschikbaar. Neem contact op met de ondersteuning als je hulp nodig hebt.",
     "errorConnection": "Verbindingsfout. Probeer opnieuw.",
     "errorTranscription": "Je spraak kon niet worden omgezet in tekst. Probeer opnieuw te spreken.",
-    "errorResponse": "Lingu kon niet antwoorden. Probeer het opnieuw.",
-    "errorSpeech": "Er kon geen audio worden gemaakt voor Lingu's antwoord. Probeer het opnieuw.",
+    "errorResponse": "Capi kon niet antwoorden. Probeer het opnieuw.",
+    "errorSpeech": "Er kon geen audio worden gemaakt voor Capi's antwoord. Probeer het opnieuw.",
     "errorUnauthorized": "Sessie verlopen. Vernieuw de pagina.",
     "errorMic": "We hebben geen toegang tot je microfoon. Controleer de machtigingen in je browser en probeer het opnieuw.",
     "errorVadInit": "We konden het spraakgesprek niet starten. Laad de pagina opnieuw of probeer een bijgewerkte browser.",
@@ -1768,7 +1768,7 @@
     "quotaExceededWeekly": "Je hebt al je gesprekstijd voor deze week gebruikt.",
     "tapToStart": "Spreek wanneer je klaar bent",
     "you": "Jij",
-    "assistant": "Lingu",
+    "assistant": "Capi",
     "quotaSessions": "Sessies deze week",
     "quotaMinutes": "Minuten vandaag",
     "quotaUnlimited": "Onbeperkt",
@@ -1780,7 +1780,7 @@
     "memoryUpdated": "Geheugen bijgewerkt",
     "trialBanner": "Gratis gesprek na de niveautest · {minutes} min",
     "trialCtaLabel": "Blijf praten",
-    "trialCtaTitle": "Blijf oefenen met Lingu",
+    "trialCtaTitle": "Blijf oefenen met Capi",
     "trialCtaDesc": "Oefen meer met spraakgesprekken, tutorchat en luister- en leesoefeningen met Premium.",
     "startersHint": "Of begin met een onderwerp",
     "starters": [
@@ -1952,9 +1952,9 @@
     "trialHeadline": "Gratis proberen",
     "trialHeadlineTrialUsed": "Premium",
     "trialTitle": "Begin met {days} dagen gratis",
-    "trialTitleTrialUsed": "Activeer FreeLingo Premium",
-    "trialDesc": "Probeer Premium-toegang voor oefening met Lingu, spreken, luisteren en lezen vóór je eerste betaling.",
-    "trialDescTrialUsed": "Kies een abonnement voor meer oefening met Lingu, spreken, luisteren en lezen.",
+    "trialTitleTrialUsed": "Activeer Capi Languages Premium",
+    "trialDesc": "Probeer Premium-toegang voor oefening met Capi, spreken, luisteren en lezen vóór je eerste betaling.",
+    "trialDescTrialUsed": "Kies een abonnement voor meer oefening met Capi, spreken, luisteren en lezen.",
     "trialCtaMonthly": "Gratis proberen, daarna €{price}/maand",
     "trialCtaMonthlyTrialUsed": "Flexibel maandelijks · €{price}/maand",
     "trialCtaYearly": "Gratis proberen, daarna €{price}/jaar · 2 maanden gratis",
@@ -1965,7 +1965,7 @@
     "trialError": "Betaling kon niet worden gestart. Probeer opnieuw.",
     "freemiumTrialTitle": "Je gratis proefperiode is begonnen",
     "freemiumTrialDesc": "Geniet tijdens je proefperiode van Premium-toegang zonder kaart. De algemene limieten van je account blijven gelden. Abonneer je op elk moment op Premium via het dashboard.",
-    "freemiumChatLabel": "Chat met Lingu",
+    "freemiumChatLabel": "Chat met Capi",
     "freemiumVoiceLabel": "Spraakgesprekken",
     "freemiumListeningLabel": "Luisteroefeningen",
     "freemiumReadingLabel": "Leesoefeningen",
@@ -1979,12 +1979,12 @@
     "next": "Volgende",
     "done": "Mijn dashboard verkennen",
     "progress": "{current} van {total}",
-    "listen": "Luister naar Lingu",
+    "listen": "Luister naar Capi",
     "audioError": "De audio kon niet worden afgespeeld. Probeer het opnieuw.",
     "step1": {
       "label": "Welkom",
-      "title": "Welkom bij FreeLingo",
-      "desc": "Hoi! Ik ben Lingu, je maatje bij het leren van talen. Ik laat je zien hoe we samen kunnen leren."
+      "title": "Welkom bij Capi Languages",
+      "desc": "Hoi! Ik ben Capi, je maatje bij het leren van talen. Ik laat je zien hoe we samen kunnen leren."
     },
     "step2": {
       "label": "Studieplan",
@@ -2026,17 +2026,17 @@
     "paywallGamesTitle": "Blijf oefenen met spellen",
     "paywallGamesDesc": "Je gratis speltegoed is op of spellen vereisen Premium. Bestaande spellen kun je hervatten.",
     "paywallLabel": "Premium vereist",
-    "paywallTitle": "Ontgrendel FreeLingo Premium",
+    "paywallTitle": "Ontgrendel Capi Languages Premium",
     "paywallDesc": "Start je gratis proefperiode van {days} dagen en oefen meer met Premium vóór je eerste betaling.",
     "paywallDescTrialUsed": "Oefen meer met Premium en controleer het bedrag voordat je bevestigt.",
-    "paywallChatTitle": "Meer oefenen met Lingu",
-    "paywallChatDesc": "Stel vragen, krijg correcties en chat met Lingu.",
+    "paywallChatTitle": "Meer oefenen met Capi",
+    "paywallChatDesc": "Stel vragen, krijg correcties en chat met Capi.",
     "paywallLessonsTitle": "Onbeperkt lessen voltooien",
     "paywallLessonsDesc": "Grammatica, woordenschat, lezen en schrijven — voltooi elke dag zoveel lessen als je wilt.",
-    "paywallConversationTitle": "Spreek in realtime met Lingu",
+    "paywallConversationTitle": "Spreek in realtime met Capi",
     "paywallConversationDesc": "Oefen gesproken conversatie met transcriptie, snelle antwoorden en feedback voor meer vloeiendheid.",
     "paywallListeningTitle": "Train je gehoor op jouw niveau",
-    "paywallListeningDesc": "Oefen met luisteroefeningen die Lingu voorbereidt op basis van je voortgang. Bekijk meteen hoeveel je hebt begrepen.",
+    "paywallListeningDesc": "Oefen met luisteroefeningen die Capi voorbereidt op basis van je voortgang. Bekijk meteen hoeveel je hebt begrepen.",
     "paywallReadingTitle": "Lees teksten aangepast aan je voortgang",
     "paywallReadingDesc": "Verbeter je leesbegrip met teksten op niveau, vragen en directe feedback.",
     "paywallNoCharge": "Vandaag geen kosten · kaart vereist · altijd opzegbaar",
@@ -2048,7 +2048,7 @@
     "planYearlyStandard": "Jaarlijks · €{price}/jaar →",
     "checkoutError": "Betaling kon niet worden gestart. Probeer opnieuw.",
     "pricingTitle": "Plannen en prijzen",
-    "pricingContext": "Deze plannen gelden voor deze installatie. Zelf hosten vereist geen FreeLingo Cloud-abonnement; de beheerder stelt toegang en limieten in.",
+    "pricingContext": "Deze plannen gelden voor deze installatie. Zelf hosten vereist geen Capi Cloud-abonnement; de beheerder stelt toegang en limieten in.",
     "pricingDesc": "Extra proefperiode bij afsluiten: {days} dagen · betaalkaart vereist · daarna geldt de prijs van het plan",
     "pricingDescTrialUsed": "Maandelijks of jaarlijks betaald abonnement vanaf afsluiten. Altijd opzegbaar.",
     "planMonthlyName": "Maandelijks",
@@ -2074,14 +2074,14 @@
       "f3": "Grammatica & woordenschat",
       "f4": "Dashboard & voortgangsregistratie",
       "f5": "Flashcards & gespreide herhaling",
-      "l1": "Chat met Lingu",
+      "l1": "Chat met Capi",
       "l2": "Spraakgesprekken",
       "l3": "Luisteroefeningen",
       "l4": "Leesoefeningen",
       "l5": "7 dagen volledige toegang"
     },
     "successLabel": "Abonnement bevestigd",
-    "successTitle": "Welkom bij FreeLingo Premium!",
+    "successTitle": "Welkom bij Capi Languages Premium!",
     "successDesc": "Je abonnement is nu actief. Geniet van Premium-toegang binnen de algemene limieten van je account.",
     "successCheckingLabel": "Abonnement bevestigen",
     "successCheckingTitle": "Je abonnement controleren",
@@ -2138,7 +2138,7 @@
     "viewPlans": "Bekijk abonnementen",
     "stayFree": "Doorgaan met het gratis plan",
     "expiredTitle": "Je Premium-proefperiode is afgelopen",
-    "expiredDescription": "Je voortgang is opgeslagen. Je kunt gratis blijven leren met gebruikslimieten, of Premium kiezen voor meer oefening met Lingu, lessen, spellen, lezen en luisteren. De algemene accountlimieten blijven gelden.",
+    "expiredDescription": "Je voortgang is opgeslagen. Je kunt gratis blijven leren met gebruikslimieten, of Premium kiezen voor meer oefening met Capi, lessen, spellen, lezen en luisteren. De algemene accountlimieten blijven gelden.",
     "resultTitle": "Bouw verder op wat je hebt geleerd",
     "exhaustedTitle": "Blijf oefenen met Premium",
     "continuePremium": "Doorgaan met Premium",
@@ -2146,17 +2146,17 @@
     "weeklyReset": "Je gratis tegoed wordt op maandag om 00:00 UTC vernieuwd.",
     "trialResultNote": "Je gratis proefperiode loopt nog. Bekijk alvast de abonnementen voor wanneer deze afloopt.",
     "result": {
-      "situations": "Blijf met Premium situaties uit het echte leven hardop oefenen met Lingu.",
-      "voice": "Bouw voort op dit gesprek met meer spreekoefening en feedback van Lingu met Premium.",
-      "lessons": "Blijf met Premium lessen afronden en pas samen met Lingu toe wat je hebt geleerd.",
+      "situations": "Blijf met Premium situaties uit het echte leven hardop oefenen met Capi.",
+      "voice": "Bouw voort op dit gesprek met meer spreekoefening en feedback van Capi met Premium.",
+      "lessons": "Blijf met Premium lessen afronden en pas samen met Capi toe wat je hebt geleerd.",
       "listening": "Blijf met Premium je luistervaardigheid trainen met meer luisteroefeningen op jouw niveau.",
       "reading": "Blijf met Premium je tekstbegrip verbeteren met meer leesoefeningen op jouw niveau.",
       "games": "Blijf oefenen met meer leerspellen met Premium.",
-      "flashcards": "Gebruik de woorden die je hebt herhaald in gesprekken met Lingu. Met Premium kun je meer oefenen via chat en spraak."
+      "flashcards": "Gebruik de woorden die je hebt herhaald in gesprekken met Capi. Met Premium kun je meer oefenen via chat en spraak."
     },
     "benefitsTitle": "Wat Premium biedt",
     "benefitsDescription": "Blijf oefenen zonder de limieten van het gratis plan.",
-    "benefitsVoice": "Spraakgesprekken met Lingu",
+    "benefitsVoice": "Spraakgesprekken met Capi",
     "benefitsChat": "Tekstchat met correcties en uitleg",
     "benefitsComprehension": "Oefeningen voor lees- en luistervaardigheid",
     "benefitsLessonsGames": "Lessen afronden en oefenen met leerspellen",
@@ -2184,9 +2184,9 @@
     "requiresSubscription": "Alleen Premium"
   },
   "lessonPractice": {
-    "action": "Oefen deze les met Lingu",
+    "action": "Oefen deze les met Capi",
     "title": "Oefening: <topic>{title}</topic>",
-    "description": "Oefen de inhoud van deze les hardop. Lingu stelt vragen en helpt je toe te passen wat je hebt geleerd. Jij beslist wanneer je stopt.",
+    "description": "Oefen de inhoud van deze les hardop. Capi stelt vragen en helpt je toe te passen wat je hebt geleerd. Jij beslist wanneer je stopt.",
     "start": "Begin met oefenen",
     "cancel": "Niet nu",
     "unavailable": "De oefening kon niet worden voorbereid. Controleer of de les is afgerond en probeer het opnieuw.",
@@ -2204,8 +2204,8 @@
     "scope": "Beloningen horen bij je huidige studieplan. Daglimieten volgen UTC. XP belonen deelname en afgeronde activiteiten, niet je taalbeheersing.",
     "lessons": "Lessen: 20 XP per afgeronde les. Elke lesoefening levert 5 XP op voor een goed antwoord of 1 XP voor een fout antwoord.",
     "flashcards": "Flitskaarten: 2 XP per herhaling.",
-    "voice": "Spreken met Lingu: 20 XP na 3 verschillende beantwoorde bijdragen in hetzelfde gesprek op dezelfde dag, eenmaal per gesprek/dag. Maximaal 60 XP per dag, inclusief lesoefeningen.",
-    "chat": "Chat met Lingu: 10 XP per blok van 5 verschillende beantwoorde bijdragen in hetzelfde gesprek op dezelfde dag. Maximaal 30 XP per dag.",
+    "voice": "Spreken met Capi: 20 XP na 3 verschillende beantwoorde bijdragen in hetzelfde gesprek op dezelfde dag, eenmaal per gesprek/dag. Maximaal 60 XP per dag, inclusief lesoefeningen.",
+    "chat": "Chat met Capi: 10 XP per blok van 5 verschillende beantwoorde bijdragen in hetzelfde gesprek op dezelfde dag. Maximaal 30 XP per dag.",
     "comprehension": "Lezen en luisteren: 10 XP per goed antwoord bij de eerste poging. Herhalingen leveren eenmaal per oefening/dag 5 XP op als je de oefening op een eerdere UTC-dag hebt geprobeerd; anders 0 XP.",
     "games": "Spellen: tot 15 XP per voltooid spel. Alle spellen delen een maximum van 45 XP per dag.",
     "milestones": "Mijlpalen: eenmalig 30 XP per afgeronde eenheid. Alle geplande lessen en de afsluitende niveautoets voltooien levert eenmalig 100 XP op, ongeacht de toetsscore."
@@ -2236,7 +2236,7 @@
     "cta": "Begrepen",
     "entry1": {
       "label": "Oefen alledaagse gesprekken",
-      "desc": "Bereid je voor op echte situaties met 50 scenario's over het dagelijks leven, reizen, winkelen, sociale contacten en werk. Oefen mondeling met Lingu, die de rol van je gesprekspartner speelt en het gesprek aanpast aan jouw niveau."
+      "desc": "Bereid je voor op echte situaties met 50 scenario's over het dagelijks leven, reizen, winkelen, sociale contacten en werk. Oefen mondeling met Capi, die de rol van je gesprekspartner speelt en het gesprek aanpast aan jouw niveau."
     },
     "entry2": {
       "label": "Je plan, stap voor stap",
@@ -2244,11 +2244,11 @@
     },
     "entry3": {
       "label": "Oefen grammatica in je eigen tempo",
-      "desc": "Voeg onderwerpen uit de grammaticabronnen toe aan je persoonlijke bibliotheek en oefen met reeksen van vijf oefeningen, met correcties en uitleg. Bekijk je resultaten en oefen daarna verder in een spraakgesprek met Lingu over het onderwerp en je antwoorden."
+      "desc": "Voeg onderwerpen uit de grammaticabronnen toe aan je persoonlijke bibliotheek en oefen met reeksen van vijf oefeningen, met correcties en uitleg. Bekijk je resultaten en oefen daarna verder in een spraakgesprek met Capi over het onderwerp en je antwoorden."
     },
     "entry6": {
       "label": "Een soepelere ervaring",
-      "desc": "We hebben ook kleine fouten opgelost en een paar details verbeterd, zodat je elke dag met nog meer plezier leert met FreeLingo."
+      "desc": "We hebben ook kleine fouten opgelost en een paar details verbeterd, zodat je elke dag met nog meer plezier leert met Capi Languages."
     }
   },
   "contact": {
@@ -2271,7 +2271,7 @@
     "questionsLabel": "Vragen",
     "submit": "Antwoorden indienen",
     "generating": "Oefening genereren...",
-    "generatingDesc": "Lingu bereidt een nieuwe oefening voor je voor.",
+    "generatingDesc": "Capi bereidt een nieuwe oefening voor je voor.",
     "generatingLong": "Duurt langer dan verwacht...",
     "noExercises": "Geen oefeningen beschikbaar voor jouw niveau.",
     "generate": "Oefening genereren",
@@ -2305,7 +2305,7 @@
     "questionsLabel": "Vragen",
     "submit": "Antwoorden indienen",
     "generating": "Oefening genereren...",
-    "generatingDesc": "Lingu bereidt een nieuwe oefening voor je voor.",
+    "generatingDesc": "Capi bereidt een nieuwe oefening voor je voor.",
     "generatingLong": "Duurt langer dan verwacht...",
     "noExercises": "Geen oefeningen beschikbaar voor jouw niveau.",
     "generate": "Oefening genereren",
@@ -2385,7 +2385,7 @@
     "statusError": "We konden je beoordelingsstatus niet controleren. Probeer het later opnieuw.",
     "ratingRequiredError": "Kies een beoordeling voordat je verzendt.",
     "saveError": "We konden je beoordeling niet opslaan. Probeer het opnieuw.",
-    "eyebrow": "Beoordeel FreeLingo",
+    "eyebrow": "Beoordeel Capi Languages",
     "title": "Hoe was je ervaring?",
     "closeLabel": "Beoordelingsprompt sluiten",
     "checking": "Beoordelingsstatus controleren...",
@@ -2401,7 +2401,7 @@
   "landingReviews": {
     "eyebrow": "Verhalen van cursisten",
     "title": "Leren voelt echter wanneer je het zelf vertelt",
-    "subtitle": "Beoordelingen van studenten die al met Lingu oefenen op FreeLingo.",
+    "subtitle": "Beoordelingen van studenten die al met Capi oefenen op Capi Languages.",
     "averageLabel": "{average}/5 · {count, plural, one {# beoordeling} other {# beoordelingen}}",
     "ratingCount": "{count, plural, one {# beoordeling} other {# beoordelingen}}",
     "carouselLabel": "Beoordelingen van studenten",
@@ -2413,7 +2413,7 @@
     "readLess": "Minder lezen",
     "learningLanguage": "Leert {language}",
     "starsLabel": "{rating} van 5 sterren",
-    "ratingOnly": "Geverifieerde FreeLingo-beoordeling."
+    "ratingOnly": "Geverifieerde Capi Languages-beoordeling."
   },
   "adminReviews": {
     "title": "Beoordelingen",

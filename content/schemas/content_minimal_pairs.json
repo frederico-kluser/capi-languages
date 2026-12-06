@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://english-project.dev/schemas/content_minimal_pairs.json",
+  "$id": "https://capi-languages.dev/schemas/content_minimal_pairs.json",
   "title": "Minimal-pair drill content (PB to EN)",
   "description": "Minimal pairs for the HVPT perception drill and the production step (ROADMAP §4.3; evidence in K1 §1 and K1 §2). Editorial minimums (at least 40 pairs across the five contrast families) are enforced by scripts/lint_content.py.",
   "type": "object",

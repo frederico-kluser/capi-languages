@@ -124,7 +124,7 @@ class Settings(BaseSettings):
     SMTP_PORT: int = 587
     SMTP_USER: str = ""
     SMTP_PASSWORD: str = ""
-    SMTP_FROM: str = "noreply@freelingo.app"
+    SMTP_FROM: str = "noreply@capi-languages.app"
     SMTP_TLS: bool = True
     SMTP_SSL: bool = False
     APP_BASE_URL: str = "http://localhost:3000"

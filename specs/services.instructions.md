@@ -331,7 +331,7 @@ when they belong to a larger billing transaction.
 
 `revenuecat_service.py` reads API v1 customer information through the existing async HTTP client and
 normalizes the configured Premium entitlement into the shared subscription fields. The canonical
-App User ID is the string form of the FreeLingo account ID. User-row locks serialize snapshot writes;
+App User ID is the string form of the Capi Languages account ID. User-row locks serialize snapshot writes;
 provider request timestamps reject older snapshots. Explicit Stripe imports use only the persisted
 Subscription ID. The service also resolves the provider's HTTPS subscription-management URL without
 persisting a per-store authorization model. Credentials, environment isolation, retries, and the

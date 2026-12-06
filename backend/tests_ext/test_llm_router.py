@@ -188,7 +188,7 @@ async def test_openrouter_complete_uses_the_generated_profile(
         )
         completion = await adapter.complete(
             "voice_fast",
-            [Message("system", "You are Lingu."), Message("user", "Say it again?")],
+            [Message("system", "You are Capi."), Message("user", "Say it again?")],
             session_id="sess-42",
         )
     request = route.calls.last.request
@@ -197,7 +197,7 @@ async def test_openrouter_complete_uses_the_generated_profile(
     assert str(request.url) == f"{OPENROUTER_BASE}/chat/completions"
     assert payload["model"] == spec["model"]
     assert payload["messages"] == [
-        {"role": "system", "content": "You are Lingu."},
+        {"role": "system", "content": "You are Capi."},
         {"role": "user", "content": "Say it again?"},
     ]
     assert payload["provider"] == {"preferred_max_latency": {"p90": 1.2}}
@@ -648,7 +648,7 @@ async def test_openai_complete_uses_the_responses_api(
         )
         completion = await adapter.complete(
             "voice_openai",
-            [Message("system", "You are Lingu."), Message("user", "hi")],
+            [Message("system", "You are Capi."), Message("user", "hi")],
             max_tokens=64,
             temperature=0.2,
         )
@@ -659,7 +659,7 @@ async def test_openai_complete_uses_the_responses_api(
     assert request.headers["authorization"] == f"Bearer {OPENAI_KEY}"
     assert payload["model"] == spec["model"]
     assert payload["input"] == [
-        {"role": "system", "content": "You are Lingu."},
+        {"role": "system", "content": "You are Capi."},
         {"role": "user", "content": "hi"},
     ]
     assert payload["max_output_tokens"] == 64
@@ -790,7 +790,7 @@ async def test_realtime_token_is_minted_for_the_worker_only(
             return_value=httpx.Response(200, json=body)
         )
         token = await adapter.create_realtime_token(
-            instructions="You are Lingu.", expires_in_s=600
+            instructions="You are Capi.", expires_in_s=600
         )
     request = route.calls.last.request
     payload = json.loads(request.content)
@@ -801,7 +801,7 @@ async def test_realtime_token_is_minted_for_the_worker_only(
         "type": "semantic_vad",
         "eagerness": "auto",
     }
-    assert payload["session"]["instructions"] == "You are Lingu."
+    assert payload["session"]["instructions"] == "You are Capi."
     assert payload["expires_after"] == {"anchor": "created_at", "seconds": 600}
     assert request.headers["authorization"] == f"Bearer {OPENAI_KEY}"
     assert OPENAI_KEY not in request.content.decode()
@@ -881,7 +881,7 @@ async def test_live_cache_hit_across_fifteen_turns() -> None:
     prefix = [
         Message(
             "system",
-            "You are Lingu, a spoken-English tutor. Answer in at most two sentences.",
+            "You are Capi, a spoken-English tutor. Answer in at most two sentences.",
         )
     ]
     conversation: list[Message] = []

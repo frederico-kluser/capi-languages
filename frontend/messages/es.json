@@ -1,7 +1,7 @@
 {
   "situations": {
     "title": "Practica situaciones reales",
-    "description": "Elige un escenario y practica por voz con Lingu, que interpretará a la persona con la que necesitas hablar.",
+    "description": "Elige un escenario y practica por voz con Capi, que interpretará a la persona con la que necesitas hablar.",
     "search": "Buscar situaciones",
     "allCategories": "Todas las categorías",
     "noResults": "No hay situaciones que coincidan con tu búsqueda.",
@@ -21,210 +21,210 @@
     "items": {
       "bakery_purchase": {
         "title": "Comprar en una panadería",
-        "description": "Lingu será el dependiente. Pide pan o algo para desayunar, indica la cantidad y pregunta el precio."
+        "description": "Capi será el dependiente. Pide pan o algo para desayunar, indica la cantidad y pregunta el precio."
       },
       "clothes_shopping": {
         "title": "Comprar ropa",
-        "description": "Habla con Lingu como dependiente. Pide tu talla y el color que prefieras, y pregunta si puedes probarte una prenda."
+        "description": "Habla con Capi como dependiente. Pide tu talla y el color que prefieras, y pregunta si puedes probarte una prenda."
       },
       "cafe_order": {
         "title": "Pedir en una cafetería",
-        "description": "Lingu será tu camarero. Pide una bebida y algo para comer."
+        "description": "Capi será tu camarero. Pide una bebida y algo para comer."
       },
       "haircut_appointment": {
         "title": "Ir a la peluquería",
-        "description": "Lingu será tu peluquero. Pide un corte sencillo y explica cómo te gustaría llevar el pelo."
+        "description": "Capi será tu peluquero. Pide un corte sencillo y explica cómo te gustaría llevar el pelo."
       },
       "supermarket_help": {
         "title": "Preguntar en el supermercado",
-        "description": "Pregunta a Lingu, que será un empleado del supermercado, dónde encontrar los productos que necesitas."
+        "description": "Pregunta a Capi, que será un empleado del supermercado, dónde encontrar los productos que necesitas."
       },
       "buy_ticket": {
         "title": "Comprar un billete",
-        "description": "Lingu atenderá la taquilla. Indica tu destino y pregunta por los horarios y el precio del billete."
+        "description": "Capi atenderá la taquilla. Indica tu destino y pregunta por los horarios y el precio del billete."
       },
       "hotel_check_in": {
         "title": "Llegar al hotel",
-        "description": "Lingu será el recepcionista. Confirma tu reserva y pide información básica para tu estancia."
+        "description": "Capi será el recepcionista. Confirma tu reserva y pide información básica para tu estancia."
       },
       "taxi_ride": {
         "title": "Pedir un taxi",
-        "description": "Llama a Lingu como operador de taxis. Indica dónde recogerte y tu destino, y pregunta cuánto tardará el taxi."
+        "description": "Llama a Capi como operador de taxis. Indica dónde recogerte y tu destino, y pregunta cuánto tardará el taxi."
       },
       "collect_key": {
         "title": "Recoger una llave",
-        "description": "Recoge la llave de tu apartamento vacacional con Lingu como anfitrión. Pregunta cómo acceder al alojamiento."
+        "description": "Recoge la llave de tu apartamento vacacional con Capi como anfitrión. Pregunta cómo acceder al alojamiento."
       },
       "local_recommendations": {
         "title": "Preguntar qué visitar",
-        "description": "Lingu será una persona de la zona. Cuéntale tus gustos y pide recomendaciones de lugares que visitar."
+        "description": "Capi será una persona de la zona. Cuéntale tus gustos y pide recomendaciones de lugares que visitar."
       },
       "congratulate_friend": {
         "title": "Felicitar a alguien",
-        "description": "Lingu será un amigo. Felicítale por su cumpleaños o por una buena noticia y charlad un rato."
+        "description": "Capi será un amigo. Felicítale por su cumpleaños o por una buena noticia y charlad un rato."
       },
       "hobbies_chat": {
         "title": "Hablar de aficiones",
-        "description": "Habla con Lingu como amigo sobre lo que os gusta hacer y descubrid intereses en común."
+        "description": "Habla con Capi como amigo sobre lo que os gusta hacer y descubrid intereses en común."
       },
       "family_chat": {
         "title": "Hablar de tu familia",
-        "description": "Cuéntale a Lingu, que será un conocido, cómo es tu familia y pregunta por la suya."
+        "description": "Cuéntale a Capi, que será un conocido, cómo es tu familia y pregunta por la suya."
       },
       "invite_friend": {
         "title": "Invitar a un amigo",
-        "description": "Invita a Lingu como amigo a comer o tomar algo y acordad una hora."
+        "description": "Invita a Capi como amigo a comer o tomar algo y acordad una hora."
       },
       "choose_gift": {
         "title": "Elegir un regalo",
-        "description": "Elige un regalo compartido con Lingu como amigo. Hablad de los gustos de quien lo recibirá y decidid qué comprar."
+        "description": "Elige un regalo compartido con Capi como amigo. Hablad de los gustos de quien lo recibirá y decidid qué comprar."
       },
       "late_arrival": {
         "title": "Avisar de que llegas tarde",
-        "description": "Avisa a Lingu, que será un compañero de trabajo, de tu retraso e indica a qué hora llegarás aproximadamente."
+        "description": "Avisa a Capi, que será un compañero de trabajo, de tu retraso e indica a qué hora llegarás aproximadamente."
       },
       "work_update": {
         "title": "Contar en qué estás trabajando",
-        "description": "Cuéntale a Lingu como compañero de trabajo qué tarea habitual estás haciendo y cómo va."
+        "description": "Cuéntale a Capi como compañero de trabajo qué tarea habitual estás haciendo y cómo va."
       },
       "arrange_meeting": {
         "title": "Organizar una reunión",
-        "description": "Lingu será un compañero de trabajo. Acordad un día y una hora que os vengan bien para reuniros."
+        "description": "Capi será un compañero de trabajo. Acordad un día y una hora que os vengan bien para reuniros."
       },
       "colleague_help": {
         "title": "Pedir ayuda a un compañero",
-        "description": "Pide ayuda a Lingu como compañero de trabajo. Explica qué necesitas y solicita orientación."
+        "description": "Pide ayuda a Capi como compañero de trabajo. Explica qué necesitas y solicita orientación."
       },
       "break_chat": {
         "title": "Hablar durante un descanso",
-        "description": "Charla de temas ligeros con Lingu como compañero de trabajo durante una pausa."
+        "description": "Charla de temas ligeros con Capi como compañero de trabajo durante una pausa."
       },
       "recount_day": {
         "title": "Contar cómo ha ido tu día",
-        "description": "Cuéntale a Lingu como amigo qué has hecho hoy y algo que te haya pasado."
+        "description": "Cuéntale a Capi como amigo qué has hecho hoy y algo que te haya pasado."
       },
       "weather_chat": {
         "title": "Hablar del tiempo",
-        "description": "Charla con Lingu como vecino sobre el tiempo que hace y vuestros planes."
+        "description": "Charla con Capi como vecino sobre el tiempo que hace y vuestros planes."
       },
       "daily_routine": {
         "title": "Hablar de tu rutina",
-        "description": "Lingu será un conocido. Describe cómo es un día habitual para ti y pregunta por su rutina."
+        "description": "Capi será un conocido. Describe cómo es un día habitual para ti y pregunta por su rutina."
       },
       "household_chores": {
         "title": "Organizar las tareas de casa",
-        "description": "Lingu será una persona con la que convives. Repartid las tareas de casa y acordad cuándo hacerlas."
+        "description": "Capi será una persona con la que convives. Repartid las tareas de casa y acordad cuándo hacerlas."
       },
       "plan_dinner": {
         "title": "Preparar una cena",
-        "description": "Decide qué cocinar con Lingu como conviviente. Hablad de los ingredientes que tenéis y de los que faltan."
+        "description": "Decide qué cocinar con Capi como conviviente. Hablad de los ingredientes que tenéis y de los que faltan."
       },
       "medical_appointment": {
         "title": "Pedir cita médica",
-        "description": "Llama a una consulta. Lingu hará de recepcionista: explica el motivo de la visita y acuerda una fecha."
+        "description": "Llama a una consulta. Capi hará de recepcionista: explica el motivo de la visita y acuerda una fecha."
       },
       "neighbour_problem": {
         "title": "Hablar con un vecino",
-        "description": "Lingu será tu vecino. Explica las molestias que tienes en casa y buscad una solución respetuosa."
+        "description": "Capi será tu vecino. Explica las molestias que tienes en casa y buscad una solución respetuosa."
       },
       "flat_viewing": {
         "title": "Visitar un piso",
-        "description": "Visita un piso con Lingu como agente inmobiliario. Pregunta por el alquiler, los gastos y las condiciones."
+        "description": "Visita un piso con Capi como agente inmobiliario. Pregunta por el alquiler, los gastos y las condiciones."
       },
       "school_meeting": {
         "title": "Reunión en el colegio",
-        "description": "Lingu será el docente de tu hijo. Hablad de la organización escolar y acordad cómo apoyarle en su aprendizaje."
+        "description": "Capi será el docente de tu hijo. Hablad de la organización escolar y acordad cómo apoyarle en su aprendizaje."
       },
       "household_repair": {
         "title": "Concertar una reparación",
-        "description": "Explica una avería en casa a Lingu, que hará de técnico. Pregunta por el coste y acuerda una visita."
+        "description": "Explica una avería en casa a Capi, que hará de técnico. Pregunta por el coste y acuerda una visita."
       },
       "change_reservation": {
         "title": "Cambiar una reserva",
-        "description": "Habla con Lingu como agente de reservas. Explica qué necesitas cambiar y confirma las nuevas condiciones."
+        "description": "Habla con Capi como agente de reservas. Explica qué necesitas cambiar y confirma las nuevas condiciones."
       },
       "hotel_problem": {
         "title": "Un problema en el hotel",
-        "description": "Lingu estará en recepción. Explica un problema con tu habitación y pide una solución adecuada."
+        "description": "Capi estará en recepción. Explica un problema con tu habitación y pide una solución adecuada."
       },
       "ask_directions": {
         "title": "Pedir indicaciones",
-        "description": "Pregunta a Lingu, que será una persona de la zona, cómo llegar a tu destino y confirma el recorrido."
+        "description": "Pregunta a Capi, que será una persona de la zona, cómo llegar a tu destino y confirma el recorrido."
       },
       "missed_connection": {
         "title": "Perder una conexión",
-        "description": "Has perdido una conexión. Habla con Lingu como agente de transporte para encontrar otra forma de llegar."
+        "description": "Has perdido una conexión. Habla con Capi como agente de transporte para encontrar otra forma de llegar."
       },
       "lost_luggage": {
         "title": "Equipaje perdido",
-        "description": "Tu maleta no ha llegado. Descríbesela a Lingu en el mostrador de equipajes y pregunta cómo recuperarla."
+        "description": "Tu maleta no ha llegado. Descríbesela a Capi en el mostrador de equipajes y pregunta cómo recuperarla."
       },
       "return_purchase": {
         "title": "Devolver una compra",
-        "description": "Explica a Lingu, que atenderá la tienda, por qué quieres devolver un producto y pregunta por el reembolso."
+        "description": "Explica a Capi, que atenderá la tienda, por qué quieres devolver un producto y pregunta por el reembolso."
       },
       "restaurant_order": {
         "title": "Pedir en un restaurante",
-        "description": "Lingu será tu camarero. Pregunta por los platos, explica tus preferencias y haz tu pedido."
+        "description": "Capi será tu camarero. Pregunta por los platos, explica tus preferencias y haz tu pedido."
       },
       "phone_contract": {
         "title": "Elegir una tarifa móvil",
-        "description": "Habla con Lingu como asesor de telefonía. Compara tarifas y aclara costes y condiciones antes de decidir."
+        "description": "Habla con Capi como asesor de telefonía. Compara tarifas y aclara costes y condiciones antes de decidir."
       },
       "bank_appointment": {
         "title": "Una cita en el banco",
-        "description": "Lingu será un empleado del banco. Explica qué trámite necesitas y pregunta por la documentación y los siguientes pasos."
+        "description": "Capi será un empleado del banco. Explica qué trámite necesitas y pregunta por la documentación y los siguientes pasos."
       },
       "delivery_problem": {
         "title": "Un problema con un envío",
-        "description": "Contacta con Lingu como agente de atención al cliente. Explica el problema con tu paquete y acuerda una solución."
+        "description": "Contacta con Capi como agente de atención al cliente. Explica el problema con tu paquete y acuerda una solución."
       },
       "meet_someone": {
         "title": "Conocer a alguien",
-        "description": "Lingu será alguien a quien acabas de conocer en un encuentro. Preséntate y descubre intereses en común."
+        "description": "Capi será alguien a quien acabas de conocer en un encuentro. Preséntate y descubre intereses en común."
       },
       "make_plans": {
         "title": "Hacer planes",
-        "description": "Organiza una salida con Lingu como amigo. Propón actividades y acordad dónde y cuándo quedar."
+        "description": "Organiza una salida con Capi como amigo. Propón actividades y acordad dónde y cuándo quedar."
       },
       "decline_invitation": {
         "title": "Rechazar una invitación",
-        "description": "Lingu será un amigo que te invita a un plan. Rechaza la invitación con amabilidad y propón otra ocasión."
+        "description": "Capi será un amigo que te invita a un plan. Rechaza la invitación con amabilidad y propón otra ocasión."
       },
       "resolve_misunderstanding": {
         "title": "Aclarar un malentendido",
-        "description": "Aclara con Lingu, que será un amigo, un mensaje que se ha entendido mal y recuperad el buen tono."
+        "description": "Aclara con Capi, que será un amigo, un mensaje que se ha entendido mal y recuperad el buen tono."
       },
       "host_visitors": {
         "title": "Recibir visitas",
-        "description": "Lingu será una persona que visita tu casa. Dale la bienvenida, ofrece algo de beber y explícale los planes."
+        "description": "Capi será una persona que visita tu casa. Dale la bienvenida, ofrece algo de beber y explícale los planes."
       },
       "introduce_yourself": {
         "title": "Presentarte al equipo",
-        "description": "Lingu será un nuevo compañero de trabajo. Preséntate, explica tu función y pregunta por el equipo."
+        "description": "Capi será un nuevo compañero de trabajo. Preséntate, explica tu función y pregunta por el equipo."
       },
       "explain_task": {
         "title": "Explicar una tarea",
-        "description": "Explica una tarea a Lingu como compañero de trabajo. Describe los pasos y comprueba que se ha entendido."
+        "description": "Explica una tarea a Capi como compañero de trabajo. Describe los pasos y comprueba que se ha entendido."
       },
       "clarify_instructions": {
         "title": "Aclarar instrucciones",
-        "description": "Lingu será tu responsable. Pregunta por unas instrucciones poco claras y confirma qué debes hacer."
+        "description": "Capi será tu responsable. Pregunta por unas instrucciones poco claras y confirma qué debes hacer."
       },
       "negotiate_deadline": {
         "title": "Negociar un plazo",
-        "description": "Habla con Lingu como responsable de un proyecto. Explica una dificultad y acordad un plazo realista."
+        "description": "Habla con Capi como responsable de un proyecto. Explica una dificultad y acordad un plazo realista."
       },
       "share_proposal": {
         "title": "Presentar una propuesta",
-        "description": "Presenta una idea de mejora a Lingu como compañero de equipo. Explica sus ventajas y responde a sus preguntas."
+        "description": "Presenta una idea de mejora a Capi como compañero de equipo. Explica sus ventajas y responde a sus preguntas."
       }
     }
   },
   "grammarPractice": {
     "retryCreation": "Reintentar la solicitud original",
     "voiceAction": "Practicar este tema de gramática por voz",
-    "voiceDescription": "Inicia una conversación de voz con Lingu sobre este tema y tus ejercicios completados. Se requiere acceso al micrófono y se aplican los límites de uso de voz.",
+    "voiceDescription": "Inicia una conversación de voz con Capi sobre este tema y tus ejercicios completados. Se requiere acceso al micrófono y se aplican los límites de uso de voz.",
     "title": "Gramática práctica",
     "description": "Guarda temas de Recursos y practica en tandas de cinco: tres preguntas de opción múltiple y dos de completar huecos. El progreso se guarda; no se otorgan XP.",
     "add": "Practicar",
@@ -276,19 +276,19 @@
     "modes": {
       "intro": "Disponible en cloud, sin instalaciones, o autoalojado en tu servidor.",
       "compare": "Ver modalidades",
-      "accounts": "Cada instalación tiene sus propias cuentas y progreso. El botón principal da acceso a esta instalación; el enlace a FreeLingo Cloud abre el servicio oficial.",
-      "title": "Dos formas de usar FreeLingo",
+      "accounts": "Cada instalación tiene sus propias cuentas y progreso. El botón principal da acceso a esta instalación; el enlace a Capi Cloud abre el servicio oficial.",
+      "title": "Dos formas de usar Capi Languages",
       "cloud": {
         "title": "Cloud · Nosotros lo gestionamos",
-        "description": "Aprende desde el navegador con el servicio gestionado de FreeLingo.",
+        "description": "Aprende desde el navegador con el servicio gestionado de Capi Languages.",
         "setup": "Alojamiento, mantenimiento y actualizaciones incluidos.",
         "access": "IA y voz incluidas según los límites de tu plan.",
         "cost": "Empieza con un plan gratuito y amplía con Premium para practicar más.",
-        "cta": "Acceder a FreeLingo Cloud"
+        "cta": "Acceder a Capi Cloud"
       },
       "selfHosted": {
         "title": "Autoalojado · Tú lo gestionas",
-        "description": "Instala FreeLingo en tu infraestructura y elige los proveedores de IA y voz.",
+        "description": "Instala Capi Languages en tu infraestructura y elige los proveedores de IA y voz.",
         "setup": "Controla la instalación, la configuración y el almacenamiento de datos.",
         "access": "Software libre y gratuito bajo AGPL-3.0.",
         "cost": "La infraestructura, el mantenimiento y los posibles costes de proveedores corren por tu cuenta.",
@@ -298,19 +298,19 @@
     "faq": {
       "modes": {
         "question": "¿Qué diferencia hay entre cloud y autoalojado?",
-        "answer": "FreeLingo Cloud es el servicio gestionado de freelingo.app: crea una cuenta y aprende sin gestionar un servidor. En autoalojado, instalas y mantienes FreeLingo en tu infraestructura y configuras los servicios de IA y voz. Las capacidades disponibles dependen de tu configuración."
+        "answer": "Capi Cloud es el servicio gestionado de capi-languages.app: crea una cuenta y aprende sin gestionar un servidor. En autoalojado, instalas y mantienes Capi Languages en tu infraestructura y configuras los servicios de IA y voz. Las capacidades disponibles dependen de tu configuración."
       },
       "free": {
         "question": "¿Puedo empezar gratis? ¿Necesito tarjeta?",
         "answer": "El registro no requiere tarjeta. Si la instalación ofrece un periodo inicial de acceso Premium, se activa al registrarte; si no te suscribes, después continúas gratis con límites. La suscripción de pago empieza al contratarla, salvo que el plan ofrezca expresamente días adicionales de prueba. Esa prueba de suscripción es independiente del periodo inicial y requiere un método de pago."
       },
       "hosting": {
-        "question": "¿Qué necesito para autoalojar FreeLingo?",
+        "question": "¿Qué necesito para autoalojar Capi Languages?",
         "answer": "Necesitas un servidor, Docker Compose y servicios de IA y voz configurados. Te encargas de la instalación, las actualizaciones y las copias de seguridad. El software AGPL-3.0 es gratuito; la infraestructura y los proveedores externos pueden tener costes. Los requisitos de hardware y los idiomas de voz dependen de los proveedores elegidos."
       },
       "data": {
         "question": "¿Dónde se guardan y procesan mis datos?",
-        "answer": "En Cloud, el equipo de FreeLingo gestiona el almacenamiento y envía el contenido de IA y voz a los proveedores del servicio para procesarlo. En autoalojado, tú controlas el almacenamiento y los proveedores: si usas servicios externos de IA o voz, les envías el contenido correspondiente. Autoalojar no implica que todo el procesamiento sea local."
+        "answer": "En Cloud, el equipo de Capi Languages gestiona el almacenamiento y envía el contenido de IA y voz a los proveedores del servicio para procesarlo. En autoalojado, tú controlas el almacenamiento y los proveedores: si usas servicios externos de IA o voz, les envías el contenido correspondiente. Autoalojar no implica que todo el procesamiento sea local."
       },
       "languages": {
         "question": "¿Qué idiomas puedo aprender?",
@@ -318,33 +318,33 @@
       },
       "start": {
         "question": "¿Cómo empiezo a aprender?",
-        "answer": "Elige el idioma que quieres estudiar, evalúa tu nivel y crea tu plan personalizado. Avanza con las lecciones, refuerza lo aprendido con ejercicios y juegos, y practica por voz con Lingu, también a partir de tus lecciones completadas."
+        "answer": "Elige el idioma que quieres estudiar, evalúa tu nivel y crea tu plan personalizado. Avanza con las lecciones, refuerza lo aprendido con ejercicios y juegos, y practica por voz con Capi, también a partir de tus lecciones completadas."
       }
     },
     "microDemo": {
-      "title": "Así te ayuda Lingu",
+      "title": "Así te ayuda Capi",
       "exampleLabel": "Ejemplo escrito de práctica en inglés",
-      "questionLabel": "Lingu · Pregunta",
+      "questionLabel": "Capi · Pregunta",
       "answerLabel": "Tú · Respuesta",
-      "correctionLabel": "Lingu · Corrección",
+      "correctionLabel": "Capi · Corrección",
       "explanation": "Para hablar de ayer, usa «went», el pasado de «go»."
     },
-    "hero": "Aprende con un plan. Ponlo en práctica con Lingu.",
+    "hero": "Aprende con un plan. Ponlo en práctica con Capi.",
     "heroSub": "Un camino para aprender idiomas: lecciones a tu nivel, ejercicios y juegos para reforzar, y conversaciones por voz con tu compañero de aprendizaje con IA.",
     "startFree": "Empieza a aprender gratis",
     "freeNote": "Sin tarjeta. El acceso gratuito tiene límites de uso; puedes ampliar con Premium.",
-    "seoTitle": "FreeLingo: aprende idiomas con un plan y Lingu",
-    "seoDescription": "Aprende idiomas de A1 a C2 con un plan personalizado, ejercicios y juegos. Practica lo aprendido en conversaciones con Lingu, tu tutor con IA.",
+    "seoTitle": "Capi Languages: aprende idiomas con un plan y Capi",
+    "seoDescription": "Aprende idiomas de A1 a C2 con un plan personalizado, ejercicios y juegos. Practica lo aprendido en conversaciones con Capi, tu tutor con IA.",
     "journey": {
-      "title": "Cómo funciona FreeLingo",
+      "title": "Cómo funciona Capi Languages",
       "learnTitle": "Aprende a tu ritmo",
       "learnDesc": "Descubre tu nivel con una evaluación y empieza un plan adaptado a ti. Avanza lección a lección con un currículo estructurado de A1 a C2.",
       "practiceTitle": "Practica y refuerza",
       "practiceDesc": "Afianza lo aprendido con ejercicios de lectura, escucha y vocabulario. Sigue practicando con juegos como estos:",
-      "speakTitle": "Habla con Lingu",
-      "speakDesc": "Pon lo aprendido en palabras. Practica por voz con Lingu, tu compañero con IA, y lleva el contenido de tus lecciones a la conversación.",
+      "speakTitle": "Habla con Capi",
+      "speakDesc": "Pon lo aprendido en palabras. Practica por voz con Capi, tu compañero con IA, y lleva el contenido de tus lecciones a la conversación.",
       "contextTitle": "Tu lección es el punto de partida de la conversación.",
-      "contextDesc": "Inicia una práctica por voz desde una lección completada. Lingu puede usar su contenido y tus respuestas para guiar la conversación, resolver dudas y ayudarte a corregir errores.",
+      "contextDesc": "Inicia una práctica por voz desde una lección completada. Capi puede usar su contenido y tus respuestas para guiar la conversación, resolver dudas y ayudarte a corregir errores.",
       "support": "Entre lecciones, repasa vocabulario con repetición espaciada y sigue tu progreso con XP y rachas."
     },
     "signIn": "Iniciar sesión",
@@ -402,7 +402,7 @@
     "start": "Comenzar",
     "retry": "Reintentar",
     "or": "o",
-    "appName": "FreeLingo",
+    "appName": "Capi Languages",
     "days": "días",
     "logout": "Cerrar sesión",
     "logoutConfirmTitle": "Cerrar sesión",
@@ -428,7 +428,7 @@
     "wordSaveError": "Ha ocurrido un problema",
     "selectWordHint": "Selecciona una palabra para guardarla en tu vocabulario",
     "noActivePlan": "No se encontró un plan de estudio activo",
-    "memorySavedToast": "Lingu ha guardado una nueva memoria. Puedes revisarla en Ajustes.",
+    "memorySavedToast": "Capi ha guardado una nueva memoria. Puedes revisarla en Ajustes.",
     "removeLanguageConfirmTitle": "Eliminar idioma",
     "removeLanguageConfirmMessage": "Todos los datos específicos de este idioma (plan de estudio, progreso, tarjetas y conversaciones) se eliminarán permanentemente. Las memorias de tu cuenta se conservarán. Esta acción no se puede deshacer.",
     "removeLanguageConfirmLabel": "Eliminar",
@@ -447,7 +447,7 @@
   },
   "detective": {
     "title": "Detective de errores",
-    "rules": "Cinco retos cortos, sin cronómetro. Encuentra el fragmento incorrecto y elige su corrección. Un intento por paso; Lingu explica la respuesta.",
+    "rules": "Cinco retos cortos, sin cronómetro. Encuentra el fragmento incorrecto y elige su corrección. Un intento por paso; Capi explica la respuesta.",
     "review": "Repasar lo aprendido",
     "prepare": "Preparar mi próxima lección",
     "free": "Práctica libre",
@@ -464,13 +464,13 @@
     "completed": "Partida completada",
     "failed": "Error de generación",
     "abandoned": "Partida abandonada",
-    "generatingDescription": "Lingu está preparando y revisando cinco retos. Puedes salir de esta página y volver después.",
+    "generatingDescription": "Capi está preparando y revisando cinco retos. Puedes salir de esta página y volver después.",
     "failedDescription": "No hemos podido preparar la partida. No cuenta para tu límite de juegos. Vuelve al menú para intentarlo de nuevo.",
     "contextChanged": "Tu contexto de aprendizaje ha cambiado o este modo no está disponible. Actualiza antes de empezar.",
     "challenge": "Reto {current} de {total}",
     "detect": "Selecciona el fragmento que contiene el error.",
     "chooseCorrection": "El fragmento incorrecto está subrayado. Elige su corrección.",
-    "explanation": "Explicación de Lingu",
+    "explanation": "Explicación de Capi",
     "correct": "Correcto",
     "incorrect": "Incorrecto",
     "detectionResult": "Detección",
@@ -485,7 +485,7 @@
   },
   "sentenceOrder": {
     "title": "Ordena la frase",
-    "rules": "Ordena los fragmentos según la pista en cinco retos, sin cronómetro. Un envío por reto; Lingu explica la respuesta y puedes escuchar la frase correcta.",
+    "rules": "Ordena los fragmentos según la pista en cinco retos, sin cronómetro. Un envío por reto; Capi explica la respuesta y puedes escuchar la frase correcta.",
     "instructions": "Toca los fragmentos en orden. Toca uno colocado para devolverlo y comprueba la frase cuando esté completa.",
     "yourSentence": "Tu frase",
     "emptySentence": "Elige un fragmento para empezar.",
@@ -536,7 +536,7 @@
     "myPlan": "Mi plan",
     "progress": "Progreso",
     "flashcards": "Tarjetas",
-    "tutor": "Chat con Lingu",
+    "tutor": "Chat con Capi",
     "assessment": "Evaluación de nivel",
     "resources": "Recursos",
     "grammar": "Gramática",
@@ -663,9 +663,9 @@
     "newPasswordPlaceholder": "Dejar vacío para no cambiar",
     "confirmPassword": "Confirmar contraseña",
     "confirmPasswordPlaceholder": "Repite la nueva contraseña",
-    "bio": "Cuéntale a Lingu sobre ti",
+    "bio": "Cuéntale a Capi sobre ti",
     "bioPlaceholder": "p.ej. Soy desarrollador/a y viajo mucho por trabajo...",
-    "bioHint": "Lingu usará esta información para adaptar las conversaciones a ti.",
+    "bioHint": "Capi usará esta información para adaptar las conversaciones a ti.",
     "saveChanges": "Guardar cambios",
     "saving": "Guardando...",
     "saved": "Perfil actualizado.",
@@ -706,10 +706,10 @@
     "deleteAccountTitle": "Eliminar cuenta",
     "deleteAccountMessage": "Esta acción eliminará tu cuenta y todos tus datos de forma permanente. Esta acción no se puede deshacer.",
     "deleteAccountConfirm": "Eliminar cuenta",
-    "sectionVoice": "La voz de Lingu",
+    "sectionVoice": "La voz de Capi",
     "voiceFemale": "Voz femenina",
     "voiceMale": "Voz masculina",
-    "voiceHint": "Elige cómo quieres escuchar a Lingu.",
+    "voiceHint": "Elige cómo quieres escuchar a Capi.",
     "voiceCharacter": "Cálida y cercana",
     "voicePlay": "Escuchar",
     "voiceStop": "Detener",
@@ -722,14 +722,14 @@
     "quotaLoading": "Cargando...",
     "quotaHint": "El uso se reinicia semanalmente (sesiones y minutos) y mensualmente (tokens).",
     "sectionMemory": "Memoria",
-    "memoryEmpty": "Aún no hay recuerdos guardados. Lingu irá guardando aquí detalles útiles de vuestras conversaciones.",
+    "memoryEmpty": "Aún no hay recuerdos guardados. Capi irá guardando aquí detalles útiles de vuestras conversaciones.",
     "memoryClearAll": "Borrar todos los recuerdos",
     "memoryClearAllTitle": "Borrar todos los recuerdos",
     "memoryClearAllMessage": "Esto eliminará permanentemente todos los recuerdos guardados. Esta acción no se puede deshacer.",
     "memoryClearAllConfirm": "Borrar todo",
     "memoryManage": "Gestionar memorias",
     "memoryBreadcrumb": "Ajustes de memoria",
-    "memoryDescription": "Las memorias se comparten entre todos tus idiomas. Lingu puede guardar detalles útiles durante las conversaciones y tú puedes añadirlos o eliminarlos aquí.",
+    "memoryDescription": "Las memorias se comparten entre todos tus idiomas. Capi puede guardar detalles útiles durante las conversaciones y tú puedes añadirlos o eliminarlos aquí.",
     "memoryInputLabel": "Añadir una memoria",
     "memoryInputPlaceholder": "Por ejemplo: Prefiero explicaciones concisas.",
     "memoryInputHint": "Máximo {max} caracteres",
@@ -755,12 +755,12 @@
     "cardSessionSecurity": "Sesión y seguridad",
     "cardTheme": "Tema",
     "cardConversationTiming": "Tiempos de conversación",
-    "cardTutorVoice": "La voz de Lingu",
+    "cardTutorVoice": "La voz de Capi",
     "cardCurrentUsage": "Uso actual",
     "cardProductReview": "Reseña del producto",
     "cardLegalDocuments": "Documentos legales",
     "sectionReview": "Reseña",
-    "reviewDescription": "Comparte tu experiencia con FreeLingo. Si editas una reseña ya aprobada, volverá a revisión antes de mostrarse públicamente.",
+    "reviewDescription": "Comparte tu experiencia con Capi Languages. Si editas una reseña ya aprobada, volverá a revisión antes de mostrarse públicamente.",
     "reviewPending": "Pendiente de aprobación",
     "reviewUpdate": "Actualizar",
     "reviewSaved": "Reseña guardada.",
@@ -774,28 +774,28 @@
   "legal": {
     "terms": {
       "pageTitle": "Términos de servicio",
-      "seoDescription": "Consulta los términos de FreeLingo sobre cuentas, uso aceptable, acceso gratuito y suscripciones a la plataforma de aprendizaje de idiomas.",
+      "seoDescription": "Consulta los términos de Capi Languages sobre cuentas, uso aceptable, acceso gratuito y suscripciones a la plataforma de aprendizaje de idiomas.",
       "updated": "Última actualización: agosto de 2026",
-      "s1Title": "1. Sobre FreeLingo",
-      "s1Body": "FreeLingo es una plataforma de aprendizaje de idiomas con IA de código abierto disponible en dos modalidades: (1) autoalojada, donde la ejecutas en tu propia infraestructura sin coste, y (2) como servicio alojado operado por el equipo de FreeLingo, con un plan gratuito y suscripciones de pago. Al usar el servicio en cualquiera de las modalidades, aceptas estos Términos de servicio.",
+      "s1Title": "1. Sobre Capi Languages",
+      "s1Body": "Capi Languages es una plataforma de aprendizaje de idiomas con IA de código abierto disponible en dos modalidades: (1) autoalojada, donde la ejecutas en tu propia infraestructura sin coste, y (2) como servicio alojado operado por el equipo de Capi Languages, con un plan gratuito y suscripciones de pago. Al usar el servicio en cualquiera de las modalidades, aceptas estos Términos de servicio.",
       "s2Title": "2. Uso aceptable",
-      "s2Intro": "Puedes usar FreeLingo únicamente para fines personales de aprendizaje de idiomas. Aceptas no:",
+      "s2Intro": "Puedes usar Capi Languages únicamente para fines personales de aprendizaje de idiomas. Aceptas no:",
       "s2i1": "Intentar acceder sin autorización a ninguna parte del sistema.",
       "s2i2": "Subir contenido malicioso o intentar interrumpir el servicio.",
       "s2i3": "Compartir tus credenciales de acceso con terceros.",
       "s2i4": "Usar scripts automatizados o bots para abusar de las funciones de tutoría con IA.",
       "s3Title": "3. Cuentas de usuario",
-      "s3Body": "Debes tener al menos 16 años para crear una cuenta y usar FreeLingo. Al registrarte, confirmas que cumples este requisito de edad. Si tuviéramos conocimiento de que una cuenta pertenece a una persona menor de 16 años, la eliminaremos junto con todos sus datos asociados sin previo aviso. Eres responsable de mantener la confidencialidad de tus credenciales y de toda la actividad que ocurra bajo tu cuenta. El operador de la instancia — tú mismo en despliegues autoalojados, o el equipo de FreeLingo en el servicio alojado — puede suspender o cancelar cuentas que incumplan estos términos.",
+      "s3Body": "Debes tener al menos 16 años para crear una cuenta y usar Capi Languages. Al registrarte, confirmas que cumples este requisito de edad. Si tuviéramos conocimiento de que una cuenta pertenece a una persona menor de 16 años, la eliminaremos junto con todos sus datos asociados sin previo aviso. Eres responsable de mantener la confidencialidad de tus credenciales y de toda la actividad que ocurra bajo tu cuenta. El operador de la instancia — tú mismo en despliegues autoalojados, o el equipo de Capi Languages en el servicio alojado — puede suspender o cancelar cuentas que incumplan estos términos.",
       "s4Title": "4. Contenido e interacciones con la IA",
-      "s4Body": "Las conversaciones con el tutor de IA se almacenan en la base de datos para la continuidad del aprendizaje. En el servicio alojado, el chat y las funciones de voz se procesan a través de la API de OpenAI y tu contenido está sujeto a las políticas de uso de OpenAI. La IA puede producir respuestas inexactas — aplica siempre tu propio criterio. FreeLingo no es responsable del contenido generado por los modelos de lenguaje subyacentes. El contenido generado por el tutor de IA (ejercicios, correcciones, explicaciones y otros materiales) te pertenece para tu uso personal. FreeLingo no reclama propiedad sobre tus conversaciones ni sobre el contenido generado a partir de ellas.",
+      "s4Body": "Las conversaciones con el tutor de IA se almacenan en la base de datos para la continuidad del aprendizaje. En el servicio alojado, el chat y las funciones de voz se procesan a través de la API de OpenAI y tu contenido está sujeto a las políticas de uso de OpenAI. La IA puede producir respuestas inexactas — aplica siempre tu propio criterio. Capi Languages no es responsable del contenido generado por los modelos de lenguaje subyacentes. El contenido generado por el tutor de IA (ejercicios, correcciones, explicaciones y otros materiales) te pertenece para tu uso personal. Capi Languages no reclama propiedad sobre tus conversaciones ni sobre el contenido generado a partir de ellas.",
       "s5Title": "5. Modalidades del servicio",
-      "s5Body": "Los despliegues autoalojados son gratuitos y el operador mantiene el control total sobre sus datos e infraestructura. El servicio alojado operado por el equipo de FreeLingo ofrece un plan gratuito con límites de uso y suscripciones de pago para acceso Premium, disponibles en modalidad mensual o anual. El plan gratuito tiene cuotas diarias limitadas para lecciones y chat con IA, más cuotas semanales para ejercicios de comprensión auditiva, lectura y conversaciones por voz. Cuando se ofrece, la prueba inicial da acceso Premium sin necesidad de método de pago durante el período indicado en tu cuenta. Las suscripciones de pago y la prueba eliminan las cuotas del plan gratuito, pero mantienen los límites generales de la cuenta, incluidos los de uso de IA y conversaciones por voz. En el servicio alojado, tus datos se almacenan en servidores operados por el equipo de FreeLingo. Los límites de uso actuales de tu cuenta están disponibles en tu panel de control.",
+      "s5Body": "Los despliegues autoalojados son gratuitos y el operador mantiene el control total sobre sus datos e infraestructura. El servicio alojado operado por el equipo de Capi Languages ofrece un plan gratuito con límites de uso y suscripciones de pago para acceso Premium, disponibles en modalidad mensual o anual. El plan gratuito tiene cuotas diarias limitadas para lecciones y chat con IA, más cuotas semanales para ejercicios de comprensión auditiva, lectura y conversaciones por voz. Cuando se ofrece, la prueba inicial da acceso Premium sin necesidad de método de pago durante el período indicado en tu cuenta. Las suscripciones de pago y la prueba eliminan las cuotas del plan gratuito, pero mantienen los límites generales de la cuenta, incluidos los de uso de IA y conversaciones por voz. En el servicio alojado, tus datos se almacenan en servidores operados por el equipo de Capi Languages. Los límites de uso actuales de tu cuenta están disponibles en tu panel de control.",
       "s6Title": "6. Suscripción y facturación",
       "s6Body": "El plan gratuito incluye acceso limitado a las funciones de IA y, cuando se ofrece, una prueba inicial de acceso Premium para nuevos usuarios sin necesidad de método de pago, durante el período indicado en tu cuenta. Premium elimina las cuotas del plan gratuito; los límites generales de la cuenta siguen vigentes, también durante la prueba. Las suscripciones de pago están disponibles en ciclo mensual o anual y se renuevan automáticamente salvo cancelación previa. Puedes cancelar en cualquier momento desde la configuración, con efecto al final del período en curso. El operador también puede cancelar renovaciones o suscripciones si modifica o cierra el servicio. Si el servicio termina antes de finalizar un período ya pagado, se aplicará el reembolso que exija la legislación de consumo. El derecho de desistimiento y los precios aplicables se muestran y gestionan conforme a la legislación vigente.",
       "s7Title": "7. Disponibilidad",
-      "s7Body": "El servicio alojado se ofrece sin garantías de continuidad ni disponibilidad. El operador puede modificarlo, suspenderlo o cerrarlo en cualquier momento por motivos técnicos, económicos o de cualquier otra naturaleza. Cuando sea razonablemente posible, los cierres planificados se avisarán mediante la aplicación o por correo electrónico. Tras la fecha comunicada, las cuentas y sus datos operativos podrán eliminarse sin posibilidad de recuperación. FreeLingo no ofrece un servicio de copia de seguridad ni una herramienta automática de exportación.",
+      "s7Body": "El servicio alojado se ofrece sin garantías de continuidad ni disponibilidad. El operador puede modificarlo, suspenderlo o cerrarlo en cualquier momento por motivos técnicos, económicos o de cualquier otra naturaleza. Cuando sea razonablemente posible, los cierres planificados se avisarán mediante la aplicación o por correo electrónico. Tras la fecha comunicada, las cuentas y sus datos operativos podrán eliminarse sin posibilidad de recuperación. Capi Languages no ofrece un servicio de copia de seguridad ni una herramienta automática de exportación.",
       "s8Title": "8. Limitación de responsabilidad",
-      "s8Body": "FreeLingo y sus colaboradores no son responsables de ningún daño directo, indirecto, incidental o consecuente derivado del uso o la imposibilidad de uso de este servicio. En la máxima medida permitida por la ley aplicable, la responsabilidad total no superará el importe pagado por el usuario en los tres meses anteriores a la reclamación. Aceptas indemnizar y eximir de responsabilidad a FreeLingo y sus colaboradores frente a cualquier reclamación, daño o gasto de terceros derivado del uso que hagas del servicio en violación de estos términos.",
+      "s8Body": "Capi Languages y sus colaboradores no son responsables de ningún daño directo, indirecto, incidental o consecuente derivado del uso o la imposibilidad de uso de este servicio. En la máxima medida permitida por la ley aplicable, la responsabilidad total no superará el importe pagado por el usuario en los tres meses anteriores a la reclamación. Aceptas indemnizar y eximir de responsabilidad a Capi Languages y sus colaboradores frente a cualquier reclamación, daño o gasto de terceros derivado del uso que hagas del servicio en violación de estos términos.",
       "s9Title": "9. Ley aplicable",
       "s9Body": "Estos términos se rigen por la legislación española. Cualquier disputa derivada de estos términos estará sujeta a la jurisdicción exclusiva de los tribunales españoles, salvo que la normativa de protección del consumidor de tu país de residencia disponga lo contrario.",
       "s10Title": "10. Cambios en estos términos",
@@ -805,16 +805,16 @@
       "linkPrivacy": "Política de privacidad",
       "linkBack": "Volver al registro",
       "linkBackSettings": "Volver a ajustes",
-      "linkContact": "Para cuestiones relacionadas con estos términos, usa el formulario de contacto de freelingo.app mientras esté disponible o el canal de contacto publicado en el repositorio de FreeLingo en GitHub."
+      "linkContact": "Para cuestiones relacionadas con estos términos, usa el formulario de contacto de capi-languages.app mientras esté disponible o el canal de contacto publicado en el repositorio de Capi Languages en GitHub."
     },
     "privacy": {
       "pageTitle": "Política de privacidad",
-      "seoDescription": "Conoce cómo FreeLingo trata los datos personales, el almacenamiento del navegador y las estadísticas anónimas, y cómo ejercer tus derechos de privacidad.",
+      "seoDescription": "Conoce cómo Capi Languages trata los datos personales, el almacenamiento del navegador y las estadísticas anónimas, y cómo ejercer tus derechos de privacidad.",
       "updated": "Última actualización: 10 de octubre de 2026",
       "s1Title": "1. Descripción general",
-      "s1Body": "FreeLingo está disponible como aplicación autoalojada y como servicio alojado. En los despliegues autoalojados, todos los datos se almacenan exclusivamente en el servidor del operador y los autores del proyecto FreeLingo no tienen acceso a ellos. En el servicio alojado, el equipo de FreeLingo actúa como responsable del tratamiento y esta política describe cómo se recogen, usan y protegen tus datos personales.",
+      "s1Body": "Capi Languages está disponible como aplicación autoalojada y como servicio alojado. En los despliegues autoalojados, todos los datos se almacenan exclusivamente en el servidor del operador y los autores del proyecto Capi Languages no tienen acceso a ellos. En el servicio alojado, el equipo de Capi Languages actúa como responsable del tratamiento y esta política describe cómo se recogen, usan y protegen tus datos personales.",
       "s2Title": "2. Datos que recopilamos",
-      "s2Intro": "FreeLingo no está dirigido a menores de 16 años. No recopilamos datos personales de personas menores de 16 años de forma consciente. Si tienes menos de 16 años, no crees una cuenta ni proporciones ningún dato personal. Al crear una cuenta y usar FreeLingo, se almacenan los siguientes datos:",
+      "s2Intro": "Capi Languages no está dirigido a menores de 16 años. No recopilamos datos personales de personas menores de 16 años de forma consciente. Si tienes menos de 16 años, no crees una cuenta ni proporciones ningún dato personal. Al crear una cuenta y usar Capi Languages, se almacenan los siguientes datos:",
       "s2i1": "Nombre de usuario, nombre visible y dirección de correo electrónico.",
       "s2i2": "Contraseña almacenada mediante hash bcrypt — la contraseña en texto plano nunca se almacena.",
       "s2i3": "Preferencia de idioma nativo y ajustes de aprendizaje.",
@@ -826,7 +826,7 @@
       "s2i9": "Memorias y preferencias globales de tu cuenta que el tutor de IA aprende durante las conversaciones o que añades manualmente para personalizar futuras interacciones en todos tus idiomas.",
       "s2i10": "Sugerencias, reportes de errores, comentarios y votos que envíes a través del tablero de sugerencias. Solo se muestra tu nombre de usuario públicamente; todos los usuarios pueden ver las sugerencias y reportes publicados.",
       "s3Title": "3. Cómo usamos tus datos",
-      "s3Intro": "Tus datos se usan exclusivamente para ofrecer la experiencia de aprendizaje de FreeLingo:",
+      "s3Intro": "Tus datos se usan exclusivamente para ofrecer la experiencia de aprendizaje de Capi Languages:",
       "s3i1": "Autenticarte y mantener tu sesión.",
       "s3i2": "Personalizar tu plan de estudio e interacciones con el tutor.",
       "s3i3": "Hacer seguimiento de tu progreso a lo largo del tiempo.",
@@ -837,13 +837,13 @@
       "s4Title": "4. Servicios de IA externos",
       "s4Body": "En el servicio alojado, el chat con IA, la síntesis de voz (TTS) y la transcripción de voz (STT) se proporcionan a través de la API de OpenAI. El contenido de tus conversaciones y el audio se envían a OpenAI para su procesamiento, sujeto a la Política de privacidad de OpenAI (openai.com/privacy). El procesamiento de pagos lo gestiona Stripe, Inc. (EE.UU.); Stripe procesa los datos de pago directamente y no almacenamos los datos de tu tarjeta en nuestros servidores — tus datos de transacción están sujetos a la Política de privacidad de Stripe (stripe.com/privacy). En despliegues autoalojados, el operador elige el proveedor de IA; por defecto se usa una instancia local de Ollama y ningún dato sale del servidor.",
       "s5Title": "5. Cookies, almacenamiento local y analítica",
-      "s5Body": "FreeLingo utiliza cookies técnicas y de preferencias: refresh_token (httpOnly, 30 días por defecto) para mantener tu sesión, y NEXT_LOCALE y LOCALE_DETECTED (hasta un año) para recordar y gestionar el idioma de la interfaz. También utiliza almacenamiento local del navegador para preferencias de interfaz y voz, y el estado de avisos y guías, así como almacenamiento de sesión para la continuidad temporal de las funciones. Los valores locales permanecen hasta que la aplicación o tú los eliminéis; los de sesión se eliminan al consumirse o al cerrar la pestaña. En el servicio alojado utilizamos Umami, una herramienta de analítica de código abierto autoalojada en la misma infraestructura que FreeLingo, para obtener estadísticas anónimas y agregadas sobre el uso y funcionamiento del servicio y mejorar la experiencia de aprendizaje. Esta analítica utiliza datos técnicos de uso, no usa cookies y no se vincula con las cuentas ni se utiliza para crear perfiles individuales o con fines publicitarios. Los datos de analítica no se venden, ceden ni comparten con terceros. Las estadísticas de Umami no tienen borrado automático y se conservan hasta su eliminación manual. En instalaciones autoalojadas, la configuración de la analítica corresponde al operador de la instancia. El aviso sobre cookies es informativo; cerrarlo solo guarda que se ha cerrado.",
+      "s5Body": "Capi Languages utiliza cookies técnicas y de preferencias: refresh_token (httpOnly, 30 días por defecto) para mantener tu sesión, y NEXT_LOCALE y LOCALE_DETECTED (hasta un año) para recordar y gestionar el idioma de la interfaz. También utiliza almacenamiento local del navegador para preferencias de interfaz y voz, y el estado de avisos y guías, así como almacenamiento de sesión para la continuidad temporal de las funciones. Los valores locales permanecen hasta que la aplicación o tú los eliminéis; los de sesión se eliminan al consumirse o al cerrar la pestaña. En el servicio alojado utilizamos Umami, una herramienta de analítica de código abierto autoalojada en la misma infraestructura que Capi Languages, para obtener estadísticas anónimas y agregadas sobre el uso y funcionamiento del servicio y mejorar la experiencia de aprendizaje. Esta analítica utiliza datos técnicos de uso, no usa cookies y no se vincula con las cuentas ni se utiliza para crear perfiles individuales o con fines publicitarios. Los datos de analítica no se venden, ceden ni comparten con terceros. Las estadísticas de Umami no tienen borrado automático y se conservan hasta su eliminación manual. En instalaciones autoalojadas, la configuración de la analítica corresponde al operador de la instancia. El aviso sobre cookies es informativo; cerrarlo solo guarda que se ha cerrado.",
       "s6Title": "6. Tus derechos (RGPD)",
-      "s6Body": "Si te encuentras en el Espacio Económico Europeo, tienes los derechos de acceso, rectificación, supresión, oposición y portabilidad previstos por el RGPD. Puedes eliminar tu cuenta directamente desde Ajustes. Las demás solicitudes se atienden manualmente a través del contacto del apartado 8; FreeLingo no ofrece una herramienta automática de exportación. Tratamos los datos para prestar el servicio (Art. 6.1.b RGPD). OpenAI y Stripe pueden procesar datos en EE.UU. mediante las garantías aplicables a las transferencias internacionales. Puedes reclamar ante la AEPD (aepd.es) o la autoridad de control de tu país.",
+      "s6Body": "Si te encuentras en el Espacio Económico Europeo, tienes los derechos de acceso, rectificación, supresión, oposición y portabilidad previstos por el RGPD. Puedes eliminar tu cuenta directamente desde Ajustes. Las demás solicitudes se atienden manualmente a través del contacto del apartado 8; Capi Languages no ofrece una herramienta automática de exportación. Tratamos los datos para prestar el servicio (Art. 6.1.b RGPD). OpenAI y Stripe pueden procesar datos en EE.UU. mediante las garantías aplicables a las transferencias internacionales. Puedes reclamar ante la AEPD (aepd.es) o la autoridad de control de tu país.",
       "s7Title": "7. Conservación y eliminación de datos",
-      "s7Body": "Tus datos operativos se conservan mientras exista tu cuenta y el servicio alojado continúe activo. Puedes eliminar memorias, idiomas o toda tu cuenta desde Ajustes. El operador también puede eliminar todas las cuentas y sus datos al cerrar el servicio, tras el aviso razonable que sea posible. La eliminación no se puede deshacer. Tras eliminar los sistemas y copias bajo control del operador, FreeLingo no conservará datos personales. Stripe podrá conservar información de pagos y transacciones conforme a su propia política y obligaciones legales.",
+      "s7Body": "Tus datos operativos se conservan mientras exista tu cuenta y el servicio alojado continúe activo. Puedes eliminar memorias, idiomas o toda tu cuenta desde Ajustes. El operador también puede eliminar todas las cuentas y sus datos al cerrar el servicio, tras el aviso razonable que sea posible. La eliminación no se puede deshacer. Tras eliminar los sistemas y copias bajo control del operador, Capi Languages no conservará datos personales. Stripe podrá conservar información de pagos y transacciones conforme a su propia política y obligaciones legales.",
       "s8Title": "8. Contacto",
-      "s8Body": "Para consultas sobre privacidad del servicio alojado, usa el formulario de contacto de freelingo.app mientras esté disponible. Después del cierre, usa el canal de contacto publicado en el repositorio de FreeLingo en GitHub y no publiques datos personales en incidencias públicas. En instalaciones autoalojadas, contacta con el administrador de esa instancia.",
+      "s8Body": "Para consultas sobre privacidad del servicio alojado, usa el formulario de contacto de capi-languages.app mientras esté disponible. Después del cierre, usa el canal de contacto publicado en el repositorio de Capi Languages en GitHub y no publiques datos personales en incidencias públicas. En instalaciones autoalojadas, contacta con el administrador de esa instancia.",
       "s9Title": "9. Divisibilidad",
       "s9Body": "Si alguna disposición de esta política se considera inválida o inaplicable, dicha disposición se limitará en la medida mínima necesaria y las demás mantendrán plena vigencia.",
       "linkTerms": "Términos de servicio",
@@ -899,8 +899,8 @@
     "performanceInProgress": "En progreso",
     "performanceStrong": "Fuerte",
     "premiumBannerTitle": "Practica más conversación, listening y reading",
-    "premiumBannerDesc": "Empieza con prueba gratis y practica con Lingu por texto, voz y ejercicios adaptados a tu nivel.",
-    "premiumBannerDescTrialUsed": "Activa Premium para ampliar tu práctica de chat con Lingu, conversación por voz, reading y listening.",
+    "premiumBannerDesc": "Empieza con prueba gratis y practica con Capi por texto, voz y ejercicios adaptados a tu nivel.",
+    "premiumBannerDescTrialUsed": "Activa Premium para ampliar tu práctica de chat con Capi, conversación por voz, reading y listening.",
     "premiumBannerCta": "Prueba gratis",
     "premiumBannerCtaTrialUsed": "Ver planes",
     "premiumBannerPastDueTitle": "Pago pendiente",
@@ -1037,11 +1037,11 @@
     "startMyPlan": "Empezar mi plan",
     "voiceTrialLabel": "Prueba de voz",
     "voiceTrialTitle": "Prueba una conversación real ahora",
-    "voiceTrialDesc": "Habla con Lingu durante {minutes} minutos gratis. Tu tutor se adaptará al nivel que acabas de desbloquear.",
+    "voiceTrialDesc": "Habla con Capi durante {minutes} minutos gratis. Tu tutor se adaptará al nivel que acabas de desbloquear.",
     "voiceFreeAction": "Usar mis {duration}",
     "voiceFreeDemoSaved": "Primero se usa tu saldo de voz gratis. Conservas tu demo para más adelante.",
     "voiceIncludedDemoSaved": "Ya tienes acceso a la conversación de voz. Conservas tu demo para más adelante.",
-    "voiceDemoOffer": "Habla con Lingu hasta {duration} en esta demo de un solo uso.",
+    "voiceDemoOffer": "Habla con Capi hasta {duration} en esta demo de un solo uso.",
     "voiceOfferCheck": "Consulta cuánto tiempo de voz tienes disponible antes de empezar.",
     "voiceOpen": "Abrir conversación de voz",
     "voiceTrialStart": "Empezar conversación gratis",
@@ -1199,7 +1199,7 @@
     "vocabularyPrev": "Ant.",
     "vocabularyNext": "Sig.",
     "backToFlashcards": "Tarjetas",
-    "noCardsHint": "Pulsa + Generar para que Lingu prepare tus primeras tarjetas.",
+    "noCardsHint": "Pulsa + Generar para que Capi prepare tus primeras tarjetas.",
     "tapToHide": "toca para ocultar",
     "tapToReveal": "toca para mostrar",
     "interval": "Intervalo",
@@ -1266,7 +1266,7 @@
     "contextChanged": "El idioma o el plan ha cambiado. Revisa el conjunto de vocabulario antes de volver a añadirlo."
   },
   "chat": {
-    "title": "Lingu, tu tutor",
+    "title": "Capi, tu tutor",
     "subtitle": "{language} — Pregunta cualquier cosa",
     "placeholder": "Escribe un mensaje...",
     "send": "Enviar",
@@ -1643,7 +1643,7 @@
     "subtitle": "Preguntas frecuentes",
     "sectionGettingStarted": "Primeros pasos e idiomas",
     "sectionPractice": "Recursos y práctica",
-    "sectionLingu": "Conversaciones con Lingu",
+    "sectionLingu": "Conversaciones con Capi",
     "sectionSubscription": "Planes y límites de uso",
     "sectionAccount": "Cuenta y ayuda",
     "sectionAdmin": "Administración",
@@ -1655,9 +1655,9 @@
     "workflowStep3": "Confirma el nivel y la duración para crear tu Plan de Estudio",
     "workflowStep4": "Completa tus lecciones diarias (botón INICIAR en el Panel)",
     "workflowStep5": "Usa las Tarjetas para entrenar vocabulario en paralelo",
-    "workflowStep6": "Practica conversación libre con Lingu",
+    "workflowStep6": "Practica conversación libre con Capi",
     "q_language": "¿Qué idioma voy a aprender?",
-    "a_language": "Actualmente FreeLingo incluye varios idiomas ({languages}) e iremos añadiendo más con el tiempo. Cuando un nuevo idioma esté disponible, lo encontrarás en Ajustes → Mis idiomas — añádelo y empieza a aprender al momento.",
+    "a_language": "Actualmente Capi Languages incluye varios idiomas ({languages}) e iremos añadiendo más con el tiempo. Cuando un nuevo idioma esté disponible, lo encontrarás en Ajustes → Mis idiomas — añádelo y empieza a aprender al momento.",
     "q_assessment": "¿Qué es la Evaluación?",
     "a_assessment": "Una prueba adaptativa de hasta 15 preguntas de un banco específico del idioma que estás aprendiendo. Cubre gramática, vocabulario y comprensión lectora de A1 a C2. El resultado estima tu nivel MCER y señala fortalezas y aspectos a reforzar; puedes ajustar el nivel sugerido antes de crear el plan.",
     "q_studyPlan": "¿Qué es el Plan de Estudio y cómo lo genero?",
@@ -1667,16 +1667,16 @@
     "q_flashcards": "¿Para qué sirven las Tarjetas?",
     "a_flashcards": "Repasa vocabulario con repetición espaciada <strong>SM-2</strong>: tus respuestas determinan cuándo volverá a aparecer cada tarjeta. Puedes generar tarjetas, guardar palabras de los textos o añadir conjuntos de vocabulario. Las tarjetas y sus repasos pertenecen al plan de su idioma, aunque puedes repasarlas sin avanzar en las lecciones.",
     "q_vocabulary": "¿Cómo añado palabras a mi vocabulario?",
-    "a_vocabulary": "Puedes guardar palabras de dos formas: (1) Mientras lees una lección, un ejercicio de listening o hablas con el tutor, selecciona cualquier palabra con el ratón y haz clic en <strong>Guardar</strong> en el tooltip que aparece — Lingu preparará una definición, una frase de ejemplo y una traducción a tu idioma nativo. (2) Ve a <strong>Vocabulario</strong>, abre un conjunto de vocabulario para tu nivel y haz clic en <strong>Añadir todas</strong> para importar todo el conjunto de una vez. Tus palabras guardadas aparecen en <strong>Mi vocabulario</strong> dentro de la sección de Tarjetas.",
-    "q_tutor": "¿Cómo puedo practicar con Lingu?",
-    "a_tutor": "Lingu adapta sus respuestas al idioma de aprendizaje activo y al contexto de tu plan. Haz preguntas de gramática, pide explicaciones, practica la escritura en ese idioma o mantén una conversación. Las conversaciones se guardan por idioma y puedes retomarlas desde el historial.",
+    "a_vocabulary": "Puedes guardar palabras de dos formas: (1) Mientras lees una lección, un ejercicio de listening o hablas con el tutor, selecciona cualquier palabra con el ratón y haz clic en <strong>Guardar</strong> en el tooltip que aparece — Capi preparará una definición, una frase de ejemplo y una traducción a tu idioma nativo. (2) Ve a <strong>Vocabulario</strong>, abre un conjunto de vocabulario para tu nivel y haz clic en <strong>Añadir todas</strong> para importar todo el conjunto de una vez. Tus palabras guardadas aparecen en <strong>Mi vocabulario</strong> dentro de la sección de Tarjetas.",
+    "q_tutor": "¿Cómo puedo practicar con Capi?",
+    "a_tutor": "Capi adapta sus respuestas al idioma de aprendizaje activo y al contexto de tu plan. Haz preguntas de gramática, pide explicaciones, practica la escritura en ese idioma o mantén una conversación. Las conversaciones se guardan por idioma y puedes retomarlas desde el historial.",
     "q_voice": "¿Cómo funciona la conversación por voz?",
-    "a_voice": "En <strong>Conversación por voz</strong>, pulsa Iniciar y permite el acceso al micrófono. La aplicación detecta cuándo hablas y Lingu responde con audio. Espera a que Lingu termine antes de volver a hablar: hablar por encima del tutor no interrumpe su respuesta. En <settingsLink>Ajustes</settingsLink> puedes configurar la pausa antes de enviar tu turno, la duración de la sesión y el tiempo de inactividad. La sesión termina al pulsar Detener o alcanzar uno de los límites aplicables.",
+    "a_voice": "En <strong>Conversación por voz</strong>, pulsa Iniciar y permite el acceso al micrófono. La aplicación detecta cuándo hablas y Capi responde con audio. Espera a que Capi termine antes de volver a hablar: hablar por encima del tutor no interrumpe su respuesta. En <settingsLink>Ajustes</settingsLink> puedes configurar la pausa antes de enviar tu turno, la duración de la sesión y el tiempo de inactividad. La sesión termina al pulsar Detener o alcanzar uno de los límites aplicables.",
     "q_listening": "¿Cómo funcionan los ejercicios de listening?",
-    "a_listening": "En <strong>Listening</strong>, Lingu prepara ejercicios de escucha adaptados a tu nivel MCER. Escucha el audio y responde 5 preguntas de comprensión. Al enviar, puedes revisar tu puntuación (0–5), los XP obtenidos, las respuestas correctas y la transcripción completa. Pulsa <strong>Por qué esta respuesta</strong> para solicitar una explicación en tu idioma nativo con un fragmento de la transcripción que la justifica. Puedes solicitar nuevos ejercicios según los límites de uso de tu cuenta.",
+    "a_listening": "En <strong>Listening</strong>, Capi prepara ejercicios de escucha adaptados a tu nivel MCER. Escucha el audio y responde 5 preguntas de comprensión. Al enviar, puedes revisar tu puntuación (0–5), los XP obtenidos, las respuestas correctas y la transcripción completa. Pulsa <strong>Por qué esta respuesta</strong> para solicitar una explicación en tu idioma nativo con un fragmento de la transcripción que la justifica. Puedes solicitar nuevos ejercicios según los límites de uso de tu cuenta.",
     "q_reading": "¿Cómo funcionan los ejercicios de reading?",
-    "a_reading": "En <strong>Reading</strong>, Lingu prepara textos a tu nivel MCER, como avisos, correos y artículos. Lee el texto y responde 5 preguntas tipo test. Al enviar, puedes revisar tu puntuación (0–5), los XP obtenidos y las respuestas correctas. Pulsa <strong>Por qué esta respuesta</strong> para solicitar una explicación en tu idioma nativo con un fragmento del texto que la justifica. Puedes solicitar nuevos ejercicios según los límites de uso de tu cuenta.",
-    "q_providers": "¿Qué proveedores de IA admite FreeLingo?",
+    "a_reading": "En <strong>Reading</strong>, Capi prepara textos a tu nivel MCER, como avisos, correos y artículos. Lee el texto y responde 5 preguntas tipo test. Al enviar, puedes revisar tu puntuación (0–5), los XP obtenidos y las respuestas correctas. Pulsa <strong>Por qué esta respuesta</strong> para solicitar una explicación en tu idioma nativo con un fragmento del texto que la justifica. Puedes solicitar nuevos ejercicios según los límites de uso de tu cuenta.",
+    "q_providers": "¿Qué proveedores de IA admite Capi Languages?",
     "a_providers_intro": "Configurable en <code>.env</code> mediante <code>LLM_PROVIDER</code>:",
     "provider_ollama": "Local, gratuito. Requiere Ollama ejecutándose en el host. Modelo recomendado: gemma4:e4b. Puede ser lento sin GPU.",
     "provider_openai": "Servicio de OpenAI con el modelo configurado por el administrador. Requiere OPENAI_API_KEY y puede generar costes de uso.",
@@ -1689,7 +1689,7 @@
     "q_uiLanguage": "¿Cómo cambio el idioma de la plataforma?",
     "a_uiLanguage": "Ve a <settingsLink>Ajustes</settingsLink> y busca el desplegable <strong>Idioma de la plataforma</strong> en tu perfil. Selecciona tu idioma preferido y pulsa <strong>Guardar cambios</strong>. Tras guardar, la página se recarga en el idioma seleccionado. Esto no cambia el idioma que estás aprendiendo.",
     "q_multiLanguage": "¿Puedo aprender varios idiomas sin perder mi progreso?",
-    "a_multiLanguage": "Sí. Añade un idioma en <languagesLink>Ajustes → Mis idiomas</languagesLink> y utiliza el selector de idioma para alternar entre ellos. Cada idioma conserva su propio plan, progreso, tarjetas e historial de conversaciones. Cambiar de idioma no borra tu progreso guardado. Los ajustes de cuenta, la suscripción, las cuotas de uso y las memorias de Lingu se comparten entre idiomas.",
+    "a_multiLanguage": "Sí. Añade un idioma en <languagesLink>Ajustes → Mis idiomas</languagesLink> y utiliza el selector de idioma para alternar entre ellos. Cada idioma conserva su propio plan, progreso, tarjetas e historial de conversaciones. Cambiar de idioma no borra tu progreso guardado. Los ajustes de cuenta, la suscripción, las cuotas de uso y las memorias de Capi se comparten entre idiomas.",
     "q_grammarPractice": "¿Cómo practico un tema concreto de gramática?",
     "a_grammarPractice": "Abre un tema en <grammarLink>Recursos → Gramática</grammarLink> y pulsa <strong>Practicar</strong> para añadirlo a tu biblioteca personal de gramática práctica. Con un plan activo, puedes generar prácticas de cinco ejercicios: tres preguntas de opción múltiple y dos de completar huecos. Tus respuestas y resultados se guardan para que puedas seguir tu práctica. Esta actividad no otorga XP.",
     "q_games": "¿Qué juegos hay y qué modo debo elegir?",
@@ -1700,8 +1700,8 @@
     "a_quotas": "Las cuotas de uso pertenecen a tu cuenta y se comparten entre los idiomas que aprendes. Las cuotas gratuitas diarias se renuevan a las 00:00 UTC y las semanales, los lunes a las 00:00 UTC. Consulta el saldo disponible en cada actividad y los límites generales de tu cuenta en <billingLink>Ajustes</billingLink>. Las funciones exclusivas de Premium no se desbloquean esperando a que se renueve una cuota, y los límites generales también se aplican a Premium y a las pruebas.",
     "q_cancelSubscription": "¿Cómo cancelo la renovación de mi suscripción?",
     "a_cancelSubscription": "Ve a <billingLink>Ajustes → Plan y suscripción</billingLink>, pulsa <strong>Gestionar suscripción</strong> y completa la cancelación en el portal que se abra. Si cancelas la renovación al final del periodo actual, mantienes el acceso hasta que termine ese periodo. Borrar tu cuenta no es una forma de cancelar los cobros: primero debes cancelar la renovación.",
-    "q_memories": "¿Qué recuerda Lingu sobre mí y cómo puedo borrarlo?",
-    "a_memories": "Lingu puede guardar detalles personales útiles de las conversaciones de texto y voz para personalizar futuras respuestas. Estas memorias se comparten entre todos los idiomas que aprendes. En <memoriesLink>Ajustes → Memoria</memoriesLink> puedes consultarlas, añadir las tuyas, eliminar memorias individuales o borrarlas todas.",
+    "q_memories": "¿Qué recuerda Capi sobre mí y cómo puedo borrarlo?",
+    "a_memories": "Capi puede guardar detalles personales útiles de las conversaciones de texto y voz para personalizar futuras respuestas. Estas memorias se comparten entre todos los idiomas que aprendes. En <memoriesLink>Ajustes → Memoria</memoriesLink> puedes consultarlas, añadir las tuyas, eliminar memorias individuales o borrarlas todas.",
     "q_feedback": "¿Cómo puedo sugerir una nueva funcionalidad o reportar un error?",
     "a_feedback": "Usa la sección de <feedbackLink>Feedback</feedbackLink> en la barra lateral. Puedes crear sugerencias de nuevas funcionalidades o reportar errores. Vota las ideas de otros usuarios, deja comentarios y sigue el estado de cada solicitud. Todos los envíos son públicos y los revisa el administrador."
   },
@@ -1748,8 +1748,8 @@
     "errorServicesDisabled": "La conversación por voz no está disponible. Si necesitas ayuda, contacta con soporte.",
     "errorConnection": "Error de conexión. Por favor, inténtalo de nuevo.",
     "errorTranscription": "No se ha podido transcribir lo que has dicho. Intenta hablar de nuevo.",
-    "errorResponse": "Lingu no ha podido responder. Inténtalo de nuevo.",
-    "errorSpeech": "No se ha podido generar el audio de la respuesta de Lingu. Inténtalo de nuevo.",
+    "errorResponse": "Capi no ha podido responder. Inténtalo de nuevo.",
+    "errorSpeech": "No se ha podido generar el audio de la respuesta de Capi. Inténtalo de nuevo.",
     "errorUnauthorized": "Sesión expirada. Por favor, actualiza la página.",
     "errorMic": "No podemos acceder al micrófono. Revisa sus permisos en el navegador y vuelve a intentarlo.",
     "errorVadInit": "No hemos podido iniciar la conversación por voz. Recarga la página o prueba con un navegador actualizado.",
@@ -1768,7 +1768,7 @@
     "quotaExceededWeekly": "Has agotado tu saldo semanal de voz.",
     "tapToStart": "Habla cuando estés listo",
     "you": "Tú",
-    "assistant": "Lingu",
+    "assistant": "Capi",
     "quotaSessions": "Sesiones esta semana",
     "quotaMinutes": "Minutos hoy",
     "quotaUnlimited": "Ilimitado",
@@ -1780,7 +1780,7 @@
     "memoryUpdated": "Memoria actualizada",
     "trialBanner": "Conversación gratuita tras la evaluación · {minutes} min",
     "trialCtaLabel": "Sigue hablando",
-    "trialCtaTitle": "Continúa practicando con Lingu",
+    "trialCtaTitle": "Continúa practicando con Capi",
     "trialCtaDesc": "Amplía tu práctica de conversación por voz, chat con tutor, listening y reading con Premium.",
     "startersHint": "O empieza con un tema",
     "starters": [
@@ -1952,9 +1952,9 @@
     "trialHeadline": "Prueba gratuita",
     "trialHeadlineTrialUsed": "Premium",
     "trialTitle": "Empieza con {days} días gratis",
-    "trialTitleTrialUsed": "Activa FreeLingo Premium",
-    "trialDesc": "Prueba el acceso Premium para practicar con Lingu, por voz y con ejercicios de listening y reading antes del primer pago.",
-    "trialDescTrialUsed": "Elige un plan para practicar más con Lingu, por voz y con ejercicios de listening y reading.",
+    "trialTitleTrialUsed": "Activa Capi Languages Premium",
+    "trialDesc": "Prueba el acceso Premium para practicar con Capi, por voz y con ejercicios de listening y reading antes del primer pago.",
+    "trialDescTrialUsed": "Elige un plan para practicar más con Capi, por voz y con ejercicios de listening y reading.",
     "trialCtaMonthly": "Prueba gratis, luego {price} €/mes",
     "trialCtaMonthlyTrialUsed": "Mensual flexible · {price} €/mes",
     "trialCtaYearly": "Prueba gratis, luego {price} €/año · 2 meses gratis",
@@ -1965,7 +1965,7 @@
     "trialError": "Error al iniciar el pago. Inténtalo de nuevo.",
     "freemiumTrialTitle": "Tu prueba gratuita ha comenzado",
     "freemiumTrialDesc": "Durante tu prueba, disfruta de acceso Premium sin tarjeta. Se mantienen los límites generales de tu cuenta. Suscríbete a Premium cuando quieras desde el panel.",
-    "freemiumChatLabel": "Chat con Lingu",
+    "freemiumChatLabel": "Chat con Capi",
     "freemiumVoiceLabel": "Conversaciones por voz",
     "freemiumListeningLabel": "Ejercicios de listening",
     "freemiumReadingLabel": "Ejercicios de reading",
@@ -1979,12 +1979,12 @@
     "next": "Siguiente",
     "done": "Explorar mi panel",
     "progress": "{current} de {total}",
-    "listen": "Escuchar a Lingu",
+    "listen": "Escuchar a Capi",
     "audioError": "No se pudo reproducir el audio. Puedes volver a intentarlo.",
     "step1": {
       "label": "Bienvenido",
-      "title": "Bienvenido a FreeLingo",
-      "desc": "¡Hola! Soy Lingu, tu compañero de idiomas. Te enseño cómo podemos aprender juntos."
+      "title": "Bienvenido a Capi Languages",
+      "desc": "¡Hola! Soy Capi, tu compañero de idiomas. Te enseño cómo podemos aprender juntos."
     },
     "step2": {
       "label": "Plan de estudio",
@@ -2026,17 +2026,17 @@
     "paywallGamesTitle": "Sigue practicando con juegos",
     "paywallGamesDesc": "Has agotado las partidas gratuitas o los juegos requieren Premium. Puedes continuar las partidas que ya tienes.",
     "paywallLabel": "Premium requerido",
-    "paywallTitle": "Desbloquea FreeLingo Premium",
+    "paywallTitle": "Desbloquea Capi Languages Premium",
     "paywallDesc": "Empieza tu prueba gratuita de {days} días y amplía tu práctica con Premium antes del primer pago.",
     "paywallDescTrialUsed": "Amplía tu práctica con Premium y revisa el importe antes de confirmar.",
-    "paywallChatTitle": "Más práctica con Lingu",
-    "paywallChatDesc": "Haz preguntas, recibe correcciones y conversa por escrito con Lingu.",
+    "paywallChatTitle": "Más práctica con Capi",
+    "paywallChatDesc": "Haz preguntas, recibe correcciones y conversa por escrito con Capi.",
     "paywallLessonsTitle": "Completa lecciones ilimitadas",
     "paywallLessonsDesc": "Gramática, vocabulario, lectura y escritura — termina tantas lecciones como quieras cada día.",
-    "paywallConversationTitle": "Habla en tiempo real con Lingu",
+    "paywallConversationTitle": "Habla en tiempo real con Capi",
     "paywallConversationDesc": "Practica conversación oral con transcripción, respuestas rápidas y feedback para ganar fluidez.",
     "paywallListeningTitle": "Entrena tu oído a tu nivel",
-    "paywallListeningDesc": "Practica con ejercicios de escucha preparados por Lingu y adaptados a tu progreso. Comprueba al momento cuánto has entendido.",
+    "paywallListeningDesc": "Practica con ejercicios de escucha preparados por Capi y adaptados a tu progreso. Comprueba al momento cuánto has entendido.",
     "paywallReadingTitle": "Lee textos adaptados a tu progreso",
     "paywallReadingDesc": "Mejora tu comprensión lectora con textos por nivel, preguntas y feedback inmediato.",
     "paywallNoCharge": "Sin cobro hoy · se requiere tarjeta · cancela cuando quieras",
@@ -2048,7 +2048,7 @@
     "planYearlyStandard": "Anual · {price} €/año →",
     "checkoutError": "No se pudo iniciar el pago. Inténtalo de nuevo.",
     "pricingTitle": "Planes y precios",
-    "pricingContext": "Estos planes corresponden a esta instalación. Autoalojar FreeLingo no requiere una suscripción a FreeLingo Cloud; el administrador configura el acceso y los límites.",
+    "pricingContext": "Estos planes corresponden a esta instalación. Autoalojar Capi Languages no requiere una suscripción a Capi Cloud; el administrador configura el acceso y los límites.",
     "pricingDesc": "Prueba adicional al suscribirte: {days} días · requiere tarjeta · después se aplica la tarifa del plan",
     "pricingDescTrialUsed": "Suscripción mensual o anual de pago desde la contratación. Cancela cuando quieras.",
     "planMonthlyName": "Mensual",
@@ -2074,14 +2074,14 @@
       "f3": "Gramática y vocabulario de referencia",
       "f4": "Panel y seguimiento de progreso",
       "f5": "Tarjetas y repetición espaciada",
-      "l1": "Chat con Lingu",
+      "l1": "Chat con Capi",
       "l2": "Conversaciones por voz",
       "l3": "Ejercicios de listening",
       "l4": "Ejercicios de reading",
       "l5": "Prueba de 7 días con todo incluido"
     },
     "successLabel": "Suscripción confirmada",
-    "successTitle": "¡Bienvenido a FreeLingo Premium!",
+    "successTitle": "¡Bienvenido a Capi Languages Premium!",
     "successDesc": "Tu suscripción ya está activa. Disfruta de acceso Premium con los límites generales de tu cuenta.",
     "successCheckingLabel": "Confirmando suscripción",
     "successCheckingTitle": "Comprobando tu suscripción",
@@ -2138,7 +2138,7 @@
     "viewPlans": "Ver planes",
     "stayFree": "Seguir con el plan gratuito",
     "expiredTitle": "Tu prueba Premium ha terminado",
-    "expiredDescription": "Tu progreso está guardado. Puedes seguir aprendiendo gratis con límites de uso o elegir Premium para ampliar tu práctica con Lingu, lecciones, juegos, lectura y comprensión auditiva. Se mantienen los límites generales de tu cuenta.",
+    "expiredDescription": "Tu progreso está guardado. Puedes seguir aprendiendo gratis con límites de uso o elegir Premium para ampliar tu práctica con Capi, lecciones, juegos, lectura y comprensión auditiva. Se mantienen los límites generales de tu cuenta.",
     "resultTitle": "Sigue avanzando con lo aprendido",
     "exhaustedTitle": "Continúa practicando con Premium",
     "continuePremium": "Continuar con Premium",
@@ -2146,17 +2146,17 @@
     "weeklyReset": "Tu cuota gratuita se renueva los lunes a las 00:00 UTC.",
     "trialResultNote": "Tu prueba gratuita sigue activa. Consulta los planes para cuando termine.",
     "result": {
-      "situations": "Sigue practicando situaciones reales por voz con Lingu con Premium.",
-      "voice": "Aprovecha esta conversación para seguir practicando expresión oral y recibir feedback de Lingu con Premium.",
-      "lessons": "Sigue completando lecciones y poniendo en práctica lo aprendido con Lingu con Premium.",
+      "situations": "Sigue practicando situaciones reales por voz con Capi con Premium.",
+      "voice": "Aprovecha esta conversación para seguir practicando expresión oral y recibir feedback de Capi con Premium.",
+      "lessons": "Sigue completando lecciones y poniendo en práctica lo aprendido con Capi con Premium.",
       "listening": "Sigue entrenando tu oído con más ejercicios de comprensión auditiva a tu nivel con Premium.",
       "reading": "Sigue mejorando tu comprensión con más ejercicios de lectura a tu nivel con Premium.",
       "games": "Sigue practicando con más juegos de aprendizaje con Premium.",
-      "flashcards": "Utiliza las palabras que has repasado en conversaciones con Lingu. Premium amplía tu práctica por chat y voz."
+      "flashcards": "Utiliza las palabras que has repasado en conversaciones con Capi. Premium amplía tu práctica por chat y voz."
     },
     "benefitsTitle": "Qué incluye Premium",
     "benefitsDescription": "Sigue practicando sin las cuotas del plan gratuito.",
-    "benefitsVoice": "Conversaciones de voz con Lingu",
+    "benefitsVoice": "Conversaciones de voz con Capi",
     "benefitsChat": "Chat escrito con correcciones y explicaciones",
     "benefitsComprehension": "Práctica de comprensión lectora y auditiva",
     "benefitsLessonsGames": "Completar lecciones y practicar con juegos",
@@ -2184,9 +2184,9 @@
     "requiresSubscription": "Solo Premium"
   },
   "lessonPractice": {
-    "action": "Practicar esta lección con Lingu",
+    "action": "Practicar esta lección con Capi",
     "title": "Práctica: <topic>{title}</topic>",
-    "description": "Practica por voz el contenido de esta lección. Lingu te hará preguntas y te ayudará a utilizar lo aprendido. Tú decides cuándo terminar.",
+    "description": "Practica por voz el contenido de esta lección. Capi te hará preguntas y te ayudará a utilizar lo aprendido. Tú decides cuándo terminar.",
     "start": "Empezar práctica",
     "cancel": "Ahora no",
     "unavailable": "No se pudo preparar la práctica. Comprueba que la lección está completada e inténtalo de nuevo.",
@@ -2204,8 +2204,8 @@
     "scope": "Las recompensas pertenecen a tu plan de estudio actual. Los límites diarios se calculan en UTC. Los XP reconocen la participación y las actividades completadas, no el dominio del idioma.",
     "lessons": "Lecciones: 20 XP al completarlas. Cada ejercicio de lección da 5 XP por respuesta correcta o 1 XP por respuesta incorrecta.",
     "flashcards": "Tarjetas: 2 XP por repaso.",
-    "voice": "Voz con Lingu: 20 XP tras 3 intervenciones distintas respondidas en una misma conversación y día, una vez por conversación/día. Máximo de 60 XP diarios, incluida la práctica de lecciones.",
-    "chat": "Chat con Lingu: 10 XP por cada bloque de 5 intervenciones distintas respondidas en una misma conversación y día. Máximo de 30 XP diarios.",
+    "voice": "Voz con Capi: 20 XP tras 3 intervenciones distintas respondidas en una misma conversación y día, una vez por conversación/día. Máximo de 60 XP diarios, incluida la práctica de lecciones.",
+    "chat": "Chat con Capi: 10 XP por cada bloque de 5 intervenciones distintas respondidas en una misma conversación y día. Máximo de 30 XP diarios.",
     "comprehension": "Lectura y escucha: 10 XP por respuesta correcta en el primer intento. Los repasos dan 5 XP una vez por ejercicio/día si lo intentaste en un día UTC anterior; en otro caso, 0 XP.",
     "games": "Juegos: hasta 15 XP por partida completada. Todos los juegos comparten un máximo de 45 XP diarios.",
     "milestones": "Hitos: 30 XP una sola vez por unidad completada. Completar todas las lecciones programadas y la evaluación final del nivel da 100 XP una sola vez, independientemente de la nota."
@@ -2236,7 +2236,7 @@
     "cta": "Entendido",
     "entry1": {
       "label": "Practica conversaciones del día a día",
-      "desc": "Prepárate para situaciones reales con 50 escenarios de vida cotidiana, viajes, compras, vida social y trabajo. Practica por voz con Lingu, que interpretará a tu interlocutor y adaptará la conversación a tu nivel."
+      "desc": "Prepárate para situaciones reales con 50 escenarios de vida cotidiana, viajes, compras, vida social y trabajo. Practica por voz con Capi, que interpretará a tu interlocutor y adaptará la conversación a tu nivel."
     },
     "entry2": {
       "label": "Tu plan, paso a paso",
@@ -2244,11 +2244,11 @@
     },
     "entry3": {
       "label": "Practica gramática a tu ritmo",
-      "desc": "Añade temas desde los recursos de Gramática a tu biblioteca personal y practica con tandas de cinco ejercicios, con correcciones y explicaciones. Consulta tus resultados y, al terminar, sigue practicando por voz con Lingu sobre el tema y tus respuestas."
+      "desc": "Añade temas desde los recursos de Gramática a tu biblioteca personal y practica con tandas de cinco ejercicios, con correcciones y explicaciones. Consulta tus resultados y, al terminar, sigue practicando por voz con Capi sobre el tema y tus respuestas."
     },
     "entry6": {
       "label": "Una experiencia más fluida",
-      "desc": "También hemos corregido pequeños errores y pulido algunos detalles para que disfrutes más de tu día a día con FreeLingo."
+      "desc": "También hemos corregido pequeños errores y pulido algunos detalles para que disfrutes más de tu día a día con Capi Languages."
     }
   },
   "contact": {
@@ -2271,7 +2271,7 @@
     "questionsLabel": "Preguntas",
     "submit": "Enviar respuestas",
     "generating": "Generando ejercicio...",
-    "generatingDesc": "Lingu está preparando un nuevo ejercicio para ti.",
+    "generatingDesc": "Capi está preparando un nuevo ejercicio para ti.",
     "generatingLong": "Está tardando más de lo esperado...",
     "noExercises": "No hay ejercicios disponibles para tu nivel.",
     "generate": "Generar ejercicio",
@@ -2305,7 +2305,7 @@
     "questionsLabel": "Preguntas",
     "submit": "Enviar respuestas",
     "generating": "Generando ejercicio...",
-    "generatingDesc": "Lingu está preparando un nuevo ejercicio para ti.",
+    "generatingDesc": "Capi está preparando un nuevo ejercicio para ti.",
     "generatingLong": "Está tardando más de lo esperado...",
     "noExercises": "No hay ejercicios disponibles para tu nivel.",
     "generate": "Generar ejercicio",
@@ -2385,7 +2385,7 @@
     "statusError": "No hemos podido comprobar el estado de tu reseña. Inténtalo de nuevo más tarde.",
     "ratingRequiredError": "Elige una puntuación antes de enviar.",
     "saveError": "No hemos podido guardar tu reseña. Inténtalo de nuevo.",
-    "eyebrow": "Reseña FreeLingo",
+    "eyebrow": "Reseña Capi Languages",
     "title": "¿Cómo ha sido tu experiencia?",
     "closeLabel": "Cerrar solicitud de reseña",
     "checking": "Comprobando estado de la reseña...",
@@ -2401,7 +2401,7 @@
   "landingReviews": {
     "eyebrow": "Historias de estudiantes",
     "title": "Aprender se nota más cuando lo cuentas tú",
-    "subtitle": "Reseñas de estudiantes que ya practican con Lingu en FreeLingo.",
+    "subtitle": "Reseñas de estudiantes que ya practican con Capi en Capi Languages.",
     "averageLabel": "{average}/5 · {count, plural, one {# valoración} other {# valoraciones}}",
     "ratingCount": "{count, plural, one {# valoración} other {# valoraciones}}",
     "carouselLabel": "Reseñas de estudiantes",
@@ -2413,7 +2413,7 @@
     "readLess": "Leer menos",
     "learningLanguage": "Aprendiendo {language}",
     "starsLabel": "{rating} de 5 estrellas",
-    "ratingOnly": "Puntuación verificada de FreeLingo."
+    "ratingOnly": "Puntuación verificada de Capi Languages."
   },
   "adminReviews": {
     "title": "Reseñas",

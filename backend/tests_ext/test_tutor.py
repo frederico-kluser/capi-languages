@@ -892,7 +892,7 @@ def test_read_article_extracts_readable_text():
 @pytest.mark.asyncio
 async def test_read_article_fetches_through_the_injected_transport():
     def handler(request: httpx.Request) -> httpx.Response:
-        assert request.headers["user-agent"].startswith("english-project-tutor")
+        assert request.headers["user-agent"].startswith("capi-languages-tutor")
         return httpx.Response(
             200,
             headers={"content-type": "text/html; charset=utf-8"},

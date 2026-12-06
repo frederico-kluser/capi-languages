@@ -449,7 +449,7 @@ async def test_report_pairs_the_document_with_the_cited_turns(
         UTT_A,
         turn_index=0,
         verbatim="I think we can make a fast decision here",
-        audio_s3_uri=f"s3://english-project/utterances/7/{SESSION_ID}/{UTT_A}.wav",
+        audio_s3_uri=f"s3://capi-languages/utterances/7/{SESSION_ID}/{UTT_A}.wav",
     )
     await make_utterance(
         session,
@@ -562,10 +562,10 @@ async def test_report_is_not_ready_before_the_synthesis(
 @pytest.mark.parametrize(
     ("uri", "expected"),
     [
-        ("s3://english-project/utterances/7/s/u.wav", "utterances/7/s/u.wav"),
+        ("s3://capi-languages/utterances/7/s/u.wav", "utterances/7/s/u.wav"),
         ("utterances/7/s/u.wav", "utterances/7/s/u.wav"),
         ("  utterances/7/s/u.wav  ", "utterances/7/s/u.wav"),
-        ("s3://english-project", None),
+        ("s3://capi-languages", None),
         ("", None),
         (None, None),
     ],

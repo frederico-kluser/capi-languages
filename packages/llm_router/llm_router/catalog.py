@@ -1,6 +1,6 @@
 """Access to the catalog generated from ROADMAP §3.6 (``config/providers.yaml``).
 
-The package is installed in two hosts (the FreeLingo backend and
+The package is installed in two hosts (the Capi Languages backend and
 ``services/voice-engine``), so the catalog is resolved in this order:
 
 1. ``LLM_ROUTER_PROVIDERS_YAML`` — an explicit path, for containers and tests;

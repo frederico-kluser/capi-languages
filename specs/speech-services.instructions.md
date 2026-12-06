@@ -213,7 +213,7 @@ There is no implicit English fallback.
 - Supports OpenAI and Gemini TTS; local-provider requests return `404`.
 - Both providers accept only logical `female` or `male` choices.
 - Invalid voices return `400`; a missing service object returns `503`.
-- Generates the Lingu preview and atomically caches it under `/app/tts_previews/`.
+- Generates the Capi preview and atomically caches it under `/app/tts_previews/`.
   OpenAI uses `{voice}-{sha256}.wav`; Gemini uses `gemini-{voice}-{sha256}.wav`.
   Each uses its synthesis identity and returns `audio/wav`.
 - Returns `Cache-Control: no-store`; Settings requests previews with `cache: 'no-store'` so browser
@@ -325,7 +325,7 @@ cancels its wait/retry without canceling renewal shared by other requests. Chang
 cancels playback and discards late audio; token rotation within the same session does not interrupt it.
 
 The dashboard tour posts its displayed i18n text and voice to its locale/step audio URL with this
-player. Optional playback-state notifications coordinate Lingu's speaking animation; they do not
+player. Optional playback-state notifications coordinate Capi's speaking animation; they do not
 provide phoneme-level lip sync.
 Stopping, replacing content, and unmounting abort requests, stop playback, remove audio handlers, and
 release Blob URLs and timers. Each tour screen requires its own manual playback action.

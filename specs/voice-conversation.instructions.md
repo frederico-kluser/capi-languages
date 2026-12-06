@@ -8,7 +8,7 @@ applyTo: "backend/app/routers/conversation.py, backend/app/services/conversation
 ## Purpose
 
 Voice conversation lets the learner speak through browser Voice Activity Detection (VAD) and receive
-spoken responses from Lingu over one WebSocket connection. The backend orchestrates STT, LLM, memory,
+spoken responses from Capi over one WebSocket connection. The backend orchestrates STT, LLM, memory,
 TTS, quota tracking, timeout enforcement, and transcript persistence.
 
 The browser sends one complete WAV frame per accepted utterance. Audio is not streamed continuously
@@ -111,7 +111,7 @@ scheduled objectives, vocabulary, grammar references, and up to eight answered e
 score then ID. Exercise questions and explanations use the same read-time legacy fill-blank
 normalization as lesson detail, without mutating stored exercises; both fields are bounded in the
 context. This snapshot is included in the system prompt for the greeting, normal turns, memory
-refreshes, and no-tools fallbacks; trimming turn history cannot remove it. Lingu guides questions and
+refreshes, and no-tools fallbacks; trimming turn history cannot remove it. Capi guides questions and
 help around the lesson and can suggest that the main objectives have been practised. This is ordinary
 conversational text, not a session-end event or a persisted completion flag. The learner can continue
 or stop, subject to the existing voice limits.
@@ -234,7 +234,7 @@ selective corrections, varied responses and optional follow-up questions. These 
 not output validation. A conversational farewell does not close the WebSocket or emit a session-end event.
 
 Voice remains in the target language by default. On a learning-related request for help, explanation,
-translation, or an explicit indication of incomprehension, Lingu may give one or two brief sentences in
+translation, or an explicit indication of incomprehension, Capi may give one or two brief sentences in
 the profile's native language and returns naturally to the target language in the same reply.
 Examples and follow-up questions are optional aids under the prompt policy, not a fixed response sequence.
 This does not change session language or STT/TTS context. Speaking another language, hesitation or an
@@ -311,7 +311,7 @@ turn through transcription, generation, and assistant playback. `listening`, `tu
 recoverable turn error releases the backend-work guard, while the speaking indicator remains tied to
 the real audio queue.
 
-The status indicator and Lingu animation prioritize assistant playback, then pending backend work,
+The status indicator and Capi animation prioritize assistant playback, then pending backend work,
 over microphone detections. The localized preparing-response label covers the wait after sending an
 utterance, transcription, generation, and gaps between audio fragments while backend work is pending.
 The interface returns to listening only after both backend work and playback have finished.

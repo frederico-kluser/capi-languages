@@ -1,4 +1,4 @@
-;;; CMUdict subset with General American IPA — english-project (ROADMAP T3.6, §4.5).
+;;; CMUdict subset with General American IPA — capi-languages (ROADMAP T3.6, §4.5).
 ;;;
 ;;; Format: <term>(<n>)? <TAB> <ARPAbet phones> <TAB> /<ipa>/
 ;;;   term(2), term(3)… are alternate pronunciations, in CMUdict order; the first

@@ -3,7 +3,7 @@
 Transplanted from SpeaKoach — ``speakcoach/pronunciation/gop.py`` — MIT License,
 Copyright (c) 2026 wzsyyh and SpeaKoach contributors, commit
 ``5ce9aba82c19aa09a0a04e37e0366f837e4edd6d`` (v0.3.1, 2026-07-21), as recorded in
-``THIRD_PARTY_NOTICES.txt`` block [7].  Modifications are © english-project
+``THIRD_PARTY_NOTICES.txt`` block [7].  Modifications are © capi-languages
 contributors, AGPL-3.0-only: package-relative import, ``frozen`` dataclasses and
 the logger name.
 

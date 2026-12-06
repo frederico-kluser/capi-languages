@@ -1,5 +1,5 @@
 # =============================================================================
-# OpenSSF Scorecard — english-project (frederico-kluser/english-project)
+# OpenSSF Scorecard — capi-languages (frederico-kluser/capi-languages)
 #
 # NOTA (para o agente): fixe as actions por SHA com `bash scripts/oss-pin-actions.sh`
 # antes do primeiro push (owner/repo@<PIN_SHA> # vX.Y.Z).
