@@ -78,6 +78,10 @@ public.
 `.env.example` is the operator-facing deployment template. Compose explicitly forwards environment
 values; a field present in backend `Settings` but absent from Compose is not configurable merely by
 placing it in `.env`.
+Both Compose files also forward the extension BYOK environment fallback: `OPENAI_API_KEY` and
+`OPENROUTER_API_KEY` (provider keys) and `EP_BYOK_SECRET` (the AES-GCM master key). A credential
+stored through the BYOK screen still takes precedence over these values, and the first-run gate is
+released when both providers are configured from either source.
 `backend/app/core/config.py` owns backend defaults and validation; each Compose file owns its
 forwarded values and interpolation fallbacks. Consult those files for concrete deployment values.
 Set the active LLM provider's model in the deployment environment. The backend does not choose
