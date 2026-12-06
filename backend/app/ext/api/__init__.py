@@ -62,8 +62,12 @@ def build_router(prefix: str, modules: tuple[str, ...]) -> APIRouter:
 def mount_ext(app: FastAPI) -> None:
     """Mount the extension routers into the upstream application."""
     from app.ext.core.settings import get_settings
+    from app.ext.events.bridge import install_stream_bridge
 
     if not get_settings().EP_ENABLED:
         return
     app.include_router(build_router(PUBLIC_PREFIX, PUBLIC_MODULES))
     app.include_router(build_router(INTERNAL_PREFIX, INTERNAL_MODULES))
+    # ADR-027: with Redis Streams the SSE endpoint needs a cross-process bridge;
+    # the in-memory transport keeps today's single-process fan-out untouched.
+    install_stream_bridge(app)
