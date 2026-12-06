@@ -1285,7 +1285,9 @@ async def test_build_payload_signs_every_url_and_exposes_the_download(session: A
     service, _, _, store = make_tts(session=session)
     result = await run_episode(session, tts=service, notes=notes)
 
-    payload = await build_payload(result, user_id=USER, tts=service, notes_store=notes, config=CONFIG)
+    payload = await build_payload(
+        result, user_id=USER, tts=service, notes_store=notes, config=CONFIG, now=NOW
+    )
 
     assert payload["status"] == "ready"
     assert payload["download_url"] == DOWNLOAD_PATH
@@ -1338,6 +1340,7 @@ async def test_saved_notes_are_edited_and_returned_by_the_payload(session: Any) 
         tts=service,
         notes_store=notes,
         config=CONFIG,
+        now=NOW,
     )
 
     assert payload["notes_of_day"]["text"] == "primeira nota"
@@ -1547,9 +1550,11 @@ async def test_http_skipped_episode_exposes_the_reason(episode_http: dict[str, A
 
 
 async def test_http_download_streams_the_mp3(episode_http: dict[str, Any]) -> None:
-    await episode_http["client"].post("/api/ext/episode/generate", json={})
+    await episode_http["client"].post("/api/ext/episode/generate", json={"day": DAY.isoformat()})
 
-    response = await episode_http["client"].get("/api/ext/episode/today/download")
+    response = await episode_http["client"].get(
+        "/api/ext/episode/today/download", params={"day": DAY.isoformat()}
+    )
 
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("audio/mpeg")
