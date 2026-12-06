@@ -1,7 +1,8 @@
 """CLI of the audio privacy job (ROADMAP §7 T9.2).
 
-There is no scheduler in the repository yet (§3.4 describes ``daily.tick`` but
-nothing produces it), so the daily sweep ships with a documented entrypoint:
+The canonical producer of ``daily.tick`` is the ``scheduler`` service (§3.3/§3.4:
+``python -m app.ext.scheduler run``); the daily sweep also ships with a documented
+manual entrypoint:
 
 .. code-block:: text
 

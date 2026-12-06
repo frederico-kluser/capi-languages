@@ -27,8 +27,8 @@ events:
                              payload: [date]}
   weekly.tick:              {producer: "scheduler seg 04:00", consumers: [cefr_snapshot, fsrs_optimizer], key: week_start,
                              payload: [week_start]}
-  # T8.2 — consumido pelo grupo `cefr_audit`; o produtor (scheduler do 1.º dia, 04:00 America/Sao_Paulo)
-  #        ainda NÃO existe neste checkout: a linha declara o contrato e o job roda por CLI até existir
-  #        um scheduler (issue #18; a T9.2 só agenda backup/retention, ver §R6).
-  cefr.audit:               {producer: "scheduler (pending)", consumers: [cefr_audit], key: month,
+  # T8.2 — consumido pelo grupo `cefr_audit`; o produtor é o serviço `scheduler` (1.º dia, 04:00
+  #        America/Sao_Paulo). Como `weekly.tick`, reporta o período FECHADO (mês anterior): é o único
+  #        que `cefr_audit` aceita (`month_in_progress` recusa o mês corrente; ver §3.4 e §R6).
+  cefr.audit:               {producer: "scheduler 1st 04:00 America/Sao_Paulo", consumers: [cefr_audit], key: month,
                              payload: [month]}

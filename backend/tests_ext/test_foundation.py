@@ -138,7 +138,7 @@ def test_event_catalog_matches_contract() -> None:
     assert set(events) == set(canonical)
     assert "utterance.recorded" in events
     assert catalog.consumers("utterance.recorded")[0] == "verbatim"
-    assert events["cefr.audit"].producers == ("scheduler (pending)",)
+    assert events["cefr.audit"].producers == ("scheduler 1st 04:00 America/Sao_Paulo",)
     assert events["cefr.audit"].consumers == ("cefr_audit",)
     with pytest.raises(UnknownEventError):
         catalog.get("session.started")
