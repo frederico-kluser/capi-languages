@@ -1,8 +1,9 @@
 # english-project override (ROADMAP §3.2, §3.3, §7 T9.2).
 #
 # Adds the pieces the fork needs on top of the upstream compose file: the
-# PostgreSQL 16 + pgvector image, MinIO for audio, the event workers, the Caddy
-# HTTPS front door, the voice-engine worker and the optional local CAPT service.
+# PostgreSQL 16 + pgvector image, MinIO for audio, the event workers, the tick
+# scheduler of the canonical events (issue #18), the Caddy HTTPS front door, the
+# voice-engine worker and the optional local CAPT service.
 # AI providers: only OpenAI (direct) and OpenRouter (ROADMAP §3.6, ADR-058).
 # The two provider keys are asked for and validated on the BYOK screen and kept
 # encrypted in `ep.provider_credentials`; OPENAI_API_KEY/OPENROUTER_API_KEY are
@@ -11,7 +12,7 @@
 # working unchanged:
 #
 #   docker compose up -d                          # upstream services only
-#   docker compose --profile ext up -d            # + pgvector, minio, workers, caddy
+#   docker compose --profile ext up -d            # + pgvector, minio, workers, scheduler, caddy
 #   docker compose --profile ext --profile voice up -d   # + voice-engine (LIVEKIT_*)
 #   docker compose --profile ext --profile capt up -d    # + capt-local (heavy image)
 #
@@ -90,6 +91,10 @@ services:
     volumes:
       - ./config:/config:ro
       - ./content:/content:ro
+      # The event contract lives in `packages/contracts/events.yaml` and the
+      # extension resolves it under EP_REPO_ROOT=/; without this mount the bus
+      # cannot load the catalogue and every event publish/consume fails.
+      - ./packages:/packages:ro
       - ${DATA_PATH:-/opt/docker/freelingo}/avatars:/app/avatars
       - ${DATA_PATH:-/opt/docker/freelingo}/audio:${AUDIO_STORAGE_PATH:-/data/audio}
       - ${DATA_PATH:-/opt/docker/freelingo}/tts_previews:/app/tts_previews
@@ -134,6 +139,7 @@ services:
     volumes:
       - ./config:/config:ro
       - ./content:/content:ro
+      - ./packages:/packages:ro
       - ${DATA_PATH:-/opt/docker/freelingo}/audio:${AUDIO_STORAGE_PATH:-/data/audio}
     depends_on:
       postgres:
@@ -142,6 +148,40 @@ services:
         condition: service_healthy
       minio:
         condition: service_started
+
+  scheduler:
+    # Issue #18: the producer of the canonical ticks. It publishes daily.tick
+    # (05:00), weekly.tick (Monday 04:00) and cefr.audit (1st, 04:00) in
+    # America/Sao_Paulo through the same Redis Streams bus as the workers, so
+    # planner/episode/audio_retention (daily), cefr_snapshot/fsrs_optimizer
+    # (weekly) and cefr_audit (monthly) run on their documented cadence instead
+    # of waiting for a manual XADD. One instance only: the per-period markers in
+    # Redis (`set_if_absent`) make a restart publish each tick at most once.
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    pull_policy: build
+    command: python -m app.ext.scheduler run
+    profiles: ["ext"]
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      EP_REPO_ROOT: /
+      EP_EVENT_TRANSPORT: redis_streams
+      EP_SCHEDULER_ENABLED: ${EP_SCHEDULER_ENABLED:-true}
+      EP_SCHEDULER_POLL_S: ${EP_SCHEDULER_POLL_S:-30}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      MINIO_ENDPOINT: minio:9000
+      MINIO_SECURE: "false"
+      MINIO_BUCKET: ${MINIO_BUCKET:-english-project}
+      EP_ACTIVE_PROFILE: ${EP_ACTIVE_PROFILE:-elite}
+    volumes:
+      - ./packages:/packages:ro
+    depends_on:
+      redis:
+        condition: service_healthy
 
   voice-engine:
     # Production runs the worker as a LiveKit Cloud agent in us-east

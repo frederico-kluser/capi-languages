@@ -167,6 +167,15 @@ class ExtSettings(BaseSettings):
     EP_SESSION_AUDIT_POLL_S: float = Field(default=2.0, gt=0)
     EP_HTTP_TIMEOUT_S: float = Field(default=60.0, gt=0)
 
+    # --- Tick scheduler (ROADMAP §3.4/§3.7, issue #18) -----------------------
+    #: Producer of the canonical ``daily.tick``/``weekly.tick``/``cefr.audit``
+    #: events. On by default so the deployment needs no extra step; ``false``
+    #: turns the compose service into a no-op that logs the disabled state.
+    EP_SCHEDULER_ENABLED: bool = True
+    #: Longest single sleep of the scheduler daemon, in seconds. Bounds how late
+    #: a tick may be published and how quickly a SIGTERM is honoured.
+    EP_SCHEDULER_POLL_S: float = Field(default=30.0, gt=0, le=3600)
+
     @computed_field  # type: ignore[prop-decorator]
     @property
     def sqlalchemy_url(self) -> str:

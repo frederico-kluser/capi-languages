@@ -73,6 +73,7 @@ def test_the_override_keeps_the_upstream_services_working() -> None:
         "minio",
         "backend",
         "workers",
+        "scheduler",
         "voice-engine",
         "capt-local",
         "caddy",
@@ -84,6 +85,7 @@ def test_the_override_profiles_are_documented_and_opt_in() -> None:
     override = services(OVERRIDE_COMPOSE)
     assert override["minio"]["profiles"] == ["ext"]
     assert override["workers"]["profiles"] == ["ext"]
+    assert override["scheduler"]["profiles"] == ["ext"]
     assert override["caddy"]["profiles"] == ["ext"]
     assert override["voice-engine"]["profiles"] == ["voice"]
     assert override["capt-local"]["profiles"] == ["capt"]
@@ -140,6 +142,46 @@ def test_the_worker_command_lists_every_registered_group() -> None:
         assert group in listed_text, f"worker group {group!r} is not started by compose"
     assert "--groups" in command
     assert "audio_retention" in listed_text
+
+
+def test_the_scheduler_service_publishes_the_canonical_ticks() -> None:
+    # Issue #18: the scheduler is the producer of daily.tick/weekly.tick/cefr.audit.
+    # The assertions keep the deployment (build, command, profile, event contract)
+    # from silently regressing.
+    definition = merged("scheduler")
+    assert definition["build"]["dockerfile"] == "infra/docker/backend.Dockerfile"
+    assert definition["build"]["context"] == "."
+    assert definition["pull_policy"] == "build"
+    assert str(definition["command"]).strip() == "python -m app.ext.scheduler run"
+    assert definition["restart"] == "unless-stopped"
+    assert definition["env_file"] == [".env"]
+    environment = definition["environment"]
+    assert environment["EP_REPO_ROOT"] == "/"
+    assert environment["EP_EVENT_TRANSPORT"] == "redis_streams"
+    assert environment["REDIS_URL"].startswith("redis://:")
+    assert environment["DATABASE_URL"].startswith("postgresql+asyncpg://")
+    assert environment["EP_SCHEDULER_ENABLED"] == "${EP_SCHEDULER_ENABLED:-true}"
+    assert environment["EP_SCHEDULER_POLL_S"] == "${EP_SCHEDULER_POLL_S:-30}"
+    assert definition["depends_on"]["redis"]["condition"] == "service_healthy"
+    mounts = [str(mount) for mount in definition.get("volumes") or []]
+    assert any(mount.endswith(":/packages:ro") for mount in mounts)
+
+
+def test_the_event_contract_is_mounted_in_every_event_service() -> None:
+    # The bus resolves packages/contracts/events.yaml under EP_REPO_ROOT=/; the
+    # image only carries backend/, so every service that publishes or consumes
+    # an event needs the generated contract mounted.
+    for service in ("backend", "workers", "scheduler"):
+        mounts = [str(mount) for mount in merged(service).get("volumes") or []]
+        assert any(mount.endswith(":/packages:ro") for mount in mounts), service
+
+
+def test_the_scheduler_cli_module_exists() -> None:
+    module = REPO_ROOT / "backend" / "app" / "ext" / "scheduler" / "__main__.py"
+    assert module.is_file()
+    text = module.read_text(encoding="utf-8")
+    assert "def main(" in text
+    assert "app.ext.scheduler" in text
 
 
 # --------------------------------------------------------------------------- #
@@ -225,6 +267,8 @@ def test_the_env_example_documents_the_deployment_variables() -> None:
         "MINIO_SECRET_KEY",
         "EP_SERVICE_TOKEN",
         "EP_CAPT_LOCAL_PORT",
+        "EP_SCHEDULER_ENABLED",
+        "EP_SCHEDULER_POLL_S",
     ):
         assert f"{name}=" in text, name
 
