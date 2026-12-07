@@ -1,5 +1,10 @@
 export { CapiAvatar, type CapiAvatarProps } from './CapiAvatar'
 export {
+  CapiEngineAvatar,
+  type CapiAvatarAnimation,
+  type CapiEngineAvatarProps,
+} from './CapiEngineAvatar'
+export {
   CapiVoiceProvider,
   useCapiVoice,
   useCapiVoiceOptional,

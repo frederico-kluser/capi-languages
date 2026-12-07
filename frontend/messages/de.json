@@ -1788,7 +1788,8 @@
       "Wochendpläne",
       "Arbeit und Karriereziele",
       "Homeoffice"
-    ]
+    ],
+    "errorMicrophoneInsecure": "Das Mikrofon funktioniert nur über HTTPS oder localhost. Öffnen Sie diese App über localhost auf dem Computer oder über eine HTTPS-Adresse, um mit Capi zu sprechen."
   },
   "voiceRecorder": {
     "record": "Aufnehmen",

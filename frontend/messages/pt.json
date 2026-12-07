@@ -1788,7 +1788,8 @@
       "Planos para o fim de semana",
       "Trabalho e objetivos de carreira",
       "Trabalho em casa"
-    ]
+    ],
+    "errorMicrophoneInsecure": "O microfone só funciona via HTTPS ou localhost. Abra este aplicativo através do localhost no computador, ou através de um endereço HTTPS, para falar com a Capi."
   },
   "voiceRecorder": {
     "record": "Gravar",

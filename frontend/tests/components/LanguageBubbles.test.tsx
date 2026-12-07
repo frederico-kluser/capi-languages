@@ -13,8 +13,8 @@ vi.mock('next-intl', () => ({
         : key,
 }))
 
-vi.mock('@/components/avatar3d/Avatar3D', () => ({
-  default: ({ onReady }: { onReady?: () => void }) => (
+vi.mock('@/features/capi-avatar', () => ({
+  CapiEngineAvatar: ({ onReady }: { onReady?: () => void }) => (
     <button data-testid="lingu-ready" onClick={onReady} />
   ),
 }))

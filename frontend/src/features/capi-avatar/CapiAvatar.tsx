@@ -116,7 +116,7 @@ export function CapiAvatar({
         timeline={plan}
         frame={frame}
         fps={CAPI_LIPSYNC_FPS}
-        speech={{ viseme: speech.viseme, intensity: speech.intensity }}
+        mouth={speech.mouth}
         auto={{ blink: true, breath: true, sway: true, micro: true }}
         width="100%"
         height="100%"
@@ -128,7 +128,7 @@ export function CapiAvatar({
           className="text-fl-caption text-fl-muted-2 font-code mt-2 flex items-center gap-3 uppercase"
         >
           <span>viseme: {speech.viseme}</span>
-          <span>intensidade: {speech.intensity.toFixed(2)}</span>
+          <span>boca: {(speech.open ?? speech.intensity).toFixed(2)}</span>
           <span>plano: {seed}</span>
         </div>
       ) : null}

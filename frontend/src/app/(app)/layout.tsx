@@ -9,6 +9,7 @@ import { useAuthStore, isSubscribed } from '@/store/auth'
 import { useConfigStore } from '@/store/config'
 import { apiFetch, requestAccessToken } from '@/lib/api'
 import { mapUser } from '@/lib/mappers'
+import { applyUiLocaleCookie, preferredUiLocale } from '@/lib/ui-locale'
 import { useLogout } from '@/hooks/useLogout'
 import { useTrialStatus } from '@/hooks/useTrialStatus'
 import { useFreemiumStatusRefresh } from '@/hooks/useFreemiumStatusRefresh'
@@ -154,7 +155,26 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
         }
         const me = await meRes.json()
         if (obsolete()) return
-        setUser(mapUser(me))
+        // The interface follows the learner: an explicit UI locale, otherwise
+        // their native language. The i18n middleware reads NEXT_LOCALE, so a
+        // mismatch is applied once and the page reloads into that language.
+        const mapped = mapUser(me)
+        setUser(mapped)
+        const desiredLocale = preferredUiLocale(mapped)
+        if (desiredLocale) {
+          if (!mapped.ui_locale) {
+            void apiFetch('/api/auth/me', {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ui_locale: desiredLocale }),
+            })
+          }
+          if (desiredLocale !== locale) {
+            applyUiLocaleCookie(desiredLocale)
+            window.location.reload()
+            return
+          }
+        }
 
         if (me.learning_goals === null) {
           router.replace('/onboarding')

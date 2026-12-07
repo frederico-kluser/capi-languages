@@ -1788,7 +1788,8 @@
       "Helgplaner",
       "Arbete och karriärmål",
       "Att arbeta hemifrån"
-    ]
+    ],
+    "errorMicrophoneInsecure": "Mikrofonen fungerar endast via HTTPS eller localhost. Öppna den här appen via localhost på datorn, eller via en HTTPS-adress, för att prata med Capi."
   },
   "voiceRecorder": {
     "record": "Spela in",

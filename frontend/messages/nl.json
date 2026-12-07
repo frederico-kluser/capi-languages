@@ -1788,7 +1788,8 @@
       "Weekendplannen",
       "Werk en carrièredoelen",
       "Thuiswerken"
-    ]
+    ],
+    "errorMicrophoneInsecure": "De microfoon werkt alleen via HTTPS of localhost. Open deze app via localhost op de computer, of via een HTTPS-adres, om met Capi te praten."
   },
   "voiceRecorder": {
     "record": "Opnemen",

@@ -1788,7 +1788,8 @@
       "Planuri de weekend",
       "Muncă și obiective de carieră",
       "Munca de acasă"
-    ]
+    ],
+    "errorMicrophoneInsecure": "Microfonul funcționează doar prin HTTPS sau localhost. Deschide această aplicație prin localhost pe computer sau printr-o adresă HTTPS pentru a vorbi cu Capi."
   },
   "voiceRecorder": {
     "record": "Înregistrează",
