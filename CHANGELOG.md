@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0](https://github.com/frederico-kluser/capi-languages/compare/v0.7.0...v0.8.0) (2026-12-07)
+
+
+### Features
+
+* **capi:** engine avatar, native-language UI and voice session fixes ([#47](https://github.com/frederico-kluser/capi-languages/issues/47)) ([ef0bbfa](https://github.com/frederico-kluser/capi-languages/commit/ef0bbfa07e1a93e0a28de3fdda90e7a3f5cbddb2))
+
 ## [0.7.0](https://github.com/frederico-kluser/capi-languages/compare/v0.6.1...v0.7.0) (2026-12-06)
 
 
