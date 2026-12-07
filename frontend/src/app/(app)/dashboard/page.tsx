@@ -703,6 +703,11 @@ export default function DashboardPage() {
               {tNav('tutor')}
             </button>
           </Link>
+          <Link href="/conversation">
+            <button className="text-fl-bg bg-fl-accent hover:bg-fl-accent/90 px-4 py-2 font-mono text-xs font-bold tracking-widest uppercase transition-colors">
+              ● {tNav('conversation')}
+            </button>
+          </Link>
           <Link href="/assessment">
             <button className="text-fl-fg border-fl-border hover:border-fl-border-2 border px-4 py-2 font-mono text-xs tracking-widest uppercase transition-colors">
               {tNav('assessment')}

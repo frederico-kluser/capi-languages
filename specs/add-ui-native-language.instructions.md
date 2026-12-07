@@ -158,8 +158,11 @@ Current boundaries that an addition must account for:
 - Interface resolution defaults to `en`; the registration form initially selects native `es`.
   The form does not infer native language from the interface or send a UI preference.
 - Onboarding selects learning language/goals, not interface/native preferences.
-- Login and session restoration load the stored `ui_locale` but do not automatically apply it to
-  the rendered locale or cookies. Logout retains locale cookies.
+- Login and session restoration apply the stored `ui_locale`, or the native language when no UI
+  preference exists, to the rendered locale: the app writes `NEXT_LOCALE` and reloads once when it
+  differs from the current render, and persists the derived `ui_locale` through `PATCH /api/auth/me`.
+  An explicit Settings choice still wins because it is stored in `ui_locale`. Logout retains locale
+  cookies. `lib/ui-locale.ts` owns the preference mapping and has unit tests.
 - Settings updates `NEXT_LOCALE` and `LOCALE_DETECTED` only after a successful save in the current
   account session, and reloads when the selected UI differs from the rendered locale.
 - The current UI has no automatic/reset-to-browser locale option.

@@ -1,5 +1,5 @@
 import type { AudioFeatures } from 'capi-animation-engine/core/speech/dsp'
-import type { VisemeId } from 'capi-animation-engine/contracts/face'
+import type { MouthShape, VisemeId } from 'capi-animation-engine/contracts/face'
 
 /**
  * Real-time lipsync for the Capi avatar (Capi Languages).
@@ -30,6 +30,10 @@ export interface CapiSpeechFrame {
   voiced: boolean
   /** Level in dBFS of the analysed window (debug/telemetry). */
   levelDb: number
+  /** Engine mouth geometry from the live `VoiceLipsync` core (when used). */
+  mouth?: Partial<MouthShape>
+  /** 0..1 opening reported by the engine's `VoiceMouth` state. */
+  open?: number
 }
 
 /** Adaptive floor/reference levels of the last ~1 s of audio. */
@@ -158,6 +162,8 @@ export const CAPI_REST_FRAME: CapiSpeechFrame = {
   speaking: false,
   voiced: false,
   levelDb: -120,
+  mouth: {},
+  open: 0,
 }
 
 /**

@@ -15,8 +15,8 @@ import { useLoadingStore } from '@/store/loading'
 vi.mock('next-intl', () => ({
   useTranslations: () => (key: string) => key,
 }))
-vi.mock('@/components/avatar3d/Avatar3D', () => ({
-  default: () => {
+vi.mock('@/features/capi-avatar', () => ({
+  CapiEngineAvatar: () => {
     throw new Error('Loading must not mount a 3D avatar')
   },
 }))

@@ -234,13 +234,16 @@ language. See `study-plan.instructions.md` for pedagogical, cache, and persisten
 
 Voice conversations show the animated **Capi SVG avatar** between the transcript and controls, at
 92 × 115 px on mobile and 220 × 275 px on desktop, driven by `features/capi-avatar/`: the tutor TTS
-queue taps its audio into a `MediaStreamAudioDestinationNode`, a 30 fps Web Audio analyser classifies
-the viseme from the playing audio, and a seeded gesture plan supplies poses/expressions. The clock is
-disabled for reduced motion and for static/test renders. Written chat keeps the 3D avatar in its
-55 × 55 px header slot (`components/avatar3d/Avatar3D`, thinking/resting states); the landing bubbles
-and the onboarding tour keep the same 3D component and rendering configuration described under
-Streaming and media. `createAudioQueue(ctx, onIdle, tap)` accepts the optional tap and never lets a
-tap failure break playback.
+queue taps its audio into a `MediaStreamAudioDestinationNode`; a 30 fps Web Audio analyser feeds the
+engine's own live lipsync core (`VoiceLipsync`/`VoiceMouth` from
+`capi-animation-engine/core/live/lipsync`) and the resulting mouth geometry reaches `<Anchor mouth>`.
+A seeded gesture plan supplies poses, expressions, gaze and head beats. The clock is disabled for
+reduced motion and for static/test renders. Written chat, the landing bubbles and the onboarding tour
+render the same engine Capi SVG through `features/capi-avatar/CapiEngineAvatar` (capybara, `mundodev`
+outfit): the legacy animation names map to engine poses/expressions, the tour keeps one avatar mounted
+across steps, and the old `components/avatar3d` surfaces are no longer mounted.
+`createAudioQueue(ctx, onIdle, tap)` accepts the optional tap and never lets a tap failure break
+playback.
 
 ## Page loading
 
@@ -251,7 +254,7 @@ loading-counter slot while mounted and release it on unmount.
 General and generation screens reuse `PageLoadingPresentation`: the indicator has a stable reserved
 position, independent of title wrapping, descriptions, and delay warnings. Short viewports allow
 scrolling rather than clipping text. Standalone full-page loading uses the dynamic viewport.
-Loading presentations do not mount the 3D avatar or wait for model or image readiness.
+Loading presentations do not mount the avatar or wait for model or image readiness.
 
 `app/(app)/loading.tsx` reuses `PageLoading` and the application background, keeping the route Suspense
 fallback consistent with client-side loading. Once hydrated,
@@ -631,44 +634,21 @@ surrounding answer, not a duplicated language inventory.
 ## Streaming and media
 
 The dashboard's `components/tour/OnboardingTour.tsx` is a native modal with seven localized screens.
-It keeps one `components/avatar3d/Avatar3D.tsx` mounted across steps. The avatar dynamically loads
-`Avatar3DScene.tsx` and Three.js only when visible and motion is allowed. The fixed-camera scene frames
-sampled animation bounds, cross-fades clips, caps pixel ratio, pauses animation updates in hidden tabs,
-and disposes its renderer, geometry, materials, and requests on unmount. A loading indicator remains
-visible until the first rendered frame; static Capi artwork is used for reduced motion and
-renderer/model failures. The optional `onReady` callback signals the first rendered animation frame or
-the resolved static fallback, after the browser's motion preference is known.
+It keeps one engine avatar (`features/capi-avatar/CapiEngineAvatar`) mounted across steps; the avatar
+is vector SVG (no WebGL, model files or renderer lifecycle) and maps the tour's legacy animation names
+(`saludo`, `animando`, `celebracion`, `hablando`, `pensando`, `reposo`) to engine poses, expressions
+and mouths. `auto` breathing/blinking is disabled when `prefers-reduced-motion` is set. The optional
+`onReady` callback signals the mount and the optional `onFinished` callback ends one-shot gestures.
+`components/avatar3d/` and `public/models/capi.glb` remain in the repository as legacy assets but are
+not mounted by any learner surface.
 
-All `Avatar3D` consumers share the rendering configuration in `components/avatar3d/Avatar3DScene.tsx`:
-
-- `NeutralToneMapping` with exposure `1.0` and a transparent canvas.
-- Hemisphere light with white sky, blue-gray ground (`0x527080`), and intensity `2`.
-- White directional key light with intensity `4` at `(5, 12, 10)`.
-- Pale-blue (`0xc5e4ff`) directional fill light with intensity `3` at `(-6, 7, 4)`.
-
-`lib/avatar3d-playback.ts` manages the 250 ms transitions using the current effective weights of all
-contributing actions. Interrupted fades preserve contributing clip times and poses; actions that
-finish fading out are stopped. Loop overrides preserve the current clip time when changing modes.
-
-`scripts/export-capi-model.py` derives `public/models/capi.glb` from `blender/capi.glb`, retaining
-all thirteen clips, omitting rest-equivalent animation tracks, and repacking referenced buffers.
-It preserves mesh geometry, materials, skinning, and original Blender assets. `three` is the runtime
-renderer; `@types/three` supplies development types.
-
-`lib/avatar3d.ts` declares the reusable `Avatar3DAnimation` type and playback defaults from
-`blender/capi.animations.json`. `reposo`, `pensando`, `hablando`, and `escuchando` repeat. `saludo`,
-`celebracion`, `acierto`, `animando`, `explicando_l`, `explicando_r`, `tu_turno`, `despedida`, and
-`six_seven` play once and notify the caller through the optional `onFinished` callback. `Avatar3D`
-accepts any of these animations independently of the tour. Its optional `loop` prop overrides the
-catalog playback default for that instance. The tour currently selects only its five contextual animations.
-
-The landing's `LanguageBubbles` reuses `Avatar3D` in a centered 220 × 220 px slot, increasing to
-300 × 300 px from the small-screen breakpoint, and repeats `saludo` with `loop`. Its transparent
-canvas lets the landing's light/dark background show through. The avatar and six greeting bubbles
+The landing's `LanguageBubbles` reuses `CapiEngineAvatar` in a centered 220 × 220 px slot, increasing
+to 300 × 300 px from the small-screen breakpoint, with the greeting pose and transparent SVG
+background so the landing's light/dark background shows through. The avatar and six greeting bubbles
 remain transparent and hidden from assistive technology until `onReady`, then fade in together
-without a preliminary PNG or staggered bubble entrances.
-While waiting, a text-free spinner occupies the avatar's center outside the hidden group; it has a
-localized accessible label, respects reduced motion, and disappears on `onReady`.
+without a preliminary PNG or staggered bubble entrances. While waiting, a text-free spinner occupies
+the avatar's center outside the hidden group; it has a localized accessible label, respects reduced
+motion, and disappears on `onReady`.
 The container reserves 260 px of height and up to 360 px of width, increasing to 360 px of height
 and up to 420 px of width from the small-screen breakpoint. Greeting positions use fixed responsive
 CSS offsets and do not float or depend on the full language catalog.

@@ -19,8 +19,8 @@ const originalDialogMethods = Object.getOwnPropertyDescriptors(
   HTMLDialogElement.prototype
 )
 
-vi.mock('@/components/avatar3d/Avatar3D', () => ({
-  default: ({ animation }: { animation: string }) => (
+vi.mock('@/features/capi-avatar', () => ({
+  CapiEngineAvatar: ({ animation }: { animation: string }) => (
     <div data-testid="lingu" data-animation={animation} />
   ),
 }))

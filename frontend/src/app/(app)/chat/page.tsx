@@ -28,7 +28,7 @@ import { MemorySavedToast } from '@/components/memory/MemorySavedToast'
 import { useTransientToast } from '@/hooks/useTransientToast'
 import { useTrialStatus } from '@/hooks/useTrialStatus'
 import { readSseData } from '@/lib/sse'
-import Avatar3D from '@/components/avatar3d/Avatar3D'
+import { CapiEngineAvatar } from '@/features/capi-avatar'
 
 interface Message {
   role: 'user' | 'assistant'
@@ -568,9 +568,9 @@ function ChatContent() {
             >
               {sidebarOpen ? '◀' : '☰'}
             </button>
-            <Avatar3D
+            <CapiEngineAvatar
               animation={sending ? 'pensando' : 'reposo'}
-              className="!mx-0 h-[55px] w-[55px] shrink-0"
+              className="mx-0 h-[55px] w-[55px] shrink-0"
             />
             <span className="text-fl-label text-fl-muted-2 min-w-0 flex-1 truncate font-mono tracking-widest uppercase">
               {activeId

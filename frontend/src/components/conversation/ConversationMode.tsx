@@ -1431,6 +1431,23 @@ export default function ConversationMode({
 
     // Start mic (requests permission if not already granted)
     try {
+      const hostname =
+        typeof window !== 'undefined' ? window.location.hostname : ''
+      const isLocalHost =
+        hostname === 'localhost' ||
+        hostname === '127.0.0.1' ||
+        hostname === '[::1]'
+      if (
+        typeof window !== 'undefined' &&
+        typeof window.isSecureContext === 'boolean' &&
+        !window.isSecureContext &&
+        !isLocalHost
+      ) {
+        setErrorMsg(t('errorMicrophoneInsecure'))
+        setStatus('error')
+        finalizeSession()
+        return
+      }
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
           channelCount: 1,

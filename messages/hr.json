@@ -1788,7 +1788,8 @@
       "Planovi za vikend",
       "Posao i ciljevi u karijeri",
       "Rad od kuće"
-    ]
+    ],
+    "errorMicrophoneInsecure": "Mikrofon radi samo preko HTTPS-a ili localhosta. Otvorite ovu aplikaciju preko localhosta na računalu ili preko HTTPS adrese da biste razgovarali s Capi."
   },
   "voiceRecorder": {
     "record": "Snimi",

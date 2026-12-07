@@ -1788,7 +1788,8 @@
       "Weekendplaner",
       "Arbejde og karrieremål",
       "At arbejde hjemmefra"
-    ]
+    ],
+    "errorMicrophoneInsecure": "Mikrofonen virker kun over HTTPS eller localhost. Åbn denne app via localhost på computeren eller via en HTTPS-adresse for at tale med Capi."
   },
   "voiceRecorder": {
     "record": "Optag",

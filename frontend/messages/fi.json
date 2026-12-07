@@ -1788,7 +1788,8 @@
       "Viikonlopun suunnitelmat",
       "Työ ja uratavoitteet",
       "Etätyö"
-    ]
+    ],
+    "errorMicrophoneInsecure": "Mikrofoni toimii vain HTTPS-yhteydellä tai localhostissa. Avaa tämä sovellus localhostin kautta tietokoneella tai HTTPS-osoitteella puhuaksesi Capiin."
   },
   "voiceRecorder": {
     "record": "Nauhoita",

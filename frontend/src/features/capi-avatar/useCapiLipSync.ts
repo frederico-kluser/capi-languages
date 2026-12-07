@@ -1,18 +1,9 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { analyzeAudio } from 'capi-animation-engine/core/speech/dsp'
+import { VoiceLipsync } from 'capi-animation-engine/core/live/lipsync'
 
-import {
-  CAPI_LEVEL_WINDOW_FRAMES,
-  CAPI_REST_FRAME,
-  classifyFrame,
-  holdViseme,
-  levelWindow,
-  pushLevel,
-  type CapiSpeechFrame,
-  type VisemeHoldState,
-} from './lipsync'
+import { CAPI_REST_FRAME, type CapiSpeechFrame } from './lipsync'
 
 /** Audio that can drive the mouth of the avatar. */
 export type CapiAudioSource = HTMLMediaElement | MediaStream | null
@@ -33,7 +24,10 @@ const elementGraphs = new WeakMap<HTMLMediaElement, ElementGraph>()
 
 function audioContextClass(): typeof AudioContext | undefined {
   if (typeof window === 'undefined') return undefined
-  const candidate = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+  const candidate =
+    window.AudioContext ??
+    (window as unknown as { webkitAudioContext?: typeof AudioContext })
+      .webkitAudioContext
   return candidate
 }
 
@@ -89,7 +83,8 @@ const REST_STATE: CapiLipSyncState = {
 }
 
 /**
- * Analyse a live audio source and return the viseme of each frame.
+ * Analyse a live audio source with the engine's own lipsync core
+ * (`VoiceLipsync` / `VoiceMouth`, the same class behind `<AnchorMic>`).
  *
  * Attaching an element routes its sound through the Web Audio graph once (the
  * element keeps playing through `context.destination`); attaching a MediaStream
@@ -99,9 +94,10 @@ const REST_STATE: CapiLipSyncState = {
 export function useCapiLipSync(source: CapiAudioSource): CapiLipSyncState {
   const [state, setState] = useState<CapiSpeechFrame>(CAPI_REST_FRAME)
   const [frameIndex, setFrameIndex] = useState(0)
-  const graphRef = useRef<{ graph: ElementGraph | StreamGraph; stream: MediaStream | null } | null>(null)
-  const holdRef = useRef<VisemeHoldState>({ frame: CAPI_REST_FRAME, sinceMs: 0 })
-  const historyRef = useRef<number[]>([])
+  const graphRef = useRef<{
+    graph: ElementGraph | StreamGraph
+    stream: MediaStream | null
+  } | null>(null)
   const resumeRef = useRef<() => Promise<void>>(async () => {})
 
   useEffect(() => {
@@ -117,15 +113,17 @@ export function useCapiLipSync(source: CapiAudioSource): CapiLipSyncState {
         ? { graph: graphForStream(source as MediaStream), stream: source as MediaStream }
         : null
 
-    graphRef.current = attached && attached.graph ? { graph: attached.graph, stream: attached.stream } : null
+    graphRef.current =
+      attached && attached.graph
+        ? { graph: attached.graph, stream: attached.stream }
+        : null
     if (!attached?.graph) {
-      holdRef.current = { frame: CAPI_REST_FRAME, sinceMs: 0 }
-      historyRef.current = []
       setState(CAPI_REST_FRAME)
       return
     }
 
     const graph = attached.graph
+    const lipsync = new VoiceLipsync({ sampleRate: graph.context.sampleRate })
     const resume = async () => {
       if (graph.context.state === 'suspended') {
         await graph.context.resume()
@@ -148,23 +146,30 @@ export function useCapiLipSync(source: CapiAudioSource): CapiLipSyncState {
       frameIndexLocal += 1
 
       graph.analyser.getFloatTimeDomainData(samples)
-      const features = analyzeAudio(samples, graph.context.sampleRate, { hopMs: 10 })
-      const last = Math.max(0, features.frames - 1)
-      for (let index = 0; index < features.frames; index += 1) {
-        historyRef.current = pushLevel(historyRef.current, features.db[index] ?? -120, CAPI_LEVEL_WINDOW_FRAMES)
+      const voice = lipsync.push(samples, now)
+      const next: CapiSpeechFrame = {
+        viseme: !voice.active
+          ? 'rest'
+          : voice.round > 0.5
+            ? 'O'
+            : voice.wide > 0.5
+              ? 'E'
+              : 'A',
+        intensity: voice.open,
+        speaking: voice.active,
+        voiced: voice.open > 0.05,
+        levelDb: voice.floorDb,
+        mouth: voice.mouth,
+        open: voice.open,
       }
-      const levels = levelWindow(historyRef.current)
-      const classified = classifyFrame(features, last, levels)
-      holdRef.current = holdViseme(holdRef.current, classified, now)
-      const stable = holdRef.current.frame
 
       setFrameIndex(frameIndexLocal)
       setState((previous) =>
-        previous.viseme === stable.viseme &&
-        Math.abs(previous.intensity - stable.intensity) < 0.08 &&
-        previous.speaking === stable.speaking
+        previous.viseme === next.viseme &&
+        Math.abs(previous.intensity - next.intensity) < 0.08 &&
+        previous.speaking === next.speaking
           ? previous
-          : stable,
+          : next,
       )
     }
 

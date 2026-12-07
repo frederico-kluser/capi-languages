@@ -1788,7 +1788,8 @@
       "Hafta sonu planları",
       "İş ve kariyer hedefleri",
       "Evden çalışma"
-    ]
+    ],
+    "errorMicrophoneInsecure": "Mikrofon yalnızca HTTPS veya localhost üzerinden çalışır. Capi ile konuşmak için bu uygulamayı bilgisayarda localhost üzerinden veya bir HTTPS adresi aracılığıyla açın."
   },
   "voiceRecorder": {
     "record": "Kaydet",
